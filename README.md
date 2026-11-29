@@ -6,7 +6,7 @@
 
 ## 下载安装
 
-到 [Releases](https://github.com/SeanWang114514/wenshu-ime/releases) 下载最新 `文枢输入法-<版本>-installer.exe`，双击安装即可（装完自动注册输入法并部署方案）。
+到 [Releases](https://github.com/SeanWang114514/wenshu-ime/releases) 下载最新 `wenshu-ime-<版本>-installer.exe`，双击安装即可（装完自动注册输入法并部署方案）。
 
 - 首次使用：`Win + Space` 切到「文枢」/「Weasel」
 - 配置目录：`%APPDATA%\Rime`

@@ -3,6 +3,33 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 本项目在真机（Windows 11 + Weasel 0.17.4 + librime 1.13.1 + rime-ice）上验证。
 
+## v0.17.4.53（2026-11-29）首个「文枢输入法」发布
+
+首个以「文枢输入法」名义发布的安装包，安装/使用方式见根目录 `README.md`。
+
+### 新增
+
+- 安装包内置 `profile\` 改版配置整体覆盖到 `%APPDATA%\Rime`（先在 `weasel-backup-pre-0.17.4.49` 备份旧 yaml/txt/lua，再删 `build`、robocopy 覆盖）。
+- 安装包内附带 `VMenu.exe`、`VMenuSettings.exe`（Rust 设置窗）、`VoiceOverlay.exe`（Rust 语音悬浮球），以及 `打开设置.bat` / `重建部署.bat` / `语音输入*.bat`。
+- 界面改为白底蓝线（`clean_blue_bar`）、9×4 网格候选、序号贴合汉字。
+
+### 修复
+
+- `u` 键崩溃（`WeaselServer.exe` 0xc0000005，`rime.dll` RVA 0x11a7e4）：停用 Nova GPT-2 重排 `nova_lm_filter`，保留 `lua_filter@*nova_bridge`；`uuid`/`uus`/`uuu` 不再崩溃，`uriyue`→日月、`unvzi`→女子 正常。
+- 设置窗空白：隐藏窗口收不到 `WM_SIZE` 导致 `viewport` 为 0，首帧画在 0×0 上；现在 `WM_CREATE` 与 `paint` 均兜底取 `client_rect`。
+- 设置窗置顶：创建时带 `WS_EX_TOPMOST` + `force_foreground`（`AttachThreadInput` + `SetForegroundWindow`），不再被 Chrome 盖住。
+- 设置窗点窗口内部不再误关；点窗口外空白由 60ms 鼠标轮询收起（本机 `WM_ACTIVATE` 不可靠）。
+- 语音悬浮球不可见：创建窗口加 `WS_EX_TOPMOST`（原来运行时置顶不落地）。
+
+### 配置
+
+- `cn_dicts/kaomoji.dict.yaml` 精简为 312 条；`cn_dicts/favorites.dict.yaml` 换成中性示例（去掉 `test@example.com` 等）。
+- `lua/symbol_gate.lua` 强化符号/颜文字/emoji 降权（装饰字符集 + ASCII 装饰计数），但保留 `v` 符号面板。
+
+### 已知限制
+
+- 安装包内部仍沿用「小狼毫 / Weasel」字样与卸载项。
+- 语音模型（GGUF）与 `llama.cpp` 运行库不随仓库/安装包分发，需自行下载或改用云端 ASR。
 ## 未发布
 
 ### 修复 · 设置窗口（VMenuSettings）
