@@ -56,6 +56,7 @@ patch:
     - uniquifier
     - lua_filter@*symbol_gate                # 特殊符号/颜文字/表情包降权（必须排在 emoji 之后）
     - lua_filter@*menu_filter
+    - lua_filter@*grid_guard                 # 收口：menu_filter 之后若还有人追加候选，裁回网格槽位
 
   # 4) 引擎候选页容量：v5 符号面板需要 45 个槽位（9 个大栏槽位 + 36 个符号槽位）。
   # 普通输入的显示数量仍由 lua/menu_filter.lua 按收起 9 项、展开 36 项限制。

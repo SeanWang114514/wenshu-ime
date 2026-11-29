@@ -1,23 +1,44 @@
+# 文枢输入法 · 外观配方（墨白）
+# 黑白极简：纯白底、发丝级描边、选中项为黑底白字小药丸。
+# 说明：候选序号由 Weasel 的网格标签槽绘制（GetLabelText），这里把序号字号调小、
+#       颜色压成中性灰，高亮项自动取 hilited_label_color。
 customization:
   distribution_code_name: Weasel
   distribution_version: 0.17.4
   generator: "Weasel::UIStyleSettings"
-  modified_time: "Sat Sep 12 21:26:07 2026"
+  modified_time: "Sat Nov 29 18:30:00 2026"
   rime_version: 1.13.1
 patch:
-  "style/color_scheme": clean_blue_bar
-  "style/mark_text": "▏"
-  "style/layout/max_width": 1100   # 原有候选框宽度
-  "style/layout/candidate_spacing": 8
+  "style/color_scheme": wenshu_ink
+
+  # ---- 字体：系统黑体，数字序号略小 ----
+  "style/font_face": "Microsoft YaHei UI, Segoe UI, DengXian, Segoe UI Emoji:23:23, Segoe UI Emoji:2a:2a, Segoe UI Emoji:30:39, Segoe UI Emoji:fe0f:fe0f, Segoe UI Emoji:20e3:20e3, Segoe UI Emoji, Noto Color Emoji, Segoe UI Symbol"   # 码位段交给 emoji 字体（v 符号面板的 emoji/keycap 才不会变方框）
+  "style/label_font_face": "Segoe UI, Microsoft YaHei UI"
+  "style/comment_font_face": "Microsoft YaHei UI"
+  "style/font_point": 15
+  "style/label_font_point": 12
+  "style/comment_font_point": 12
+
+  # ---- 布局：一行到底 ----
+  "style/layout/max_width": 1100
+  "style/layout/margin_x": 12
+  "style/layout/margin_y": 10
+  "style/layout/spacing": 12
+  "style/layout/candidate_spacing": 6
   "style/layout/hilite_spacing": 4
-  "style/layout/hilite_padding": 6
-  "style/layout/corner_radius": 12
-  "style/layout/round_corner": 10
-  # 序号：整行候选都不显示序号（改用候选注释里的数字给第一行编号）
-  "style/label_format": " "   # 序号位置留空（数字改由候选注释显示）
-  # ---- 鼠标在候选窗上的行为 ----
-  # 滚轮只翻页、不选词：false 会让滚轮变成「选中下一个候选」，容易误选
+  "style/layout/hilite_padding": 3
+  "style/layout/hilite_padding_x": 7
+  "style/layout/corner_radius": 14
+  "style/layout/round_corner": 9
+  "style/layout/shadow_radius": 6
+  "style/layout/shadow_offset_x": 0
+  "style/layout/shadow_offset_y": 3
+
+  # ---- 序号与标记：黑底白字已经足够醒目，去掉蓝色竖线 ----
+  "style/mark_text": ""    # 高亮项不再画竖线（用户要求去掉分割线）
+  "style/label_format": " "
+
+  # ---- 鼠标 ----
   "style/paging_on_scroll": true
-  # 悬停不改高亮（none = 无动作）
   "style/hover_type": none
   "style/mouse_hover_ms": 0

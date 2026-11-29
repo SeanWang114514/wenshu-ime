@@ -111,6 +111,12 @@ $addedPhrase = $false
 foreach ($l in $lines) {
   if ($l -match '^\s+- "?lua_filter@\*phrase_first"?\s*$') { $addedPhrase = $true; break }
 }
+# grid_guard must stay the LAST filter: it trims whatever the filters before it
+# appended. Inserted right before the processors: block.
+$addedGuard = $false
+foreach ($l in $lines) {
+  if ($l -match '^\s+- "?lua_filter@\*grid_guard"?\s*$') { $addedGuard = $true; break }
+}
 foreach ($l in $lines) {
   if (-not $addedFuzzy -and $l -match '^(\s+)- "?lua_filter@\*corrector"?\s*$') {
     $out.Add("$($Matches[1])- `"lua_filter@*fuzzy_filter`"")
@@ -143,6 +149,13 @@ foreach ($l in $lines) {
     $out.Add("$($Matches[1])- `"lua_filter@*en_gate`"")
     $changes.Add('added en_gate after reduce_english_filter')
     $addedEn = $true
+    continue
+  }
+  if (-not $addedGuard -and $l -match '^(\s+)processors:\s*$') {
+    $out.Add("$($Matches[1])  - `"lua_filter@*grid_guard`"")
+    $changes.Add('added grid_guard as last filter')
+    $addedGuard = $true
+    $out.Add($l)
     continue
   }
   if ($drop -contains $l) { $changes.Add("removed: $($l.Trim())"); continue }
@@ -194,6 +207,7 @@ if ($verify -notmatch 'lua_filter@\*fuzzy_filter') { $bad += 'fuzzy_filter missi
 if ($verify -notmatch 'lua_filter@\*en_gate') { $bad += 'en_gate missing' }
 if ($verify -notmatch 'lua_filter@\*predict_filter') { $bad += 'predict_filter missing' }
 if ($verify -notmatch 'lua_filter@\*phrase_first') { $bad += 'phrase_first missing' }
+if ($verify -notmatch 'lua_filter@\*grid_guard') { $bad += 'grid_guard missing' }
 if ($verify -match 'lua_filter@\*long_word_filter') { $bad += 'stale long_word_filter still present' }
 if ($verify -notmatch 'lua_translator@\*lua_menu') { $bad += 'lua_menu missing' }
 if ($bad.Count -eq 0) { 'VERIFY OK' } else { foreach ($x in $bad) { "VERIFY FAIL: $x" }; exit 1 }

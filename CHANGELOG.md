@@ -3,6 +3,19 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 本项目在真机（Windows 11 + Weasel 0.17.4 + librime 1.13.1 + rime-ice）上验证。
 
+## 未发布
+
+### 新增
+
+- 黑白主题 `wenshu_ink`（文枢·墨白）：白底 `#ffffff`、正文 `#141414`、描边 `#e9e9e7`、软阴影，选中项为黑药丸 + 白字；序号 `#a6a6a2`、注释 `#8b8b87` 两档灰阶。`weasel.custom.yaml` 同步调版式：`corner_radius 14`、`candidate_spacing 6`、字号 15/12、`max_width 1100`，`mark_text` 置空（去掉分割线）。
+- 新增 `rime-sandbox/lua/grid_guard.lua`（网格闸门，排在 `engine/filters` 最后）：候选数超过网格槽位时裁到 9（收起）/ 36（展开），杜绝第 10 个候选换到第二行；`v` 菜单（4/6/16/45 三种固定版式）与 ascii 态整表放行，`core.grid_limit` 取不到时同样整表放行，不把候选数钉死在魔法数字上。
+
+### 修复
+
+- 候选换行：候选窗按「个数」换行（`WeaselUI/HorizontalLayout.cpp` 的 `grid_multi_row = !static_menu && candidates_count > kGridCols`），`menu_filter` 切页之后若仍有插件往队列里追加候选，第 10 个就会掉到第二行且没有序号；现由 `grid_guard` 收口。
+- `patch-build-schema.ps1` 现在会插入 `lua_filter@*grid_guard` 并在 VERIFY 阶段校验，`重建部署.bat` / `安装-收尾.ps1` 的手工补丁路径不会静默丢滤镜、也不会再假报 VERIFY OK。
+- `style/font_face` 补回 emoji 码位段（`Segoe UI Emoji:23:23 / 2a:2a / 30:39 / fe0f / 20e3` + `Noto Color Emoji`、`Segoe UI Symbol`），`v` 符号面板里的 emoji 与 keycap 不再缺字。
+
 ## v0.17.4.53（2026-11-29）首个「文枢输入法」发布
 
 首个以「文枢输入法」名义发布的安装包，安装/使用方式见根目录 `README.md`。
