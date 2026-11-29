@@ -1,0 +1,13 @@
+# Rime dictionary
+# encoding: utf-8
+---
+name: favorites
+version: "2026-09-11"
+sort: by_weight
+...
+# 自定义常用语（v 菜单 → 常用语 里可直接取用）
+# 每行格式：文本<TAB>编码<TAB>权重
+# 下面只是示例，默认注释掉；按需取消注释并改成自己的内容：
+# 我的收货地址	wdz	100000
+# 13800138000	138	100000
+# 邮箱	mail	100000
