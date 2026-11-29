@@ -1,0 +1,187 @@
+charmap codes: 405
+syllables: 417, mapped: 409, unmapped: 8
+
+unmapped:
+  biang variants=['bd']
+  cei variants=['cz']
+  chua variants=['iw']
+  den variants=['df']
+  eng variants=['eg', 'eg']
+  fiao variants=['fc']
+  kei variants=['kz']
+  rua variants=['rw']
+
+low hit ratio (primary reading chars not under the code):
+  ang -> ah hit 3/4
+  ao -> ao hit 23/29
+  ba -> ba hit 25/32
+  ban -> bj hit 20/26
+  bang -> bh hit 14/18
+  ben -> bf hit 8/11
+  beng -> bg hit 8/11
+  bi -> bi hit 54/68
+  biao -> bc hit 14/23
+  bo -> bo hit 31/42
+  cao -> ck hit 11/14
+  chan -> ij hit 26/39
+  chen -> if hit 19/25
+  cheng -> ig hit 26/36
+  chong -> is hit 11/16
+  chu -> iu hit 29/37
+  chun -> ip hit 10/14
+  chuo -> io hit 6/8
+  ci -> ci hit 18/24
+  da -> da hit 16/24
+  dan -> dj hit 26/33
+  dang -> dh hit 12/18
+  di -> di hit 35/49
+  die -> dx hit 15/19
+  duan -> dr hit 9/12
+  dui -> dv hit 6/8
+  duo -> do hit 17/22
+  en -> en hit 3/4
+  gai -> gl hit 11/14
+  gang -> gh hit 12/17
+  geng -> gg hit 12/16
+  guan -> gr hit 17/25
+  guang -> gd hit 7/11
+  han -> hj hit 29/38
+  he -> he hit 27/39
+  hei -> hz hit 2/3
+  heng -> hg hit 8/11
+  hong -> hs hit 17/26
+  hou -> hb hit 14/19
+  huan -> hr hit 28/39
+  huang -> hd hit 25/33
+  huo -> ho hit 20/26
+  jie -> jx hit 41/52
+  jin -> jn hit 34/43
+  jiong -> js hit 5/12
+  ju -> ju hit 48/64
+  jue -> jt hit 26/33
+  jun -> jp hit 14/22
+  kan -> kj hit 13/18
+  keng -> kg hit 3/4
+  kong -> ks hit 7/9
+  kun -> kp hit 11/17
+  la -> la hit 12/17
+  lang -> lh hit 14/23
+  leng -> lg hit 5/7
+  liang -> ld hit 16/21
+  liao -> lc hit 20/29
+  lie -> lx hit 13/17
+  ling -> ly hit 27/36
+  liu -> lq hit 21/28
+  long -> ls hit 16/21
+  lou -> lb hit 15/20
+  lu -> lu hit 41/52
+  lve -> lt hit 3/5
+  mang -> mh hit 10/15
+  men -> mf hit 7/9
+  meng -> mg hit 19/25
+  mian -> mm hit 14/19
+  ni -> ni hit 20/26
+  niang -> nd hit 2/3
+  nie -> nx hit 13/19
+  nong -> ns hit 6/8
+  nu -> nu hit 7/10
+  ou -> ou hit 11/15
+  pa -> pa hit 9/12
+  pian -> pm hit 10/13
+  ping -> py hit 13/20
+  pou -> pb hit 3/4
+  qiu -> qq hit 22/28
+  qu -> qu hit 32/42
+  quan -> qr hit 21/27
+  que -> qt hit 11/15
+  qun -> qp hit 3/4
+  rang -> rh hit 7/10
+  ruan -> rr hit 3/6
+  ruo -> ro hit 4/8
+  shen -> uf hit 27/37
+  shuang -> ud hit 4/7
+  shui -> uv hit 3/4
+  su -> su hit 21/28
+  sui -> sv hit 18/24
+  ta -> ta hit 17/22
+  tan -> tj hit 23/30
+  tao -> tk hit 17/22
+  teng -> tg hit 5/9
+  ti -> ti hit 24/33
+  tian -> tm hit 13/23
+  ting -> ty hit 17/26
+  tong -> ts hit 21/32
+  tu -> tu hit 16/23
+  tuan -> tr hit 5/7
+  tui -> tv hit 7/9
+  tun -> tp hit 8/12
+  wa -> wa hit 10/13
+  wei -> wz hit 58/77
+  wen -> wf hit 16/24
+  weng -> wg hit 5/8
+  xi -> xi hit 69/100
+  xian -> xm hit 46/59
+  xiao -> xc hit 29/41
+  xin -> xn hit 15/19
+  xing -> xy hit 21/28
+  xiong -> xs hit 8/11
+  xiu -> xq hit 17/22
+  xu -> xu hit 31/44
+  xuan -> xr hit 24/39
+  xun -> xp hit 28/36
+  yan -> yj hit 61/81
+  yang -> yh hit 25/32
+  yi -> yi hit 101/132
+  yin -> yn hit 33/50
+  yong -> ys hit 24/31
+  yue -> yt hit 15/21
+  yun -> yp hit 24/34
+  zao -> zk hit 15/19
+  zeng -> zg hit 7/10
+  zha -> va hit 20/30
+  zhan -> vj hit 20/26
+  zhao -> vk hit 15/19
+  zhe -> ve hit 18/23
+  zhou -> vb hit 23/29
+  zhuan -> vr hit 9/12
+  zhun -> vp hit 4/6
+  zhuo -> vo hit 19/27
+  zong -> zs hit 10/14
+  zun -> zp hit 5/9
+
+duplicate codes:
+  lo <- ['lo', 'luo']
+  lt <- ['lue', 'lve']
+  nt <- ['nue', 'nve']
+  wo <- ['wo', 'wuo']
+
+samples:
+  ni       -> ni  freq=47613519
+  hao      -> hk  freq=59998272
+  de       -> de  freq=258508439
+  shi      -> ui  freq=522066234
+  zhang    -> vh  freq=49573650
+  xian     -> xm  freq=119831239
+  xiang    -> xd  freq=131541896
+  nv       -> nv  freq=17460035
+  lve      -> lt  freq=5012360
+  ang      -> ah  freq=724052
+  er       -> er  freq=76318065
+  an       -> an  freq=46810080
+  ou       -> ou  freq=5710055
+  zhuang   -> vd  freq=26327513
+  weng     -> wg  freq=510592
+  yu       -> yu  freq=129772558
+  yue      -> yt  freq=42318668
+  yuan     -> yr  freq=110563377
+  jun      -> jp  freq=19437193
+  qu       -> qu  freq=79914214
+  xu       -> xu  freq=43849611
+  ju       -> ju  freq=71381281
+  chi      -> ii  freq=30111035
+  zhi      -> vi  freq=283272058
+  ri       -> ri  freq=25074067
+  yo       -> yo  freq=125102
+  o        -> oo  freq=4467128
+  e        -> ee  freq=14222811
+  a        -> aa  freq=13317325
