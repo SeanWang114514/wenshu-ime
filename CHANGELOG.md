@@ -10,10 +10,16 @@
 - 黑白主题 `wenshu_ink`（文枢·墨白）：白底 `#ffffff`、正文 `#141414`、描边 `#e9e9e7`、软阴影，选中项为黑药丸 + 白字；序号 `#a6a6a2`、注释 `#8b8b87` 两档灰阶。`weasel.custom.yaml` 同步调版式：`corner_radius 14`、`candidate_spacing 6`、字号 15/12、`max_width 1100`，`mark_text` 置空（去掉分割线）。
 - 新增 `rime-sandbox/lua/grid_guard.lua`（网格闸门，排在 `engine/filters` 最后）：候选数超过网格槽位时裁到 9（收起）/ 36（展开），杜绝第 10 个候选换到第二行；`v` 菜单（4/6/16/45 三种固定版式）与 ascii 态整表放行，`core.grid_limit` 取不到时同样整表放行，不把候选数钉死在魔法数字上。
 
+### 变更
+
+- 数字键改为「直接上屏 + 常用词实时浮出」：新 `lua/num_live_proc.lua` 在按下数字时立刻 commit_text 上屏，再用 N 个零宽空格（U+200B）当 composition 承载候选窗，所以文档里看不到 preedit、也不会拦截拼音；新 `lua/num_live_trans.lua` 按已键入的数字串做**前缀匹配**，把命中编码的常用词列为候选（`1`→好的/收到、`13`→13800138000、`131`→13122500717）。数据层 `lua/num_live_data.lua` 合并 `num_phrase.txt`、`custom_phrase.txt`、`cn_dicts/favorites.dict.yaml` 与 v 菜单「常用语」收藏，只收编码全为数字的条目。
+- 旧的 `numfav_processor.lua` / `numfav_translator.lua` 撤下：它们把数字推进组合、不 commit，正是「数字没直接上屏」的原因，已由上面的 num_live 取代。
+
 ### 修复
 
 - 候选换行：候选窗按「个数」换行（`WeaselUI/HorizontalLayout.cpp` 的 `grid_multi_row = !static_menu && candidates_count > kGridCols`），`menu_filter` 切页之后若仍有插件往队列里追加候选，第 10 个就会掉到第二行且没有序号；现由 `grid_guard` 收口。
 - `patch-build-schema.ps1` 现在会插入 `lua_filter@*grid_guard` 并在 VERIFY 阶段校验，`重建部署.bat` / `安装-收尾.ps1` 的手工补丁路径不会静默丢滤镜、也不会再假报 VERIFY OK。
+- `patch-build-schema.ps1` 同步插入 `lua_processor@*num_live_proc`（`smart_punct` 之后）与 `lua_translator@*num_live_trans`（`date_translator` 之后），VERIFY 一并校验，手工补丁路径同样不会漏。
 - `style/font_face` 补回 emoji 码位段（`Segoe UI Emoji:23:23 / 2a:2a / 30:39 / fe0f / 20e3` + `Noto Color Emoji`、`Segoe UI Symbol`），`v` 符号面板里的 emoji 与 keycap 不再缺字。
 
 ## v0.17.4.53（2026-11-29）首个「文枢输入法」发布
