@@ -7,11 +7,14 @@
 
 ### 新增
 
+- 设置程序新增第 7 页「Nova 调试」：两个自绘开关——「在 GPT-2 改写过的候选后显示 nova 标记」「记录运行状况日志」；四格指标（本次会话按键 / 平均 GPT-2 耗时 / 换块率 / 带 nova 标记）+ 模型行（`gpt2.gguf` 体积、`charmap.tsv` 是否就位）+ 最近 40 条日志表（时间 / 输入 / 首候选 / LM ms / 换块 / nova），可刷新、清空、打开目录。开关写 `%APPDATA%\Rime\nova-debug.txt`，`nova_badge.lua` 每个新输入重读一次，改完立即生效、**不用重新部署**。
+- 新增 `lua/nova_badge.lua`：读 `nova-debug.txt`；当首候选确实被 `nova_lm_filter` 改写（`nova_bridge/top` 与 `cand[1]` 文本不一致）时，用 `ShadowCandidate` 只替换注释位、追加「nova」，上屏文本不变；`log=1` 时按行追加 `nova_lm/status.log`（time / input / cand1 / lm_ms / swaps / marks / badge 七列，超 512KB 自动重置）。
 - 黑白主题 `wenshu_ink`（文枢·墨白）：白底 `#ffffff`、正文 `#141414`、描边 `#e9e9e7`、软阴影，选中项为黑药丸 + 白字；序号 `#a6a6a2`、注释 `#8b8b87` 两档灰阶。`weasel.custom.yaml` 同步调版式：`corner_radius 14`、`candidate_spacing 6`、字号 15/12、`max_width 1100`，`mark_text` 置空（去掉分割线）。
 - 新增 `rime-sandbox/lua/grid_guard.lua`（网格闸门，排在 `engine/filters` 最后）：候选数超过网格槽位时裁到 9（收起）/ 36（展开），杜绝第 10 个候选换到第二行；`v` 菜单（4/6/16/45 三种固定版式）与 ascii 态整表放行，`core.grid_limit` 取不到时同样整表放行，不把候选数钉死在魔法数字上。
 
 ### 变更
 
+- `VMenuSettingsRs/build.rs` 支持 GNU 目标交叉编译：`CARGO_CFG_TARGET_ENV=gnu` 时改用 `windres -O coff`（GNU ld 不认 Win32 `.res`），msvc 目标仍走 `llvm-rc`；本次设置程序即在无 MSVC 的机器上用 `x86_64-pc-windows-gnu` 编出。
 - 数字键改为「直接上屏 + 常用词实时浮出」：新 `lua/num_live_proc.lua` 在按下数字时立刻 commit_text 上屏，再用 N 个零宽空格（U+200B）当 composition 承载候选窗，所以文档里看不到 preedit、也不会拦截拼音；新 `lua/num_live_trans.lua` 按已键入的数字串做**前缀匹配**，把命中编码的常用词列为候选（`1`→好的/收到、`13`→13800138000、`131`→13122500717）。数据层 `lua/num_live_data.lua` 合并 `num_phrase.txt`、`custom_phrase.txt`、`cn_dicts/favorites.dict.yaml` 与 v 菜单「常用语」收藏，只收编码全为数字的条目。
 - 旧的 `numfav_processor.lua` / `numfav_translator.lua` 撤下：它们把数字推进组合、不 commit，正是「数字没直接上屏」的原因，已由上面的 num_live 取代。
 

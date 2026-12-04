@@ -50,6 +50,8 @@ pub struct Paths {
     pub grid: PathBuf,
     pub default_custom: PathBuf,
     pub build_default: PathBuf,
+    /// Nova 调试开关（lua/nova_badge.lua 读；不写 build，不用重新部署）
+    pub nova_debug: PathBuf,
 }
 
 impl Paths {
@@ -70,6 +72,7 @@ impl Paths {
             grid: j("grid-settings.txt"),
             default_custom: j("default.custom.yaml"),
             build_default: j("build").join("default.yaml"),
+            nova_debug: j("nova-debug.txt"),
         }
     }
 }
@@ -222,6 +225,49 @@ impl Settings {
             self.mi_interval
         );
         write_text(&p.set, &txt);
+    }
+}
+
+// =========================================================================
+// nova-debug.txt（Nova GPT-2 调试开关；lua/nova_badge.lua 每个新输入读一次）
+// =========================================================================
+
+/// 与 lua 侧约定的文件名/键名，改这里要同步改 nova_badge.lua。
+#[derive(Clone, Copy, Debug)]
+pub struct NovaDebug {
+    /// 在 GPT-2 改写过的首候选后面追加 "nova" 注释
+    pub badge: bool,
+    /// 每个键写一行到 nova_lm/status.log（运行状况页的数据源）
+    pub log: bool,
+}
+
+impl Default for NovaDebug {
+    fn default() -> Self {
+        // 标记要用户主动开（会改画面），日志默认开（页面上才看得到东西）
+        NovaDebug { badge: false, log: true }
+    }
+}
+
+impl NovaDebug {
+    pub fn load(p: &Paths) -> Self {
+        let text = read_text(&p.nova_debug).unwrap_or_default();
+        let mut n = NovaDebug::default();
+        if let Some(v) = kv_bool(&text, "badge") {
+            n.badge = v;
+        }
+        if let Some(v) = kv_bool(&text, "log") {
+            n.log = v;
+        }
+        n
+    }
+
+    pub fn save(&self, p: &Paths) {
+        let txt = format!(
+            "# Nova 调试开关（设置窗「Nova 调试」页写入，lua 立即生效，无需部署）\nbadge={}\nlog={}\n",
+            if self.badge { 1 } else { 0 },
+            if self.log { 1 } else { 0 }
+        );
+        write_text(&p.nova_debug, &txt);
     }
 }
 

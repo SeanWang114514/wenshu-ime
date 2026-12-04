@@ -12,6 +12,7 @@ pub mod dict;
 pub mod settings;
 pub mod voice;
 pub mod antimiss;
+pub mod nova;
 
 use crate::gdi::Draw;
 use crate::Fonts;

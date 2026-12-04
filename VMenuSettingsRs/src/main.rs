@@ -840,6 +840,7 @@ fn main() {
         "设置与缓存",
         "语音输入",
         "防误触",
+        "Nova 调试",
     ];
     let pages: Vec<Box<dyn Page>> = vec![
         Box::new(pages::clipboard::ClipboardPage::new(&rime_dir)),
@@ -848,6 +849,7 @@ fn main() {
         Box::new(pages::settings::SettingsPage::new(&rime_dir)),
         Box::new(pages::voice::VoicePage::new(&rime_dir)),
         Box::new(pages::antimiss::AntiMissPage::new(&rime_dir)),
+        Box::new(pages::nova::NovaPage::new(&rime_dir)),
     ];
     let app_box = Box::new(App {
         hwnd: HWND::default(),
@@ -855,7 +857,7 @@ fn main() {
         fonts: unsafe { Fonts::new(96) },
         rime_dir: rime_dir.clone(),
         tabs,
-        cur: if tab >= 0 && (tab as usize) < 6 { tab as usize } else { 0 },
+        cur: if tab >= 0 && (tab as usize) < 7 { tab as usize } else { 0 },
         pages,
         hover_tab: -1,
         status: "已打开".into(),
