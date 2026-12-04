@@ -866,6 +866,8 @@ function M.func(input, env)
 
   local first = next_cand()
   if not first then
+    -- nova_badge 靠这个 property 判断「首候选是不是被 GPT-2 改写过」，无候选时清空
+    ctx:set_property("nova_bridge/top", "")
     ctx:set_property("nova_tree", "")
     ctx:set_property("nova_tree_groups", "")
     ctx:set_property("nova_tree_input", raw)
@@ -876,6 +878,11 @@ function M.func(input, env)
     end
     return
   end
+
+  -- 交给引擎之前的首候选文本：C++ 的 nova_lm_filter 只在 retexted_ 时替换它，
+  -- 所以 nova_badge（排在 nova_lm_filter 之后）拿它和现在的首候选比就知道有没有改写。
+  ctx:set_property("nova_bridge/top", first.text)
+  ctx:set_property("nova_bridge/input", raw)
 
   local tree, groups, top, dbg, margin, nblocks, fuzzy, nsy = nil, nil, nil, nil, 0, 0, false, 0
   local t0 = os.clock()

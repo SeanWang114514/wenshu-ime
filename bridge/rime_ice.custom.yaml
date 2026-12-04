@@ -16,9 +16,9 @@ patch:
   # 1) 处理器：v 菜单按键拦截必须排在 speller / selector 之前
   engine/processors:
     - lua_processor@*menu_processor
-    - lua_processor@*numfav_processor         # 裸打数字编码 → 数字常用语（必须排在 speller 之前）
     - lua_processor@*select_character
     - lua_processor@*smart_punct
+    - lua_processor@*num_live_proc             # 数字直接上屏；数字编码常用词用零宽 composition 承载候选
     - ascii_composer
     - recognizer
     - key_binder
@@ -31,7 +31,7 @@ patch:
   # 2) 翻译器：菜单 / 设置 / 剪贴板 / 收藏（合并为一个，减少每键开销）
   engine/translators/+:
     - lua_translator@*lua_menu
-    - lua_translator@*numfav_translator       # 数字常用语正文候选（打满 3 位才出）
+    - lua_translator@*num_live_trans           # 数字编码常用词正文候选（编码前缀匹配）
 
   # 3) 滤镜：fuzzy_filter 必须排最前（要在 corrector 读取 ［拼音］ 注释之前拿到拼音）；
   #         phrase_first（词组优先）排在 v_filter 之后、predict/pin_cand 之前：
@@ -60,13 +60,17 @@ patch:
     # 2026-11-29: nova_lm_filter（Nova GPT-2 重排）在非拼音 translator（u 拆字 / uuid）上
     # 因内层 translation 为空指针而在 rime.dll 里 0xc0000005 崩溃（RVA 0x11ab6e）。
     # 先摘掉，保 u 拆字可用；等上游修复或找到安全开关后再启用。
-    # - nova_lm_filter
+    - nova_lm_filter                         # Nova 的 GPT-2 整句打分 / 首候选改写
+    - lua_filter@*nova_badge                  # GPT-2 改写标记（设置窗「Nova 调试」页开关）
+    - lua_filter@*nova_probe                  # 自检探针（必须排在 nova_lm_filter 之后）
+    - lua_filter@*grid_guard                 # 网格闸门（最后一道：最终候选数 <= 网格槽位，杜绝第 10 个候选换行）
 
   # 5) Nova GPT-2 重排（librime 已换成 Nova 版 rime.dll，nova_lm_filter 内建）
   nova_bridge/enabled: true
-  nova_bridge/debug: false
-  nova_bridge/probe: true                      # 打 nova 时首候选显示 NOVA，作为自检探针
-  nova_bridge/word_penalty: 0.5                   # 解码层词罚：越小越偏爱长词/整句（0.25 试过→长块乱切）
+  nova_bridge/debug: true
+  nova_bridge/probe: true
+  nova_bridge/hold_raw: true                      # 打 nova 时首候选显示 NOVA，作为自检探针
+  nova_bridge/word_penalty: 0.5                   # 解码层词罚：越小越偏爱长词/整句（0.25 试过→长块乱切，回 0.5）
   nova_lm/enabled: true
   nova_lm/debug: true
   nova_lm/model: nova_lm/gpt2.gguf
@@ -134,6 +138,7 @@ patch:
     - "xform/'//"
   # 智能标点配套：裸域名增强识别（google.com / 192.168.1.1 / a.b.c 原文上屏）
   "recognizer/patterns/url": "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z0-9]+([.][a-z0-9-]+)+.*$"
+
 
 
 
