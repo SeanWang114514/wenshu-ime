@@ -117,16 +117,8 @@ $addedGuard = $false
 foreach ($l in $lines) {
   if ($l -match '^\s+- "?lua_filter@\*grid_guard"?\s*$') { $addedGuard = $true; break }
 }
-# num_live_proc / num_live_trans: 数字直接上屏 + 常用词候选（零宽 composition）。
-# processor 必须排在 smart_punct 之后（v 菜单/选字/标点先处理，普通数字才轮到我们）。
-$addedNumProc = $false
-foreach ($l in $lines) {
-  if ($l -match '^\s+- "?lua_processor@\*num_live_proc"?\s*$') { $addedNumProc = $true; break }
-}
-$addedNumTrans = $false
-foreach ($l in $lines) {
-  if ($l -match '^\s+- "?lua_translator@\*num_live_trans"?\s*$') { $addedNumTrans = $true; break }
-}
+# 数字转文字功能已移除（2026-12-05）：不再向 processors/translators 插入 num_live_*。
+# 若旧 build schema 里仍有这些行，VERIFY 阶段会报错提示重建。
 foreach ($l in $lines) {
   if (-not $addedFuzzy -and $l -match '^(\s+)- "?lua_filter@\*corrector"?\s*$') {
     $out.Add("$($Matches[1])- `"lua_filter@*fuzzy_filter`"")
@@ -166,20 +158,6 @@ foreach ($l in $lines) {
     $changes.Add('added grid_guard as last filter')
     $addedGuard = $true
     $out.Add($l)
-    continue
-  }
-  if (-not $addedNumProc -and $l -match '^(\s+)- "?lua_processor@\*smart_punct"?\s*$') {
-    $out.Add($l)
-    $out.Add("$($Matches[1])- `"lua_processor@*num_live_proc`"")
-    $changes.Add('added num_live_proc after smart_punct')
-    $addedNumProc = $true
-    continue
-  }
-  if (-not $addedNumTrans -and $l -match '^(\s+)- "?lua_translator@\*date_translator"?\s*$') {
-    $out.Add($l)
-    $out.Add("$($Matches[1])- `"lua_translator@*num_live_trans`"")
-    $changes.Add('added num_live_trans after date_translator')
-    $addedNumTrans = $true
     continue
   }
   if ($drop -contains $l) { $changes.Add("removed: $($l.Trim())"); continue }
@@ -232,8 +210,7 @@ if ($verify -notmatch 'lua_filter@\*en_gate') { $bad += 'en_gate missing' }
 if ($verify -notmatch 'lua_filter@\*predict_filter') { $bad += 'predict_filter missing' }
 if ($verify -notmatch 'lua_filter@\*phrase_first') { $bad += 'phrase_first missing' }
 if ($verify -notmatch 'lua_filter@\*grid_guard') { $bad += 'grid_guard missing' }
-if ($verify -notmatch 'lua_processor@\*num_live_proc') { $bad += 'num_live_proc missing' }
-if ($verify -notmatch 'lua_translator@\*num_live_trans') { $bad += 'num_live_trans missing' }
+if ($verify -match 'lua_processor@\*num_live_proc|lua_translator@\*num_live_trans') { $bad += 'num_live number-to-text still present' }
 if ($verify -match 'lua_filter@\*long_word_filter') { $bad += 'stale long_word_filter still present' }
 if ($verify -notmatch 'lua_translator@\*lua_menu') { $bad += 'lua_menu missing' }
 if ($bad.Count -eq 0) { 'VERIFY OK' } else { foreach ($x in $bad) { "VERIFY FAIL: $x" }; exit 1 }

@@ -14,6 +14,7 @@
 
 ### 变更
 
+- 已移除「数字转文字 / 谐音常用词」：`rime_ice.custom.yaml` 不再加载 `num_live_proc` / `num_live_trans`，并显式 `num_live/enable: false`；纯数字交回 `express_editor`，不再弹 `131→13122500717 / 一生一世` 这类候选。`R` 前缀数字大写、`v3` 数字大写等显式功能不受影响。`patch-build-schema.ps1` 同步不再插入这两个组件，VERIFY 改为断言它们不存在。
 - `VMenuSettingsRs/build.rs` 支持 GNU 目标交叉编译：`CARGO_CFG_TARGET_ENV=gnu` 时改用 `windres -O coff`（GNU ld 不认 Win32 `.res`），msvc 目标仍走 `llvm-rc`；本次设置程序即在无 MSVC 的机器上用 `x86_64-pc-windows-gnu` 编出。
 - 数字键改为「直接上屏 + 常用词实时浮出」：新 `lua/num_live_proc.lua` 在按下数字时立刻 commit_text 上屏，再用 N 个零宽空格（U+200B）当 composition 承载候选窗，所以文档里看不到 preedit、也不会拦截拼音；新 `lua/num_live_trans.lua` 按已键入的数字串做**前缀匹配**，把命中编码的常用词列为候选（`1`→好的/收到、`13`→13800138000、`131`→13122500717）。数据层 `lua/num_live_data.lua` 合并 `num_phrase.txt`、`custom_phrase.txt`、`cn_dicts/favorites.dict.yaml` 与 v 菜单「常用语」收藏，只收编码全为数字的条目。
 - 旧的 `numfav_processor.lua` / `numfav_translator.lua` 撤下：它们把数字推进组合、不 commit，正是「数字没直接上屏」的原因，已由上面的 num_live 取代。
