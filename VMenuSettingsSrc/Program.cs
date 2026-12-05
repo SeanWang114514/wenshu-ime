@@ -4,7 +4,7 @@
 // WinForms 原生 C# 编译（.NET Framework 4.x 自带 csc，无需安装任何运行时）。
 // 打开速度：进程常驻 + 窗口预建在屏幕外；v→1 只是把已建好的窗口 Show 出来。
 //
-//   VMenuSettings.exe [--rime <dir>] [--show] [--tab N] [--dialogtest] [--hotkeytest] [--pacetest]
+//   VMenuSettings.exe [--rime <dir>] [--mutex <name>] [--show] [--tab N] [--dialogtest] [--hotkeytest] [--pacetest]
 //
 // 协议与旧版 PowerShell 完全一致：
 //   互斥体 RimeVMenuSettingsGui（单实例）
@@ -21,6 +21,7 @@ internal static class Program
     private static int Main(string[] args)
     {
         string rimeDir = @"D:\rime-sandbox";
+        string mutexName = "RimeVMenuSettingsGui";
         bool showNow = false;
         int tab = -1;
         bool dialogTest = false;
@@ -33,6 +34,10 @@ internal static class Program
             if (lower == "--rime" && i + 1 < args.Length)
             {
                 rimeDir = args[++i];
+            }
+            else if (lower == "--mutex" && i + 1 < args.Length)
+            {
+                mutexName = args[++i];
             }
             else if (lower == "--show" || lower == "-shownow" || lower == "-show")
             {
@@ -74,7 +79,7 @@ internal static class Program
         // ---- 单实例 ----
         // 已有常驻实例：只有本次启动本来就要求显示（托盘/快捷方式带 --show、
         // 或调用方自己写了标记）才写标记文件，否则开机自启时窗口会被弹出来。
-        Mutex mutex = new Mutex(false, "RimeVMenuSettingsGui");
+        Mutex mutex = new Mutex(false, mutexName);
         bool isFirst;
         try { isFirst = mutex.WaitOne(0); }
         catch (AbandonedMutexException) { isFirst = true; }
