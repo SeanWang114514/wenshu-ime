@@ -22,6 +22,42 @@ use std::time::{Duration, Instant};
 
 use crate::http;
 
+// ---- 最近一次转写失败原因（悬浮球把它显示在感叹号右边）----
+// 转写链路上每个失败点原本只写日志、返回 None，调用方拿不到原因；这里留一个槽，
+// 失败时记一句**给人看的短话**，recognize_thread 在结果为空时取走显示。
+static LAST_ERR: Mutex<String> = Mutex::new(String::new());
+
+fn note_err(msg: impl Into<String>) {
+    if let Ok(mut e) = LAST_ERR.lock() {
+        *e = msg.into();
+    }
+}
+
+/// 取走并清空最近一次失败原因（空串 = 没有记录）。
+pub fn take_err() -> String {
+    LAST_ERR
+        .lock()
+        .map(|mut e| std::mem::take(&mut *e))
+        .unwrap_or_default()
+}
+
+/// 从错误响应体里挖一句人话：MiMo/OpenAI 风格的 {"error":{"message":…}}，
+/// 挖不到就退回响应体前 60 个字（太长会被胶囊按宽度截断）。
+fn body_hint(raw: &[u8]) -> String {
+    let s = String::from_utf8_lossy(raw).to_string();
+    if let Some(v) = parse_json(&s) {
+        for key in ["error", "message", "detail"] {
+            if let Some(J::Str(t)) = v.get(key) {
+                return trunc_chars(t, 60);
+            }
+        }
+        if let Some(J::Str(t)) = v.get("error").and_then(|e| e.get("message")) {
+            return trunc_chars(t, 60);
+        }
+    }
+    trunc_chars(s.trim(), 60)
+}
+
 // ---- 常量（与 voice-overlay.py 734-758 / 405 / 416 / 610-663 对齐）----
 const SAMPLE_RATE: u32 = 16000;
 const ASR_HOST_DEFAULT: &str = "127.0.0.1";
@@ -462,6 +498,7 @@ fn start_server(cfg: &AsrCfg, wait: f64) -> bool {
         && Path::new(&cfg.local_mmproj).is_file())
     {
         crate::log!("asr skip: missing files");
+        note_err("缺少语音模型文件");
         return false;
     }
     let device = resolve_device(cfg);
@@ -516,6 +553,7 @@ fn start_server(cfg: &AsrCfg, wait: f64) -> bool {
         Ok(child) => store_server(child),
         Err(e) => {
             crate::log!("asr spawn failed: {}", py_repr(&format!("{}", e)));
+            note_err("识别服务启动失败");
             return false;
         }
     }
@@ -528,6 +566,7 @@ fn start_server(cfg: &AsrCfg, wait: f64) -> bool {
         std::thread::sleep(Duration::from_millis(500));
     }
     crate::log!("asr server not ready after {}s", wait as i64);
+    note_err("识别服务未就绪（本地服务没响应）");
     false
 }
 
@@ -734,6 +773,7 @@ fn post_multipart(
         Ok(r) => r,
         Err(e) => {
             crate::log!("{} http error: {}", tag, py_repr(&e));
+            note_err("连不上识别服务");
             return None;
         }
     };
@@ -743,6 +783,11 @@ fn post_multipart(
             tag,
             py_repr(&format!("HTTP Error {}", resp.status))
         );
+        note_err(format!(
+            "识别服务返回 HTTP {}：{}",
+            resp.status,
+            body_hint(&resp.body)
+        ));
         return None;
     }
     let raw = String::from_utf8_lossy(&resp.body).to_string();
@@ -762,6 +807,7 @@ fn post_multipart(
         }
         _ => {
             crate::log!("{} bad response: {}", tag, trunc_chars(&raw, 200));
+            note_err("识别服务返回异常（不是预期的 JSON）");
             None
         }
     }
@@ -978,6 +1024,7 @@ fn read_mimo_stream(
             Err(e) => {
                 if acc.is_empty() && data_lines.is_empty() {
                     crate::log!("{} http error: {}", tag, py_repr(&e));
+                    note_err("连不上云端识别服务");
                     return None;
                 }
                 // 流已经读到一半才断：Python 在 _asr_read_mimo_stream 内部把它记成 stream error
@@ -992,6 +1039,11 @@ fn read_mimo_stream(
             tag,
             py_repr(&format!("HTTP Error {}", status_out))
         );
+        note_err(format!(
+            "云端识别返回 HTTP {}：{}",
+            status_out,
+            body_hint(&raw_out)
+        ));
         return None;
     }
     if !finished && was_sse {
@@ -1011,6 +1063,9 @@ fn read_mimo_stream(
         if was_sse {
             // 没有 [DONE] / finish_reason 流就结束了
             stream_error_log(tag, "ValueError", &acc);
+            if acc.is_empty() {
+                note_err("云端流式返回中断，没拿到文字");
+            }
             return if acc.is_empty() {
                 None
             } else {
@@ -1030,6 +1085,7 @@ fn parse_mimo_body(raw: &[u8], tag: &str) -> Option<String> {
         Some(d) => d,
         None => {
             crate::log!("{} bad response: {}", tag, trunc_chars(&raw_str, 200));
+            note_err("云端识别返回异常（不是 JSON）");
             return None;
         }
     };
@@ -1043,6 +1099,7 @@ fn parse_mimo_body(raw: &[u8], tag: &str) -> Option<String> {
         }
         _ => {
             crate::log!("{} unexpected body: {}", tag, trunc_chars(&raw_str, 200));
+            note_err("云端返回里没有识别结果");
             None
         }
     }
@@ -1081,12 +1138,18 @@ fn post_mimo(
                         tag,
                         py_repr(&format!("HTTP Error {}", resp.status))
                     );
+                    note_err(format!(
+                        "云端识别返回 HTTP {}：{}",
+                        resp.status,
+                        body_hint(&resp.body)
+                    ));
                     return None;
                 }
                 parse_mimo_body(&resp.body, tag)
             }
             Err(e) => {
                 crate::log!("{} http error: {}", tag, py_repr(&e));
+                note_err("连不上云端识别服务");
                 None
             }
         },
@@ -1101,6 +1164,7 @@ fn recognize_cloud(
     let model = model_now(cfg);
     if model.is_empty() {
         crate::log!("asr cloud: asr_model empty -> skip (fill it in settings)");
+        note_err("未配置云端模型（设置里填 asr_model）");
         return None;
     }
     let base = base_url_now(cfg);
@@ -1152,6 +1216,7 @@ fn recognize_cloud(
 // ---------------------------------------------------------------- 公共入口
 
 pub fn transcribe(cfg: &AsrCfg, wav: &[u8]) -> Option<String> {
+    let _ = take_err(); // 清掉上一轮的失败原因，别串到这一轮
     if is_cloud_backend(cfg) {
         recognize_cloud(cfg, wav, None)
     } else {
@@ -1164,6 +1229,7 @@ pub fn transcribe_stream(
     wav: &[u8],
     on_partial: &mut dyn FnMut(&str) -> bool,
 ) -> Option<String> {
+    let _ = take_err();
     if is_cloud_backend(cfg) {
         recognize_cloud(cfg, wav, Some(on_partial))
     } else {

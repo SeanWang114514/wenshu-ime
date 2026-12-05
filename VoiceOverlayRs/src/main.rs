@@ -75,6 +75,7 @@ enum Msg {
     Click,
     Toggle,
     Toast(String),
+    Fail(String),
     Quit,
     Chord(hotkey::ChordEvent),
     Result(Res),
@@ -86,6 +87,8 @@ struct Res {
     kept: usize,
     copy: bool,
     cloud_gen: Option<u64>,
+    /// 失败原因（给人看的一句短话）；空串 = 没有记录，交给上层兜底文案。
+    error: String,
 }
 
 // ---- 主线程持有的每轮录音状态 ----
@@ -281,12 +284,26 @@ fn finish_done(sh: &Shared, ctl: &Ctl, eng: &mut Engine) {
     }
 }
 
-fn mic_failed(sh: &Shared, ctl: &Ctl, eng: &mut Engine) {
-    ctl.stream_halt.store(true, Ordering::SeqCst);
-    uisend(sh, ui::Cmd::SetVis(ui::Vis::Bang));
+/// 出错态：橙色 ！ + 感叹号右边写出原因（和「已复制」共用同一条胶囊提示路径）。
+fn fail(sh: &Shared, ctl: &Ctl, eng: &mut Engine, text: &str) {
     set_st(ctl, DONE);
+    uisend(sh, ui::Cmd::SetVis(ui::Vis::Bang));
+    uisend(sh, ui::Cmd::SetText(Some(text.to_string())));
     show(sh);
-    eng.done_at = Some(Instant::now() + Duration::from_millis(1500));
+    log!("error toast: {}", text);
+    // 出错文案比「已复制」更需要读：最少留 3.2s，长句子按 toast_ms 上限 5s
+    let ms = ui::toast_ms(text.chars().count(), None).max(3200);
+    eng.done_at = Some(Instant::now() + Duration::from_millis(ms));
+}
+
+fn mic_failed(sh: &Shared, ctl: &Ctl, eng: &mut Engine, why: &str) {
+    ctl.stream_halt.store(true, Ordering::SeqCst);
+    let msg = if why.is_empty() {
+        "麦克风打不开".to_string()
+    } else {
+        format!("麦克风打不开：{}", why)
+    };
+    fail(sh, ctl, eng, &msg);
 }
 
 // ---- 录音开始/结束/中止 ----
@@ -332,18 +349,18 @@ fn start_rec(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine) {
                     Ok(v) => Ok(v),
                     Err(e2) => {
                         log!("mic default open failed too: {}", e2);
-                        Err(())
+                        Err(e2)
                     }
                 }
             } else {
-                Err(())
+                Err(e)
             }
         }
     };
     let (buf, handle) = match opened {
         Ok(v) => v,
-        Err(()) => {
-            mic_failed(sh, ctl, eng);
+        Err(e) => {
+            mic_failed(sh, ctl, eng, &e);
             return;
         }
     };
@@ -633,6 +650,7 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
     let mut text: Option<String> = None;
     let mut backend = String::new();
     let mut stream_stopped = false;
+    let _ = asr::take_err(); // 本轮失败原因只认这一轮记下的
 
     if cloud || asr::local_alive(0.5) {
         if cloud && !copy_only {
@@ -656,6 +674,21 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
         }
     }
 
+    // 失败原因先取出来：下面两条收尾分支（流被中断 / 正常收尾）都要用它
+    let mut err = String::new();
+    if text.is_none() {
+        let why = asr::take_err();
+        log!(
+            "recognize failed ({})",
+            if why.is_empty() { "no reason recorded" } else { why.as_str() }
+        );
+        err = if why.is_empty() {
+            "识别失败：服务无响应".to_string()
+        } else {
+            format!("识别失败：{}", why)
+        };
+    }
+
     if cloud {
         if gen != ctl.rec_gen.load(Ordering::SeqCst) || st(&ctl) != PROC {
             return;
@@ -677,17 +710,12 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
             kept: 0,
             copy: false,
             cloud_gen: None,
+            error: err.clone(),
         }));
         return;
     }
 
-    let text = match text {
-        Some(t) => t,
-        None => {
-            log!("recognize failed (vosk fallback unavailable in rust build)");
-            String::new()
-        }
-    };
+    let text = text.unwrap_or_default();
     if !backend.is_empty() {
         log!("backend={} chars={}", backend, text.chars().count());
     }
@@ -700,6 +728,7 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
             kept: 0,
             copy: copied,
             cloud_gen: None,
+            error: err.clone(),
         }));
         return;
     }
@@ -712,6 +741,7 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
             kept,
             copy: false,
             cloud_gen: None,
+            error: String::new(),
         }));
         return;
     }
@@ -729,6 +759,7 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
         kept: 0,
         copy: false,
         cloud_gen: if cloud { Some(gen) } else { None },
+        error: err,
     }));
 }
 
@@ -770,10 +801,13 @@ fn on_result(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine, mut res: Res) {
         check_feedback(sh, ctl, eng);
         return;
     }
-    uisend(sh, ui::Cmd::SetVis(ui::Vis::Bang));
-    set_st(ctl, DONE);
-    show(sh);
-    eng.done_at = Some(Instant::now() + Duration::from_millis(900));
+    // 没识别到 / 识别失败：把原因写在感叹号右边（没有原因就兜底一句）
+    let msg = if res.error.is_empty() {
+        "没听清，再说一次"
+    } else {
+        res.error.as_str()
+    };
+    fail(sh, ctl, eng, msg);
 }
 
 fn on_chord(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine, ev: hotkey::ChordEvent) {
@@ -962,7 +996,17 @@ fn main() {
     } else {
         None
     };
-    let no_send = simulate || opaque || toast_text.is_some();
+    // --fail 是「只弹一条出错提示」的短命进程：和真机上那条路径完全一致
+    // （橙色 ！ + 右边写原因），用来肉眼验收错误文案的排版。
+    let fail_text: Option<String> = if let Some(i) = args.iter().position(|a| a == "--fail") {
+        match args.get(i + 1) {
+            Some(v) if !v.starts_with('-') => Some(v.clone()),
+            _ => Some("麦克风打不开：设备被占用".to_string()),
+        }
+    } else {
+        None
+    };
+    let no_send = simulate || opaque || toast_text.is_some() || fail_text.is_some();
 
     if !no_send && !single_instance() {
         log!("another instance running, exit");
@@ -1041,12 +1085,23 @@ fn main() {
             std::thread::sleep(Duration::from_millis(300 + ms + 1000));
             let _ = tx2.send(Msg::Quit);
         });
+    } else if let Some(t) = fail_text.clone() {
+        let tx2 = sh.tx.clone();
+        let ms = ui::toast_ms(t.chars().count(), None);
+        std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(300));
+            let _ = tx2.send(Msg::Fail(t));
+            std::thread::sleep(Duration::from_millis(300 + ms + 1000));
+            let _ = tx2.send(Msg::Quit);
+        });
     }
 
     if simulate {
         log!("overlay started (simulate)");
     } else if toast_text.is_some() {
         log!("overlay started (toast)");
+    } else if fail_text.is_some() {
+        log!("overlay started (fail)");
     } else {
         log!("overlay started");
     }
@@ -1075,6 +1130,11 @@ fn main() {
                 Msg::Toast(t) => {
                     if st(&ctl) != REC {
                         toast(&sh, &ctl, &mut eng, &t);
+                    }
+                }
+                Msg::Fail(t) => {
+                    if st(&ctl) != REC {
+                        fail(&sh, &ctl, &mut eng, &t);
                     }
                 }
                 Msg::Quit => {
