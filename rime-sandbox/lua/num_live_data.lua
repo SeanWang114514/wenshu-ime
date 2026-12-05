@@ -1,10 +1,11 @@
 -- num_live_data.lua  数字编码常用词数据（processor 与 translator 共用）
+-- 数字转文字/谐音表 num_phrase.txt 已停用：只保留用户常用词
 --
 -- 只收「编码全是数字」的条目，来源依次合并：
---   1) num_phrase.txt                  自带样例（Tab: 词<Tab>编码[<Tab>权重]）
---   2) custom_phrase.txt               rime 自定义短语
---   3) cn_dicts/favorites.dict.yaml    rime 收藏词条
---   4) vmenu_core.read_fav()           v 菜单「常用语」收藏（与旧 numfav 同源）
+--   1) custom_phrase.txt               rime 自定义短语（常用词）
+--   2) cn_dicts/favorites.dict.yaml    rime 收藏词条（常用词）
+--   3) vmenu_core.read_fav()           v 菜单「常用语」收藏（常用词）
+--   num_phrase.txt                     数字转文字/谐音表，已停用（用户要求去除）
 local M = { entries = {} }
 local DEBUG = false   -- 排障时改成 true，日志写到 用户目录/num-live.log
 local LOG = nil
@@ -47,7 +48,7 @@ end
 function M.load()
   M.entries = {}
   local dir = rime_api.get_user_data_dir()
-  local a = load_tsv(dir .. "/num_phrase.txt")
+  local a = 0  -- 已停用：num_phrase.txt 是数字转文字/谐音表，只保留用户常用词
   local b = load_tsv(dir .. "/custom_phrase.txt")
   local c = load_tsv(dir .. "/cn_dicts/favorites.dict.yaml")
   local d = 0

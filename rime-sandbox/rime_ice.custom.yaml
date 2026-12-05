@@ -18,7 +18,7 @@ patch:
     - lua_processor@*menu_processor
     - lua_processor@*select_character
     - lua_processor@*smart_punct
-    # - lua_processor@*num_live_proc           # 已移除：数字不再转文字/谐音候选
+    - lua_processor@*num_live_proc           # 数字常用词候选（谐音表已停用）
     - ascii_composer
     - recognizer
     - key_binder
@@ -31,9 +31,9 @@ patch:
   # 2) 翻译器：菜单 / 设置 / 剪贴板 / 收藏（合并为一个，减少每键开销）
   engine/translators/+:
     - lua_translator@*lua_menu
-    # - lua_translator@*num_live_trans         # 已移除：数字不再转文字/谐音候选
+    - lua_translator@*num_live_trans         # 数字常用词候选（谐音表已停用）
 
-  num_live/enable: false   # 纯数字交回 express_editor，不再弹常用词/谐音候选
+  num_live/enable: true   # 保留数字常用词；num_phrase.txt 谐音表已停用
 
   # 3) 滤镜：fuzzy_filter 必须排最前（要在 corrector 读取 ［拼音］ 注释之前拿到拼音）；
   #         phrase_first（词组优先）排在 v_filter 之后、predict/pin_cand 之前：
