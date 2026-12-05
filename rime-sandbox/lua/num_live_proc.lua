@@ -70,7 +70,9 @@ local function handle(key, env)
   engine:commit_text(d)                                           -- 数字直接上屏
   local hits = D.query(buf)
   NUM_LIVE.buf = buf
-  if #hits > 0 then
+  -- 用户要求：未满三位不显示 composition 下划线，数字直接上屏；
+  -- 满三位且仍命中常用词才弹候选，此后回车上屏候选。
+  if #hits > 0 and #buf >= 3 then
     ctx.input = string.rep(ZW, #buf)                              -- 零宽 composition，触发候选窗
   else
     if is_ghost(ctx.input) then ctx:clear() end                    -- 没有命中：不保留空窗
