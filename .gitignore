@@ -33,7 +33,11 @@ __pycache__/
 ps2exe_pkg/
 *.bak
 *.bak.*
+*.bak-*
 repo/weasel-vmenu/
 
 # 打包脚手架（临时）
 *.iss.bak
+
+# 换版验证脚本（临时，不进仓库）
+dist-build/
