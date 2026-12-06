@@ -11,6 +11,7 @@
 - 新增 `lua/nova_badge.lua`：读 `nova-debug.txt`；当首候选确实被 `nova_lm_filter` 改写（`nova_bridge/top` 与 `cand[1]` 文本不一致）时，用 `ShadowCandidate` 只替换注释位、追加「nova」，上屏文本不变；`log=1` 时按行追加 `nova_lm/status.log`（time / input / cand1 / lm_ms / swaps / marks / badge 七列，超 512KB 自动重置）。
 - 黑白主题 `wenshu_ink`（文枢·墨白）：白底 `#ffffff`、正文 `#141414`、描边 `#e9e9e7`、软阴影，选中项为黑药丸 + 白字；序号 `#a6a6a2`、注释 `#8b8b87` 两档灰阶。`weasel.custom.yaml` 同步调版式：`corner_radius 14`、`candidate_spacing 6`、字号 15/12、`max_width 1100`，`mark_text` 置空（去掉分割线）。
 - 新增 `rime-sandbox/lua/grid_guard.lua`（网格闸门，排在 `engine/filters` 最后）：候选数超过网格槽位时裁到 9（收起）/ 36（展开），杜绝第 10 个候选换到第二行；`v` 菜单（4/6/16/45 三种固定版式）与 ascii 态整表放行，`core.grid_limit` 取不到时同样整表放行，不把候选数钉死在魔法数字上。
+- 新增 `rime-sandbox/lua/nova_weight.lua`（Nova 与常规候选权重融合）：首候选相同则常规 quality 与 Nova base 相加；不同则比较，Nova 默认主导但可被高 quality 候选或 `nova_lm/user_freq.txt` 高频词反超；单音节输入不加 Nova base，让常规最高权重候选排第一。接入 Nova 链时排在 `nova_badge` 之后、`nova_probe` / `grid_guard` 之前，配置块与实测见 `nova-port/bridge/README.md`。
 
 ### 变更
 
