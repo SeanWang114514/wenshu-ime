@@ -15,10 +15,10 @@ patch:
 
   # 1) 处理器：v 菜单按键拦截必须排在 speller / selector 之前
   engine/processors:
+    - lua_processor@*num_live_proc           # 数字常用词候选（必须排第一，抢在菜单/选择器之前接管数字与 Enter）
     - lua_processor@*menu_processor
     - lua_processor@*select_character
     - lua_processor@*smart_punct
-    - lua_processor@*num_live_proc           # 数字常用词候选（谐音表已停用）
     - ascii_composer
     - recognizer
     - key_binder
