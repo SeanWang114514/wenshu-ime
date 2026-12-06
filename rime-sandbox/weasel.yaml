@@ -679,6 +679,27 @@ preset_color_schemes:
     hilited_candidate_border_color: 0x141414ff
     hilited_candidate_back_color: 0x141414ff
 
+  wenshu_ink_dark:
+    name: "文枢·墨夜／Wenshu Ink Dark"
+    author: "Wenshu IME"
+    color_format: rgba
+    text_color: 0xf2f2f2ff
+    back_color: 0x1a1a1aff
+    border_color: 0x3a3a3aff
+    shadow_color: 0x00000040
+    label_color: 0x8f8f8fff
+    comment_text_color: 0x8a8a8aff
+    candidate_back_color: 0x1a1a1aff
+    candidate_text_color: 0xf2f2f2ff
+    hilited_text_color: 0xf2f2f2ff
+    hilited_back_color: 0x1a1a1aff
+    hilited_mark_color: 0x00000000
+    hilited_label_color: 0x111111ff
+    hilited_comment_text_color: 0x111111b8
+    hilited_candidate_text_color: 0x111111ff
+    hilited_candidate_border_color: 0xf2f2f2ff
+    hilited_candidate_back_color: 0xf2f2f2ff
+
   flypy:
     # description: |
     #   小鹤飞扬：白底蓝字，红色高亮。

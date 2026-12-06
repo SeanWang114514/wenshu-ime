@@ -7,6 +7,7 @@
 
 ### 新增
 
+- 新增 `rime-sandbox/lua/nova_context.lua`（排在 `nova_bridge` 之后、`nova_lm_filter` 之前）：GPT-2 的左上下文只取**当前分句**已上屏文字，从 `ctx.commit_history` 最新记录往前扫，遇到标点/空格（含全角/中文标点）即停，最多取 `nova_lm/context` 个字符（默认 30）；结果写入 context 属性 `nova_lm_history`，由 Nova 重编的 `rime.dll` 在 debug 钩子中读取并覆盖内部 history。这样先输入「前几个」再打 `zi`，GPT-2 看到的就是「前几个」而不是整段历史。`nova_context/enabled: false` 可回退；`nova_context/debug: true` 时写 `%APPDATA%\Wenshu\nova_context.log`。
 - 设置程序新增第 7 页「Nova 调试」：两个自绘开关——「在 GPT-2 改写过的候选后显示 nova 标记」「记录运行状况日志」；四格指标（本次会话按键 / 平均 GPT-2 耗时 / 换块率 / 带 nova 标记）+ 模型行（`gpt2.gguf` 体积、`charmap.tsv` 是否就位）+ 最近 40 条日志表（时间 / 输入 / 首候选 / LM ms / 换块 / nova），可刷新、清空、打开目录。开关写 `%APPDATA%\Rime\nova-debug.txt`，`nova_badge.lua` 每个新输入重读一次，改完立即生效、**不用重新部署**。
 - 新增 `lua/nova_badge.lua`：读 `nova-debug.txt`；当首候选确实被 `nova_lm_filter` 改写（`nova_bridge/top` 与 `cand[1]` 文本不一致）时，用 `ShadowCandidate` 只替换注释位、追加「nova」，上屏文本不变；`log=1` 时按行追加 `nova_lm/status.log`（time / input / cand1 / lm_ms / swaps / marks / badge 七列，超 512KB 自动重置）。
 - 黑白主题 `wenshu_ink`（文枢·墨白）：白底 `#ffffff`、正文 `#141414`、描边 `#e9e9e7`、软阴影，选中项为黑药丸 + 白字；序号 `#a6a6a2`、注释 `#8b8b87` 两档灰阶。`weasel.custom.yaml` 同步调版式：`corner_radius 14`、`candidate_spacing 6`、字号 15/12、`max_width 1100`，`mark_text` 置空（去掉分割线）。
@@ -16,16 +17,26 @@
 ### 变更
 
 - 数字候选改为「只保留用户常用词，去掉数字转文字 / 谐音」：`rime_ice.custom.yaml` 恢复加载 `num_live_proc` / `num_live_trans`，`num_live/enable: true`；`num_live_data.lua` 不再读取 `num_phrase.txt`，因此 `131` 只出 `13122500717`（来自 favorites），`1314` 不再出 `一生一世`。`R` 前缀数字大写、`v3` 数字大写等显式功能不受影响。`patch-build-schema.ps1` 同步恢复插入这两个组件，VERIFY 校验它们存在。
+- 安装包脚本 `build-package.ps1` 重写（`D:\VibeCoding\wenshu-package`，420 行）：版本单一来源（`-Version` > `VERSION` > 已出包最大版本+1，不再读混了 rime-ice `[0.2.40]` 的 CHANGELOG）；`-ProfileSource repo` 时自动跑 `tools\sync-profile.ps1 -Check`，仓库与真机用户目录漂移就终止（`-SkipSyncCheck` 可跳过）；preflight 一次列全 17 个滤镜 lua + 5 个库 lua + 4 个核心 yaml + 7 个数据文件 + opencc + 安装脚本 + 工具，缺一个就报全部缺失项；同一路径在仓库画像与用户目录都存在时按「数据文件以用户目录为准、代码配置以仓库为准」分层合并（这修掉了 `cn_dicts` 误用仓库旧快照 16.6MB 的问题）；根目录只收 `.yaml/.yml/.txt/.ico`，开发脚本不会被误带进用户画像；`*.bak-*` / `*.old-*` / `*.orig` 一律不进包（1.0.13 起一直在往包里塞 `VMenuSettings-Wenshu.exe.bak-*`）；`voice-settings.txt` 脱敏、lua 里 `/Rime/`→`/Wenshu/` 幂等改写、167 个文本文件密钥扫描（`asr_api_key`/`sk-`/`gh[pousr]_`/`AKIA`/password/bearer）；产物带 `build-info.json`（版本、来源、git 提交与脏文件数、文件数、未接线滤镜）与 `SHA256SUMS.txt`；`Compress-Archive` 出包后用 `ZipFile` 断言中文条目名无 U+FFFD（7z 在 ACP=936 下不写 UTF-8 标志会乱码）；另外新增 `-DryRun`/`-SkipZip`/`-DropDuplicates`/`-AllowMissing`/`-AllowSecrets` 开关，并打印各目录体积、Top8 大文件、重复文件组（`nova_lexicon.txt` 根目录与 `nova_lm` 各一份 3.3MB）。
+- `tools/sync-profile.ps1` 重写：源解析 `-Source` → `$env:RIME_PROFILE` → `%APPDATA%\Wenshu` → `%APPDATA%\Rime`（原来写死 `%APPDATA%\Rime`，本机真实用户目录是 `Wenshu`）；逐文件 SHA256 比较，输出 `+new`/`~changed`/`!repo-newer`/`=repo-only`；`-Check` 有漂移 exit 1；`-Prune` 清孤儿；`nova_lexicon.txt`/`predict-bigram.txt`/大文件/用户数据默认不同步（`-IncludeData` 才同步），仓库 mtime 更新时跳过并告警。跑完后仓库 `rime-sandbox` 首次自包含（补进 `nova_bridge.lua`、`nova_bridge_table.lua`、`nova_bridge_keys.lua`、`nova_badge.lua`、`nova_probe.lua`、`wenshu_pin.lua`、`personal_rank.lua`、`zz_tail.lua` 等原本只在用户目录的滤镜）。
 - `VMenuSettingsRs/build.rs` 支持 GNU 目标交叉编译：`CARGO_CFG_TARGET_ENV=gnu` 时改用 `windres -O coff`（GNU ld 不认 Win32 `.res`），msvc 目标仍走 `llvm-rc`；本次设置程序即在无 MSVC 的机器上用 `x86_64-pc-windows-gnu` 编出。
 - 数字键改为「直接上屏 + 常用词实时浮出」：新 `lua/num_live_proc.lua` 在按下数字时立刻 commit_text 上屏，再用 N 个零宽空格（U+200B）当 composition 承载候选窗，所以文档里看不到 preedit、也不会拦截拼音；新 `lua/num_live_trans.lua` 按已键入的数字串做**前缀匹配**，把命中编码的常用词列为候选（`1`→好的/收到、`13`→13800138000、`131`→13122500717）。数据层 `lua/num_live_data.lua` 合并 `num_phrase.txt`、`custom_phrase.txt`、`cn_dicts/favorites.dict.yaml` 与 v 菜单「常用语」收藏，只收编码全为数字的条目。
 - 旧的 `numfav_processor.lua` / `numfav_translator.lua` 撤下：它们把数字推进组合、不 commit，正是「数字没直接上屏」的原因，已由上面的 num_live 取代。
+- `nova_weight.lua` 全量重写（357 行，单测 `tests/test_nova_weight.py` 覆盖 13 组场景）：单字频率系数原先**从未生效**——用 `#text == 1` 判断「单字」，而一个汉字在 UTF-8 里是 3 字节，改为按 UTF-8 码点数判断；用户频率加成封顶 `freq_cap: 5.0`（`0.08*ln(1+n)` 不封顶会把生僻字顶到第一）；`de` 上下文从「raw 恰好是 de」扩到「raw 以 de 结尾」，多音节时把第一个以目标助词结尾的候选提到首位（只看前 `de_window: 6` 个），并补 AA 叠词→地、双字副词→地、单字动词→得、代词→的 判定；`config`/`ctx` 访问全部用 pcall 包住，配置写错只丢功能不炸整条滤镜链；新增 `nova_weight/rewritten` 属性区分「未改写」与「改写为空」，二次调用幂等。
 
 ### 修复
 
+- `+` 翻页后按空格上屏的是第 1 页首条、不是当前页首条：页码由 `menu_filter.lua` 的窗口偏移实现，但 librime 的选中下标仍停在翻页前第 0 条，`space: confirm` 直接取旧下标。`menu_processor.lua` 现在在普通打字且 `page > 0` 时，confirm 前先 `refresh_non_confirmed_composition()`，按当前页重建菜单并把选中下标归 0；第 1 页与 v 菜单路径完全不变。实测第 2 页首条「季」→空格上屏「季」；第 1 页「机」、`-` 回翻「及」、数字键「记」、展开网格「机」均不受影响。
+- `de` 在任何语段后都先出「的」：`nova_lm_filter` 在 `de` 是最后一个音节时只保留「的」（`nova_lm.cc:1393`，此时还看不到后文），Lua 侧新增 `nova_weight/de_context` 启发式——动词后把「得」、副词后把「地」、代词后把「的」提到第一，其余不动。上下文读 `nova_context/text` 而不是 `nova_lm_history`，因为后者被 C++ 读完即清空（`nova_lm.cc:546`）。实测 `跑de`→1 得、`慢慢de`→1 地、`我de`→1 的。
+- `renghe` 被 Rime 拆成 `ren` + 残余而只出「人」：`nova_bridge` 在常规 promote 之后补一条——若首候选字数少于解码音节数、而 `top` 字数够，则把 `top` 提为第一（quality 100）。实测 `renghe` → 1 任何（Nova）、2 人。
+- `nova_context` 新增 `nova_context/text` 副本，供 `nova_weight` 等下游 lua filter 读取当前分句上下文；`nova_lm_history` 仍供 C++ 钩子使用。
 - 数字常用词丢失：回滚「一刀切关闭 num_live」的改动；保留 `custom_phrase.txt`、`cn_dicts/favorites.dict.yaml`、v 菜单收藏里的数字常用词，仅永久停用 `num_phrase.txt` 谐音表。真机验证：`131` 出 `13122500717`，`1314` 无候选。
 - 候选换行：候选窗按「个数」换行（`WeaselUI/HorizontalLayout.cpp` 的 `grid_multi_row = !static_menu && candidates_count > kGridCols`），`menu_filter` 切页之后若仍有插件往队列里追加候选，第 10 个就会掉到第二行且没有序号；现由 `grid_guard` 收口。
 - `patch-build-schema.ps1` 现在会插入 `lua_filter@*grid_guard` 并在 VERIFY 阶段校验，`重建部署.bat` / `安装-收尾.ps1` 的手工补丁路径不会静默丢滤镜、也不会再假报 VERIFY OK。
 - `patch-build-schema.ps1` 同步插入 `lua_processor@*num_live_proc`（`smart_punct` 之后）与 `lua_translator@*num_live_trans`（`date_translator` 之后），VERIFY 一并校验，手工补丁路径同样不会漏。
+- 设置程序一启动就 0xc0000005（fault offset 0x6ed5c，读 `0xe8(%rax)`）：`WM_GETMINMAXINFO` 在 `WM_CREATE` 之前到达，此时 `APP` 还是空指针；`app_opt()` 里 `APP.as_mut()` 自带 nonnull 假设，release + lto 下空指针分支被整段优化掉，直接访问冲突。改用 `std::ptr::read_volatile(std::ptr::addr_of!(APP))` 读指针（值对优化器不透明），`WM_SIZE` 也一并改成 `app_opt()` 兜底。实测 1.0.14/1.0.15 包里的设置程序必崩、本次修复后可长期驻留。
+- 设置程序窗口在缩放比例不同的显示器之间拖动会错位：补 `WM_DPICHANGED`（先按新 DPI 建字体、让各页重建，再释放旧字体，然后按系统建议矩形 `SetWindowPos` 并重新布局），补 `WM_GETMINMAXINFO` 最小尺寸 760×560（逻辑像素），补 `WM_DESTROY` / DPI 变更时的 `DeleteObject` 释放 6 个 `HFONT`（原来每次重建都漏），并修掉 `WM_CREATE` 里 96dpi 那组初始字体永久泄漏。
+- 设置程序其余交互修复：`Esc` 先收下拉再收窗口（新增 `Page::on_escape`，默认不处理）；`in_viewport` 顶部改为 `scale(40)`，点标签栏间隙不再误触页面控件；按键映射「选了跟原来一样的值」不再 `taskkill` 输入法服务并干等 2 秒；「原生设置」按钮不再写死 `C:\Program Files\Rime\weasel-0.17.4`，改由 `find_deployer()` 在 exe 同级/上级、`%ProgramFiles%\Wenshu` 等 5 处按 `WenshuDeployer.real.exe → WenshuDeployer.exe → WeaselDeployer*` 顺序查找；语音页 `build()` 改为幂等（先 `DestroyWindow` 旧的 4 个 `EDIT`），`WM_DPICHANGED` 重复建页不再漏窗口。
 - `style/font_face` 补回 emoji 码位段（`Segoe UI Emoji:23:23 / 2a:2a / 30:39 / fe0f / 20e3` + `Noto Color Emoji`、`Segoe UI Symbol`），`v` 符号面板里的 emoji 与 keycap 不再缺字。
 
 ## v0.17.4.53（2026-11-29）首个「文枢输入法」发布

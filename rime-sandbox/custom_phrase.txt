@@ -62,3 +62,6 @@ gone	gone
 Go程	gocheng
 code	code
 SOHO	soho
+
+文枢	wenshu	999999
+文枢输入法	wenshurufa	999999

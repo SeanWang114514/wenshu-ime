@@ -151,6 +151,13 @@ function M.init(env)
 end
 
 function M.func(input, env)
+  -- [nova-num] 纯数字输入（数字常用词/大写金额/谐音）时原样放行，避免非拼音候选触发异常
+  local _nraw = ""
+  pcall(function() _nraw = env.engine.context.input or "" end)
+  if type(_nraw) == "string" and _nraw:match("^%d+$") then
+    for cand in input:iter() do yield(cand) end
+    return
+  end
     -- 当前输入框的 preedit，未经过方案 translator/preedit_format 转换
     -- 输入 nihaoshij 则为 nihaoshij，选择了「你好」后变成 你好shij
     local full_preedit = env.engine.context:get_preedit().text

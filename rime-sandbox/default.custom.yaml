@@ -6,8 +6,8 @@ customization:
   rime_version: 1.13.1
 patch:
   schema_list:
-    - {schema: melt_eng}
     - {schema: rime_ice}
+    - {schema: melt_eng}
   # 数字系列模式键（1 切换方案 melt_eng/rime_ice，5 全半角），放在全局预设里，
   # 因为 melt_eng 用的是 import_preset: default，方案级绑定在它里面不生效。
   key_binder/bindings/+:
@@ -18,3 +18,4 @@ patch:
   # 菜单
   menu:
     page_size: 9 # 候选词个数
+

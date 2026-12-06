@@ -8,6 +8,10 @@
 #   2. v → 4 进入「原符号模式」后，处理器完全放行，v 恢复原版行为
 #      （例如接着按 2 得到 v2 的「二」变体、按 a 得到 ā á ǎ à）。
 patch:
+  # 候选窗中英文状态图标（2026-12-06）：恢复原版红A/中文格图标，覆盖安装包里被刷成「文」的内置图标
+  schema/zhung_icon: zh.ico
+  schema/ascii_icon: en.ico
+
   key_binder/bindings/+:
     - { when: always, accept: "Shift+space", toggle: full_shape }
     - { when: always, accept: "Control+Shift+2", toggle: ascii_mode }
@@ -33,8 +37,6 @@ patch:
     - lua_translator@*lua_menu
     - lua_translator@*num_live_trans         # 数字常用词候选（谐音表已停用）
 
-  num_live/enable: true   # 保留数字常用词；num_phrase.txt 谐音表已停用
-
   # 3) 滤镜：fuzzy_filter 必须排最前（要在 corrector 读取 ［拼音］ 注释之前拿到拼音）；
   #         phrase_first（词组优先）排在 v_filter 之后、predict/pin_cand 之前：
   #         先把词组整体提到最前，再让「预测词 / 用户置顶」压回第 1 位；
@@ -58,10 +60,69 @@ patch:
     - uniquifier
     - lua_filter@*symbol_gate                # 特殊符号/颜文字/表情包降权（必须排在 emoji 之后）
     - lua_filter@*menu_filter
-    - lua_filter@*grid_guard                 # 收口：menu_filter 之后若还有人追加候选，裁回网格槽位
+    - lua_filter@*nova_bridge
+    - lua_filter@*nova_context               # 只把当前分句（标点/空格为界）的已上屏文字喂给 GPT-2 左上下文
+    # 2026-12-05: 用 nova-rime-build 重编的 rime.dll（sha 9E93EA99…）重新启用 GPT-2 重排；
+    # 旧版 v1.0.5.1/1.0.5.2 上非拼音输入会因空 translation 崩溃（见 KNOWN-ISSUE-nova-lm-crash.md），
+    # 新版实测 uuid / uriyue 均不崩；若再出现 0xc0000005，把下面这一行注释掉即可回退。
+    - nova_lm_filter                         # Nova 的 GPT-2 整句打分 / 首候选改写（重新启用以恢复 nova 标记）
+    - lua_filter@*nova_badge                  # GPT-2 改写标记（设置窗「Nova 调试」页开关）
+    - lua_filter@*wenshu_pin                  # 强制「文枢」为第一候选（权重无限大）
+    - lua_filter@*nova_weight                   # Nova 与常规候选权重融合（单字时常规优先）
+    - lua_filter@*nova_probe                  # 自检探针（必须排在 nova_lm_filter 之后）
+    - lua_filter@*grid_guard                 # 网格闸门（最后一道：最终候选数 <= 网格槽位，杜绝第 10 个候选换行）
+
+  # 5) Nova GPT-2 重排（librime 已换成 Nova 版 rime.dll，nova_lm_filter 内建）
+  nova_bridge/enabled: true
+  nova_bridge/debug: true
+  nova_bridge/probe: true
+  nova_bridge/hold_raw: true                      # 打 nova 时首候选显示 NOVA，作为自检探针
+  nova_bridge/word_penalty: 0.5                   # 解码层词罚：越小越偏爱长词/整句（0.25 试过→长块乱切，回 0.5）
+  nova_context/enabled: true
+  nova_context/debug: false                # true 时写 %APPDATA%\Wenshu\nova_context.log
+  nova_lm/enabled: true
+  nova_lm/debug: true
+  nova_lm/model: nova_lm/gpt2.gguf
+  nova_lm/charmap: nova_lm/charmap.tsv
+  nova_lm/rare: nova_lm/nova_rare.txt
+  nova_lm/tau: 0.05
+  nova_lm/sentences: 24
+  nova_lm/beam: 40
+  nova_lm/threads: 4
+  nova_lm/context: 30
+  nova_lm/repick: true
+  nova_lm/repick_tau: 1.01               # >1 = 只要有更优备选就换（首候选必为 GPT-2 选择）
+  nova_lm/reading_weight: 0.15
+  nova_lm/entity: true
+  nova_lm/entity_threshold: 0.9
+  # Nova 候选与常规候选的权重融合（lua_filter@*nova_weight）
+  nova_weight/enabled: true
+  nova_weight/base: 2.28                 # 多音节时 Nova 基础权重；常规 quality 约 2.20~2.25
+  nova_weight/margin: 0.0                # 常规候选要超过 Nova 多少才反超
+  nova_weight/single_syllable_base: -1000000000  # 单音节时 Nova 权重（相当于禁用）
+  nova_weight/single_freq_weight: 0.08   # 单字用户频率加成：0.08*ln(1+count)
+  nova_weight/word_freq_weight: 0.02     # 多字词用户频率加成
+  nova_weight/debug: false               # true 时写 %APPDATA%\Wenshu\nova_weight.log
+  nova_weight/de_context: true           # de 按左上下文改序：动词后 得 / 副词后 地 / 代词后 的
+  nova_lm/merge_pronouns: false          # 她/它 不并入 他 的判定类别，让 GPT-2 真正区分 他们/她们/它们（需新版 rime.dll）
+  nova_lm/drop_orange_context: false
+  # 用户词频： repeatedly committed Chinese words bias GPT-2 repick (new rime.dll)
+  nova_lm/learn: true
+  nova_lm/user_freq: true
+  nova_lm/user_freq_weight: 2.0
+  nova_lm/user_freq_max: 200
 
   # 4) 引擎候选页容量：v5 符号面板需要 45 个槽位（9 个大栏槽位 + 36 个符号槽位）。
   # 普通输入的显示数量仍由 lua/menu_filter.lua 按收起 9 项、展开 36 项限制。
+  # ★ 数字键行为（2026-12-05 修正）：
+  #   保留数字常用词候选（custom_phrase / favorites / vmenu 收藏）；
+  #   num_phrase.txt 的数字转文字/谐音表已停用，不再产生候选。
+  #   R 前缀数字大写、v3 数字大写等显式功能不受影响。
+  num_live/enable: true
+  # simplifier 会重写候选文本；数字常用词候选的段 tag 是 number，必须把 number 从
+  # emoji / traditionalize 的 tags 里排除，否则数字候选会被整条吞掉（面板只剩 nova_hold）。
+  emoji/tags: [ abc ]
+  "traditionalize/tags": [ abc, gregorian_to_lunar ]
   menu/page_size: 45
   phrase_first/limit: 96
   # 英文副翻译器只匹配完整拼写，避免 zai 被扩展为 Zaire 等前缀词。
@@ -110,3 +171,5 @@ patch:
     - "xform/'//"
   # 智能标点配套：裸域名增强识别（google.com / 192.168.1.1 / a.b.c 原文上屏）
   "recognizer/patterns/url": "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z0-9]+([.][a-z0-9-]+)+.*$"
+
+

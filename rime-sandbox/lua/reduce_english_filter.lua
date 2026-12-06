@@ -83,6 +83,13 @@ function M.init(env)
 end
 
 function M.func(input, env)
+  -- [nova-num] 纯数字输入（数字常用词/大写金额/谐音）时原样放行，避免非拼音候选触发异常
+  local _nraw = ""
+  pcall(function() _nraw = env.engine.context.input or "" end)
+  if type(_nraw) == "string" and _nraw:match("^%d+$") then
+    for cand in input:iter() do yield(cand) end
+    return
+  end
     -- filter start
     local code = env.engine.context.input
     if M.map[code] then

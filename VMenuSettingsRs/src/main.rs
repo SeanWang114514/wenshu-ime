@@ -106,6 +106,18 @@ fn app() -> &'static mut App {
     unsafe { &mut *APP }
 }
 
+/// 与 app() 相同，但在 APP 尚未赋值时返回 None。
+/// WM_GETMINMAXINFO 会在 WM_CREATE 之前到达，此时 APP 还是空指针；
+/// 新版 rustc 对「解引用空指针」会插桩 panic，直接 app() 会让进程一启动就 abort。
+fn app_opt() -> Option<&'static mut App> {
+    // 必须用 read_volatile 取 APP 的值：直接 APP.as_mut() 会被优化器当作
+    // 「这个指针一定非空」（&mut *p 自带 nonnull 假设），于是 WM_GETMINMAXINFO
+    // 里的 None 分支被整段删掉；该消息在 WM_CREATE 之前到达，APP 还是 null，
+    // release + lto 构建下就变成 0xc0000005 访问冲突（读 0xe8(%rax)）。
+    let p = unsafe { std::ptr::read_volatile(std::ptr::addr_of!(APP)) };
+    unsafe { p.as_mut() }
+}
+
 fn now_clock() -> String {
     unsafe {
         let t = windows::Win32::System::SystemInformation::GetLocalTime();
@@ -393,20 +405,26 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             LRESULT(0)
         }
         WM_SIZE => {
+            // WM_SIZE 同样可能在 WM_CREATE 之前到达（隐藏创建时通常不会，但不做假设）
             let cr = client_rect(hwnd);
-            {
-                let a = app();
+            if let Some(a) = app_opt() {
                 a.viewport = cr;
                 winlog(&format!("wm_size w={} h={} dpi={}", cr.right, cr.bottom, a.dpi));
+                relayout_and_invalidate();
             }
-            relayout_and_invalidate();
             LRESULT(0)
         }
         WM_GETMINMAXINFO => {
             // 没有这条，系统允许把窗口拖到极小：此时标签栏横向溢出、卡片宽度被 max(240) 兜住，
             // 表现为「标签被裁掉一半 + 内容全挤在一起」。给一个按 DPI 缩放的下限。
             let mmi = &mut *(lp.0 as *mut MINMAXINFO);
-            let dpi = app().dpi;
+            let dpi = match app_opt() {
+                Some(a) => a.dpi,
+                None => {
+                    let v = unsafe { GetDpiForSystem() } as i32;
+                    if v > 0 { v } else { 96 }
+                }
+            };
             mmi.ptMinTrackSize.x = scale(760, dpi);
             mmi.ptMinTrackSize.y = scale(560, dpi);
             LRESULT(0)

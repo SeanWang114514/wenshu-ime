@@ -8,9 +8,12 @@
 --      b) 用户单字输入频率较高的候选（nova_lm/user_freq.txt 的计数加成）打破。
 --   3. 只输入单字（一个音节）时，Nova 权重临时降到 single_syllable_base，
 --      常规输入法的最高权重候选排第一。
+--   4. 末尾音节是 de 时按左侧上下文给 的/得/地 排序（de_context）。
 --
 -- 识别 Nova 是否改写：nova_bridge 在 C++ nova_lm_filter 之前把「交给引擎的首候选」
 -- 写进 nova_bridge/top；改写后首候选文本会与它不同。与 nova_badge 同一判据。
+-- 缓存里额外记住 rewritten 标志：只看 text 无法区分「没改写」和「改写结果为空」，
+-- 那会让重入时把上一轮被提上来的候选误当成 Nova 候选（幂等性 bug）。
 --
 -- 可调参数（rime_ice.custom.yaml 的 patch: 下）：
 --   nova_weight/enabled: true
@@ -19,37 +22,61 @@
 --   nova_weight/single_syllable_base: -1e9 # 单音节时 Nova 权重（相当于禁用）
 --   nova_weight/single_freq_weight: 0.08   # 单字用户频率加成系数
 --   nova_weight/word_freq_weight: 0.02     # 多字词用户频率加成系数
+--   nova_weight/freq_cap: 5.0              # 单条频率加成上限（防刷词霸榜）
+--   nova_weight/freq_ttl: 5                # user_freq.txt 缓存秒数
+--   nova_weight/de_context: true           # de 按左上下文排序
+--   nova_weight/de_window: 6               # de 改序只看前 N 个候选
 --   nova_weight/debug: false               # 写 %APPDATA%\Wenshu\nova_weight.log
+--   nova_weight/freq_path: ""              # 覆盖 user_freq.txt 路径（空=用默认）
+--   nova_weight/log_path: ""               # 覆盖日志路径（空=用默认）
 
 local M = {}
 
 local APP = os.getenv("APPDATA") or os.getenv("HOME") or "."
-local FREQ_PATH = APP .. "/Wenshu/nova_lm/user_freq.txt"
-local LOG_PATH = APP .. "/Wenshu/nova_weight.log"
+local DEFAULT_FREQ = APP .. "/Wenshu/nova_lm/user_freq.txt"
+local DEFAULT_LOG = APP .. "/Wenshu/nova_weight.log"
 local LOG_MAX = 256 * 1024
+local LOG_KEEP = 64 * 1024
 
-local function cfg_num(config, key, default)
-  local v = config:get_double("nova_weight/" .. key)
-  if v == nil then return default end
-  return v
+local PROP_TEXT = "nova_weight/text"
+local PROP_REWRITTEN = "nova_weight/rewritten"
+local PROP_INPUT = "nova_weight/input"
+local PROP_PRE = "nova_weight/pre"
+
+-- 配置/属性访问一律走 pcall：配置写错或宿主没实现某个 getter 时，
+-- 过滤器退化成「原样放行」，绝不能因为读配置把整条输入链抛异常。
+local function call(obj, method, ...)
+  local f = obj and obj[method]
+  if type(f) ~= "function" then return nil end
+  local ok, v = pcall(f, obj, ...)
+  if ok then return v end
+  return nil
 end
 
-local function cfg_bool(config, key, default)
-  local v = config:get_bool("nova_weight/" .. key)
+local function cfg(config, getter, key, default)
+  local v = call(config, getter, "nova_weight/" .. key)
   if v == nil then return default end
   return v
 end
 
 local function read_cfg(env)
   local c = env.engine.schema.config
+  local freq = cfg(c, "get_string", "freq_path", "")
+  local log = cfg(c, "get_string", "log_path", "")
   return {
-    enabled = cfg_bool(c, "enabled", true),
-    base = cfg_num(c, "base", 2.28),
-    margin = cfg_num(c, "margin", 0.0),
-    single_base = cfg_num(c, "single_syllable_base", -1e9),
-    single_freq = cfg_num(c, "single_freq_weight", 0.08),
-    word_freq = cfg_num(c, "word_freq_weight", 0.02),
-    debug = cfg_bool(c, "debug", false),
+    enabled = cfg(c, "get_bool", "enabled", true),
+    base = cfg(c, "get_double", "base", 2.28),
+    margin = cfg(c, "get_double", "margin", 0.0),
+    single_base = cfg(c, "get_double", "single_syllable_base", -1e9),
+    single_freq = cfg(c, "get_double", "single_freq_weight", 0.08),
+    word_freq = cfg(c, "get_double", "word_freq_weight", 0.02),
+    freq_cap = math.max(0, cfg(c, "get_double", "freq_cap", 5.0)),
+    freq_ttl = math.max(0, math.floor(cfg(c, "get_double", "freq_ttl", 5))),
+    de_context = cfg(c, "get_bool", "de_context", true),
+    de_window = math.max(1, math.floor(cfg(c, "get_double", "de_window", 6))),
+    debug = cfg(c, "get_bool", "debug", false),
+    freq_path = (freq ~= "" and freq) or DEFAULT_FREQ,
+    log_path = (log ~= "" and log) or DEFAULT_LOG,
   }
 end
 
@@ -66,26 +93,135 @@ local function is_special(raw)
 end
 
 -- 音节数：按元音组计数。zhi/chi/shi/ri/zi/ci/si 都是一个元音组；
--- nihao = ni + hao = 2；jixu = ji + xu = 2；wenshu = wen + shu = 2。
+-- nihao = ni + hao = 2；jixu = ji + xu = 2；wenshu = wen + shu = 2；
+-- xi'an / xi an 的分隔符按音节边界处理，各段单独计数。
 local function syllable_count(raw)
-  local s = raw:lower():gsub("[^a-z]", "")
-  local n = 0
-  for _ in s:gmatch("[aeiouv]+") do n = n + 1 end
-  if n < 1 then n = 1 end
-  return n
+  local total = 0
+  for seg in raw:lower():gmatch("[a-z]+") do
+    local n = 0
+    for _ in seg:gmatch("[aeiouv]+") do n = n + 1 end
+    if n < 1 then n = 1 end
+    total = total + n
+  end
+  if total < 1 then total = 1 end
+  return total
 end
 
-local function load_freq(env)
+local function utf8_chars(s)
+  local out, i, n = {}, 1, #s
+  while i <= n do
+    local b = s:byte(i)
+    local len = 1
+    if b >= 0xF0 then len = 4 elseif b >= 0xE0 then len = 3 elseif b >= 0xC0 then len = 2 end
+    if i + len - 1 > n then len = 1 end
+    out[#out + 1] = s:sub(i, i + len - 1)
+    i = i + len
+  end
+  return out
+end
+
+local function ends_with(s, suf)
+  return #s >= #suf and s:sub(-#suf) == suf
+end
+
+-- 常见单字动词：它们后面接 de 时优先「得」（跑得快 / 说得好）
+local DE_VERBS = {}
+for _, ch in ipairs({
+  "跑","走","说","做","写","唱","跳","笑","哭","吃","喝","睡","看","听","想",
+  "学","干","办","弄","搞","变","长","生","活","忙","累","来","去","起","站",
+  "坐","躺","飞","游","打","画","读","讲","问","答","等","找","买","卖","拿",
+  "开","关","用","记得","睡","疼","冷","热","急","气","吓","冻","饿","渴",
+}) do DE_VERBS[ch] = true end
+
+-- 双字副词：后面接 de 时优先「地」（认真地写 / 高兴地说）
+local DE_ADV = {
+  "慢慢","快快","轻轻","重重","认真","仔细","努力","用力","大声","小声",
+  "悄悄","静静","默默","渐渐","突然","立刻","马上","高兴","开心","耐心",
+  "迅速","缓慢","自然","安静","小心","轻松","紧张","兴奋","生气","愉快",
+}
+
+local DE_PRON = {}
+for _, ch in ipairs({
+  "我","你","他","她","它","们","这","那","哪","谁","啥","您","咱",
+}) do DE_PRON[ch] = true end
+
+local PARTICLES = { "的", "得", "地" }
+
+local function prop_str(ctx, key)
+  local v = call(ctx, "get_property", key)
+  if type(v) ~= "string" then return "" end
+  return v
+end
+
+-- 根据已经上屏的当前分句判断 de 该写哪个字。只有能判断时才返回，
+-- 拿不准就返回 nil（保持引擎原顺序，不乱改）。
+local function de_preference(ctx)
+  -- nova_lm_filter 会清空 nova_lm_history（nova_lm.cc:546），
+  -- 这里优先读 nova_context 另存的副本。
+  local h = prop_str(ctx, "nova_context/text")
+  if h == "" then h = prop_str(ctx, "nova_lm_history") end
+  if h == "-" then h = "" end
+  h = h:gsub("%s+$", "")
+  if h == "" then return nil end
+
+  local chars = utf8_chars(h)
+  local n = #chars
+  local tail = chars[n]
+  -- 上一个词已经带了助词，说明这是「xx 的 de」，不再改。
+  for _, p in ipairs(PARTICLES) do
+    if tail == p then return nil end
+  end
+  -- AA 叠词（慢慢 / 悄悄）当状语
+  if n >= 2 and chars[n] == chars[n - 1] then return "地" end
+  for _, w in ipairs(DE_ADV) do
+    if ends_with(h, w) then return "地" end
+  end
+  if DE_VERBS[tail] then return "得" end
+  if DE_PRON[tail] then return "的" end
+  return nil
+end
+
+-- de 排序：只动顺序，不删候选。
+--   单音节 de：候选中就有 的/得/地，把想要的那个提到首位。
+--   多音节 ……de：候选本身以 的/得/地 结尾，把第一个想要的提到首位。
+-- 只看前 de_window 个候选，避免把长尾里的怪词顶上来。
+local function de_rank(list, ctx, raw, cfg)
+  if not cfg.de_context or #list < 2 then return list end
+  if not ends_with(raw, "de") then return list end
+  local want = de_preference(ctx)
+  if not want then return list end
+
+  local single = (raw == "de")
+  local limit = single and #list or math.min(#list, cfg.de_window)
+  local idx
+  for i = 1, limit do
+    local text = list[i].text
+    if single then
+      if text == want then idx = i; break end
+    elseif ends_with(text, want) then
+      idx = i; break
+    end
+  end
+  if not idx or idx == 1 then return list end
+  local out = { list[idx] }
+  for i, cand in ipairs(list) do
+    if i ~= idx then out[#out + 1] = cand end
+  end
+  return out
+end
+
+local function load_freq(env, cfg)
+  if cfg.freq_path == "" then return {} end
   local now = os.time()
-  if env._nw_freq and (now - (env._nw_freq_at or 0)) < 5 then
+  if env._nw_freq and (now - (env._nw_freq_at or 0)) < cfg.freq_ttl then
     return env._nw_freq
   end
   local t = {}
-  local f = io.open(FREQ_PATH, "r")
+  local f = io.open(cfg.freq_path, "r")
   if f then
     for line in f:lines() do
       local w, c = line:match("^([^\t#]+)\t(%d+)")
-      if w then t[w] = tonumber(c) end
+      if w and tonumber(c) then t[w] = tonumber(c) end
     end
     f:close()
   end
@@ -94,25 +230,33 @@ local function load_freq(env)
   return t
 end
 
-local function append_log(line)
-  local f = io.open(LOG_PATH, "a")
+local function append_log(cfg, line)
+  if cfg.log_path == "" then return end
+  local f = io.open(cfg.log_path, "a")
   if not f then return end
   local size = f:seek("end") or 0
   if size > LOG_MAX then
     f:close()
-    f = io.open(LOG_PATH, "w")
+    local src = io.open(cfg.log_path, "r")
+    local keep = ""
+    if src then
+      keep = src:read("*a"):sub(-LOG_KEEP)
+      src:close()
+    end
+    f = io.open(cfg.log_path, "w")
     if not f then return end
+    f:write(keep)
   end
   f:write(line)
   f:close()
 end
 
 function M.func(input, env)
+  local cfg_now = read_cfg(env)
   local ctx = env.engine.context
-  local raw = ctx.input or ""
-  local cfg = read_cfg(env)
+  local raw = call(ctx, "get_input") or ctx.input or ""
 
-  if not cfg.enabled or is_special(raw) then
+  if not cfg_now.enabled or is_special(raw) then
     for cand in input:iter() do yield(cand) end
     return
   end
@@ -121,84 +265,67 @@ function M.func(input, env)
   for cand in input:iter() do list[#list + 1] = cand end
   if #list == 0 then return end
 
-  local pre = ctx:get_property("nova_bridge/top") or ""
-  local stored_raw = ctx:get_property("nova_weight/input") or ""
-  local stored_pre = ctx:get_property("nova_weight/pre") or ""
-  local nova_text = nil
-  local q_own = 0
-  local rewritten = false
+  local pre = prop_str(ctx, "nova_bridge/top")
+  local cached = (prop_str(ctx, PROP_INPUT) == raw
+                  and prop_str(ctx, PROP_PRE) == pre
+                  and prop_str(ctx, PROP_REWRITTEN) ~= "")
+  local rewritten, nova_text
 
-  if stored_raw == raw and stored_pre == pre then
-    nova_text = ctx:get_property("nova_weight/text") or ""
+  if cached then
+    rewritten = prop_str(ctx, PROP_REWRITTEN) == "1"
+    nova_text = prop_str(ctx, PROP_TEXT)
     if nova_text == "" then nova_text = nil end
-    rewritten = (nova_text ~= nil and nova_text ~= pre)
   else
-    local first_text = list[1].text
+    local first = list[1].text
     -- wenshu_pin 会在 wenshu 输入时插入「文枢」，不是 Nova 改写。
-    local pinned = (raw == "wenshu" and first_text == "文枢")
-    if pre ~= "" and first_text ~= pre and not pinned then
-      nova_text = first_text
-      rewritten = true
+    local pinned = (raw == "wenshu" and first == "文枢")
+    rewritten = (pre ~= "" and first ~= pre and not pinned)
+    nova_text = rewritten and first or nil
+    call(ctx, "set_property", PROP_INPUT, raw)
+    call(ctx, "set_property", PROP_PRE, pre)
+    call(ctx, "set_property", PROP_REWRITTEN, rewritten and "1" or "0")
+    call(ctx, "set_property", PROP_TEXT, nova_text or "")
+  end
+  -- 缓存被清掉但 rewritten=1 没有文本时，退回「未改写」语义，避免把 nil 当候选。
+  if rewritten and not nova_text then rewritten = false end
+
+  -- 参与计分的锚点文本：改写时是 Nova 的候选，未改写时是引擎首候选（pre）。
+  local anchor = nova_text or pre
+  if anchor == "" then anchor = list[1].text end
+
+  local q_own = 0
+  for _, cand in ipairs(list) do
+    if cand.text == anchor then
+      local q = cand.quality or 0
+      if q > q_own then q_own = q end
     end
-    ctx:set_property("nova_weight/input", raw)
-    ctx:set_property("nova_weight/pre", pre)
-    ctx:set_property("nova_weight/text", nova_text or "")
   end
 
-  local freq = load_freq(env)
+  local freq = load_freq(env, cfg_now)
   local function freq_bonus(text)
     local n = freq[text] or 0
     if n <= 0 then return 0 end
-    local w = (#text == 1) and cfg.single_freq or cfg.word_freq
-    return w * math.log(1 + n)
+    -- 注意：单个汉字在 UTF-8 里是 3 字节，不能用 #text == 1 判断单字
+    local w = (#utf8_chars(text) == 1) and cfg_now.single_freq or cfg_now.word_freq
+    local v = w * math.log(1 + n)
+    if v > cfg_now.freq_cap then return cfg_now.freq_cap end
+    return v
   end
-
-  if not nova_text then
-    -- 首候选一致：Nova 与常规指向同一个词，权重相加。
-    -- 若首候选 quality > 0，说明没有改写（或原候选仍在），
-    -- nova_score = base + q_own + freq，继续与其它候选比较，
-    -- 以便 custom_phrase(99) 或高频词能打破。
-    nova_text = list[1].text
-    for _, cand in ipairs(list) do
-      if cand.text == nova_text then
-        local q = cand.quality or 0
-        if q > q_own then q_own = q end
-      end
-    end
-    if q_own <= 0 then
-      -- 改写后首候选 quality 被清零且原候选被 nova_badge 去重：
-      -- 取不回原权重，保持第一即可（相加后必然仍是第一）。
-      for _, cand in ipairs(list) do yield(cand) end
-      return
-    end
-  else
-    for _, cand in ipairs(list) do
-      if cand.text == nova_text then
-        local q = cand.quality or 0
-        if q > q_own then q_own = q end
-      end
-    end
-  end
-
-  -- 记录本次用于计分的文本，保证同一输入重入时幂等
-  -- （首候选一致且 quality>0 时也要记录，否则重排后 list[1] 会变）。
-  ctx:set_property("nova_weight/text", nova_text)
 
   local syl = syllable_count(raw)
-  -- 改写候选是 Nova 自己的候选：单音节时加 single_base 把它压下去。
-  -- 首候选一致时该词本身是常规候选：单音节不加 Nova 基础分（常规权重最大），
-  -- 多音节才加 base，实现「两个权重相加」。
   local base
   if rewritten then
-    base = (syl <= 1) and cfg.single_base or cfg.base
+    base = (syl <= 1) and cfg_now.single_base or cfg_now.base
   else
-    base = (syl <= 1) and 0 or cfg.base
+    -- 未改写时该词本身是常规候选：单音节不加 Nova 基础分（常规权重最大），
+    -- 多音节才加 base，实现「两个权重相加」。
+    base = (syl <= 1) and 0 or cfg_now.base
   end
-  local nova_score = base + q_own + freq_bonus(nova_text)
+  local nova_score = base + q_own + freq_bonus(anchor)
 
   local best, best_idx, best_score = nil, nil, -1e9
   for i, cand in ipairs(list) do
-    if cand.text ~= nova_text then
+    if cand.text ~= anchor then
       local s = (cand.quality or 0) + freq_bonus(cand.text)
       if s > best_score then
         best, best_idx, best_score = cand, i, s
@@ -206,23 +333,25 @@ function M.func(input, env)
     end
   end
 
-  local promote = best ~= nil and best_score > nova_score + cfg.margin
-
-  if cfg.debug then
-    append_log(string.format(
-      "%s\traw=%s\tsyl=%d\tpre=%s\tnova=%s\tq_own=%.3f\tnova_score=%.3f\tbest=%s\tbest_score=%.3f\tpromote=%d\n",
-      os.date("%H:%M:%S"), raw, syl, pre, nova_text, q_own, nova_score,
-      best and best.text or "", best_score, promote and 1 or 0))
-  end
-
+  local promote = best ~= nil and best_score > nova_score + cfg_now.margin
+  local out = list
   if promote then
-    yield(best)
+    out = { best }
     for i, cand in ipairs(list) do
-      if i ~= best_idx then yield(cand) end
+      if i ~= best_idx then out[#out + 1] = cand end
     end
-  else
-    for _, cand in ipairs(list) do yield(cand) end
   end
+  out = de_rank(out, ctx, raw, cfg_now)
+
+  if cfg_now.debug then
+    append_log(cfg_now, string.format(
+      "%s\traw=%s\tsyl=%d\tpre=%s\trw=%d\tnova=%s\tq_own=%.3f\tnova_score=%.3f\tbest=%s\tbest_score=%.3f\tpromote=%d\ttop=%s\n",
+      os.date("%H:%M:%S"), raw, syl, pre, rewritten and 1 or 0, anchor,
+      q_own, nova_score, best and best.text or "", best_score,
+      promote and 1 or 0, out[1] and out[1].text or ""))
+  end
+
+  for _, cand in ipairs(out) do yield(cand) end
 end
 
 return M

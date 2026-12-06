@@ -65,6 +65,13 @@ local function is_vmenu_type(ty)
 end
 
 function M.func(input, env)
+  -- [nova-num] 纯数字输入原样放行
+  local _nraw = ""
+  pcall(function() _nraw = env.engine.context.input or "" end)
+  if type(_nraw) == "string" and _nraw:match("^%d+$") then
+    for cand in input:iter() do yield(cand) end
+    return
+  end
   local okr, on = pcall(read_switch)
   if not okr then on = true end
   if on ~= false then

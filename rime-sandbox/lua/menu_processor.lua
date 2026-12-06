@@ -207,6 +207,22 @@ local function handle(key, env)
     return 1
   end
 
+  -- ===== 普通打字：翻页后按空格，选「当前页」第一个候选 =====
+  -- 用户报障（原话）：「用 + 翻到下一页的时候，我想用空格键选择第一个候选词，
+  --   实际选择的是第一页的第一个候选词，而不是我所在的那页」。
+  -- 根因：页码是 Lua 侧 vmenu_page_* 选项，menu_filter 据此只放出当前页的候选；
+  --   但 librime 的「当前选中下标」仍是翻页前那份菜单的 0，空格走
+  --   express_editor 的 confirm 时直接取旧下标 → 上屏第 1 页首条。
+  -- 修法：确认前先 refresh，让 context 按当前页码重建菜单、选中下标归 0。
+  --   只在 page>0 时做：第 1 页保持原路径，不影响正常打字。
+  if cur ~= "" and repr == "space" and not is_v_func(cur) then
+    local ok_p, page = pcall(core.page_get, ctx)
+    if ok_p and type(page) == "number" and page > 0 then
+      pcall(function() ctx:refresh_non_confirmed_composition() end)
+    end
+    return 2
+  end
+
   -- ===== v 功能里按空格：绝不把内部编码原样上屏 =====
   -- 用户报障（原话）：「v2按空格会有概率出现vclip」。
   -- 根因：vclip 这类编码没有分支接空格 → 一路放行到 librime 的 express_editor
