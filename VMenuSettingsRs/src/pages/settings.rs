@@ -408,6 +408,15 @@ impl SettingsPage {
     fn apply_keys(&mut self, what: &str, ctx: &mut Ctx) {
         let p = self.paths();
         let k = self.keys.clone();
+        // 先比后写：磁盘上的值本来就等于目标值时，不写盘也不重启输入法服务。
+        // 原实现每点一次就 taskkill WenshuServer + 睡 2 秒，哪怕只是把 CapsLock 行为
+        // 选回了原来那项 —— 用户正在打字时这一下会直接把词库会话打断。
+        let old = data::load_keys(&p);
+        if old.shift_l == k.shift_l && old.shift_r == k.shift_r && old.caps == k.caps {
+            ctx.set_status(format!("{} 未变化，未重启输入法", what), true);
+            self.inv();
+            return;
+        }
         data::write_keys_files(&p, &k); // 写盘很快，同步做
         ctx.set_status(format!("{} 已保存，正在重启输入法服务（约 2 秒）…", what), true);
         // 重启会 taskkill + spawn + sleep，必须后台线程（C# 同）
@@ -529,14 +538,17 @@ impl SettingsPage {
                 }
             }
             ID_NATIVE => {
-                let dir = r"C:\Program Files\Rime\weasel-0.17.4";
-                let mut real = format!("{}\\WeaselDeployer.real.exe", dir);
-                if !Path::new(&real).exists() {
-                    real = format!("{}\\WeaselDeployer.exe", dir);
-                }
-                match Command::new(&real).spawn() {
-                    Ok(_) => ctx.set_status("已打开小狼毫原生设置", true),
-                    Err(_) => ctx.set_status(format!("打不开：{}", real), false),
+                // 原来写死 C:\Program Files\Rime\weasel-0.17.4 —— 文枢版把程序装在
+                // C:\Program Files\Wenshu（部署器也改名成 WenshuDeployer.exe），老路径在本机上
+                // 必然落到「打不开」。改成按「本 exe 所在目录 → 安装根 → 老路径」逐个探。
+                match find_deployer() {
+                    Some(real) => match Command::new(&real).spawn() {
+                        Ok(_) => ctx.set_status("已打开小狼毫原生设置", true),
+                        Err(e) => ctx.set_status(format!("打不开 {}：{}", real.display(), e), false),
+                    },
+                    None => ctx.set_error(
+                        "找不到小狼毫部署器（WenshuDeployer.exe / WeaselDeployer.exe），请确认输入法安装位置",
+                    ),
                 }
                 self.inv();
             }
@@ -617,6 +629,15 @@ impl Page for SettingsPage {
     }
     fn set_viewport(&mut self, vp: RECT) {
         self.vp = vp;
+    }
+    /// 下拉框打开时 Esc 只收下拉框，窗口留着（和系统下拉框行为一致）
+    fn on_escape(&mut self, _ctx: &mut Ctx) -> bool {
+        if self.open != 0 {
+            self.open = 0;
+            self.inv();
+            return true;
+        }
+        false
     }
     fn layout(&mut self, vp: RECT) {
         self.vp = vp;
@@ -879,4 +900,41 @@ impl Page for SettingsPage {
         }
         false
     }
+}
+
+/// 找小狼毫/文枢自带的部署器。
+/// 顺序：本 exe 所在目录 → 安装根（exe 的上级目录）→ %ProgramFiles%\Wenshu → 老 weasel 目录。
+/// 每个目录依次试品牌化名与原生名（.real.exe 是 Rime 线热更新的落地名）。
+fn find_deployer() -> Option<PathBuf> {
+    const NAMES: [&str; 4] = [
+        "WenshuDeployer.real.exe",
+        "WenshuDeployer.exe",
+        "WeaselDeployer.real.exe",
+        "WeaselDeployer.exe",
+    ];
+    let mut dirs: Vec<PathBuf> = Vec::new();
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(d) = exe.parent() {
+            dirs.push(d.to_path_buf());
+            if let Some(root) = d.parent() {
+                dirs.push(root.to_path_buf());
+            }
+        }
+    }
+    for var in ["ProgramFiles", "ProgramW6432"] {
+        if let Ok(base) = std::env::var(var) {
+            dirs.push(PathBuf::from(base).join("Wenshu"));
+        }
+    }
+    dirs.push(PathBuf::from(r"C:\Program Files\Wenshu"));
+    dirs.push(PathBuf::from(r"C:\Program Files\Rime\weasel-0.17.4"));
+    for d in dirs {
+        for n in NAMES {
+            let p = d.join(n);
+            if p.is_file() {
+                return Some(p);
+            }
+        }
+    }
+    None
 }

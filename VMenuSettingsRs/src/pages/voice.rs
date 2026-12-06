@@ -9,7 +9,7 @@ use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 use windows::core::PCWSTR;
-use windows::Win32::Foundation::{HWND, LPARAM, RECT, WPARAM};
+use windows::Win32::Foundation::{HMENU, HWND, LPARAM, RECT, WPARAM};
 use windows::Win32::Graphics::Gdi::{EnumDisplayDevicesW, DISPLAY_DEVICEW, HFONT};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::{
@@ -17,7 +17,8 @@ use windows::Win32::System::Threading::{
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, GetFocus, SetFocus};
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, GetWindowTextLengthW, GetWindowTextW, PostMessageW, SendMessageW,
+    CreateWindowExW, DestroyWindow, GetWindowTextLengthW, GetWindowTextW, MessageBoxW, PostMessageW,
+    SendMessageW, MB_ICONERROR, MB_OK,
     SetWindowPos, SetWindowTextW, ShowWindow, SW_HIDE, SW_SHOW, SWP_NOACTIVATE,
     SWP_NOZORDER, WINDOW_EX_STYLE, WINDOW_STYLE, WM_COMMAND,
 };
@@ -628,6 +629,25 @@ fn squeeze(s: &str) -> String {
         o = o.chars().take(160).collect::<String>() + "…";
     }
     o
+}
+
+/// 清洗粘贴进来的密钥：去掉首尾/夹带的空白、控制字符与零宽字符。
+/// 这些字符肉眼不可见，却会让 Authorization 头变成非法值（服务端统一回 401）。
+fn clean_secret(s: &str) -> String {
+    s.chars()
+        .filter(|c| {
+            !c.is_whitespace()
+                && !c.is_control()
+                && !matches!(
+                    c,
+                    '\u{200B}'..='\u{200F}'
+                        | '\u{2028}'..='\u{202F}'
+                        | '\u{2060}'..='\u{2064}'
+                        | '\u{FEFF}'
+                        | '\u{00A0}'
+                )
+        })
+        .collect()
 }
 
 fn fetch_models(base: &str, key: &str) -> Result<Vec<String>, String> {
@@ -1467,7 +1487,7 @@ impl VoicePage {
 
     // ---- 子控件 ----------------------------------------------------------
 
-    fn make_edit(&mut self, password: bool, center: bool) -> HWND {
+    fn make_edit(&mut self, id: u16, password: bool, center: bool) -> HWND {
         let mut style: u32 = 0x4000_0000 | 0x0400_0000 | 0x0080;
         if center {
             style |= 0x0001;
@@ -1489,7 +1509,9 @@ impl VoicePage {
                 10,
                 10,
                 Some(self.hwnd),
-                None,
+                // 子控件 id 必须走 hMenu：传 None 会得到 ID 0，WM_COMMAND 里认不出来，
+                // EN_CHANGE 全部丢弃，输入框内容永远同步不到 self.v（曾导致 API Key 存空）。
+                Some(HMENU(id as usize as *mut core::ffi::c_void)),
                 Some(windows::Win32::Foundation::HINSTANCE(inst.0)),
                 None,
             )
@@ -2230,14 +2252,28 @@ impl VoicePage {
 
 impl Page for VoicePage {
     fn build(&mut self, hwnd: HWND, dpi: i32, rime: &Path, fonts: &Fonts) {
+        // 幂等：WM_DPICHANGED 会重新调用 build（用新 DPI/新字体重建），
+        // 必须先把上一轮的 4 个 EDIT 子控件销毁，否则每换一次显示器就多漏 4 个窗口。
+        let old_edits = [self.ed_base, self.ed_key, self.ed_model, self.ed_pace];
+        for h in old_edits {
+            if !h.is_invalid() {
+                unsafe {
+                    let _ = DestroyWindow(h);
+                }
+            }
+        }
+        self.ed_base = HWND::default();
+        self.ed_key = HWND::default();
+        self.ed_model = HWND::default();
+        self.ed_pace = HWND::default();
         self.hwnd = hwnd;
         self.dpi = dpi;
         self.rime = rime.to_path_buf();
         self.fonts = Some(*fonts);
-        self.ed_base = self.make_edit(false, false);
-        self.ed_key = self.make_edit(true, false);
-        self.ed_model = self.make_edit(false, false);
-        self.ed_pace = self.make_edit(false, true);
+        self.ed_base = self.make_edit(ID_EDIT_BASE, false, false);
+        self.ed_key = self.make_edit(ID_EDIT_KEY, true, false);
+        self.ed_model = self.make_edit(ID_EDIT_MODEL, false, false);
+        self.ed_pace = self.make_edit(ID_EDIT_PACE, false, true);
         Self::set_cue(self.ed_base, "https://api.xiaomimimo.com/v1");
         Self::set_cue(self.ed_key, "留空 = 不带 Authorization 头（自建服务常用）");
         self.v = Voice::load(&self.paths());
@@ -2588,7 +2624,7 @@ impl Page for VoicePage {
         }
         if id == ID_EDIT_KEY {
             if code == EN_CHANGE && !self.loading {
-                let t = Self::get_text(self.ed_key);
+                let t = clean_secret(&Self::get_text(self.ed_key));
                 if t != self.v.asr_api_key {
                     self.v.asr_api_key = t;
                     self.asr_err.clear();
@@ -2841,6 +2877,21 @@ impl Page for VoicePage {
                     return;
                 }
                 self.apply_base_url("接口地址已保存", ctx);
+                // 以输入框内容为准再回写一次：EN_CHANGE 在程序化写文本 / 未失焦等情况下可能落后，
+                // 用空 key 发请求只会拿到一条误导性的「密钥无效 401」。
+                let key_live = clean_secret(&Self::get_text(self.ed_key));
+                if key_live != self.v.asr_api_key {
+                    self.v.asr_api_key = key_live.clone();
+                    self.save();
+                }
+                if key_live.is_empty() {
+                    self.asr_err =
+                        "API Key 为空，未发请求（不带 Authorization 头必然是 401）。请把 Key 粘贴到上方输入框后再点一次。".into();
+                    self.asr_n = 0;
+                    ctx.set_status("API Key 为空，已跳过请求", false);
+                    self.redraw();
+                    return;
+                }
                 self.fetching = true;
                 if let Ok(mut st) = sh().lock() {
                     st.fetch = None;
@@ -2848,7 +2899,7 @@ impl Page for VoicePage {
                 let url = format!("{}/models", self.v.asr_base_url.trim_end_matches('/'));
                 ctx.set_status(format!("正在读取模型列表：{}", url), false);
                 let base = self.v.asr_base_url.clone();
-                let key = self.v.asr_api_key.clone();
+                let key = key_live;
                 let h = self.hwnd.0 as usize;
                 std::thread::spawn(move || {
                     let r = fetch_models(&base, &key);
@@ -2968,3 +3019,231 @@ impl VoicePage {
         }
     }
 }
+
+// ===================== 命令行自检（--hotkeytest / --pacetest）=====================
+//
+// 与 C# HotkeyKit.RunSelfTest / PagesSetVoiceMi.RunPaceSelfTest 的断言一一对应。
+// 保留它们不是为了好看：这两处是「界面里写进配置的值」和「voice-overlay.py 按值执行」
+// 之间唯一的自动化守卫，文档里也仍然写着 `VMenuSettings.exe --hotkeytest`。
+
+fn w16(s: &str) -> Vec<u16> {
+    s.encode_utf16().chain(std::iter::once(0)).collect()
+}
+
+/// windows 子系统进程没有自己的控制台；从 cmd / pwsh 启动时挂到父进程的控制台上，
+/// println! 才能被调用方捕获（否则输出直接丢掉）。
+fn selftest_console() -> bool {
+    use windows::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+    unsafe { AttachConsole(ATTACH_PARENT_PROCESS).is_ok() }
+}
+
+/// 双击运行（没有控制台）时用弹窗兜底告警，避免失败被静默吞掉。
+fn selftest_alert(title: &str, body: &str) {
+    let t = w16(title);
+    let b = w16(body);
+    unsafe {
+        let _ = MessageBoxW(
+            None,
+            PCWSTR(b.as_ptr()),
+            PCWSTR(t.as_ptr()),
+            MB_OK | MB_ICONERROR,
+        );
+    }
+}
+
+fn flush_out() {
+    let _ = std::io::Write::flush(&mut std::io::stdout());
+}
+
+/// 快捷键自检。返回失败项；空 = 全部通过。
+pub fn hotkey_checks() -> Vec<(bool, String)> {
+    let t = |v: &[&str]| -> Vec<String> { v.iter().map(|s| s.to_string()).collect() };
+    let join = |v: Vec<String>| v.join(",");
+    vec![
+        (
+            hk_test(&t(&["ctrl", "win"])).is_none(),
+            "ctrl+win 应当合法".into(),
+        ),
+        (
+            hk_test(&t(&["ctrl", "alt", "space"])).is_none(),
+            "ctrl+alt+space 应当合法".into(),
+        ),
+        (hk_test(&[]).is_some(), "空快捷键应当被拒绝".into()),
+        (
+            hk_test(&t(&["shift", "a"])).is_some(),
+            "shift+a 应当被拒绝（没有 Ctrl/Alt/Win）".into(),
+        ),
+        (
+            hk_test(&t(&["win"])).is_some(),
+            "单独 win 应当被拒绝".into(),
+        ),
+        (
+            hk_test(&t(&["ctrl", "nope"])).is_some(),
+            "未知按键应当被拒绝".into(),
+        ),
+        (
+            hk_test(&t(&["ctrl", "a", "a"])).is_some(),
+            "重复按键应当被拒绝".into(),
+        ),
+        (
+            hk_test(&t(&["ctrl", "f1", "f2", "f3", "f4", "f5"])).is_some(),
+            "超过 4 个键应当被拒绝".into(),
+        ),
+        (
+            hk_display(&t(&["ctrl", "win"])) == "Ctrl + Win",
+            format!("显示 ctrl+win 应为 Ctrl + Win，实际 {}", hk_display(&t(&["ctrl", "win"]))),
+        ),
+        (
+            hk_display(&t(&["alt", "space"])) == "Alt + 空格",
+            format!("显示 alt+space 应为 Alt + 空格，实际 {}", hk_display(&t(&["alt", "space"]))),
+        ),
+        (
+            hk_display(&t(&["f9"])) == "F9",
+            format!("显示 f9 应为 F9，实际 {}", hk_display(&t(&["f9"]))),
+        ),
+        (
+            hk_display(&t(&["ctrl", "alt", "f9"])) == "Ctrl + Alt + F9",
+            "显示 ctrl+alt+f9 应为 Ctrl + Alt + F9".into(),
+        ),
+        (
+            join(hk_from_config("ctrl+alt+space")) == "ctrl,alt,space",
+            "解析 ctrl+alt+space".into(),
+        ),
+        (
+            join(hk_from_config("shift+a")) == "ctrl,win",
+            "shift+a 不合法，解析应回落 ctrl+win".into(),
+        ),
+        (
+            join(to_tokens(&[0xA2, 0x20])) == "ctrl,space",
+            "扫描到 Ctrl+空格 应还原为 ctrl,space".into(),
+        ),
+        (
+            join(to_tokens(&[0xA3, 0x41])) == "ctrl,a",
+            "扫描到右 Ctrl+A 应还原为 ctrl,a".into(),
+        ),
+        (
+            join(to_tokens(&[0xA0, 0x74])) == "shift,f5",
+            "扫描到 Shift+F5 应还原为 shift,f5".into(),
+        ),
+        (
+            join(hk_from_config(&join(to_tokens(&[0xA2, 0x5B])))) == "ctrl,win",
+            "扫描结果写回配置后应仍解析为 ctrl,win".into(),
+        ),
+        (
+            hk_risk(&t(&["ctrl", "c"])).is_some(),
+            "ctrl+c 应当有冲突提示".into(),
+        ),
+        (
+            hk_risk(&t(&["ctrl", "f9"])).is_none(),
+            "ctrl+f9 不应有冲突提示".into(),
+        ),
+    ]
+}
+
+fn fnum(v: f64) -> String {
+    format!("{:.1}", v)
+}
+
+/// 替换预览时长（刻度 0~30 ↔ 0.0~3.0 秒）自检。
+pub fn pace_checks() -> Vec<(bool, String)> {
+    let mut out: Vec<(bool, String)> = Vec::new();
+    for t in 0..=30i32 {
+        let v = t as f64 / 10.0;
+        out.push((
+            pace_tick(v) == t,
+            format!("{} 秒应对应刻度 {}，实际 {}", fnum(v), t, pace_tick(v)),
+        ));
+    }
+    out.push((
+        pace_tick(data::RECONCILE_MIN) == 0,
+        format!("{} 秒（下限）应为刻度 0", fnum(data::RECONCILE_MIN)),
+    ));
+    out.push((
+        pace_tick(data::RECONCILE_MAX) == 30,
+        format!("{} 秒（上限）应为刻度 30", fnum(data::RECONCILE_MAX)),
+    ));
+    out.push((
+        pace_tick(data::Voice::default().reconcile_secs) == 0,
+        "默认值应为刻度 0".into(),
+    ));
+    out.push((pace_tick(-5.0) == 0, "-5 秒应夹到刻度 0".into()));
+    out.push((pace_tick(99.0) == 30, "99 秒应夹到刻度 30".into()));
+    for (s, want) in [
+        ("1.0", 1.0),
+        ("1", 1.0),
+        (" 2.5 ", 2.5),
+        ("1.5秒", 1.5),
+        ("0", 0.0),
+        ("0.", 0.0),
+        ("0.0", 0.0),
+        ("0秒", 0.0),
+    ] {
+        let got = parse_pace(s);
+        out.push((
+            (got - want).abs() < 1e-9,
+            format!("解析 {:?} 应为 {}，实际 {}", s, fnum(want), fnum(got)),
+        ));
+    }
+    for s in ["1,5", "", "abc", "."] {
+        let got = parse_pace(s);
+        out.push((got < 0.0, format!("解析 {:?} 应当失败，实际 {}", s, fnum(got))));
+    }
+    out
+}
+
+/// `--hotkeytest` 入口：打印失败项与结论，返回进程退出码。
+pub fn cli_hotkey_selftest() -> i32 {
+    let console = selftest_console();
+    let checks = hotkey_checks();
+    let fails: Vec<&String> = checks.iter().filter(|(ok, _)| !ok).map(|(_, m)| m).collect();
+    for m in &fails {
+        println!("FAIL: {}", m);
+    }
+    if fails.is_empty() {
+        println!("hotkey selftest OK");
+        flush_out();
+        return 0;
+    }
+    flush_out();
+    if !console {
+        selftest_alert(
+            "快捷键自检失败",
+            &format!(
+                "{} 项失败：\n\n{}\n\n请在命令行里运行 VMenuSettings.exe --hotkeytest 查看完整输出。",
+                fails.len(),
+                fails.iter().take(8).map(|s| s.as_str()).collect::<Vec<_>>().join("\n")
+            ),
+        );
+    }
+    1
+}
+
+/// `--pacetest` 入口：每条断言打一行，末尾给结论，返回进程退出码。
+pub fn cli_pace_selftest() -> i32 {
+    let console = selftest_console();
+    let checks = pace_checks();
+    let mut bad = 0;
+    for (ok, what) in &checks {
+        if *ok {
+            println!("  OK   {}", what);
+        } else {
+            println!("  FAIL {}", what);
+            bad += 1;
+        }
+    }
+    if bad == 0 {
+        println!("pacetest OK");
+    } else {
+        println!("pacetest FAILED: {}", bad);
+    }
+    flush_out();
+    if bad > 0 && !console {
+        selftest_alert("替换时长自检失败", &format!("pacetest FAILED: {}", bad));
+    }
+    if bad == 0 {
+        0
+    } else {
+        1
+    }
+}
+

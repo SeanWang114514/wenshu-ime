@@ -1,4 +1,4 @@
-﻿// VMenu.exe —— v 功能的后台入口 / 守护（**没有控制台窗口**）
+// VMenu.exe —— v 功能的后台入口 / 守护（**没有控制台窗口**）
 //
 // 为什么需要它
 //   「开机自启」「打开设置」以前全靠 .bat + powershell.exe：控制台子系统进程
@@ -403,6 +403,11 @@ internal static class VMenu
             }
             catch { }
             Thread.Sleep(intervalMs);
+            // 必须每轮再引用一次：syncMutex 在 release 构建里最后使用点是上面那次
+            // WaitOne，之后就被判定死亡，终结器关掉句柄 → 具名互斥体销毁，而循环还在跑。
+            // 设置窗口靠 Mutex::OpenExisting 探活，于是判定「sync 没在跑」无限重复拉起
+            // （现场曾堆到 10 个 sync 进程）。这句 KeepAlive 是保活正确性的前提。
+            GC.KeepAlive(syncMutex);
         }
     }
 

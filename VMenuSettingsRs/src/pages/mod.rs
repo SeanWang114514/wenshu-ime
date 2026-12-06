@@ -82,6 +82,10 @@ pub trait Page {
     fn on_lbutton_up(&mut self, _x: i32, _y: i32, _ctx: &mut Ctx) {}
     fn on_dbl_click(&mut self, _x: i32, _y: i32, _ctx: &mut Ctx) {}
     fn on_mouse_move(&mut self, _x: i32, _y: i32, _ctx: &mut Ctx) {}
+    /// Esc 键：返回 true 表示本页收掉了一个弹层（框架就不关窗口）。
+    fn on_escape(&mut self, _ctx: &mut Ctx) -> bool {
+        false
+    }
     /// 返回 true 表示本页处理了滚轮（否则框架不滚）。
     fn on_mouse_wheel(&mut self, _x: i32, _y: i32, _delta: i32, _ctx: &mut Ctx) -> bool {
         false

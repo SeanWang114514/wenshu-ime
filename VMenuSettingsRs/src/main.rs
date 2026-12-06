@@ -11,15 +11,20 @@ use std::ffi::c_void;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use theme::*;
-use windows::core::{w, PCWSTR};
+use windows::core::{w, PCWSTR, PWSTR};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
-use windows::Win32::System::Threading::{AttachThreadInput, CreateMutexW, GetCurrentThreadId};
+use windows::Win32::System::SystemInformation::GetTickCount64;
+use windows::Win32::System::Threading::{
+    AttachThreadInput, CreateMutexW, CreateProcessW, GetCurrentThreadId, OpenMutexW,
+    CREATE_NO_WINDOW, PROCESS_INFORMATION, STARTF_USESHOWWINDOW, STARTUPINFOW,
+    SYNCHRONIZATION_ACCESS_RIGHTS,
+};
 use windows::Win32::UI::HiDpi::{SetProcessDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2};
 use windows::Win32::UI::Controls::DRAWITEMSTRUCT;
 use windows::Win32::UI::Input::KeyboardAndMouse::{
-    keybd_event, GetAsyncKeyState, SetFocus, KEYEVENTF_KEYUP,
+    keybd_event, GetAsyncKeyState, SetFocus, KEYEVENTF_KEYUP, VK_ESCAPE,
 };
 use windows::Win32::UI::HiDpi::{GetDpiForSystem, GetDpiForWindow};
 use windows::Win32::UI::WindowsAndMessaging::*;
@@ -32,6 +37,8 @@ const ID_TIMER_CLOCK: usize = 2;
 const ID_TIMER_POLL: usize = 3;
 /// 「点窗口外面就收起」的鼠标轮询（本机 SetWindowPos/激活都不可靠，只能自己看光标）
 const ID_TIMER_CLICK: usize = 4;
+/// 守护：每 10 秒确认 VMenu.exe 的 sync / watch 还在跑（对齐 C# MainForm.MainTick）
+const ID_TIMER_WD: usize = 5;
 
 #[derive(Clone, Copy)]
 pub struct Fonts {
@@ -71,6 +78,19 @@ impl Fonts {
             page: make_font(s(F_PAGE), true, "Microsoft YaHei UI"),
             tab: make_font(s(F_TAB), true, "Microsoft YaHei UI"),
             sym: make_font(s(13), false, "Segoe UI Symbol"),
+        }
+    }
+
+    /// 释放这一组 GDI 字体句柄。
+    /// HFONT 是进程级 GDI 对象，进程 GDI 配额只有 10000 个；早期版本从不 DeleteObject，
+    /// 每换一次显示器（WM_DPICHANGED 重建）就白漏 6 个，长时间常驻后会出现「字体变方块 / 画不出来」。
+    fn destroy(&self) {
+        unsafe {
+            for f in [self.ui, self.hint, self.card, self.page, self.tab, self.sym] {
+                if !f.is_invalid() {
+                    let _ = DeleteObject(HGDIOBJ(f.0));
+                }
+            }
         }
     }
 }
@@ -239,6 +259,109 @@ fn spawn_flag_watcher(hwnd: HWND, rime: PathBuf) {
     });
 }
 
+// ===================== 守护：VMenu.exe 的 sync / watch 掉了就拉起 =====================
+//
+// 对齐 C# MainForm.MainTick（VMenuSettingsSrc/MainForm.cs:477-503）：每 10 秒用互斥体探活，
+// 缺了就起 exe 同目录的 VMenu.exe `mode --rime <dir>`（隐藏窗口），拉起的子进程自己会用
+// 同名互斥体做单实例判定，所以重复拉起只会立刻退出。
+//
+// 探活的互斥体名与 VMenu.cs:46-48 完全一致；注意 VMenu.exe 的 sync 循环必须每轮
+// GC.KeepAlive(syncMutex)，否则句柄被终结器关掉、具名互斥体提前消失，这里就会每 10 秒
+// 误判一次并不断拉起新进程（历史事故：堆了 10 个 sync 进程）。所以拉起还要有 30 秒退避。
+
+static WD_LAST_SYNC: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+static WD_LAST_WATCH: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+const WD_GAP_MS: u64 = 30_000;
+
+fn mutex_alive(name: &str) -> bool {
+    let n = wide(name);
+    unsafe {
+        // SYNCHRONIZE：只问「这个对象还在不在」，不要求对该互斥体的任何操作权限
+        match OpenMutexW(SYNCHRONIZATION_ACCESS_RIGHTS(0x0010_0000), false, PCWSTR(n.as_ptr())) {
+            Ok(h) => {
+                let _ = CloseHandle(h);
+                true
+            }
+            Err(_) => false,
+        }
+    }
+}
+
+/// 起一个隐藏窗口的 VMenu.exe 子进程。成功返回 pid。
+fn spawn_helper(mode: &str, rime: &std::path::Path) -> Option<u32> {
+    let exe = std::env::current_exe().ok()?.parent()?.join("VMenu.exe");
+    if !exe.is_file() {
+        return None;
+    }
+    let exe_s = exe.to_string_lossy().to_string();
+    let dir_s = exe.parent()?.to_string_lossy().to_string();
+    let rime_s = rime.to_string_lossy().to_string();
+    let mut cmd: Vec<u16> = format!("\"{}\" {} --rime \"{}\"", exe_s, mode, rime_s)
+        .encode_utf16()
+        .chain(std::iter::once(0))
+        .collect();
+    let app = wide(&exe_s);
+    let cwd = wide(&dir_s);
+    let mut si = STARTUPINFOW::default();
+    si.cb = std::mem::size_of::<STARTUPINFOW>() as u32;
+    si.dwFlags = STARTF_USESHOWWINDOW;
+    si.wShowWindow = SW_HIDE.0 as u16;
+    let mut pi = PROCESS_INFORMATION::default();
+    let r = unsafe {
+        CreateProcessW(
+            PCWSTR(app.as_ptr()),
+            Some(PWSTR(cmd.as_mut_ptr())),
+            None,
+            None,
+            false,
+            CREATE_NO_WINDOW,
+            None,
+            PCWSTR(cwd.as_ptr()),
+            &si,
+            &mut pi,
+        )
+    };
+    if r.is_err() {
+        return None;
+    }
+    unsafe {
+        let _ = CloseHandle(pi.hProcess);
+        let _ = CloseHandle(pi.hThread);
+    }
+    Some(pi.dwProcessId)
+}
+
+fn wd_one(
+    mode: &str,
+    mutex: &str,
+    last: &std::sync::atomic::AtomicU64,
+    now: u64,
+    rime: &std::path::Path,
+) {
+    if mutex_alive(mutex) {
+        return;
+    }
+    let prev = last.load(Ordering::SeqCst);
+    if prev != 0 && now.saturating_sub(prev) < WD_GAP_MS {
+        return;
+    }
+    last.store(now, Ordering::SeqCst);
+    match spawn_helper(mode, rime) {
+        Some(pid) => winlog(&format!(
+            "keepalive: {mode} 未在运行（{mutex} 不存在），已拉起 VMenu.exe pid={pid}"
+        )),
+        None => winlog(&format!(
+            "keepalive: {mode} 未在运行（{mutex} 不存在），拉起 VMenu.exe 失败"
+        )),
+    }
+}
+
+fn keepalive_tick(rime: &std::path::Path) {
+    let now = unsafe { GetTickCount64() };
+    wd_one("sync", "RimeClipboardSync", &WD_LAST_SYNC, now, rime);
+    wd_one("watch", "RimeVMenuWatcher", &WD_LAST_WATCH, now, rime);
+}
+
 unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     match msg {
         WM_CREATE => {
@@ -248,6 +371,9 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             a.hwnd = hwnd;
             let dpi = unsafe { GetDpiForWindow(hwnd) } as i32;
             a.dpi = if dpi > 0 { dpi } else { 96 };
+            // main() 里为了构造 App 先按 96dpi 建了一组字体，这里必须释放掉再按真实 DPI 重建，
+            // 否则这 6 个句柄从窗口建立起就永远漏着（DPI 再变还会再漏一组）。
+            a.fonts.destroy();
             a.fonts = Fonts::new(a.dpi);
             // 建立页面
             let fonts = a.fonts;
@@ -259,6 +385,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             SetTimer(Some(hwnd), ID_TIMER_CLOCK, 10_000, None);
             SetTimer(Some(hwnd), ID_TIMER_POLL, 1_500, None);
             SetTimer(Some(hwnd), ID_TIMER_CLICK, 60, None);
+            SetTimer(Some(hwnd), ID_TIMER_WD, 10_000, None);
             // 隐藏创建的窗口收不到 WM_SIZE（实测），必须自己取一次客户区，
             // 否则 viewport 一直是 0，首帧 paint 整个空白。
             a.viewport = client_rect(hwnd);
@@ -273,6 +400,66 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                 winlog(&format!("wm_size w={} h={} dpi={}", cr.right, cr.bottom, a.dpi));
             }
             relayout_and_invalidate();
+            LRESULT(0)
+        }
+        WM_GETMINMAXINFO => {
+            // 没有这条，系统允许把窗口拖到极小：此时标签栏横向溢出、卡片宽度被 max(240) 兜住，
+            // 表现为「标签被裁掉一半 + 内容全挤在一起」。给一个按 DPI 缩放的下限。
+            let mmi = &mut *(lp.0 as *mut MINMAXINFO);
+            let dpi = app().dpi;
+            mmi.ptMinTrackSize.x = scale(760, dpi);
+            mmi.ptMinTrackSize.y = scale(560, dpi);
+            LRESULT(0)
+        }
+        WM_DPICHANGED => {
+            // 拖到另一块缩放比例不同的显示器时，系统只会送这条消息。
+            // 不处理的话所有 sc()/Fonts 都还按旧 DPI 算，窗口内容会整体缩小或溢出。
+            let new_dpi = (wp.0 & 0xffff) as i32;
+            let dpi = if new_dpi > 0 { new_dpi } else { app().dpi };
+            if dpi != app().dpi {
+                let a = app();
+                let old = a.fonts;
+                let hwnd_cur = a.hwnd;
+                let rime = a.rime_dir.clone();
+                // 顺序很重要：先按新 DPI 建新字体并让各页重建（voice 页的 EDIT 子控件会跟着重建、
+                // 重新 WM_SETFONT），最后才释放旧字体，避免子控件拿着已被删除的句柄。
+                a.fonts = Fonts::new(dpi);
+                a.dpi = dpi;
+                let fonts = a.fonts;
+                for i in 0..a.pages.len() {
+                    a.pages[i].build(hwnd_cur, dpi, &rime, &fonts);
+                }
+                old.destroy();
+                winlog(&format!("wm_dpichanged dpi={}", dpi));
+            }
+            if lp.0 != 0 {
+                // 按系统建议矩形改大小（它已按新 DPI 换算好），再重新布局
+                let rc = &*(lp.0 as *const RECT);
+                unsafe {
+                    let _ = SetWindowPos(
+                        hwnd,
+                        None,
+                        rc.left,
+                        rc.top,
+                        rc.right - rc.left,
+                        rc.bottom - rc.top,
+                        SWP_NOZORDER | SWP_NOACTIVATE,
+                    );
+                }
+            }
+            app().viewport = client_rect(hwnd);
+            relayout_and_invalidate();
+            LRESULT(0)
+        }
+        WM_KEYDOWN => {
+            if wp.0 as u16 == VK_ESCAPE.0 {
+                // Esc：有弹层（下拉）先收弹层，没有才收窗口。焦点在 EDIT 子控件里时收不到这条消息，
+                // 那种情况下点外面或再按 Esc（焦点回到主窗口）都能收起。
+                let handled = page_event(|p, ctx| p.on_escape(ctx));
+                if !handled {
+                    conceal(hwnd);
+                }
+            }
             LRESULT(0)
         }
         WM_PAINT => {
@@ -430,6 +617,9 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                         }
                     }
                 }
+            } else if wp.0 == ID_TIMER_WD {
+                let r = app().rime_dir.clone();
+                keepalive_tick(&r);
             } else if wp.0 == ID_TIMER_POLL {
                 // 当前页自己决定要不要重读文件（剪贴板页做 mtime 轮询）
                 let changed = page_event(|p, ctx| p.on_timer(ctx));
@@ -440,6 +630,8 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             LRESULT(0)
         }
         WM_DESTROY => {
+            // 常驻进程退出前把这组字体还回 GDI 池（TerminateProcess 也会回收，但正常退出路径要干净）
+            app().fonts.destroy();
             unsafe {
                 PostQuitMessage(0);
             }
@@ -613,8 +805,10 @@ fn in_viewport(x: i32, y: i32) -> bool {
     if x < 0 || y < 0 || x >= a.viewport.right || y >= a.viewport.bottom {
         return false;
     }
-    // 扣掉标签栏与状态条：页面只关心内容区
-    let top = a.viewport.top;
+    // 扣掉标签栏与状态条：页面只关心内容区。
+    // 原来用的是 a.viewport.top（恒为 0），等于把标签栏那条 40px 也当成了页面命中区，
+    // 结果点标签之间的空隙、点标签右侧空白都会落到页面控件上（页面在 y<40 也有命中框时误触发）。
+    let top = scale(40, a.dpi);
     let bottom = a.viewport.bottom - scale(26, a.dpi);
     y >= top && y < bottom
 }
@@ -774,6 +968,9 @@ fn main() {
     let mut tab: i32 = -1;
     let mut no_mutex = false;
     let mut restart_overlay = false;
+    // 单实例互斥体名。默认与 Rime(Weasel) 线一致；文枢线用 --mutex WenshuVMenuSettingsGui，
+    // 让两条线的面板各占一个互斥体、互不顶掉（对齐 C# Program.cs 的 --mutex）。
+    let mut mutex_name = String::from("RimeVMenuSettingsGui");
     let mut i = 0;
     while i < args.len() {
         let lo = args[i].to_lowercase();
@@ -790,6 +987,16 @@ fn main() {
             // 与 C# Program.cs 兼容：语音输入-悬浮球.bat 以此入口拉起/重启悬浮球，
             // 拉起成功后立即退出（不常驻、不抢面板互斥体）。
             restart_overlay = true;
+        } else if lo == "--mutex" && i + 1 < args.len() {
+            mutex_name = args[i + 1].clone();
+            i += 2;
+            continue;
+        } else if lo == "--hotkeytest" || lo == "-hotkeytest" {
+            // 与 C# Program.cs:71 一致：跑快捷键自检、打印结果、立即退出（不占互斥体、不建窗口）
+            std::process::exit(pages::voice::cli_hotkey_selftest());
+        } else if lo == "--pacetest" || lo == "-pacetest" {
+            // 与 C# Program.cs:74 一致：替换预览时长的刻度换算/夹紧/解析自检
+            std::process::exit(pages::voice::cli_pace_selftest());
         } else if lo == "--tab" && i + 1 < args.len() {
             tab = args[i + 1].parse().unwrap_or(-1);
             i += 2;
@@ -806,7 +1013,8 @@ fn main() {
     }
 
     unsafe {
-        let m = CreateMutexW(None, true, w!("RimeVMenuSettingsGui"));
+        let mname = wide(&mutex_name);
+        let m = CreateMutexW(None, true, PCWSTR(mname.as_ptr()));
         let err = GetLastError();
         let first = no_mutex || (m.is_ok() && err.0 != 183u32);
         FIRST_INSTANCE.store(first, Ordering::SeqCst);
