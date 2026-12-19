@@ -41,6 +41,13 @@ local function is_special_input(raw)
   return false
 end
 
+-- 数字处理器用等长零宽串显示收藏词候选；该 composition 不是拼音，不参与 GPT-2。
+local function is_num_live_ghost(raw, ctx)
+  local buf = ctx:get_property("num_live_buf") or ""
+  if buf == "" or not buf:match("^%d+$") then return false end
+  return raw:match("^[\226\128\139]+$") ~= nil and #raw == #buf * 3
+end
+
 local function pass_through(input, env, raw)
   local ctx = env.engine.context
   ctx:set_property("nova_bridge/top", "")
@@ -52,7 +59,15 @@ local function pass_through(input, env, raw)
   ctx:set_property("nova_sel", "")
   env._last_sig = nil
   env._last_input = raw
-  for c in input:iter() do yield(c) end
+  for c in input:iter() do
+    -- 纯数字由 processor 已直接提交；过滤引擎的 raw/“原始输入”回显，
+    -- 但保留真实数字 translator 候选。
+    local numeric_raw = raw:match("^%d+$") ~= nil
+    local placeholder = numeric_raw and
+      (c.text == raw or c.type == "raw" or c.type == "nova_hold" or
+       (c.comment or ""):find("原始输入", 1, true) ~= nil)
+    if not placeholder then yield(c) end
+  end
 end
 
 -- ---------------------------------------------------------------- 工具
@@ -862,6 +877,12 @@ end
 function M.func(input, env)
   local ctx = env.engine.context
   local raw = ctx.input or ""
+  -- 数字处理器只把真实收藏词放进零宽 composition；数字自身已逐键直接上屏。
+  -- 直通候选，避免 GPT-2 改序或 nova_hold「原始输入」占位候选挤掉收藏词。
+  if is_num_live_ghost(raw, ctx) then
+    pass_through(input, env, raw)
+    return
+  end
   -- 特殊功能（含纯数字）不调用 GPT-2：清空树并原样放过上游候选。
   if is_special_input(raw) then
     pass_through(input, env, raw)
@@ -909,11 +930,8 @@ function M.func(input, env)
     ctx:set_property("nova_tree", "")
     ctx:set_property("nova_tree_groups", "")
     ctx:set_property("nova_tree_input", raw)
-    -- 无候选时不能返回 nil：空 translation 会让 librime 的 Menu 解引用空指针
-    -- （历史上表现为 rime.dll+0x11a7e4 / 0x11aa74 / 0x11ab6e 处 0xc0000005）。
-    if env.hold and raw ~= "" then
-      yield(Candidate("nova_hold", 0, #raw, raw, "原始输入"))
-    end
+    -- 空 translation 是安全的；数字零宽 composition 已在入口直通，
+    -- 没有匹配收藏词时保持无候选，不伪造“原始输入”候选。
     return
   end
 

@@ -97,35 +97,32 @@ local function handle(key, env)
       (repr:match("^%d$") or repr:match("^KP_%d$") or repr == "Return" or repr == "KP_Enter") then
     return 2
   end
-
-  -- [防误触] 两次按键之间的间隔太短 → 吞掉本次按键。
-  --   用户诉求（原话）：「在极短的人类几乎无法达到的时间内无法连续按下两个键」。
-  --   原理：记录上一次按键的时间戳（os.clock），如果距今 < 阈值就 return 1（吞掉）。
-  --   os.clock() 在 Windows 上精度 ≈ 1ms（QueryPerformanceCounter），足够分辨 10ms 级间隔。
-  --   配置存储在 vmenu-settings.txt 的 misinput_protect / misinput_interval 字段，
-  --   由设置面板（vmenu-settings-gui.ps1）读写。
-  local now = os.clock()
-  -- 【卡顿修复】一次调用同时拿回开关与阈值：原来 misinput_protect 开着时
-  --   read_misinput 被调**两遍**（一遍问开关、一遍问阈值），每遍都真实 io.open
-  --   设置文件 —— 本机实测 ≈1~2ms/次，每个按键白付 2~4ms，正是「输入时轻微卡顿」。
-  --   现在 pcall 一次拿两个返回值；read_misinput 在 core 里已做 1 秒 TTL 缓存，
-  --   热路径上通常零读盘（设置面板改了开关最迟 1 秒生效，无感）。
-  local ok_protect, protect_on, interval = pcall(core.read_misinput)
-  if ok_protect and protect_on then
-    local interval_s = (interval or 30) / 1000.0  -- ms → 秒
-    if core._last_key_time and (now - core._last_key_time) < interval_s then
-      return 1  -- 吞掉本次按键
-    end
-  end
-  core._last_key_time = now
-  if PH then PH.mis = os.clock() end
-
-  -- 英文 / ASCII 模式：v 功能整体关闭，按键原样放行
   local ok_ascii, ascii = pcall(function() return ctx:get_option("ascii_mode") end)
-  if ok_ascii and ascii then
-    core.set_raw(ctx, false)
+  if not ok_ascii or ascii then
+    core._last_key_time = nil
+    pcall(core.set_raw, ctx, false)
     return 2
   end
+
+
+  -- 防误触只应用于 v 菜单/带输入的原符号模式，不节流普通拼音。
+  local protect_scope = is_v_func(cur) or (cur == "" and repr == "v")
+  if not protect_scope and cur ~= "" then
+    local ok_raw, raw = pcall(core.raw, ctx)
+    protect_scope = ok_raw and raw == true
+  end
+  if protect_scope then
+    local now = os.clock()
+    local ok_protect, protect_on, interval = pcall(core.read_misinput)
+    if ok_protect and protect_on and core._last_key_time
+        and (now - core._last_key_time) < ((interval or 30) / 1000.0) then
+      return 1
+    end
+    core._last_key_time = now
+  else
+    core._last_key_time = nil
+  end
+  if PH then PH.mis = os.clock() end
 
   -- 输入清空 = 本次组合结束，退出原符号模式
   if cur == "" then

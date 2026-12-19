@@ -892,7 +892,7 @@ impl Page for DictPage {
         ui::card(d, r.card_c, dpi);
         let path_txt = format!("保存位置：{}", self.paths.mydict.display());
         lbl(d, r.path_lbl, &path_txt, f.hint, SUB);
-        lbl(d, r.hint_lbl, "改完记得重新部署输入法（右键任务栏小狼毫图标 → 重新部署）", f.hint, TERT);
+        lbl(d, r.hint_lbl, "改完记得重新部署输入法（右键任务栏文枢图标 → 重新部署）", f.hint, TERT);
         ui::paint_btn(d, &self.b_open, &f, dpi, self.hover == B_OPEN, self.down == B_OPEN);
     }
 

@@ -24,6 +24,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 use crate::gdi::{rect as mrect, Draw};
+use crate::pages::model_install;
 use crate::pages::data::{self, Paths, Voice};
 use crate::pages::ui::{self, Btn, BTN_PLAIN, BTN_PRIMARY};
 use crate::pages::{Ctx, Page};
@@ -36,6 +37,18 @@ const ID_EDIT_BASE: u16 = 0x7C21;
 const ID_EDIT_KEY: u16 = 0x7C22;
 const ID_EDIT_MODEL: u16 = 0x7C23;
 const ID_EDIT_PACE: u16 = 0x7C24;
+const ID_EDIT_LLM_BASE: u16 = 0x7C25;
+const ID_EDIT_LLM_KEY: u16 = 0x7C26;
+const ID_EDIT_LLM_MODEL: u16 = 0x7C27;
+const ID_EDIT_LLM_TARGET: u16 = 0x7C28;
+const ID_EDIT_LLM_TIMEOUT: u16 = 0x7C29;
+const ID_EDIT_LLM_PROMPT: u16 = 0x7C2A;
+const ID_EDIT_HISTORY_DIR: u16 = 0x7C2B;
+const ID_EDIT_NOTES_DIR: u16 = 0x7C2C;
+const ID_EDIT_DICT_FILE: u16 = 0x7C2D;
+const ID_EDIT_RULES_FILE: u16 = 0x7C2E;
+const ID_EDIT_MEETING_DIR: u16 = 0x7C2F;
+const ID_EDIT_MODEL_DIR: u16 = 0x7C30;
 const ID_NOTIFY: u16 = 0x7C40;
 const NC_HOT: u16 = 1;
 const NC_FETCH: u16 = 2;
@@ -56,11 +69,20 @@ const BID_OV_RESTART: i32 = 504;
 const BID_OV_REFRESH: i32 = 505;
 const BID_HOTKEY: i32 = 506;
 const BID_HOT_RESET: i32 = 507;
+const BID_DICT_OPEN: i32 = 508;
+const BID_DICT_NEW: i32 = 509;
+const BID_RULES_OPEN: i32 = 510;
+const BID_RULES_NEW: i32 = 511;
+const BID_HISTORY_OPEN: i32 = 512;
+const BID_NOTES_OPEN: i32 = 513;
+const BID_MEETING_OPEN: i32 = 514;
+const BID_MODEL_OPEN: i32 = 515;
+const BID_MODEL_INSTALL: i32 = 516;
 
 const DEF_BASE_URL: &str = "https://api.xiaomimimo.com/v1";
 const HOT_DEFAULT: &str = "ctrl+win";
-/// 内容总高（逻辑像素）：最后一张卡片底边 1596+196，再留 16
-const CONTENT_H: i32 = 1808;
+/// 内容总高（逻辑像素）：最后一张卡片底边 3116+140，再留 16
+const CONTENT_H: i32 = 3316;
 
 // ===================== 小工具 =====================
 
@@ -333,7 +355,7 @@ fn hk_risk(tokens: &[String]) -> Option<String> {
         .cloned()
         .collect();
     if tokens.iter().any(|t| t == "ctrl") && keys.iter().any(|k| k == "space") {
-        return Some("Ctrl+空格 会和小狼毫的中英切换冲突，建议换一个组合".into());
+        return Some("Ctrl+空格 会和文枢输入法的中英切换冲突，建议换一个组合".into());
     }
     for k in &keys {
         let b = k.as_bytes();
@@ -1139,12 +1161,70 @@ struct Geo {
     lbl_hot_cur: RECT,
     lbl_hot_state: RECT,
     lbl_hot_hint: RECT,
+    voice_action: RECT,
+    llm: RECT,
+    terms: RECT,
+    logs: RECT,
+    model: RECT,
+    lbl_voice_action: RECT,
+    cmb_voice_action: RECT,
+    lbl_selection_mode: RECT,
+    cmb_selection_mode: RECT,
+    lbl_post_insert_key: RECT,
+    cmb_post_insert_key: RECT,
+    lbl_voice_hint: RECT,
+    chk_llm_enabled: RECT,
+    lbl_llm_base: RECT,
+    tb_llm_base: RECT,
+    lbl_llm_key: RECT,
+    tb_llm_key: RECT,
+    chk_show_llm_key: RECT,
+    lbl_llm_model: RECT,
+    tb_llm_model: RECT,
+    lbl_llm_target: RECT,
+    tb_llm_target: RECT,
+    lbl_llm_timeout: RECT,
+    tb_llm_timeout: RECT,
+    lbl_llm_hint: RECT,
+    lbl_prompt: RECT,
+    tb_llm_prompt: RECT,
+    chk_dict: RECT,
+    lbl_dict_file: RECT,
+    tb_dict_file: RECT,
+    chk_rules: RECT,
+    lbl_rules_file: RECT,
+    tb_rules_file: RECT,
+    lbl_terms_hint: RECT,
+    chk_history: RECT,
+    chk_history_audio: RECT,
+    lbl_history_dir: RECT,
+    tb_history_dir: RECT,
+    chk_notes: RECT,
+    lbl_notes_dir: RECT,
+    tb_notes_dir: RECT,
+    chk_meeting: RECT,
+    lbl_meeting_dir: RECT,
+    tb_meeting_dir: RECT,
+    lbl_meeting_source: RECT,
+    cmb_meeting_source: RECT,
+    lbl_logs_hint: RECT,
+    lbl_model_dir: RECT,
+    tb_model_dir: RECT,
+    lbl_model_hint: RECT,
     content_h: i32,
 }
 
 const DEV_ITEMS: [&str; 3] = ["自动（推荐）", "仅 CPU", "强制 GPU"];
 const BACKEND_ITEMS: [&str; 2] = ["本地模型（Qwen3-ASR，离线）", "云端 ASR（OpenAI 协议）"];
 const PRESET_ITEMS: [&str; 2] = ["小米 MiMo", "自定义 OpenAI"];
+const VOICE_ACTION_ITEMS: [&str; 6] = ["转写", "转写+AI润色", "翻译", "改写", "笔记", "会议记录"];
+const VOICE_ACTION_VALUES: [&str; 6] = ["transcribe", "transcribe_ai", "translate", "rewrite", "note", "meeting"];
+const SELECTION_MODE_ITEMS: [&str; 2] = ["优先读选区", "只用语音"];
+const SELECTION_MODE_VALUES: [&str; 2] = ["selection_first", "voice_only"];
+const POST_INSERT_ITEMS: [&str; 2] = ["不追加", "回车"];
+const POST_INSERT_VALUES: [&str; 2] = ["none", "enter"];
+const MEETING_SOURCE_ITEMS: [&str; 3] = ["麦克风", "系统", "两者"];
+const MEETING_SOURCE_VALUES: [&str; 3] = ["mic", "system", "both"];
 
 const HINT_PUNCT: &str = "勾选后：识别出的「今天天气真好，我们去散步吧。」→「今天天气真好 我们去散步吧」。\n数字里的小数点 / 千分位（3.14、1,000）不会被拆开。\n改动即时保存，下一次语音识别即生效（流式增量与最终结果同步生效），无需重启悬浮球。";
 const HINT_PACE: &str = "识别出结果后，悬浮球要先删掉流式预览、再补上正文。\n默认 0.0 = 立刻替换：一口气删完再补，最快，而且一个字都不会少删。\n调大只是把这段节奏铺开（不随句子长短变，总时长就是这个秒数）。\n改动即时保存，下一次语音识别即生效，不用重启悬浮球。";
@@ -1152,6 +1232,11 @@ const HINT_ASR: &str = "本地：离线跑 Qwen3-ASR，免费、不联网，占 
 const HINT_MIC: &str = "默认跟随 Windows 的默认设备。插了 USB 麦、开了蓝牙耳机后如果没声音，在这里选。\n改完即时保存，下一次按住说话就换设备，不用重启悬浮球。\n选中的设备按名字记住：换 USB 口导致编号变化也还能找到它。";
 const HINT_OV: &str = "重启 = 关掉当前悬浮球再重新拉起（约 1~3 秒）。\n改过「识别设备 / 线程数」后必须重启才生效。\n标点转空格、快捷键热生效；没反应也可点这里恢复。";
 const HINT_HOT: &str = "点「点击录制」后，直接在键盘上按下想要的组合（例如 Ctrl + Alt + 空格），松开即录入；按 Esc 或再点一次按钮取消。\n必须包含 Ctrl / Alt / Win 之一。按住期间目标软件也会收到这些按键，别选复制/粘贴这类会真执行的组合。\n改完立即保存并生效（悬浮球每 0.4 秒看一次配置，无需重启）；录制期间悬浮球会自动暂停检测。";
+const HINT_VOICE_ACTION: &str = "翻译、改写优先使用当前选中的文本；没有选区时退回语音识别结果。\n「优先读选区」会在有选中文本时直接处理选区，「只用语音」忽略选区。\n插入后追加按键只支持回车；改动即时保存。";
+const HINT_LLM: &str = "使用 OpenAI 兼容 /chat/completions 接口；接口地址填到 /v1。\n密钥只保存在本机设置文件，不写运行日志；留空表示不带鉴权头。\n超时范围 1~600 秒，改动即时保存。";
+const HINT_TERMS: &str = "术语表每行「错词=正词」，例如「文舒=文枢」。\n应用规则每行「exe子串=提示词|enter」，例如「notepad=这段用文风润色|enter」。\n文件不存在时点「新建」会创建空模板。";
+const HINT_LOGS: &str = "历史记录可保留转写原文；勾选保留音频才保存录音文件。\n会议音源选「系统」时若当前系统不支持环录，会自动回落到麦克风。\n点「打开目录」会用资源管理器打开；目录不存在会自动创建。";
+const HINT_MODEL_DIR: &str = "点「安装模型」打开参考 Voxt 的策展目录：选模型 → 下载权重 → SHA-256 校验 → 落位并写入本地目录。\n只下载公开模型，不上传音频、不需要账号；HF/镜像由你选择。当前 GGUF 后台不会自动切换为 HF 权重，下载前请看卡片说明。";
 
 // ===================== 页面 =====================
 
@@ -1170,6 +1255,18 @@ pub struct VoicePage {
     ed_key: HWND,
     ed_model: HWND,
     ed_pace: HWND,
+    ed_llm_base: HWND,
+    ed_llm_key: HWND,
+    ed_llm_model: HWND,
+    ed_llm_target: HWND,
+    ed_llm_timeout: HWND,
+    ed_llm_prompt: HWND,
+    ed_history_dir: HWND,
+    ed_notes_dir: HWND,
+    ed_dict_file: HWND,
+    ed_rules_file: HWND,
+    ed_meeting_dir: HWND,
+    ed_model_dir: HWND,
     b_pace_reset: Btn,
     b_fetch: Btn,
     b_mic_refresh: Btn,
@@ -1177,6 +1274,15 @@ pub struct VoicePage {
     b_ov_refresh: Btn,
     b_hotkey: Btn,
     b_hot_reset: Btn,
+    b_dict_open: Btn,
+    b_dict_new: Btn,
+    b_rules_open: Btn,
+    b_rules_new: Btn,
+    b_history_open: Btn,
+    b_notes_open: Btn,
+    b_meeting_open: Btn,
+    b_model_open: Btn,
+    b_model_install: Btn,
     hover: i32,
     down: i32,
     drag: u8,
@@ -1184,6 +1290,7 @@ pub struct VoicePage {
     items: Vec<String>,
     items_idx: Vec<i32>,
     show_key: bool,
+    show_llm_key: bool,
     rec: bool,
     hot_btn_text: String,
     hot_msg: String,
@@ -1193,6 +1300,7 @@ pub struct VoicePage {
     models: Vec<String>,
     asr_n: usize,
     asr_err: String,
+    save_err: String,
     mic: Vec<(i32, String)>,
     gpu: Gpu,
     ov_pids: Vec<u32>,
@@ -1215,6 +1323,18 @@ impl VoicePage {
             ed_key: HWND::default(),
             ed_model: HWND::default(),
             ed_pace: HWND::default(),
+            ed_llm_base: HWND::default(),
+            ed_llm_key: HWND::default(),
+            ed_llm_model: HWND::default(),
+            ed_llm_target: HWND::default(),
+            ed_llm_timeout: HWND::default(),
+            ed_llm_prompt: HWND::default(),
+            ed_history_dir: HWND::default(),
+            ed_notes_dir: HWND::default(),
+            ed_dict_file: HWND::default(),
+            ed_rules_file: HWND::default(),
+            ed_meeting_dir: HWND::default(),
+            ed_model_dir: HWND::default(),
             b_pace_reset: Btn::new("↺ 恢复默认", BTN_PLAIN, 0, 0, 130, 30, BID_PACE_RESET as u32),
             b_fetch: Btn::new("↻ 获取模型列表", BTN_PLAIN, 0, 0, 150, 30, BID_FETCH as u32),
             b_mic_refresh: Btn::new("↻ 刷新设备", BTN_PLAIN, 0, 0, 120, 30, BID_MIC_REFRESH as u32),
@@ -1222,6 +1342,15 @@ impl VoicePage {
             b_ov_refresh: Btn::new("刷新状态", BTN_PLAIN, 0, 0, 110, 38, BID_OV_REFRESH as u32),
             b_hotkey: Btn::new("点击录制", BTN_PRIMARY, 0, 0, 330, 40, BID_HOTKEY as u32),
             b_hot_reset: Btn::new("↺ 恢复默认", BTN_PLAIN, 0, 0, 140, 34, BID_HOT_RESET as u32),
+            b_dict_open: Btn::new("打开词典", BTN_PLAIN, 0, 0, 110, 30, BID_DICT_OPEN as u32),
+            b_dict_new: Btn::new("新建词典", BTN_PLAIN, 0, 0, 110, 30, BID_DICT_NEW as u32),
+            b_rules_open: Btn::new("打开规则", BTN_PLAIN, 0, 0, 110, 30, BID_RULES_OPEN as u32),
+            b_rules_new: Btn::new("新建规则", BTN_PLAIN, 0, 0, 110, 30, BID_RULES_NEW as u32),
+            b_history_open: Btn::new("打开目录", BTN_PLAIN, 0, 0, 104, 30, BID_HISTORY_OPEN as u32),
+            b_notes_open: Btn::new("打开目录", BTN_PLAIN, 0, 0, 104, 30, BID_NOTES_OPEN as u32),
+            b_meeting_open: Btn::new("打开目录", BTN_PLAIN, 0, 0, 104, 30, BID_MEETING_OPEN as u32),
+            b_model_open: Btn::new("打开目录", BTN_PLAIN, 0, 0, 104, 30, BID_MODEL_OPEN as u32),
+            b_model_install: Btn::new("安装模型", BTN_PRIMARY, 0, 0, 140, 30, BID_MODEL_INSTALL as u32),
             hover: 0,
             down: 0,
             drag: 0,
@@ -1229,6 +1358,7 @@ impl VoicePage {
             items: Vec::new(),
             items_idx: Vec::new(),
             show_key: false,
+            show_llm_key: false,
             rec: false,
             hot_btn_text: String::new(),
             hot_msg: String::new(),
@@ -1238,6 +1368,7 @@ impl VoicePage {
             models: Vec::new(),
             asr_n: 0,
             asr_err: String::new(),
+            save_err: String::new(),
             mic: Vec::new(),
             gpu: Gpu::default(),
             ov_pids: Vec::new(),
@@ -1252,8 +1383,12 @@ impl VoicePage {
         Paths::new(&self.rime)
     }
 
-    fn save(&self) {
-        self.v.save(&self.paths());
+    /// 保存失败必须让人看见：密钥写不进去时旧代码静默丢改动。
+    fn save(&mut self) {
+        self.save_err = match self.v.save(&self.paths()) {
+            Ok(()) => String::new(),
+            Err(e) => e.to_string(),
+        };
     }
 
     fn fonts(&self) -> Fonts {
@@ -1415,6 +1550,9 @@ impl VoicePage {
     }
 
     fn asr_state(&self) -> (String, Rgb) {
+        if !self.save_err.is_empty() {
+            return (format!("保存失败：{}（原文件未覆盖）", self.save_err), DANGER);
+        }
         if self.v.asr_backend != "cloud" {
             return ("当前：本地 Qwen3-ASR（qwen3-asr，离线）".to_string(), GREEN);
         }
@@ -1661,9 +1799,12 @@ impl VoicePage {
             }
         }
         if !name.is_empty() {
-            if let Some(i) = self.mic.iter().position(|(_, nm)| *nm == name) {
-                return i as i32;
-            }
+            return self
+                .mic
+                .iter()
+                .position(|(_, nm)| *nm == name)
+                .map(|i| i as i32)
+                .unwrap_or(-1);
         }
         if want >= 0 {
             if let Some(i) = self.mic.iter().position(|(k, _)| *k == want) {
@@ -1703,6 +1844,223 @@ impl VoicePage {
 
     fn strs(a: &[&str]) -> Vec<String> {
         a.iter().map(|s| s.to_string()).collect()
+    }
+
+    fn value_idx(values: &[&str], current: &str) -> i32 {
+        values
+            .iter()
+            .position(|v| *v == current)
+            .map(|i| i as i32)
+            .unwrap_or(0)
+    }
+
+    /// 所有新增输入框的控件 ID，build / set_visible / 回填共用，避免漏掉某一个。
+    fn new_edit_ids() -> [u16; 12] {
+        [
+            ID_EDIT_LLM_BASE,
+            ID_EDIT_LLM_KEY,
+            ID_EDIT_LLM_MODEL,
+            ID_EDIT_LLM_TARGET,
+            ID_EDIT_LLM_TIMEOUT,
+            ID_EDIT_LLM_PROMPT,
+            ID_EDIT_HISTORY_DIR,
+            ID_EDIT_NOTES_DIR,
+            ID_EDIT_DICT_FILE,
+            ID_EDIT_RULES_FILE,
+            ID_EDIT_MEETING_DIR,
+            ID_EDIT_MODEL_DIR,
+        ]
+    }
+
+    fn set_new_field_path(&mut self, kind: u8, path: &Path) {
+        let s = path.to_string_lossy().into_owned();
+        let h = match kind {
+            1 => {
+                self.v.dict_file = s.clone();
+                self.ed_dict_file
+            }
+            2 => {
+                self.v.app_rules_file = s.clone();
+                self.ed_rules_file
+            }
+            3 => {
+                self.v.history_dir = s.clone();
+                self.ed_history_dir
+            }
+            4 => {
+                self.v.notes_dir = s.clone();
+                self.ed_notes_dir
+            }
+            5 => {
+                self.v.meeting_dir = s.clone();
+                self.ed_meeting_dir
+            }
+            _ => {
+                self.v.model_dir = s.clone();
+                self.ed_model_dir
+            }
+        };
+        self.loading = true;
+        Self::put_text(h, &s);
+        self.loading = false;
+        self.save();
+    }
+
+    fn default_new_path(&self, kind: u8) -> PathBuf {
+        let name = match kind {
+            1 => "voice-dict.txt",
+            2 => "voice-app-rules.txt",
+            3 => "voice-history",
+            4 => "voice-notes",
+            5 => "voice-meetings",
+            _ => "models",
+        };
+        self.rime.join(name)
+    }
+
+    /// 从 EDIT 子控件回读单个新增字段；commit=true 时顺手做规范化并回写输入框。
+    fn pull_new_edit(&mut self, id: u16, commit: bool) {
+        if self.loading {
+            return;
+        }
+        let h = match id {
+            ID_EDIT_LLM_BASE => self.ed_llm_base,
+            ID_EDIT_LLM_KEY => self.ed_llm_key,
+            ID_EDIT_LLM_MODEL => self.ed_llm_model,
+            ID_EDIT_LLM_TARGET => self.ed_llm_target,
+            ID_EDIT_LLM_TIMEOUT => self.ed_llm_timeout,
+            ID_EDIT_LLM_PROMPT => self.ed_llm_prompt,
+            ID_EDIT_HISTORY_DIR => self.ed_history_dir,
+            ID_EDIT_NOTES_DIR => self.ed_notes_dir,
+            ID_EDIT_DICT_FILE => self.ed_dict_file,
+            ID_EDIT_RULES_FILE => self.ed_rules_file,
+            ID_EDIT_MEETING_DIR => self.ed_meeting_dir,
+            ID_EDIT_MODEL_DIR => self.ed_model_dir,
+            _ => return,
+        };
+        let mut t = Self::get_text(h);
+        if id == ID_EDIT_LLM_KEY {
+            t = clean_secret(&t);
+        } else if id == ID_EDIT_LLM_TIMEOUT {
+            let mut n = t.trim().parse::<i32>().unwrap_or(self.v.llm_timeout_secs);
+            n = n.clamp(1, 600);
+            if commit {
+                let s = n.to_string();
+                if s != t {
+                    self.loading = true;
+                    Self::put_text(h, &s);
+                    self.loading = false;
+                }
+            }
+            if self.v.llm_timeout_secs != n {
+                self.v.llm_timeout_secs = n;
+                self.save();
+            }
+            return;
+        } else if id == ID_EDIT_LLM_BASE {
+            let mut v = data::normalize_base_url(t.trim());
+            if commit && !v.is_empty() && !v.starts_with("http://") && !v.starts_with("https://") {
+                v = self.v.llm_base_url.clone();
+                self.loading = true;
+                Self::put_text(h, &v);
+                self.loading = false;
+            }
+            if !v.is_empty() && self.v.llm_base_url != v {
+                self.v.llm_base_url = v;
+                self.save();
+            }
+            return;
+        } else {
+            t = t.trim().to_string();
+        }
+        let changed = match id {
+            ID_EDIT_LLM_KEY => self.v.llm_api_key != t,
+            ID_EDIT_LLM_MODEL => self.v.llm_model != t,
+            ID_EDIT_LLM_TARGET => self.v.llm_translate_target != t,
+            ID_EDIT_LLM_PROMPT => self.v.llm_prompt != t,
+            ID_EDIT_HISTORY_DIR => self.v.history_dir != t,
+            ID_EDIT_NOTES_DIR => self.v.notes_dir != t,
+            ID_EDIT_DICT_FILE => self.v.dict_file != t,
+            ID_EDIT_RULES_FILE => self.v.app_rules_file != t,
+            ID_EDIT_MEETING_DIR => self.v.meeting_dir != t,
+            ID_EDIT_MODEL_DIR => self.v.model_dir != t,
+            _ => false,
+        };
+        if !changed {
+            return;
+        }
+        match id {
+            ID_EDIT_LLM_KEY => self.v.llm_api_key = t,
+            ID_EDIT_LLM_MODEL => self.v.llm_model = t,
+            ID_EDIT_LLM_TARGET => self.v.llm_translate_target = t,
+            ID_EDIT_LLM_PROMPT => self.v.llm_prompt = t,
+            ID_EDIT_HISTORY_DIR => self.v.history_dir = t,
+            ID_EDIT_NOTES_DIR => self.v.notes_dir = t,
+            ID_EDIT_DICT_FILE => self.v.dict_file = t,
+            ID_EDIT_RULES_FILE => self.v.app_rules_file = t,
+            ID_EDIT_MEETING_DIR => self.v.meeting_dir = t,
+            ID_EDIT_MODEL_DIR => self.v.model_dir = t,
+            _ => return,
+        }
+        self.save();
+    }
+
+    fn pull_all_new_edits(&mut self) {
+        for id in Self::new_edit_ids() {
+            self.pull_new_edit(id, false);
+        }
+    }
+
+    /// 508~515 共用一个入口：kind 1=词典 2=规则 3=历史 4=笔记 5=会议 6=模型目录。
+    fn open_target(&mut self, kind: u8, ctx: &mut Ctx) {
+        self.pull_all_new_edits();
+        let is_file = kind == 1 || kind == 2;
+        let path = match kind {
+            1 => self.v.dict_file.clone(),
+            2 => self.v.app_rules_file.clone(),
+            3 => self.v.history_dir.clone(),
+            4 => self.v.notes_dir.clone(),
+            5 => self.v.meeting_dir.clone(),
+            _ => self.v.model_dir.clone(),
+        };
+        let label = match kind {
+            1 => "词典文件",
+            2 => "应用规则文件",
+            3 => "历史目录",
+            4 => "笔记目录",
+            5 => "会议目录",
+            _ => "模型目录",
+        };
+        let mut path = if path.trim().is_empty() {
+            let p = self.default_new_path(kind);
+            self.set_new_field_path(kind, &p);
+            p
+        } else {
+            PathBuf::from(path.trim())
+        };
+        let existed = path.exists();
+        let result = if is_file {
+            if let Some(dir) = path.parent() {
+                let _ = std::fs::create_dir_all(dir);
+            }
+            if !existed {
+                data::write_text(&path, "");
+                path = std::fs::canonicalize(&path).unwrap_or(path);
+            }
+            "已创建空模板并打开".to_string()
+        } else {
+            let _ = std::fs::create_dir_all(&path);
+            if existed {
+                "已打开".to_string()
+            } else {
+                "已创建并打开".to_string()
+            }
+        };
+        let _ = std::process::Command::new("explorer.exe").arg(&path).spawn();
+        ctx.set_status(
+            format!("{}{}：{}", result, label, path.to_string_lossy()),
+            true,
+        );
     }
 
     // ---- 后台结果 --------------------------------------------------------
@@ -1916,8 +2274,15 @@ impl VoicePage {
                 }
             }
             5 => self.items = self.models.clone(),
+            6 => self.items = Self::strs(&VOICE_ACTION_ITEMS),
+            7 => self.items = Self::strs(&SELECTION_MODE_ITEMS),
+            8 => self.items = Self::strs(&POST_INSERT_ITEMS),
+            9 => self.items = Self::strs(&MEETING_SOURCE_ITEMS),
             _ => {}
         }
+        // 弹层由父窗口 GDI 绘制，EDIT 子窗口永远压在父窗口之上；
+        // 打开下拉时把 EDIT 全部藏掉，否则文字穿透弹层、点击也会被 EDIT 截走。
+        self.layout(self.vp);
     }
 
     fn combo_rect(&self, which: u8) -> RECT {
@@ -1927,6 +2292,10 @@ impl VoicePage {
             3 => self.g.cmb_preset,
             4 => self.g.cmb_mic,
             5 => self.g.tb_model,
+            6 => self.g.cmb_voice_action,
+            7 => self.g.cmb_selection_mode,
+            8 => self.g.cmb_post_insert_key,
+            9 => self.g.cmb_meeting_source,
             _ => RECT::default(),
         }
     }
@@ -1959,6 +2328,7 @@ impl VoicePage {
     fn pick_item(&mut self, idx: usize, ctx: &mut Ctx) {
         let which = self.open;
         self.open = 0;
+        self.layout(self.vp);
         let text = self.items.get(idx).cloned().unwrap_or_default();
         match which {
             1 => {
@@ -2035,6 +2405,34 @@ impl VoicePage {
                 self.loading = false;
                 ctx.set_status(format!("识别模型已保存：{}", text), true);
             }
+            6 => {
+                if let Some(v) = VOICE_ACTION_VALUES.get(idx) {
+                    self.v.voice_action = (*v).to_string();
+                    self.save();
+                    ctx.set_status(format!("语音动作已保存：{}", text), true);
+                }
+            }
+            7 => {
+                if let Some(v) = SELECTION_MODE_VALUES.get(idx) {
+                    self.v.selection_mode = (*v).to_string();
+                    self.save();
+                    ctx.set_status(format!("选区来源已保存：{}", text), true);
+                }
+            }
+            8 => {
+                if let Some(v) = POST_INSERT_VALUES.get(idx) {
+                    self.v.post_insert_key = (*v).to_string();
+                    self.save();
+                    ctx.set_status(format!("插入后按键已保存：{}", text), true);
+                }
+            }
+            9 => {
+                if let Some(v) = MEETING_SOURCE_VALUES.get(idx) {
+                    self.v.meeting_source = (*v).to_string();
+                    self.save();
+                    ctx.set_status(format!("会议音源已保存：{}", text), true);
+                }
+            }
             _ => {}
         }
     }
@@ -2049,7 +2447,17 @@ impl VoicePage {
             BID_OV_RESTART => &self.b_ov_restart,
             BID_OV_REFRESH => &self.b_ov_refresh,
             BID_HOTKEY => &self.b_hotkey,
-            _ => &self.b_hot_reset,
+            BID_HOT_RESET => &self.b_hot_reset,
+            BID_DICT_OPEN => &self.b_dict_open,
+            BID_DICT_NEW => &self.b_dict_new,
+            BID_RULES_OPEN => &self.b_rules_open,
+            BID_RULES_NEW => &self.b_rules_new,
+            BID_HISTORY_OPEN => &self.b_history_open,
+            BID_NOTES_OPEN => &self.b_notes_open,
+            BID_MEETING_OPEN => &self.b_meeting_open,
+            BID_MODEL_OPEN => &self.b_model_open,
+            BID_MODEL_INSTALL => &self.b_model_install,
+            _ => &self.b_pace_reset,
         }
     }
 
@@ -2253,8 +2661,25 @@ impl VoicePage {
 impl Page for VoicePage {
     fn build(&mut self, hwnd: HWND, dpi: i32, rime: &Path, fonts: &Fonts) {
         // 幂等：WM_DPICHANGED 会重新调用 build（用新 DPI/新字体重建），
-        // 必须先把上一轮的 4 个 EDIT 子控件销毁，否则每换一次显示器就多漏 4 个窗口。
-        let old_edits = [self.ed_base, self.ed_key, self.ed_model, self.ed_pace];
+        // 必须先把上一轮的全部 EDIT 子控件销毁，否则每换一次显示器就多漏一批窗口。
+        let old_edits = [
+            self.ed_base,
+            self.ed_key,
+            self.ed_model,
+            self.ed_pace,
+            self.ed_llm_base,
+            self.ed_llm_key,
+            self.ed_llm_model,
+            self.ed_llm_target,
+            self.ed_llm_timeout,
+            self.ed_llm_prompt,
+            self.ed_history_dir,
+            self.ed_notes_dir,
+            self.ed_dict_file,
+            self.ed_rules_file,
+            self.ed_meeting_dir,
+            self.ed_model_dir,
+        ];
         for h in old_edits {
             if !h.is_invalid() {
                 unsafe {
@@ -2262,10 +2687,26 @@ impl Page for VoicePage {
                 }
             }
         }
-        self.ed_base = HWND::default();
-        self.ed_key = HWND::default();
-        self.ed_model = HWND::default();
-        self.ed_pace = HWND::default();
+        for h in [
+            &mut self.ed_base,
+            &mut self.ed_key,
+            &mut self.ed_model,
+            &mut self.ed_pace,
+            &mut self.ed_llm_base,
+            &mut self.ed_llm_key,
+            &mut self.ed_llm_model,
+            &mut self.ed_llm_target,
+            &mut self.ed_llm_timeout,
+            &mut self.ed_llm_prompt,
+            &mut self.ed_history_dir,
+            &mut self.ed_notes_dir,
+            &mut self.ed_dict_file,
+            &mut self.ed_rules_file,
+            &mut self.ed_meeting_dir,
+            &mut self.ed_model_dir,
+        ] {
+            *h = HWND::default();
+        }
         self.hwnd = hwnd;
         self.dpi = dpi;
         self.rime = rime.to_path_buf();
@@ -2274,8 +2715,24 @@ impl Page for VoicePage {
         self.ed_key = self.make_edit(ID_EDIT_KEY, true, false);
         self.ed_model = self.make_edit(ID_EDIT_MODEL, false, false);
         self.ed_pace = self.make_edit(ID_EDIT_PACE, false, true);
+        self.ed_llm_base = self.make_edit(ID_EDIT_LLM_BASE, false, false);
+        self.ed_llm_key = self.make_edit(ID_EDIT_LLM_KEY, true, false);
+        self.ed_llm_model = self.make_edit(ID_EDIT_LLM_MODEL, false, false);
+        self.ed_llm_target = self.make_edit(ID_EDIT_LLM_TARGET, false, false);
+        self.ed_llm_timeout = self.make_edit(ID_EDIT_LLM_TIMEOUT, false, true);
+        self.ed_llm_prompt = self.make_edit(ID_EDIT_LLM_PROMPT, false, false);
+        self.ed_history_dir = self.make_edit(ID_EDIT_HISTORY_DIR, false, false);
+        self.ed_notes_dir = self.make_edit(ID_EDIT_NOTES_DIR, false, false);
+        self.ed_dict_file = self.make_edit(ID_EDIT_DICT_FILE, false, false);
+        self.ed_rules_file = self.make_edit(ID_EDIT_RULES_FILE, false, false);
+        self.ed_meeting_dir = self.make_edit(ID_EDIT_MEETING_DIR, false, false);
+        self.ed_model_dir = self.make_edit(ID_EDIT_MODEL_DIR, false, false);
         Self::set_cue(self.ed_base, "https://api.xiaomimimo.com/v1");
         Self::set_cue(self.ed_key, "留空 = 不带 Authorization 头（自建服务常用）");
+        Self::set_cue(self.ed_llm_base, "http://127.0.0.1:8080/v1");
+        Self::set_cue(self.ed_llm_key, "留空 = 不带 Authorization 头");
+        Self::set_cue(self.ed_llm_target, "简体中文");
+        Self::set_cue(self.ed_llm_timeout, "20");
         self.v = Voice::load(&self.paths());
         self.v.asr_threads = self.v.asr_threads.max(1).min(self.cpu_max());
         self.gpu = probe_gpu_in(&self.rime);
@@ -2285,7 +2742,20 @@ impl Page for VoicePage {
         Self::put_text(self.ed_key, &self.v.asr_api_key.clone());
         Self::put_text(self.ed_model, &self.v.asr_model.clone());
         Self::put_text(self.ed_pace, &fmt_sec(self.v.reconcile_secs));
+        Self::put_text(self.ed_llm_base, &self.v.llm_base_url.clone());
+        Self::put_text(self.ed_llm_key, &self.v.llm_api_key.clone());
+        Self::put_text(self.ed_llm_model, &self.v.llm_model.clone());
+        Self::put_text(self.ed_llm_target, &self.v.llm_translate_target.clone());
+        Self::put_text(self.ed_llm_timeout, &self.v.llm_timeout_secs.to_string());
+        Self::put_text(self.ed_llm_prompt, &self.v.llm_prompt.clone());
+        Self::put_text(self.ed_history_dir, &self.v.history_dir.clone());
+        Self::put_text(self.ed_notes_dir, &self.v.notes_dir.clone());
+        Self::put_text(self.ed_dict_file, &self.v.dict_file.clone());
+        Self::put_text(self.ed_rules_file, &self.v.app_rules_file.clone());
+        Self::put_text(self.ed_meeting_dir, &self.v.meeting_dir.clone());
+        Self::put_text(self.ed_model_dir, &self.v.model_dir.clone());
         Self::set_pwd_mask(self.ed_key, !self.show_key);
+        Self::set_pwd_mask(self.ed_llm_key, !self.show_llm_key);
         self.loading = false;
         self.hot_msg = format!("已保存：{}（按住说话，下一次按键生效）", self.cur_hot_disp());
         self.hot_col = GREEN;
@@ -2293,6 +2763,17 @@ impl Page for VoicePage {
 
     fn set_viewport(&mut self, vp: RECT) {
         self.vp = vp;
+    }
+
+    /// 下拉框打开时 Esc 只收下拉框（并把 EDIT 子窗口放回来），窗口留着。
+    fn on_escape(&mut self, _ctx: &mut Ctx) -> bool {
+        if self.open != 0 {
+            self.open = 0;
+            self.layout(self.vp);
+            self.redraw();
+            return true;
+        }
+        false
     }
 
     fn layout(&mut self, vp: RECT) {
@@ -2358,6 +2839,57 @@ impl Page for VoicePage {
         g.lbl_hot_cur = cell(16, 1596, 18, 42, 130, 24);
         g.lbl_hot_state = cell(16, 1596, 18, 84, cw - 36, 24);
         g.lbl_hot_hint = cell(16, 1596, 18, 114, cw - 36, 74);
+        // ---- 文枢后台功能：语音动作 / AI 文本服务 / 提示词与术语 / 历史笔记会议 / 模型目录
+        g.voice_action = card(1812, 240);
+        g.llm = card(2068, 320);
+        g.terms = card(2404, 336);
+        g.logs = card(2756, 344);
+        g.model = card(3116, 184);
+        g.lbl_voice_action = cell(16, 1812, 18, 40, 100, 24);
+        g.cmb_voice_action = cell(16, 1812, 122, 34, 260, 30);
+        g.lbl_selection_mode = cell(16, 1812, 18, 82, 100, 24);
+        g.cmb_selection_mode = cell(16, 1812, 122, 76, 200, 30);
+        g.lbl_post_insert_key = cell(16, 1812, 350, 82, 90, 24);
+        g.cmb_post_insert_key = cell(16, 1812, 442, 76, 150, 30);
+        g.lbl_voice_hint = cell(16, 1812, 18, 120, cw - 36, 104);
+        g.chk_llm_enabled = cell(16, 2068, 18, 34, 16, 16);
+        g.lbl_llm_base = cell(16, 2068, 18, 74, 100, 24);
+        g.tb_llm_base = cell(16, 2068, 122, 68, cw - 140, 30);
+        g.lbl_llm_key = cell(16, 2068, 18, 110, 100, 24);
+        g.tb_llm_key = cell(16, 2068, 122, 104, cw - 260, 30);
+        g.chk_show_llm_key = cell(16, 2068, cw - 128, 110, 16, 16);
+        g.lbl_llm_model = cell(16, 2068, 18, 150, 60, 24);
+        g.tb_llm_model = cell(16, 2068, 82, 144, 260, 30);
+        g.lbl_llm_target = cell(16, 2068, 360, 150, 90, 24);
+        g.tb_llm_target = cell(16, 2068, 452, 144, 180, 30);
+        g.lbl_llm_timeout = cell(16, 2068, 652, 150, 70, 24);
+        g.tb_llm_timeout = cell(16, 2068, 726, 144, 78, 30);
+        g.lbl_llm_hint = cell(16, 2068, 18, 194, cw - 36, 108);
+        g.lbl_prompt = cell(16, 2404, 18, 34, 100, 24);
+        g.tb_llm_prompt = cell(16, 2404, 122, 28, cw - 140, 30);
+        g.chk_dict = cell(16, 2404, 18, 90, 16, 16);
+        g.lbl_dict_file = cell(16, 2404, 122, 86, 90, 24);
+        g.tb_dict_file = cell(16, 2404, 212, 80, cw - 450, 30);
+        g.chk_rules = cell(16, 2404, 18, 130, 16, 16);
+        g.lbl_rules_file = cell(16, 2404, 122, 126, 90, 24);
+        g.tb_rules_file = cell(16, 2404, 212, 120, cw - 450, 30);
+        g.lbl_terms_hint = cell(16, 2404, 18, 174, cw - 36, 146);
+        g.chk_history = cell(16, 2756, 18, 34, 16, 16);
+        g.lbl_history_dir = cell(16, 2756, 140, 34, 80, 24);
+        g.tb_history_dir = cell(16, 2756, 220, 28, cw - 350, 30);
+        g.chk_history_audio = cell(16, 2756, 18, 74, 16, 16);
+        g.chk_notes = cell(16, 2756, 18, 112, 16, 16);
+        g.lbl_notes_dir = cell(16, 2756, 140, 112, 80, 24);
+        g.tb_notes_dir = cell(16, 2756, 220, 106, cw - 350, 30);
+        g.chk_meeting = cell(16, 2756, 18, 150, 16, 16);
+        g.lbl_meeting_dir = cell(16, 2756, 140, 150, 80, 24);
+        g.tb_meeting_dir = cell(16, 2756, 220, 144, cw - 350, 30);
+        g.lbl_meeting_source = cell(16, 2756, 18, 190, 90, 24);
+        g.cmb_meeting_source = cell(16, 2756, 122, 184, 200, 30);
+        g.lbl_logs_hint = cell(16, 2756, 18, 224, cw - 36, 108);
+        g.lbl_model_dir = cell(16, 3116, 18, 40, 100, 24);
+        g.tb_model_dir = cell(16, 3116, 122, 34, cw - 240, 30);
+        g.lbl_model_hint = cell(16, 3116, 18, 124, cw - 36, 50);
         self.b_pace_reset.r = cell(16, 626, (cw - 156).max(324), 38, 130, 30);
         self.b_fetch.r = cell(16, 882, 442, 156, 150, 30);
         self.b_mic_refresh.r = cell(16, 1200, 390, 34, 120, 30);
@@ -2365,6 +2897,15 @@ impl Page for VoicePage {
         self.b_ov_refresh.r = cell(16, 1390, 238, 64, 110, 38);
         self.b_hotkey.r = cell(16, 1596, 150, 32, 330, 40);
         self.b_hot_reset.r = cell(16, 1596, 494, 35, 140, 34);
+        self.b_dict_open.r = cell(16, 2404, cw - 228, 80, 104, 30);
+        self.b_dict_new.r = cell(16, 2404, cw - 116, 80, 104, 30);
+        self.b_rules_open.r = cell(16, 2404, cw - 228, 120, 104, 30);
+        self.b_rules_new.r = cell(16, 2404, cw - 116, 120, 104, 30);
+        self.b_history_open.r = cell(16, 2756, cw - 118, 28, 104, 30);
+        self.b_notes_open.r = cell(16, 2756, cw - 118, 106, 104, 30);
+        self.b_meeting_open.r = cell(16, 2756, cw - 118, 144, 104, 30);
+        self.b_model_open.r = cell(16, 3116, cw - 110, 34, 104, 30);
+        self.b_model_install.r = cell(16, 3116, 18, 82, 140, 30);
         self.g = g;
         let mx = self.max_scroll(vp);
         if self.scroll > mx {
@@ -2383,11 +2924,29 @@ impl Page for VoicePage {
             self.g.tb_model.bottom,
         )));
         let ep = self.field_inner(o(self.g.tb_pace));
-        let vis = self.visible;
+        // 下拉弹层打开时藏掉所有 EDIT 子窗口（子窗口在父窗口之上，会穿透弹层）。
+        let vis = self.visible && self.open == 0;
         self.place_child(self.ed_base, eb, vp, vis);
         self.place_child(self.ed_key, ek, vp, vis);
         self.place_child(self.ed_model, em, vp, vis);
         self.place_child(self.ed_pace, ep, vp, vis);
+        for (h, r) in [
+            (self.ed_llm_base, self.g.tb_llm_base),
+            (self.ed_llm_key, self.g.tb_llm_key),
+            (self.ed_llm_model, self.g.tb_llm_model),
+            (self.ed_llm_target, self.g.tb_llm_target),
+            (self.ed_llm_timeout, self.g.tb_llm_timeout),
+            (self.ed_llm_prompt, self.g.tb_llm_prompt),
+            (self.ed_history_dir, self.g.tb_history_dir),
+            (self.ed_notes_dir, self.g.tb_notes_dir),
+            (self.ed_dict_file, self.g.tb_dict_file),
+            (self.ed_rules_file, self.g.tb_rules_file),
+            (self.ed_meeting_dir, self.g.tb_meeting_dir),
+            (self.ed_model_dir, self.g.tb_model_dir),
+        ] {
+            let ir = self.field_inner(o(r));
+            self.place_child(h, ir, vp, vis);
+        }
     }
 
     fn paint(&mut self, d: &Draw, vp: RECT) {
@@ -2590,6 +3149,171 @@ impl Page for VoicePage {
         let (t, c) = self.hot_state();
         self.label(d, o(self.g.lbl_hot_state), &t, c);
         self.hint(d, o(self.g.lbl_hot_hint), HINT_HOT);
+        // ---- 语音动作卡
+        ui::card_titled(d, o(self.g.voice_action), "语音动作（转写 / AI 文本处理）", TEXT, &fonts, self.dpi);
+        self.label(d, o(self.g.lbl_voice_action), "语音动作", TEXT);
+        let va = Self::sel_text(
+            Self::value_idx(&VOICE_ACTION_VALUES, &self.v.voice_action),
+            &Self::strs(&VOICE_ACTION_ITEMS),
+        );
+        self.combo(d, o(self.g.cmb_voice_action), &va, true);
+        self.label(d, o(self.g.lbl_selection_mode), "选区来源", TEXT);
+        let sm = Self::sel_text(
+            Self::value_idx(&SELECTION_MODE_VALUES, &self.v.selection_mode),
+            &Self::strs(&SELECTION_MODE_ITEMS),
+        );
+        self.combo(d, o(self.g.cmb_selection_mode), &sm, true);
+        self.label(d, o(self.g.lbl_post_insert_key), "插入后按键", TEXT);
+        let pk = Self::sel_text(
+            Self::value_idx(&POST_INSERT_VALUES, &self.v.post_insert_key),
+            &Self::strs(&POST_INSERT_ITEMS),
+        );
+        self.combo(d, o(self.g.cmb_post_insert_key), &pk, true);
+        self.hint(d, o(self.g.lbl_voice_hint), HINT_VOICE_ACTION);
+        // ---- AI 文本服务卡
+        ui::card_titled(d, o(self.g.llm), "AI 文本服务（OpenAI 兼容）", TEXT, &fonts, self.dpi);
+        self.check(
+            d,
+            o(self.g.chk_llm_enabled),
+            self.v.llm_enabled,
+            "启用 AI 文本服务（润色 / 翻译 / 改写才可用）",
+            TEXT,
+            true,
+        );
+        self.label(d, o(self.g.lbl_llm_base), "接口地址", TEXT);
+        self.field(
+            d,
+            o(self.g.tb_llm_base),
+            &self.v.llm_base_url.clone(),
+            "http://127.0.0.1:8080/v1",
+            false,
+        );
+        self.label(d, o(self.g.lbl_llm_key), "API Key", TEXT);
+        let llm_key = if self.show_llm_key {
+            self.v.llm_api_key.clone()
+        } else if self.v.llm_api_key.is_empty() {
+            String::new()
+        } else {
+            "●".repeat(self.v.llm_api_key.chars().count().min(24))
+        };
+        self.field(
+            d,
+            o(self.g.tb_llm_key),
+            &llm_key,
+            "留空 = 不带 Authorization 头",
+            false,
+        );
+        self.check(d, o(self.g.chk_show_llm_key), self.show_llm_key, "显示", SUB, true);
+        self.label(d, o(self.g.lbl_llm_model), "模型", TEXT);
+        self.field(d, o(self.g.tb_llm_model), &self.v.llm_model.clone(), "", false);
+        self.label(d, o(self.g.lbl_llm_target), "目标语言", TEXT);
+        self.field(
+            d,
+            o(self.g.tb_llm_target),
+            &self.v.llm_translate_target.clone(),
+            "简体中文",
+            false,
+        );
+        self.label(d, o(self.g.lbl_llm_timeout), "超时(秒)", TEXT);
+        self.field(
+            d,
+            o(self.g.tb_llm_timeout),
+            &self.v.llm_timeout_secs.to_string(),
+            "20",
+            false,
+        );
+        self.hint(d, o(self.g.lbl_llm_hint), HINT_LLM);
+        // ---- 提示词与术语卡
+        ui::card_titled(d, o(self.g.terms), "提示词与术语（可选）", TEXT, &fonts, self.dpi);
+        self.label(d, o(self.g.lbl_prompt), "提示词", TEXT);
+        self.field(
+            d,
+            o(self.g.tb_llm_prompt),
+            &self.v.llm_prompt.clone(),
+            "留空 = 使用内置提示词",
+            false,
+        );
+        self.check(d, o(self.g.chk_dict), self.v.dict_enabled, "启用术语表", TEXT, true);
+        self.label(d, o(self.g.lbl_dict_file), "词典文件", TEXT);
+        self.field(d, o(self.g.tb_dict_file), &self.v.dict_file.clone(), "", false);
+        self.check(d, o(self.g.chk_rules), self.v.app_rules_enabled, "启用应用规则", TEXT, true);
+        self.label(d, o(self.g.lbl_rules_file), "规则文件", TEXT);
+        self.field(
+            d,
+            o(self.g.tb_rules_file),
+            &self.v.app_rules_file.clone(),
+            "",
+            false,
+        );
+        let bo = self.b_dict_open.clone();
+        self.btn_paint(d, &bo, vp, true);
+        let bn = self.b_dict_new.clone();
+        self.btn_paint(d, &bn, vp, true);
+        let ro = self.b_rules_open.clone();
+        self.btn_paint(d, &ro, vp, true);
+        let rn = self.b_rules_new.clone();
+        self.btn_paint(d, &rn, vp, true);
+        self.hint(d, o(self.g.lbl_terms_hint), HINT_TERMS);
+        // ---- 历史 / 笔记 / 会议卡
+        ui::card_titled(d, o(self.g.logs), "历史 / 笔记 / 会议记录", TEXT, &fonts, self.dpi);
+        self.check(d, o(self.g.chk_history), self.v.history_enabled, "保存历史记录", TEXT, true);
+        self.label(d, o(self.g.lbl_history_dir), "历史目录", TEXT);
+        self.field(
+            d,
+            o(self.g.tb_history_dir),
+            &self.v.history_dir.clone(),
+            "",
+            false,
+        );
+        self.check(
+            d,
+            o(self.g.chk_history_audio),
+            self.v.history_keep_audio,
+            "历史里保留音频文件（会占用更多磁盘空间）",
+            SUB,
+            true,
+        );
+        self.check(d, o(self.g.chk_notes), self.v.notes_enabled, "启用笔记动作", TEXT, true);
+        self.label(d, o(self.g.lbl_notes_dir), "笔记目录", TEXT);
+        self.field(d, o(self.g.tb_notes_dir), &self.v.notes_dir.clone(), "", false);
+        self.check(
+            d,
+            o(self.g.chk_meeting),
+            self.v.meeting_enabled,
+            "启用会议记录动作",
+            TEXT,
+            true,
+        );
+        self.label(d, o(self.g.lbl_meeting_dir), "会议目录", TEXT);
+        self.field(
+            d,
+            o(self.g.tb_meeting_dir),
+            &self.v.meeting_dir.clone(),
+            "",
+            false,
+        );
+        self.label(d, o(self.g.lbl_meeting_source), "会议音源", TEXT);
+        let ms = Self::sel_text(
+            Self::value_idx(&MEETING_SOURCE_VALUES, &self.v.meeting_source),
+            &Self::strs(&MEETING_SOURCE_ITEMS),
+        );
+        self.combo(d, o(self.g.cmb_meeting_source), &ms, true);
+        let ho = self.b_history_open.clone();
+        self.btn_paint(d, &ho, vp, true);
+        let no = self.b_notes_open.clone();
+        self.btn_paint(d, &no, vp, true);
+        let mo = self.b_meeting_open.clone();
+        self.btn_paint(d, &mo, vp, true);
+        self.hint(d, o(self.g.lbl_logs_hint), HINT_LOGS);
+        // ---- 模型目录卡
+        ui::card_titled(d, o(self.g.model), "外部模型目录", TEXT, &fonts, self.dpi);
+        self.label(d, o(self.g.lbl_model_dir), "模型目录", TEXT);
+        self.field(d, o(self.g.tb_model_dir), &self.v.model_dir.clone(), "", false);
+        let mo = self.b_model_open.clone();
+        self.btn_paint(d, &mo, vp, true);
+        let mi = self.b_model_install.clone();
+        self.btn_paint(d, &mi, vp, true);
+        self.hint(d, o(self.g.lbl_model_hint), HINT_MODEL_DIR);
         // ---- 滚动条 / 弹出列表
         ui::paint_scroll(d, vp, self.g.content_h, self.scroll, self.dpi);
         if self.open != 0 && !self.items.is_empty() {
@@ -2658,6 +3382,15 @@ impl Page for VoicePage {
                     self.save();
                 }
             }
+            return;
+        }
+        if Self::new_edit_ids().contains(&id) {
+            if (code == EN_CHANGE || code == EN_KILLFOCUS) && !self.loading {
+                self.pull_new_edit(id, code == EN_KILLFOCUS);
+                if code == EN_KILLFOCUS {
+                    ctx.set_status("语音后台设置已保存", true);
+                }
+            }
         }
     }
 
@@ -2680,7 +3413,25 @@ impl Page for VoicePage {
     fn set_visible(&mut self, v: bool) {
         self.visible = v;
         if !v {
-            for h in [self.ed_base, self.ed_key, self.ed_model, self.ed_pace] {
+            let all_edits = [
+                self.ed_base,
+                self.ed_key,
+                self.ed_model,
+                self.ed_pace,
+                self.ed_llm_base,
+                self.ed_llm_key,
+                self.ed_llm_model,
+                self.ed_llm_target,
+                self.ed_llm_timeout,
+                self.ed_llm_prompt,
+                self.ed_history_dir,
+                self.ed_notes_dir,
+                self.ed_dict_file,
+                self.ed_rules_file,
+                self.ed_meeting_dir,
+                self.ed_model_dir,
+            ];
+            for h in all_edits {
                 if h != HWND::default() {
                     unsafe {
                         let _ = ShowWindow(h, SW_HIDE);
@@ -2693,6 +3444,11 @@ impl Page for VoicePage {
 
     fn on_show(&mut self, ctx: &mut Ctx) {
         self.v = Voice::load(&self.paths());
+        self.save_err = if self.v.key_error {
+            "语音密钥无法解密（可能换了 Windows 账户或文件被改坏），请重新填写密钥后保存".to_string()
+        } else {
+            String::new()
+        };
         self.v.asr_threads = self.v.asr_threads.max(1).min(self.cpu_max());
         self.gpu = probe_gpu_in(&self.rime);
         self.mic_load();
@@ -2702,6 +3458,19 @@ impl Page for VoicePage {
         Self::put_text(self.ed_model, &self.v.asr_model.clone());
         Self::put_text(self.ed_pace, &fmt_sec(self.v.reconcile_secs));
         Self::set_pwd_mask(self.ed_key, !self.show_key);
+        Self::put_text(self.ed_llm_base, &self.v.llm_base_url.clone());
+        Self::put_text(self.ed_llm_key, &self.v.llm_api_key.clone());
+        Self::put_text(self.ed_llm_model, &self.v.llm_model.clone());
+        Self::put_text(self.ed_llm_target, &self.v.llm_translate_target.clone());
+        Self::put_text(self.ed_llm_timeout, &self.v.llm_timeout_secs.to_string());
+        Self::put_text(self.ed_llm_prompt, &self.v.llm_prompt.clone());
+        Self::put_text(self.ed_history_dir, &self.v.history_dir.clone());
+        Self::put_text(self.ed_notes_dir, &self.v.notes_dir.clone());
+        Self::put_text(self.ed_dict_file, &self.v.dict_file.clone());
+        Self::put_text(self.ed_rules_file, &self.v.app_rules_file.clone());
+        Self::put_text(self.ed_meeting_dir, &self.v.meeting_dir.clone());
+        Self::put_text(self.ed_model_dir, &self.v.model_dir.clone());
+        Self::set_pwd_mask(self.ed_llm_key, !self.show_llm_key);
         self.loading = false;
         if !self.rec {
             self.hot_msg = format!("已保存：{}（按住说话，下一次按键生效）", self.cur_hot_disp());
@@ -2714,7 +3483,25 @@ impl Page for VoicePage {
 
     fn on_lbutton_down(&mut self, x: i32, y: i32, ctx: &mut Ctx) -> bool {
         let foc = unsafe { GetFocus() };
-        if foc == self.ed_base || foc == self.ed_key || foc == self.ed_model || foc == self.ed_pace {
+        let all_edits = [
+            self.ed_base,
+            self.ed_key,
+            self.ed_model,
+            self.ed_pace,
+            self.ed_llm_base,
+            self.ed_llm_key,
+            self.ed_llm_model,
+            self.ed_llm_target,
+            self.ed_llm_timeout,
+            self.ed_llm_prompt,
+            self.ed_history_dir,
+            self.ed_notes_dir,
+            self.ed_dict_file,
+            self.ed_rules_file,
+            self.ed_meeting_dir,
+            self.ed_model_dir,
+        ];
+        if all_edits.contains(&foc) {
             unsafe {
                 let _ = SetFocus(Some(self.hwnd));
             }
@@ -2728,6 +3515,7 @@ impl Page for VoicePage {
             let cr = ui::ofs(self.combo_rect(self.open), self.vp, self.scroll);
             if !ui::hit(cr, x, y) {
                 self.open = 0;
+                self.layout(self.vp);
                 self.redraw();
             }
             return true;
@@ -2737,6 +3525,14 @@ impl Page for VoicePage {
             (self.g.chk_punct, 1u8),
             (self.g.chk_fast, 2),
             (self.g.chk_show_key, 3),
+            (self.g.chk_llm_enabled, 4),
+            (self.g.chk_show_llm_key, 5),
+            (self.g.chk_dict, 6),
+            (self.g.chk_rules, 7),
+            (self.g.chk_history, 8),
+            (self.g.chk_history_audio, 9),
+            (self.g.chk_notes, 10),
+            (self.g.chk_meeting, 11),
         ] {
             let hitr = mrect(
                 r.left - self.sc(2),
@@ -2776,11 +3572,50 @@ impl Page for VoicePage {
                             true,
                         );
                     }
-                    _ => {
+                    3 => {
                         if self.v.asr_backend == "cloud" {
                             self.show_key = !self.show_key;
                             Self::set_pwd_mask(self.ed_key, !self.show_key);
                         }
+                    }
+                    4 => {
+                        self.v.llm_enabled = !self.v.llm_enabled;
+                        self.save();
+                        ctx.set_status(format!("AI 文本服务已{}", if self.v.llm_enabled {"启用"} else {"关闭"}), true);
+                    }
+                    5 => {
+                        self.show_llm_key = !self.show_llm_key;
+                        Self::set_pwd_mask(self.ed_llm_key, !self.show_llm_key);
+                    }
+                    6 => {
+                        self.v.dict_enabled = !self.v.dict_enabled;
+                        self.save();
+                        ctx.set_status(format!("术语表已{}", if self.v.dict_enabled {"启用"} else {"关闭"}), true);
+                    }
+                    7 => {
+                        self.v.app_rules_enabled = !self.v.app_rules_enabled;
+                        self.save();
+                        ctx.set_status(format!("应用规则已{}", if self.v.app_rules_enabled {"启用"} else {"关闭"}), true);
+                    }
+                    8 => {
+                        self.v.history_enabled = !self.v.history_enabled;
+                        self.save();
+                        ctx.set_status(format!("历史记录已{}", if self.v.history_enabled {"启用"} else {"关闭"}), true);
+                    }
+                    9 => {
+                        self.v.history_keep_audio = !self.v.history_keep_audio;
+                        self.save();
+                        ctx.set_status(format!("保留历史音频已{}", if self.v.history_keep_audio {"启用"} else {"关闭"}), true);
+                    }
+                    10 => {
+                        self.v.notes_enabled = !self.v.notes_enabled;
+                        self.save();
+                        ctx.set_status(format!("笔记动作已{}", if self.v.notes_enabled {"启用"} else {"关闭"}), true);
+                    }
+                    _ => {
+                        self.v.meeting_enabled = !self.v.meeting_enabled;
+                        self.save();
+                        ctx.set_status(format!("会议记录已{}", if self.v.meeting_enabled {"启用"} else {"关闭"}), true);
                     }
                 }
                 self.redraw();
@@ -2792,9 +3627,14 @@ impl Page for VoicePage {
             (self.g.cmb_backend, 2),
             (self.g.cmb_preset, 3),
             (self.g.cmb_mic, 4),
+            (self.g.cmb_voice_action, 6),
+            (self.g.cmb_selection_mode, 7),
+            (self.g.cmb_post_insert_key, 8),
+            (self.g.cmb_meeting_source, 9),
         ] {
             if ui::hit(r, cx, cy) {
-                if which != 1 && self.v.asr_backend != "cloud" {
+                // which=2 是「识别方式」本身，任何模式下都必须能打开；只拦云端参数控件。
+                if (which == 3 || which == 5) && self.v.asr_backend != "cloud" {
                     ctx.set_status("本地模式下云端参数不可用，先把「识别方式」切到云端", false);
                     return true;
                 }
@@ -2816,6 +3656,7 @@ impl Page for VoicePage {
             self.open_combo(5);
             if self.items.is_empty() {
                 self.open = 0;
+                self.layout(self.vp);
                 ctx.set_status("还没有模型列表，先点「↻ 获取模型列表」", false);
             }
             self.redraw();
@@ -2845,6 +3686,15 @@ impl Page for VoicePage {
             BID_OV_REFRESH,
             BID_HOTKEY,
             BID_HOT_RESET,
+            BID_DICT_OPEN,
+            BID_DICT_NEW,
+            BID_RULES_OPEN,
+            BID_RULES_NEW,
+            BID_HISTORY_OPEN,
+            BID_NOTES_OPEN,
+            BID_MEETING_OPEN,
+            BID_MODEL_OPEN,
+            BID_MODEL_INSTALL,
         ] {
             if self.btn_hit(id, x, y) {
                 self.down = id;
@@ -2950,6 +3800,26 @@ impl Page for VoicePage {
                 self.hot_col = GREEN;
                 ctx.set_status(format!("语音快捷键已恢复默认：{}", disp), true);
             }
+            BID_DICT_OPEN | BID_DICT_NEW => self.open_target(1, ctx),
+            BID_RULES_OPEN | BID_RULES_NEW => self.open_target(2, ctx),
+            BID_HISTORY_OPEN => self.open_target(3, ctx),
+            BID_NOTES_OPEN => self.open_target(4, ctx),
+            BID_MEETING_OPEN => self.open_target(5, ctx),
+            BID_MODEL_OPEN => self.open_target(6, ctx),
+            BID_MODEL_INSTALL => {
+                if let Some(choice) = model_install::show(self.hwnd, self.dpi) {
+                    self.v.model_dir = choice.dir.clone();
+                    self.save();
+                    Self::put_text(self.ed_model_dir, &choice.dir);
+                    if self.save_err.is_empty() {
+                        ctx.set_status(format!("模型已安装到 {}（本地目录已写入设置）", choice.dir), true);
+                    } else {
+                        ctx.set_status(format!("模型已下载，但设置没写进去：{}", self.save_err), false);
+                    }
+                } else {
+                    ctx.set_status("模型安装已取消，或校验未通过", false);
+                }
+            }
             _ => {}
         }
     }
@@ -2976,6 +3846,15 @@ impl Page for VoicePage {
             BID_OV_REFRESH,
             BID_HOTKEY,
             BID_HOT_RESET,
+            BID_DICT_OPEN,
+            BID_DICT_NEW,
+            BID_RULES_OPEN,
+            BID_RULES_NEW,
+            BID_HISTORY_OPEN,
+            BID_NOTES_OPEN,
+            BID_MEETING_OPEN,
+            BID_MODEL_OPEN,
+            BID_MODEL_INSTALL,
         ] {
             if self.btn_hit(id, x, y) {
                 hv = id;
@@ -2996,6 +3875,7 @@ impl Page for VoicePage {
     fn on_mouse_wheel(&mut self, _x: i32, _y: i32, delta: i32, ctx: &mut Ctx) -> bool {
         if self.open != 0 {
             self.open = 0;
+            self.layout(self.vp);
             self.redraw();
             return true;
         }
@@ -3247,3 +4127,23 @@ pub fn cli_pace_selftest() -> i32 {
     }
 }
 
+#[cfg(test)]
+mod voice_selection_tests {
+    use super::*;
+
+    #[test]
+    fn model_install_has_its_own_hit_target() {
+        let page = VoicePage::new(Path::new("."));
+        assert_eq!(page.btn_by_id(BID_MODEL_INSTALL).id, BID_MODEL_INSTALL as u32);
+    }
+
+    #[test]
+    fn stale_mic_index_does_not_select_a_different_device() {
+        let mut page = VoicePage::new(Path::new("."));
+        page.mic = vec![(-1, "默认".into()), (2, "新设备".into())];
+        page.v.asr_input_device = "2|旧设备".into();
+        assert_eq!(page.mic_sel(), -1);
+        page.mic.push((4, "旧设备".into()));
+        assert_eq!(page.mic_sel(), 2);
+    }
+}

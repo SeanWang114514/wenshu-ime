@@ -10,12 +10,5 @@ if exist "%~dp0VoiceOverlay.exe" (
   echo Voice overlay started. HOLD Ctrl+Win to talk, RELEASE to send.
   goto :eof
 )
-where pythonw >nul 2>nul
-if not errorlevel 1 (
-  for /f "delims=" %%p in ('where pythonw 2^>nul') do (
-    start "" "%%p" "%~dp0voice-overlay.py"
-    echo Voice overlay started. HOLD Ctrl+Win to talk, RELEASE to send.
-    goto :eof
-  )
-)
-echo [warn] VoiceOverlay.exe / pythonw not found - voice overlay not started.
+echo [error] VoiceOverlay.exe not found next to this script. Voice overlay not started.
+echo         Reinstall Wenshu IME or copy VoiceOverlay.exe into this folder.

@@ -7,6 +7,10 @@
 
 ### 新增
 
+- `nova_badge.lua` 增加候选词「可能性」展示：按 Rime 候选 `quality`（排序权重）做 softmax 得到相对可能性，写在候选注释位（`40%` 或 `██░░`），与原有 `nova` 改写标记共存；开关与样式在 `%APPDATA%\Wenshu\nova-debug.txt`：`prob`(默认 1)、`prob_style`(percent|bar)、`prob_min`(默认 0.01)、`prob_temp`(默认 1)、`prob_bars`(默认 5)，每次输入重读、无需重新部署。说明：这是由排序权重换算的**相对可能性**，不是校准过的语言模型概率。单测 `tests/test_nova_badge_prob.py` 覆盖 6 组场景，PASS。
+- 新增 `docs/NOVA-CANDIDATE-PROBABILITY.md`：候选可能性功能的配置、算法、边界与验证记录。
+- 候选可能性改按「quality 比值 × 排名衰减」计算（`prob_decay`，默认 0.72）：`quality` 来自引擎排序，同一页里常常几乎并列（`nihao` 前 9 条 2.26/2.25/2.23…），纯比值会算成人人 11%；乘上名次衰减后变成 34/25/13/9/7/5/3/2/2%，与「可能性」的直觉一致。占位候选（`nova_hold` / 注释「原始输入」）不参与计算、也不显示百分比；只剩一条真实候选时宁可不显示（没有「不同可能性」可言）；百分数上限截到 99%。`tests/test_nova_badge_prob.py` 14 组场景全 PASS。
+- 新增 `rime-sandbox/lua/nova_common_chars.lua`（7484 个常用字，由 `dev/scripts/gen_nova_common_chars.py` 从 `cn_dicts/base.dict.yaml` 首列生成）：给「改写结果里出现了候选池外的字」提供常用字兜底判定。
 - 新增 `rime-sandbox/lua/nova_context.lua`（排在 `nova_bridge` 之后、`nova_lm_filter` 之前）：GPT-2 的左上下文只取**当前分句**已上屏文字，从 `ctx.commit_history` 最新记录往前扫，遇到标点/空格（含全角/中文标点）即停，最多取 `nova_lm/context` 个字符（默认 30）；结果写入 context 属性 `nova_lm_history`，由 Nova 重编的 `rime.dll` 在 debug 钩子中读取并覆盖内部 history。这样先输入「前几个」再打 `zi`，GPT-2 看到的就是「前几个」而不是整段历史。`nova_context/enabled: false` 可回退；`nova_context/debug: true` 时写 `%APPDATA%\Wenshu\nova_context.log`。
 - 设置程序新增第 7 页「Nova 调试」：两个自绘开关——「在 GPT-2 改写过的候选后显示 nova 标记」「记录运行状况日志」；四格指标（本次会话按键 / 平均 GPT-2 耗时 / 换块率 / 带 nova 标记）+ 模型行（`gpt2.gguf` 体积、`charmap.tsv` 是否就位）+ 最近 40 条日志表（时间 / 输入 / 首候选 / LM ms / 换块 / nova），可刷新、清空、打开目录。开关写 `%APPDATA%\Rime\nova-debug.txt`，`nova_badge.lua` 每个新输入重读一次，改完立即生效、**不用重新部署**。
 - 新增 `lua/nova_badge.lua`：读 `nova-debug.txt`；当首候选确实被 `nova_lm_filter` 改写（`nova_bridge/top` 与 `cand[1]` 文本不一致）时，用 `ShadowCandidate` 只替换注释位、追加「nova」，上屏文本不变；`log=1` 时按行追加 `nova_lm/status.log`（time / input / cand1 / lm_ms / swaps / marks / badge 七列，超 512KB 自动重置）。
@@ -26,6 +30,11 @@
 
 ### 修复
 
+- 长串数字看不到自己打了什么：`num_live_proc` 现在**满三位一律挂等长零宽 composition**（原来只在 `D.common` 命中时才挂），`nova_bridge` 在「上游没有任何候选」的分支里按 `num_live_buf` 补一条 `Candidate("nova_hold", 0, #raw, nlb, "原始输入")`，正文是真实数字串——等价原版微信输入法「777777777777｜原始输入」这一行；`nova_badge` 按 type 跳过它，数字回显不显示百分比。探针 `dev/probe_echo.py` 实测 `777777777777|原始输入`、`9999999999|原始输入`。
+- 模块级 `NUM_LIVE.buf` 跨串残留：composition 已经不在了（鼠标点掉 / Esc / 失焦 / 换成别的输入）却还留着上一串数字，下一串会拼成 `7777777777779999999999`。`num_live_proc` 现在在 `handle` 开头做一致性检查——`#NUM_LIVE.buf >= 3` 且当前不是零宽 composition 就重置（1-2 位时本来就没有 composition，那是正常的累积）。`tests/test_num_live_digit.py` 增 4b 用例。
+- 长串叠字后首候选出现词典里没有的字（实机：连续 `duo` 后「多」变成「茤」）：C++ `nova_lm_filter` 在退化上下文里会「发明」字，而 `茤` 在 `cn_dicts` 里根本不是 `duo` 候选。`nova_weight.lua` 新增守卫：改写文本里每个字必须落在「候选池 ∪ 常用字表」里，否则整条改写回退为引擎原首候选（`pre`），并清掉 `rewritten` / 文本缓存保证重入幂等；只拦多音节（单音节改写本来就被 `single_syllable_base` 压到垫底）。
+- 退化输入（同一音节重复 3 次以上，如 `duoduoduoduo…`）小模型只会拼出「很好了哦力度多多都铎多读多多」这类全常用字的胡话，字符集守卫抓不住：`nova_weight` 新增 `degenerate_tail(raw)`，命中后不采用任何改写/造句结果，直接回退引擎原首候选。`tests/test_nova_weight.py` 增 7c 两组用例（退化回退、两连叠词不误伤）。
+- 数字输入后候选框闪出「原始输入」、数字看起来消失：`num_live_proc.lua` 现在把遗留的纯数字 composition 当作可接管状态并先清空；无常用词命中时**无条件清空 composition**，不再只清零宽串。这样数字仍由 `commit_text` 逐个直接上屏，但不会残留成 `nova_bridge` 的「原始输入」候选；满三位且命中时仍用零宽 composition 承载候选。`tests/test_num_live_digit.py` 新增 6 组回归（1/2 位直上、3 位命中、数字残留、ascii 放行、ghost 续输），lupa 下 PASS。
 - `+` 翻页后按空格上屏的是第 1 页首条、不是当前页首条：页码由 `menu_filter.lua` 的窗口偏移实现，但 librime 的选中下标仍停在翻页前第 0 条，`space: confirm` 直接取旧下标。`menu_processor.lua` 现在在普通打字且 `page > 0` 时，confirm 前先 `refresh_non_confirmed_composition()`，按当前页重建菜单并把选中下标归 0；第 1 页与 v 菜单路径完全不变。实测第 2 页首条「季」→空格上屏「季」；第 1 页「机」、`-` 回翻「及」、数字键「记」、展开网格「机」均不受影响。
 - `de` 在任何语段后都先出「的」：`nova_lm_filter` 在 `de` 是最后一个音节时只保留「的」（`nova_lm.cc:1393`，此时还看不到后文），Lua 侧新增 `nova_weight/de_context` 启发式——动词后把「得」、副词后把「地」、代词后把「的」提到第一，其余不动。上下文读 `nova_context/text` 而不是 `nova_lm_history`，因为后者被 C++ 读完即清空（`nova_lm.cc:546`）。实测 `跑de`→1 得、`慢慢de`→1 地、`我de`→1 的。
 - `renghe` 被 Rime 拆成 `ren` + 残余而只出「人」：`nova_bridge` 在常规 promote 之后补一条——若首候选字数少于解码音节数、而 `top` 字数够，则把 `top` 提为第一（quality 100）。实测 `renghe` → 1 任何（Nova）、2 人。

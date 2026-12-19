@@ -66,7 +66,7 @@ patch:
     # 旧版 v1.0.5.1/1.0.5.2 上非拼音输入会因空 translation 崩溃（见 KNOWN-ISSUE-nova-lm-crash.md），
     # 新版实测 uuid / uriyue 均不崩；若再出现 0xc0000005，把下面这一行注释掉即可回退。
     - nova_lm_filter                         # Nova 的 GPT-2 整句打分 / 首候选改写（重新启用以恢复 nova 标记）
-    - lua_filter@*nova_badge                  # GPT-2 改写标记（设置窗「Nova 调试」页开关）
+    - lua_filter@*nova_badge                  # GPT-2 改写标记 + 候选可能性（百分比/条形图）；开关在 %APPDATA%\Wenshu\nova-debug.txt，见 docs/NOVA-CANDIDATE-PROBABILITY.md
     - lua_filter@*wenshu_pin                  # 强制「文枢」为第一候选（权重无限大）
     - lua_filter@*nova_weight                   # Nova 与常规候选权重融合（单字时常规优先）
     - lua_filter@*nova_probe                  # 自检探针（必须排在 nova_lm_filter 之后）
@@ -74,21 +74,21 @@ patch:
 
   # 5) Nova GPT-2 重排（librime 已换成 Nova 版 rime.dll，nova_lm_filter 内建）
   nova_bridge/enabled: true
-  nova_bridge/debug: true
-  nova_bridge/probe: true
+  nova_bridge/debug: false          # 性能：关掉每键写 bridge.log（诊断时再开）
+  nova_bridge/probe: false          # 性能：关掉每键自检探针
   nova_bridge/hold_raw: true                      # 打 nova 时首候选显示 NOVA，作为自检探针
   nova_bridge/word_penalty: 0.5                   # 解码层词罚：越小越偏爱长词/整句（0.25 试过→长块乱切，回 0.5）
   nova_context/enabled: true
   nova_context/debug: false                # true 时写 %APPDATA%\Wenshu\nova_context.log
   nova_lm/enabled: true
-  nova_lm/debug: true
+  nova_lm/debug: false              # 性能：关掉每键写 nova_lm 内部日志
   nova_lm/model: nova_lm/gpt2.gguf
   nova_lm/charmap: nova_lm/charmap.tsv
   nova_lm/rare: nova_lm/nova_rare.txt
   nova_lm/tau: 0.05
   nova_lm/sentences: 24
   nova_lm/beam: 40
-  nova_lm/threads: 4
+  nova_lm/threads: 2                    # 性能：单键只有小批量，4 线程并发过载；实测 CPU -29%、候选质量不变
   nova_lm/context: 30
   nova_lm/repick: true
   nova_lm/repick_tau: 1.01               # >1 = 只要有更优备选就换（首候选必为 GPT-2 选择）
@@ -171,5 +171,4 @@ patch:
     - "xform/'//"
   # 智能标点配套：裸域名增强识别（google.com / 192.168.1.1 / a.b.c 原文上屏）
   "recognizer/patterns/url": "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$|^[a-z0-9]+([.][a-z0-9-]+)+.*$"
-
 

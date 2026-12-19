@@ -19,7 +19,7 @@ catch [System.Threading.AbandonedMutexException] { $first = $true }
 catch { $first = $false }
 if (-not $first) { exit 0 }
 $flag = Join-Path $RimeDir 'open-settings.flag'
-$exe = Join-Path $PSScriptRoot 'VMenuSettings-Wenshu.exe'
+$exe = Join-Path $PSScriptRoot 'VMenuSettings.exe'
 if (-not (Test-Path -LiteralPath $exe)) {
   Write-Host "Wenshu vmenu watcher: GUI exe not found: $exe"
   exit 1
@@ -32,7 +32,8 @@ while ($true) {
     $alive = $true
   } catch { $alive = $false }
   if (-not $alive) {
-    $args = @('--rime', $RimeDir, '--mutex', 'WenshuVMenuSettingsGui')
+    # RimeDir 含空格时必须自己带引号：Start-Process 的 -ArgumentList 数组只按空格拼接。
+    $args = @('--rime', ('"' + $RimeDir + '"'), '--mutex', 'WenshuVMenuSettingsGui')
     if (Test-Path -LiteralPath $flag) { $args += '--show' }
     Start-Process -FilePath $exe -ArgumentList $args -WindowStyle Hidden
     Start-Sleep -Seconds 3

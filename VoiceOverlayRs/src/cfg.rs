@@ -1,10 +1,13 @@
 // voice-settings.txt 读取（RIME_DIR 由 main 通过 set_rime_dir 设定）。
 //
-// 语义严格对齐 Python 参考实现 voice-overlay.py：
+// 非密钥字段遵循 Python 参考实现 voice-overlay.py；密钥按完整字段名解析，见 api_key。
 //   - 文件位置：RIME_DIR/voice-settings.txt（第 365 行）
 //   - 每行 key=value，读取一律「按前缀 startswith(key) 取第一个 '=' 右侧并 strip」（第 529-539 行）
 //   - 文件缺失 / 字段缺失 / 非法值 -> 一律退回默认，绝不 panic、绝不罢工
 // 签名见 docs/api-contract.md。
+
+#[path = "../../shared/voice_keys.rs"]
+mod voice_keys;
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -39,7 +42,16 @@ fn read_text() -> Option<String> {
     std::fs::read_to_string(settings_path()).ok()
 }
 
-/// 一次性读出整张表：每行 key=value。
+/// 显式云请求使用此入口：配置不可读或解密失败时必须中止，不回退到缓存。
+pub fn api_key(key: &str) -> std::io::Result<Option<String>> {
+    match std::fs::read_to_string(settings_path()) {
+        Ok(text) => voice_keys::read(&text, key),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e),
+    }
+}
+
+/// 一次性读出整张表：每行 key=value。不会主动解密。
 /// 同一 key 出现多次时**保留第一次**（与 Python「逐行扫描、第一个匹配就返回」一致）；
 /// 没有 '=' 的行、空 key 的行一律忽略。
 pub fn read_raw() -> BTreeMap<String, String> {
@@ -67,6 +79,9 @@ pub fn read_raw() -> BTreeMap<String, String> {
 /// '=' 右侧并 strip —— 即**前缀匹配**（因此 "hotkey" 也会匹配到
 /// "hotkey_recorder_pid" 行；需要精确语义时用 hotkey_raw()）。找不到 -> None。
 pub fn get(key: &str) -> Option<String> {
+    if matches!(key, "asr_api_key" | "llm_api_key") {
+        return api_key(key).unwrap_or_else(|_| Some(String::new()));
+    }
     if key.is_empty() {
         return None;
     }
@@ -166,7 +181,7 @@ mod tests {
     use std::io::Write as _;
 
     fn write_settings(body: &str) {
-        let dir = std::env::temp_dir().join("voice-overlay-rs-cfg-test");
+        let dir = std::env::temp_dir().join(format!("文枢 cfg-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         set_rime_dir(dir); // OnceLock：之后的重复调用被忽略
         let mut f = std::fs::File::create(settings_path()).unwrap();
@@ -205,6 +220,18 @@ mod tests {
         assert!(settings_mtime().is_some());
         assert_eq!(get("nope"), None);
 
+        write_settings("asr_api_key=plain=key\nllm_api_key=");
+        assert_eq!(api_key("asr_api_key").unwrap().as_deref(), Some("plain=key"));
+        assert_eq!(api_key("llm_api_key").unwrap().as_deref(), Some(""));
+        let line = voice_keys::setting("llm_api_key", "fake-key").unwrap();
+        write_settings(&line);
+        assert_eq!(get("llm_api_key").as_deref(), Some("fake-key"));
+        assert!(!read_raw().contains_key("llm_api_key"));
+        assert_eq!(api_key("asr_api_key").unwrap(), None);
+        write_settings("dpapi_llm_api_key=v1:00\nllm_api_key=stale");
+        assert!(api_key("llm_api_key").is_err());
+        assert_eq!(get("llm_api_key").as_deref(), Some(""));
+
         // 越界 / 非法 / 负数 -> 0.0
         for bad in ["reconcile_secs=9.0", "reconcile_secs=abc", "reconcile_secs=-1"] {
             write_settings(bad);
@@ -225,5 +252,6 @@ mod tests {
         assert!(fast_delete_enabled());
         assert_eq!(hotkey_raw(), None);
         assert_eq!(settings_mtime(), None);
+        std::fs::remove_dir(rime_dir()).unwrap();
     }
 }

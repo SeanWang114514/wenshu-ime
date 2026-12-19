@@ -41,6 +41,35 @@ if (Test-Path $imeKey) {
   Write-Warning 'zh-Hans-CN language profile not found.'
 }
 
-# 3. Report status.
+# 3. Re-run deployment. A running server is not proof that deployment succeeded.
+$deployer = Join-Path $install 'WenshuDeployer.exe'
+$marker = Join-Path $env:APPDATA 'Wenshu\deploy-failed.txt'
+if (Test-Path $deployer) {
+  Get-Process -Name 'WenshuServer' -ErrorAction SilentlyContinue | Stop-Process -Force
+  Start-Sleep -Seconds 1
+  $p = Start-Process -FilePath $deployer -ArgumentList '/deploy' -WorkingDirectory $install -Wait -PassThru
+  if ($p -and $p.ExitCode -eq 0) {
+    if (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker -Force; Write-Output 'Deploy succeeded; cleared stale deploy-failed.txt marker.' }
+    Write-Output 'Deploy succeeded (exit 0).'
+  } else {
+    $code = if ($p) { $p.ExitCode } else { 'unknown' }
+    $msg = 'WenshuDeployer /deploy failed at ' + (Get-Date -Format o) + ' exit=' + $code
+    New-Item -ItemType Directory -Force -Path (Split-Path $marker) | Out-Null
+    Set-Content -LiteralPath $marker -Value $msg -Encoding UTF8
+    Write-Output ('FAIL: ' + $msg)
+  }
+  Start-Process -FilePath (Join-Path $install 'WenshuServer.exe') -WorkingDirectory $install
+  Start-Sleep -Seconds 2
+} else {
+  Write-Output 'FAIL: WenshuDeployer.exe not found; deployment not re-run.'
+}
+
+# 4. Report status. Do not clear the failure marker based only on process presence.
 $srv = Get-Process -Name 'WenshuServer' -ErrorAction SilentlyContinue
-if ($srv) { Write-Output ('OK: WenshuServer PID ' + $srv.Id) } else { Write-Output 'FAIL: WenshuServer is not running.' }
+if ($srv) {
+  if (Test-Path -LiteralPath $marker) {
+    Write-Output ('WARNING: WenshuServer PID ' + $srv.Id + ' is running, but deploy-failed.txt is still present.')
+  } else {
+    Write-Output ('OK: WenshuServer PID ' + $srv.Id)
+  }
+} else { Write-Output 'FAIL: WenshuServer is not running.' }

@@ -3,12 +3,16 @@
 //! 行为契约见 docs/spec-*.md；Python 原版 D:/rime-sandbox/voice-overlay.py。
 #[macro_use]
 mod log;
+mod app_rules;
 mod asr;
 mod audio;
 mod cfg;
 mod hotkey;
 mod http;
 mod inject;
+mod llm;
+mod selection;
+mod store;
 mod ui;
 
 use std::path::PathBuf;
@@ -89,12 +93,15 @@ struct Res {
     cloud_gen: Option<u64>,
     /// 失败原因（给人看的一句短话）；空串 = 没有记录，交给上层兜底文案。
     error: String,
+    /// 成功注入 final 后是否补一次 VK_RETURN。
+    post_enter: bool,
 }
 
 // ---- 主线程持有的每轮录音状态 ----
 struct Engine {
     rec_start: Option<Instant>,
     handle: Option<audio::CaptureHandle>,
+    session: Option<(asr::AsrCfg, String)>,
     pending_start: bool,
     pending_at: Option<Instant>,
     done_at: Option<Instant>,
@@ -113,6 +120,16 @@ fn resolve_rime_dir() -> PathBuf {
         if p.is_dir() {
             return p;
         }
+    }
+    // Wenshu installs write Software\Wenshu\IME + %APPDATA%\Wenshu. Check them
+    // before the Weasel residue, else a Wenshu-only machine finds no config.
+    if let Some(v) = reg_read_string(w!("Software\\Wenshu\\IME"), w!("RimeUserDir")) {
+        let p = PathBuf::from(v);
+        if p.is_dir() { return p; }
+    }
+    if let Ok(a) = std::env::var("APPDATA") {
+        let p = PathBuf::from(a).join("Wenshu");
+        if p.is_dir() { return p; }
     }
     if let Some(v) = reg_read_string(w!("Software\\Rime\\Weasel"), w!("RimeUserDir")) {
         let p = PathBuf::from(v);
@@ -296,14 +313,9 @@ fn fail(sh: &Shared, ctl: &Ctl, eng: &mut Engine, text: &str) {
     eng.done_at = Some(Instant::now() + Duration::from_millis(ms));
 }
 
-fn mic_failed(sh: &Shared, ctl: &Ctl, eng: &mut Engine, why: &str) {
+fn capture_failed(sh: &Shared, ctl: &Ctl, eng: &mut Engine, why: &str) {
     ctl.stream_halt.store(true, Ordering::SeqCst);
-    let msg = if why.is_empty() {
-        "麦克风打不开".to_string()
-    } else {
-        format!("麦克风打不开：{}", why)
-    };
-    fail(sh, ctl, eng, &msg);
+    fail(sh, ctl, eng, &format!("音频采集失败：{why}"));
 }
 
 // ---- 录音开始/结束/中止 ----
@@ -317,7 +329,9 @@ fn start_rec(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine) {
     if let Ok(mut f) = ctl.frames.lock() {
         *f = None;
     }
-    eng.rec_start = Some(Instant::now());
+    let cfgv = asr::load_cfg();
+    let action = voice_action();
+    let source = cfg::get("meeting_source").unwrap_or_default();
     uisend(sh, ui::Cmd::SetText(None));
 
     let fg = inject::foreground();
@@ -338,32 +352,15 @@ fn start_rec(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine) {
     );
 
     let spec = cfg::get("asr_input_device").unwrap_or_default().trim().to_string();
-    let spec_eff = if spec.is_empty() { "default".to_string() } else { spec.clone() };
-    let opened = match audio::start_capture(&spec_eff) {
-        Ok(v) => Ok(v),
-        Err(e) => {
-            log!("mic open failed: {}", e);
-            if !spec.is_empty() {
-                log!("mic fallback: {} -> system default ({})", spec, e);
-                match audio::start_capture("default") {
-                    Ok(v) => Ok(v),
-                    Err(e2) => {
-                        log!("mic default open failed too: {}", e2);
-                        Err(e2)
-                    }
-                }
-            } else {
-                Err(e)
-            }
-        }
-    };
-    let (buf, handle) = match opened {
+    let (buf, handle) = match audio::start_capture(&spec, &action, &source) {
         Ok(v) => v,
         Err(e) => {
-            mic_failed(sh, ctl, eng, &e);
+            capture_failed(sh, ctl, eng, &e);
             return;
         }
     };
+    eng.rec_start = Some(Instant::now());
+    eng.session = Some((cfgv.clone(), action.clone()));
 
     let arc = Arc::new(Mutex::new(buf));
     if let Ok(mut f) = ctl.frames.lock() {
@@ -373,19 +370,25 @@ fn start_rec(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine) {
     set_st(ctl, REC);
     uisend(sh, ui::Cmd::SetVis(ui::Vis::Rec));
     show(sh);
-    log!("record start (mic={})", spec_eff);
-
-    let sh2 = sh.clone();
-    let ctl2 = ctl.clone();
-    let arc2 = arc.clone();
-    std::thread::spawn(move || stream_thread(sh2, ctl2, gen, arc2));
+    log!("record start (action={})", action);
+    if action == "transcribe" && !asr::is_cloud(&cfgv) && !copy {
+        let ctl2 = ctl.clone();
+        std::thread::spawn(move || stream_thread(ctl2, gen, arc, cfgv));
+    }
 }
 
 fn stop_rec(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine) {
     let dur = eng.rec_start.map(|t| t.elapsed().as_secs_f64()).unwrap_or(0.0);
     ctl.stream_halt.store(true, Ordering::SeqCst);
+    let Some((cfgv, action)) = eng.session.take() else { return; };
     if let Some(h) = eng.handle.take() {
+        let interrupted = h.interrupted();
         h.stop();
+        if interrupted {
+            abort_rec(sh, ctl, eng, "audio device disconnected");
+            capture_failed(sh, ctl, eng, "设备已断开，请检查音源");
+            return;
+        }
     }
     if dur < TAP_MIN {
         log!("record discarded (too short: {:.2}s)", dur);
@@ -408,10 +411,17 @@ fn stop_rec(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine) {
     let gen = ctl.rec_gen.load(Ordering::SeqCst);
     let sh2 = sh.clone();
     let ctl2 = ctl.clone();
-    std::thread::spawn(move || recognize_thread(sh2, ctl2, gen));
+    let frames = ctl.frames.lock().ok().and_then(|mut slot| slot.take());
+    let samples = frames.and_then(|f| f.lock().ok().map(|b| b.samples())).unwrap_or_default();
+    if samples.is_empty() {
+        fail(sh, ctl, eng, "未收到音频，请检查所选音源");
+        return;
+    }
+    std::thread::spawn(move || recognize_thread(sh2, ctl2, gen, cfgv, action, samples));
 }
 
 fn abort_rec(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine, why: &str) {
+    eng.session = None;
     ctl.stream_halt.store(true, Ordering::SeqCst);
     let emitted = ctl.emitted.lock().map(|mut e| std::mem::take(&mut *e)).unwrap_or_default();
     if let Some(h) = eng.handle.take() {
@@ -447,17 +457,7 @@ fn retract_thread(ctl: Arc<Ctl>, emitted: String) {
 }
 
 // ---- 流式识别（按住期间边识别边注入）----
-fn stream_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64, frames: Arc<Mutex<audio::AudioBuf>>) {
-    let _ = &sh;
-    let cfgv = asr::load_cfg();
-    if asr::is_cloud(&cfgv) {
-        log!("recording partials disabled: cloud streams after release");
-        return;
-    }
-    if ctl.copy_only.load(Ordering::SeqCst) {
-        log!("stream disabled: focus is not an edit box");
-        return;
-    }
+fn stream_thread(ctl: Arc<Ctl>, gen: u64, frames: Arc<Mutex<audio::AudioBuf>>, cfgv: asr::AsrCfg) {
     let mut last_bytes: usize = 0;
     let mut last_run = Instant::now() - Duration::from_secs(10);
     let mut prev = String::new();
@@ -466,17 +466,10 @@ fn stream_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64, frames: Arc<Mutex<aud
         if ctl.stream_halt.load(Ordering::SeqCst) || gen != ctl.rec_gen.load(Ordering::SeqCst) {
             return;
         }
-        if !asr::local_alive(0.3) {
-            continue;
-        }
-        let samples = match frames.lock() {
-            Ok(b) => b.samples(),
-            Err(_) => continue,
+        let bytes = match frames.lock() {
+            Ok(b) => b.bytes(),
+            Err(_) => return,
         };
-        if samples.is_empty() {
-            continue;
-        }
-        let bytes = samples.len() * 2;
         if bytes == last_bytes {
             continue;
         }
@@ -490,6 +483,10 @@ fn stream_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64, frames: Arc<Mutex<aud
         }
         last_run = Instant::now();
         last_bytes = bytes;
+        let samples = match frames.lock() {
+            Ok(b) => b.samples(),
+            Err(_) => return,
+        };
         let wav = asr::wav_bytes(&samples);
         let partial = asr::transcribe(&cfgv, &wav);
         if ctl.stream_halt.load(Ordering::SeqCst) || gen != ctl.rec_gen.load(Ordering::SeqCst) {
@@ -636,42 +633,197 @@ fn reconcile(ctl: &Ctl, text: &str) -> String {
     }
 }
 
-fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
-    let cfgv = asr::load_cfg();
-    let samples: Vec<i16> = ctl
-        .frames
-        .lock()
-        .ok()
-        .and_then(|f| f.as_ref().map(|a| a.lock().map(|b| b.samples()).unwrap_or_default()))
-        .unwrap_or_default();
+// ---- 语音动作（Voxt）分流：只在非默认 transcribe 时启用 ----
+struct VoiceFlow {
+    final_text: String,
+    no_inject: bool,
+    post_enter: bool,
+    error: String,
+}
+
+fn normalize_action(raw: &str) -> String {
+    let a = raw.trim().to_ascii_lowercase();
+    match a.as_str() {
+        "transcribe_ai" => "transcribe_clean".to_string(),
+        "transcribe_clean" | "translate" | "rewrite" | "note" | "meeting" => a,
+        _ => "transcribe".to_string(),
+    }
+}
+
+fn voice_action() -> String {
+    normalize_action(&cfg::get("voice_action").unwrap_or_default())
+}
+
+fn build_voice_prompt(action: &str, app_path: &str) -> (String, Option<String>) {
+    let mut lines: Vec<String> = Vec::new();
+    let extra = cfg::get("llm_prompt").unwrap_or_default().trim().to_string();
+    match action {
+        "transcribe_clean" => lines.push(if extra.is_empty() {
+            "只修正错别字和标点，保持原意语言，不增删事实，直接输出文本".to_string()
+        } else {
+            extra.clone()
+        }),
+        "translate" => {
+            let target = cfg::get("llm_translate_target").unwrap_or_default();
+            let target = if target.trim().is_empty() {
+                "简体中文".to_string()
+            } else {
+                target.trim().to_string()
+            };
+            lines.push(format!("把用户输入翻译成{}，只输出译文，不解释。", target));
+            if !extra.is_empty() {
+                lines.push(extra.clone());
+            }
+        }
+        "rewrite" => lines.push(if extra.is_empty() {
+            "改写下面文本，使表达更清晰流畅，保持原意和事实，直接输出改写结果".to_string()
+        } else {
+            extra.clone()
+        }),
+        "note" => lines.push(if extra.is_empty() {
+            "把下面内容整理成简洁笔记，保留事实要点，直接输出 Markdown 条目".to_string()
+        } else {
+            extra.clone()
+        }),
+        "meeting" => lines.push(if extra.is_empty() {
+            "把下面内容整理成会议记录，包含议题、结论、待办；只输出记录正文".to_string()
+        } else {
+            extra.clone()
+        }),
+        _ => {}
+    }
+    let dict = app_rules::dict_constraints();
+    if !dict.is_empty() {
+        lines.push("术语约束：".to_string());
+        lines.push(dict);
+    }
+    let rule = app_rules::active_rule(app_path);
+    let rule_key = rule
+        .as_ref()
+        .map(|r| r.post_insert_key.clone())
+        .filter(|k| !k.is_empty());
+    if let Some(r) = rule {
+        lines.push("当前应用提示词：".to_string());
+        lines.push(r.prompt);
+    }
+    (lines.join("\n"), rule_key)
+}
+
+fn record_failure_history(action: &str, backend: &str, raw: &str, err: &str) {
+    if !cfg::get_flag("history_enabled", true) {
+        return;
+    }
+    let app = app_rules::foreground_exe_path();
+    let ts = store::timestamp_now();
+    let _ = store::append_history(&store::HistoryEntry {
+        timestamp: &ts,
+        action,
+        backend,
+        app: &app,
+        raw,
+        final_text: "",
+        error: err,
+        retry_of: "",
+        audio_kept: false,
+    });
+}
+
+fn apply_voice_action(raw_asr: &str, action: &str, backend: &str, wav: &[u8]) -> VoiceFlow {
+    let app = app_rules::foreground_exe_path();
+    let (prompt, rule_key) = build_voice_prompt(action, &app);
+    let mut source = raw_asr.to_string();
+    let mode = cfg::get("selection_mode").unwrap_or_default().trim().to_ascii_lowercase();
+    if matches!(action, "translate" | "rewrite" | "note" | "meeting") && mode == "selection_first" {
+        match selection::read_selection_text() {
+            Some(sel) => source = selection::choose_text(&sel, raw_asr),
+            None => log!("selection empty -> use ASR text"),
+        }
+    }
+
+    let mut error = String::new();
+    let mut final_text = source.clone();
+    if cfg::get_flag("llm_enabled", false) {
+        match llm::complete(&prompt, &source) {
+            Ok(v) => {
+                final_text = if v.trim().is_empty() { source.clone() } else { v };
+            }
+            Err(e) => {
+                error = format!("LLM failed: {}", e);
+                log!("{}", error);
+            }
+        }
+    } else {
+        error = "LLM disabled".to_string();
+        log!("llm disabled: keep original text for action {}", action);
+    }
+
+    let no_inject = action == "note" || action == "meeting";
+    if no_inject {
+        let record_text = if error.is_empty() {
+            final_text.clone()
+        } else {
+            format!("> 处理提示：{}\n\n{}", error, final_text)
+        };
+        if action == "note" {
+            if let Err(e) = store::append_note(&record_text) {
+                log!("note write failed: {}", e);
+            }
+        } else if let Err(e) = store::append_meeting(&record_text) {
+            log!("meeting write failed: {}", e);
+        }
+    }
+
+    if cfg::get_flag("history_enabled", true) {
+        let ts = store::timestamp_now();
+        let audio_kept = store::maybe_keep_audio(wav);
+        let _ = store::append_history(&store::HistoryEntry {
+            timestamp: &ts,
+            action,
+            backend,
+            app: &app,
+            raw: &source,
+            final_text: &final_text,
+            error: &error,
+            retry_of: "",
+            audio_kept,
+        });
+    }
+
+    let post_key = rule_key.unwrap_or_else(|| {
+        cfg::get("post_insert_key").unwrap_or_default().trim().to_ascii_lowercase()
+    });
+    VoiceFlow {
+        final_text,
+        no_inject,
+        post_enter: !no_inject && post_key == "enter",
+        error,
+    }
+}
+
+fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64, cfgv: asr::AsrCfg, action: String, samples: Vec<i16>) {
     let wav = asr::wav_bytes(&samples);
     let cloud = asr::is_cloud(&cfgv);
     let copy_only = ctl.copy_only.load(Ordering::SeqCst);
-    let mut text: Option<String> = None;
-    let mut backend = String::new();
+    let text: Option<String>;
+    let backend = if cloud { "cloud-asr" } else { "qwen3-asr" }.to_string();
     let mut stream_stopped = false;
     let _ = asr::take_err(); // 本轮失败原因只认这一轮记下的
 
-    if cloud || asr::local_alive(0.5) {
-        if cloud && !copy_only {
-            let stopped = std::sync::Arc::new(AtomicBool::new(false));
-            let stopped2 = stopped.clone();
-            let ctl2 = ctl.clone();
-            text = asr::transcribe_stream(&cfgv, &wav, &mut |p: &str| {
-                if emit_cloud_partial(&ctl2, p, gen) {
-                    true
-                } else {
-                    stopped2.store(true, Ordering::SeqCst);
-                    false
-                }
-            });
-            stream_stopped = stopped.load(Ordering::SeqCst);
-        } else {
-            text = asr::transcribe(&cfgv, &wav);
-        }
-        if text.is_some() {
-            backend = if cloud { "cloud-asr" } else { "qwen3-asr" }.to_string();
-        }
+    if cloud && !copy_only && action == "transcribe" {
+        let stopped = std::sync::Arc::new(AtomicBool::new(false));
+        let stopped2 = stopped.clone();
+        let ctl2 = ctl.clone();
+        text = asr::transcribe_stream(&cfgv, &wav, &mut |p: &str| {
+            if emit_cloud_partial(&ctl2, p, gen) {
+                true
+            } else {
+                stopped2.store(true, Ordering::SeqCst);
+                false
+            }
+        });
+        stream_stopped = stopped.load(Ordering::SeqCst);
+    } else {
+        text = asr::transcribe(&cfgv, &wav);
     }
 
     // 失败原因先取出来：下面两条收尾分支（流被中断 / 正常收尾）都要用它
@@ -687,12 +839,11 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
         } else {
             format!("识别失败：{}", why)
         };
+        record_failure_history(&action, &backend, "", &err);
     }
 
+    if gen != ctl.rec_gen.load(Ordering::SeqCst) || st(&ctl) != PROC { return; }
     if cloud {
-        if gen != ctl.rec_gen.load(Ordering::SeqCst) || st(&ctl) != PROC {
-            return;
-        }
         if !stream_stopped && !ctl.copy_only.load(Ordering::SeqCst) && !focus_ok(&ctl) {
             stream_stopped = true;
         }
@@ -701,6 +852,9 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
         if gen != ctl.rec_gen.load(Ordering::SeqCst) || st(&ctl) != PROC {
             return;
         }
+        let partial = text.clone().unwrap_or_default();
+        let stop_err = if err.is_empty() { "stream interrupted".to_string() } else { err.clone() };
+        record_failure_history(&action, &backend, &partial, &stop_err);
         if let Ok(mut e) = ctl.emitted.lock() {
             e.clear();
         }
@@ -711,6 +865,7 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
             copy: false,
             cloud_gen: None,
             error: err.clone(),
+            post_enter: false,
         }));
         return;
     }
@@ -719,16 +874,33 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
     if !backend.is_empty() {
         log!("backend={} chars={}", backend, text.chars().count());
     }
+    let flow = if action != "transcribe" && !text.is_empty() {
+        Some(apply_voice_action(&text, &action, &backend, &wav))
+    } else {
+        None
+    };
+    if let Some(f) = flow.as_ref() {
+        if !f.error.is_empty() {
+            if !err.is_empty() {
+                err.push_str("; ");
+            }
+            err.push_str(&f.error);
+        }
+    }
+    let final_text = flow.as_ref().map(|f| f.final_text.clone()).unwrap_or_else(|| text.clone());
+    let no_inject = flow.as_ref().map(|f| f.no_inject).unwrap_or(false);
+    let post_enter = flow.as_ref().map(|f| f.post_enter).unwrap_or(false);
     if ctl.copy_only.load(Ordering::SeqCst) {
-        let copied = !text.is_empty() && !ctl.no_send && inject::set_clipboard_text(&text);
-        log!("clipboard fallback: {} chars, copied={}", text.chars().count(), copied);
+        let copied = !final_text.is_empty() && !ctl.no_send && !no_inject && inject::set_clipboard_text(&final_text);
+        log!("clipboard fallback: {} chars, copied={}", final_text.chars().count(), copied);
         let _ = sh.tx.send(Msg::Result(Res {
-            display: text,
+            display: final_text,
             send: String::new(),
             kept: 0,
             copy: copied,
             cloud_gen: None,
             error: err.clone(),
+            post_enter: false,
         }));
         return;
     }
@@ -742,24 +914,28 @@ fn recognize_thread(sh: Arc<Shared>, ctl: Arc<Ctl>, gen: u64) {
             copy: false,
             cloud_gen: None,
             error: String::new(),
+            post_enter: false,
         }));
         return;
     }
-    let send_part = if !text.is_empty() || had_streamed {
-        reconcile(&ctl, &text)
+    let send_part = if no_inject {
+        String::new()
+    } else if !final_text.is_empty() || had_streamed {
+        reconcile(&ctl, &final_text)
     } else {
-        text.clone()
+        final_text.clone()
     };
     if !send_part.is_empty() && !ctl.no_send && !inject::wait_modifiers_up(MOD_RELEASE_WAIT) {
         log!("modifiers still held after {:.1}s, send anyway", MOD_RELEASE_WAIT);
     }
     let _ = sh.tx.send(Msg::Result(Res {
-        display: text,
+        display: final_text,
         send: send_part,
         kept: 0,
         copy: false,
         cloud_gen: if cloud { Some(gen) } else { None },
         error: err,
+        post_enter,
     }));
 }
 
@@ -788,6 +964,8 @@ fn on_result(sh: &Arc<Shared>, ctl: &Arc<Ctl>, eng: &mut Engine, mut res: Res) {
         if !inject::send_text(&res.send) {
             copied = !res.display.is_empty() && inject::set_clipboard_text(&res.display);
             log!("send failed -> clipboard fallback: copied={}", copied);
+        } else if res.post_enter {
+            let _ = inject::send_return_key();
         }
     }
     if st(ctl) == REC {
@@ -960,6 +1138,69 @@ fn log_asr_backend() {
     }
 }
 
+fn cmd_retry_last() -> i32 {
+    let last = match store::read_last() {
+        Ok(Some(v)) => v,
+        Ok(None) => {
+            log::out("retry-last: 没有历史记录可重试".to_string());
+            return 1;
+        }
+        Err(e) => {
+            log::out(format!("retry-last: 读取历史失败: {}", e));
+            return 1;
+        }
+    };
+    let action = normalize_action(&last.action);
+    if action == "transcribe" {
+        log::out("retry-last: 该历史动作不含 LLM 提示词，无法重试".to_string());
+        return 1;
+    }
+    if !cfg::get_flag("llm_enabled", false) {
+        log::out("retry-last: llm_enabled=0，无法重试".to_string());
+        return 1;
+    }
+    let (prompt, _) = build_voice_prompt(&action, &last.app);
+    let ts = store::timestamp_now();
+    match llm::complete(&prompt, &last.raw) {
+        Ok(final_text) => {
+            let copied = inject::set_clipboard_text(&final_text);
+            let _ = store::append_history(&store::HistoryEntry {
+                timestamp: &ts,
+                action: &action,
+                backend: "retry",
+                app: &last.app,
+                raw: &last.raw,
+                final_text: &final_text,
+                error: "",
+                retry_of: &last.timestamp,
+                audio_kept: false,
+            });
+            if copied {
+                log::out(format!("retry-last: 已复制 {} 字到剪贴板", final_text.chars().count()));
+                0
+            } else {
+                log::out("retry-last: LLM 成功，但剪贴板写入失败".to_string());
+                1
+            }
+        }
+        Err(e) => {
+            log::out(format!("retry-last: LLM 失败: {}", e));
+            let _ = store::append_history(&store::HistoryEntry {
+                timestamp: &ts,
+                action: &action,
+                backend: "retry",
+                app: &last.app,
+                raw: &last.raw,
+                final_text: "",
+                error: &format!("retry failed: {}", e),
+                retry_of: &last.timestamp,
+                audio_kept: false,
+            });
+            1
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let app_dir = exe_dir();
@@ -983,6 +1224,10 @@ fn main() {
         }
     } else {
         cfg::set_rime_dir(resolve_rime_dir());
+    }
+
+    if args.iter().any(|a| a == "--retry-last") {
+        std::process::exit(cmd_retry_last());
     }
 
     let simulate = args.first().map(|s| s == "--simulate").unwrap_or(false);
@@ -1109,6 +1354,7 @@ fn main() {
     let mut eng = Engine {
         rec_start: None,
         handle: None,
+        session: None,
         pending_start: false,
         pending_at: None,
         done_at: None,
@@ -1147,7 +1393,7 @@ fn main() {
         match st(&ctl) {
             REC => {
                 if let Some(t0) = eng.rec_start {
-                    if now.duration_since(t0).as_secs_f64() > MAX_SECONDS {
+                    if eng.handle.as_ref().is_some_and(|h| h.interrupted()) || now.duration_since(t0).as_secs_f64() > MAX_SECONDS {
                         stop_rec(&sh, &ctl, &mut eng);
                     } else {
                         let lvl = ctl
@@ -1180,11 +1426,25 @@ fn main() {
     }
 
     sh.stop.store(true, Ordering::SeqCst);
+    // 只关自己拉起的 llama-server，外部已运行的实例不动。
+    asr::shutdown_local();
     shutdown(&sh);
 }
 
 fn shutdown(sh: &Arc<Shared>) {
     if let Ok(mut u) = sh.ui.lock() {
         u.quit();
+    }
+}
+
+#[cfg(test)]
+mod action_tests {
+    use super::normalize_action;
+
+    #[test]
+    fn transcribe_ai_maps_to_llm_cleanup() {
+        assert_eq!(normalize_action("transcribe_ai"), "transcribe_clean");
+        assert_eq!(normalize_action(" TRANSCRIBE_AI "), "transcribe_clean");
+        assert_eq!(normalize_action("transcribe"), "transcribe");
     }
 }

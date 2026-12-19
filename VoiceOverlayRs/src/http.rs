@@ -17,7 +17,8 @@ use windows::core::PCWSTR;
 use windows::Win32::Networking::WinHttp::{
     WinHttpCloseHandle, WinHttpConnect, WinHttpOpen, WinHttpOpenRequest, WinHttpQueryHeaders,
     WinHttpQueryDataAvailable, WinHttpReadData, WinHttpReceiveResponse, WinHttpSendRequest,
-    WinHttpSetTimeouts,
+    WinHttpSetOption, WinHttpSetTimeouts, WINHTTP_OPTION_REDIRECT_POLICY,
+    WINHTTP_OPTION_REDIRECT_POLICY_NEVER,
     WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_ACCESS_TYPE_NO_PROXY,
     WINHTTP_ACCESS_TYPE, WINHTTP_FLAG_SECURE, WINHTTP_OPEN_REQUEST_FLAGS, WINHTTP_QUERY_CONTENT_TYPE,
     WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_QUERY_STATUS_CODE,
@@ -233,6 +234,17 @@ fn execute(
             return Err(win_err("WinHttpOpenRequest"));
         }
         let request = Guard(request);
+        // Local ASR endpoints must not redirect audio, prompts, or bearer tokens elsewhere.
+        // Fail closed if the per-request WinHTTP redirect policy cannot be applied.
+        if is_loopback(&url.host) {
+            let never_redirect = WINHTTP_OPTION_REDIRECT_POLICY_NEVER.to_ne_bytes();
+            WinHttpSetOption(
+                Some(request.0),
+                WINHTTP_OPTION_REDIRECT_POLICY,
+                Some(&never_redirect),
+            )
+            .map_err(|e| format!("WinHttpSetOption(redirect policy) failed ({})", e))?;
+        }
 
         // 自定义 header：Host / Content-Length 一律交给 WinHTTP 自己补
         let mut hdr_text = String::new();
@@ -480,4 +492,45 @@ pub fn multipart(
     }
     body.extend_from_slice(format!("--{}--\r\n", boundary).as_bytes());
     (format!("multipart/form-data; boundary={}", boundary), body)
+}
+
+#[cfg(test)]
+mod redirect_tests {
+    use super::*;
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+    use std::thread;
+
+    #[test]
+    fn loopback_redirect_is_not_followed() {
+        let target = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+        let target_addr = target.local_addr().unwrap();
+        target.set_nonblocking(true).unwrap();
+
+        let redirect = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+        let redirect_addr = redirect.local_addr().unwrap();
+        let server = thread::spawn(move || {
+            let (mut stream, _) = redirect.accept().unwrap();
+            let mut request = [0u8; 2048];
+            let _ = stream.read(&mut request);
+            write!(
+                stream,
+                "HTTP/1.1 302 Found\r\nLocation: http://{}/captured\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                target_addr
+            )
+            .unwrap();
+        });
+
+        let response = send(&Request {
+            method: "GET",
+            url: format!("http://{}/", redirect_addr),
+            headers: Vec::new(),
+            body: Vec::new(),
+            timeout_secs: 2.0,
+        })
+        .unwrap();
+        server.join().unwrap();
+        assert_eq!(response.status, 302);
+        assert!(target.accept().is_err(), "local redirect target was contacted");
+    }
 }

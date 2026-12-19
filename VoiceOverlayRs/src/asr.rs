@@ -1,18 +1,7 @@
 // asr.rs —— llama-server 常驻后端 + 转写 + 结果清洗。签名见 docs/api-contract.md。
 //
-// 行为逐条对齐参考实现 D:/rime-sandbox/voice-overlay.py：
-//   load_cfg   ← asr_backend / asr_base_url / asr_api_key / asr_model / asr_language
-//                + _find_llama_dir / _find_file / ASR_MODEL / ASR_MMPROJ / asr_threads
-//   ensure_local ← _warm_asr + asr_start（asr_alive / asr_device / gpu_available）
-//   transcribe / transcribe_stream ← asr_recognize（本地 asr_recognize_local /
-//                云端 asr_recognize_cloud：MiMo chat/completions 或标准 multipart）
-//   clean      ← _asr_clean（含 punct_space_enabled / punct_to_space）
-//   wav_bytes  ← _wav_bytes
-// 日志文本与参考实现逐字一致；key 永不进日志。
-//
-// 说明：AsrCfg 是契约固定的结构（不允许增删字段），所以「asr_language」这类
-// 每次请求现读的配置项在请求时直接从 voice-settings.txt 取，不在 cfg 里缓存 ——
-// 这反而更接近 Python 每次现读文件的行为。
+// 每轮录音固定路由和模型目录；云端密钥只在显式 cloud 请求前由 cfg 解密。
+// 本地只连接回环地址，启动及切换模型时与录音预览、最终识别互斥。
 
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -22,23 +11,17 @@ use std::time::{Duration, Instant};
 
 use crate::http;
 
-// ---- 最近一次转写失败原因（悬浮球把它显示在感叹号右边）----
-// 转写链路上每个失败点原本只写日志、返回 None，调用方拿不到原因；这里留一个槽，
-// 失败时记一句**给人看的短话**，recognize_thread 在结果为空时取走显示。
-static LAST_ERR: Mutex<String> = Mutex::new(String::new());
-
-fn note_err(msg: impl Into<String>) {
-    if let Ok(mut e) = LAST_ERR.lock() {
-        *e = msg.into();
-    }
+// 预热、预览和最终识别可能并发；错误只交给本次调用所在的线程。
+thread_local! {
+    static LAST_ERR: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
 }
 
-/// 取走并清空最近一次失败原因（空串 = 没有记录）。
+fn note_err(msg: impl Into<String>) {
+    LAST_ERR.set(msg.into());
+}
+
 pub fn take_err() -> String {
-    LAST_ERR
-        .lock()
-        .map(|mut e| std::mem::take(&mut *e))
-        .unwrap_or_default()
+    LAST_ERR.take()
 }
 
 /// 从错误响应体里挖一句人话：MiMo/OpenAI 风格的 {"error":{"message":…}}，
@@ -71,9 +54,9 @@ const ASR_BASE_URL_DEFAULT: &str = "https://api.xiaomimimo.com/v1";
 const ASR_LANGUAGE_DEFAULT: &str = "zh";
 const ASR_DEVICE_DEFAULT: &str = "auto";
 const LOCAL_MODEL_NAME: &str = "Qwen3-ASR-0.6B-Q8_0.gguf";
+const LARGE_MODEL_NAME: &str = "Qwen3-ASR-1.7B-Q8_0.gguf";
+#[cfg(test)]
 const LOCAL_MMPROJ_NAME: &str = "mmproj-Qwen3-ASR-0.6B-Q8_0.gguf";
-const LOCAL_MODEL_DIR_FALLBACK: &str = "D:\\VibeCoding\\输入法";
-const LLAMA_LEGACY_DIR: &str = "D:\\王修翊\\llama.cpp";
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 /// 无清晰语音时模型可能把 server 的 ASR 提示词原样吐出来，必须过滤。
 const PROMPT_ECHOES: [&str; 4] = [
@@ -99,6 +82,7 @@ pub struct AsrCfg {
     pub device: String,
     pub threads: i64,
     pub cloud_url: String,
+    /// 为旧调用方保留字段；不缓存、不复用明文。
     pub cloud_key: String,
     pub cloud_model: String,
 }
@@ -108,14 +92,6 @@ fn setting(key: &str) -> Option<String> {
     crate::cfg::get(key).map(|v| v.trim().to_string())
 }
 
-/// 优先读配置，配置缺失时用调用方给的兜底值（供手工构造 AsrCfg 的场景）。
-fn setting_or(key: &str, fallback: &str) -> String {
-    match setting(key) {
-        Some(v) => v,
-        None => fallback.trim().to_string(),
-    }
-}
-
 fn exe_dir() -> PathBuf {
     std::env::current_exe()
         .ok()
@@ -123,44 +99,36 @@ fn exe_dir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
-/// 等价 _find_llama_dir：环境变量 -> 随包 llama.cpp\ -> 旧开发机路径，都没有则空串。
-fn find_llama_dir() -> String {
-    let mut cands: Vec<String> = Vec::new();
-    if let Ok(v) = std::env::var("RIME_LLAMA_DIR") {
-        cands.push(v);
-    }
-    cands.push(exe_dir().join("llama.cpp").to_string_lossy().to_string());
-    cands.push(LLAMA_LEGACY_DIR.to_string());
-    for c in cands {
-        if !c.is_empty() && Path::new(&c).join("llama-server.exe").is_file() {
-            return c;
-        }
-    }
-    String::new()
+/// 不在下载目录查找可执行文件，只使用显式运行时目录或随包运行时。
+fn find_llama_server() -> String {
+    std::env::var_os("RIME_LLAMA_DIR")
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from)
+        .into_iter()
+        .chain([exe_dir().join("llama.cpp")])
+        .map(|p| p.join("llama-server.exe"))
+        .find(|p| p.is_file())
+        .and_then(|p| std::path::absolute(p).ok())
+        .map(|p| p.to_string_lossy().into_owned())
+        .unwrap_or_default()
 }
 
-/// 等价 _find_file：在候选目录里找第一个存在的 <dir>\name；
-/// 都不存在则指向首选位置（让「asr skip: missing files」的报错可见）。
-fn find_file(name: &str) -> String {
-    let mut dirs: Vec<String> = Vec::new();
-    if let Ok(v) = std::env::var("RIME_VOICE_DIR") {
-        dirs.push(v);
-    }
-    dirs.push(exe_dir().to_string_lossy().to_string());
-    dirs.push(LOCAL_MODEL_DIR_FALLBACK.to_string());
-    for d in &dirs {
-        if !d.is_empty() && Path::new(d).join(name).is_file() {
-            return Path::new(d).join(name).to_string_lossy().to_string();
-        }
-    }
-    // Python: os.path.join(dirs[0] or APP_DIR, name)
-    let first = dirs.first().map(|s| s.as_str()).unwrap_or("");
-    let base = if first.is_empty() {
-        exe_dir().to_string_lossy().to_string()
-    } else {
-        first.to_string()
+/// 安装器每个目录放一对 GGUF。明确选了目录就不再搜索旧位置，也不跨目录拼接。
+fn local_pair(selected: &str, legacy: &[PathBuf]) -> Option<(PathBuf, PathBuf)> {
+    let pair = |dir: &Path, name: &str| {
+        let model = dir.join(name);
+        let projector = dir.join(format!("mmproj-{name}"));
+        (model.is_file() && projector.is_file()).then_some((model, projector))
     };
-    Path::new(&base).join(name).to_string_lossy().to_string()
+    if selected.trim().is_empty() {
+        return legacy.iter().find_map(|dir| pair(dir, LOCAL_MODEL_NAME));
+    }
+    let dir = crate::cfg::rime_dir().join(selected.trim());
+    let mut pairs = [LOCAL_MODEL_NAME, LARGE_MODEL_NAME]
+        .into_iter()
+        .filter_map(|name| pair(&dir, name));
+    let first = pairs.next()?;
+    pairs.next().is_none().then_some(first)
 }
 
 /// 物理核数：无 psutil 时按逻辑核数一半估（等价 Python max(1, cpu_count // 2)）。
@@ -298,10 +266,7 @@ fn llama_dir_of(cfg: &AsrCfg) -> String {
 
 /// 等价 asr_device：把配置值解析成实际要用的 "cpu" / "gpu"。
 fn resolve_device(cfg: &AsrCfg) -> String {
-    let raw = match setting("asr_device") {
-        Some(v) => v.to_lowercase(),
-        None => cfg.device.trim().to_lowercase(),
-    };
+    let raw = cfg.device.trim().to_lowercase();
     let val = if raw == "auto" || raw == "cpu" || raw == "gpu" {
         raw
     } else {
@@ -323,73 +288,42 @@ fn resolve_device(cfg: &AsrCfg) -> String {
 }
 
 pub fn load_cfg() -> AsrCfg {
-    let llama_dir = find_llama_dir();
-    let llama_server = if llama_dir.is_empty() {
-        String::new()
+    let settings = crate::cfg::read_raw();
+    let value = |k: &str| settings.get(k).map(String::as_str).unwrap_or_default();
+    let cloud = value("asr_backend").eq_ignore_ascii_case("cloud");
+    let (local_model, local_mmproj, llama_server) = if cloud {
+        Default::default()
     } else {
-        Path::new(&llama_dir)
-            .join("llama-server.exe")
-            .to_string_lossy()
-            .to_string()
+        let legacy: Vec<_> = std::env::var_os("RIME_VOICE_DIR")
+            .filter(|v| !v.is_empty())
+            .and_then(|v| std::path::absolute(v).ok())
+            .into_iter()
+            .chain([exe_dir(), crate::cfg::rime_dir()])
+            .collect();
+        let (model, projector) = local_pair(value("model_dir"), &legacy).unwrap_or_default();
+        (
+            model.to_string_lossy().into_owned(),
+            projector.to_string_lossy().into_owned(),
+            find_llama_server(),
+        )
     };
-    let backend = {
-        let v = setting_or("asr_backend", ASR_BACKEND_DEFAULT).to_lowercase();
-        if v == "cloud" {
-            "cloud".to_string()
-        } else {
-            ASR_BACKEND_DEFAULT.to_string()
-        }
-    };
-    let device = {
-        let v = match setting("asr_device") {
-            Some(v) => v.to_lowercase(),
-            None => String::new(),
-        };
-        if v == "auto" || v == "cpu" || v == "gpu" {
-            v
-        } else {
-            ASR_DEVICE_DEFAULT.to_string()
-        }
-    };
-    let base_raw = setting_or("asr_base_url", ASR_BASE_URL_DEFAULT);
     AsrCfg {
-        backend,
-        local_model: find_file(LOCAL_MODEL_NAME),
-        local_mmproj: find_file(LOCAL_MMPROJ_NAME),
+        backend: if cloud { "cloud" } else { ASR_BACKEND_DEFAULT }.into(),
+        local_model,
+        local_mmproj,
         llama_server,
         host: ASR_HOST_DEFAULT.to_string(),
         port: ASR_PORT_DEFAULT,
-        device,
+        device: value("asr_device").to_ascii_lowercase(),
         threads: resolve_threads(ASR_THREADS_DEFAULT),
-        cloud_url: base_url_now_from(&base_raw),
-        cloud_key: setting_or("asr_api_key", ""),
-        cloud_model: setting_or("asr_model", ""),
-    }
-}
-
-/// 后端判定（**路由只看 backend 值**，不看 model 是否为空 —— 与 Python 一致，
-/// 云端没配 model 时报错返回 None，绝不偷偷改调本地）。
-fn backend_now(cfg: &AsrCfg) -> String {
-    match setting("asr_backend") {
-        Some(v) => {
-            if v.to_lowercase() == "cloud" {
-                "cloud".to_string()
-            } else {
-                "local".to_string()
-            }
-        }
-        None => {
-            if cfg.backend.trim().to_lowercase() == "cloud" {
-                "cloud".to_string()
-            } else {
-                "local".to_string()
-            }
-        }
+        cloud_url: base_url_now_from(value("asr_base_url")),
+        cloud_key: String::new(),
+        cloud_model: value("asr_model").to_owned(),
     }
 }
 
 fn is_cloud_backend(cfg: &AsrCfg) -> bool {
-    backend_now(cfg) == "cloud"
+    cfg.backend.trim().eq_ignore_ascii_case("cloud")
 }
 
 pub fn is_cloud(cfg: &AsrCfg) -> bool {
@@ -409,18 +343,11 @@ fn base_url_now_from(raw: &str) -> String {
 }
 
 fn base_url_now(cfg: &AsrCfg) -> String {
-    match setting("asr_base_url") {
-        Some(v) => base_url_now_from(&v),
-        None => base_url_now_from(&cfg.cloud_url),
-    }
+    base_url_now_from(&cfg.cloud_url)
 }
 
 fn model_now(cfg: &AsrCfg) -> String {
-    setting_or("asr_model", &cfg.cloud_model)
-}
-
-fn key_now(cfg: &AsrCfg) -> String {
-    setting_or("asr_api_key", &cfg.cloud_key)
+    cfg.cloud_model.trim().to_owned()
 }
 
 fn language_now() -> String {
@@ -463,7 +390,7 @@ fn alive_at(host: &str, port: u16, timeout: f64) -> bool {
     };
     match http::send(&req) {
         // >=400（模型加载中 llama-server 回 503）算未就绪
-        Ok(r) => r.status < 400,
+        Ok(r) => r.status == 200,
         Err(_) => false,
     }
 }
@@ -472,33 +399,86 @@ pub fn local_alive(timeout: f64) -> bool {
     alive_at(ASR_HOST_DEFAULT, ASR_PORT_DEFAULT, timeout)
 }
 
-/// spawn 出去的 llama-server 句柄全局保存（重复调用幂等，进程生命周期跟随本程序）。
-fn server_slot() -> &'static Mutex<Option<std::process::Child>> {
-    static SLOT: OnceLock<Mutex<Option<std::process::Child>>> = OnceLock::new();
-    SLOT.get_or_init(|| Mutex::new(None))
-}
+// llama-server 使用 -np 1；预热、预览、最终转写持有同一把锁直到请求结束，
+// 避免双启动或另一轮录音在本轮 POST 前切换模型。退出不必等网络超时。
+static LOCAL_REQUEST: Mutex<()> = Mutex::new(());
+static SERVER: Mutex<Option<(std::process::Child, AsrCfg)>> = Mutex::new(None);
+static EXITING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-fn store_server(child: std::process::Child) {
-    let mut slot = server_slot().lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(old) = slot.take() {
-        // 不 kill 已在运行的旧实例（Python 也不 kill），只丢弃句柄：
-        // Child 的析构不杀进程，这里直接 forget 以免误关。
-        std::mem::forget(old);
+fn stop_owned() {
+    if let Some((mut child, _)) = SERVER.lock().unwrap_or_else(|e| e.into_inner()).take() {
+        let _ = child.kill();
+        let _ = child.wait();
     }
-    *slot = Some(child);
 }
 
-/// 等价 asr_start：已存活直接成功；文件缺失跳过；拼参数启动并轮询 /health 就绪。
+pub fn shutdown_local() {
+    EXITING.store(true, std::sync::atomic::Ordering::Release);
+    stop_owned();
+}
+
+// 对非本进程启动的服务，不能仅凭 3966 端口的 /health 把音频交出去。
+fn server_matches(cfg: &AsrCfg) -> bool {
+    let req = http::Request {
+        method: "GET",
+        url: format!("http://{}:{}/props", cfg.host, cfg.port),
+        headers: Vec::new(),
+        body: Vec::new(),
+        timeout_secs: 2.0,
+    };
+    let Ok(resp) = http::send(&req) else {
+        return false;
+    };
+    if resp.status != 200 {
+        return false;
+    }
+    let data = parse_json(&String::from_utf8_lossy(&resp.body));
+    matches!(data.as_ref().and_then(|v| v.get("model_path")), Some(J::Str(path)) if Path::new(path) == Path::new(&cfg.local_model))
+}
+
+fn valid_gguf(path: &str) -> bool {
+    let mut magic = [0; 4];
+    std::fs::File::open(path)
+        .and_then(|mut file| file.read_exact(&mut magic))
+        .is_ok()
+        && magic == *b"GGUF"
+}
+
 fn start_server(cfg: &AsrCfg, wait: f64) -> bool {
-    if alive_at(&cfg.host, cfg.port, 1.0) {
+    if cfg.host != ASR_HOST_DEFAULT || EXITING.load(std::sync::atomic::Ordering::Acquire) {
+        note_err("本地识别服务不可用");
+        return false;
+    }
+    if !valid_gguf(&cfg.local_model) || !valid_gguf(&cfg.local_mmproj) {
+        note_err("请在模型目录保留一对有效的 Qwen3-ASR GGUF 和 mmproj");
+        return false;
+    }
+    let same = SERVER
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .as_mut()
+        .is_some_and(|(child, old)| {
+            old.local_model == cfg.local_model
+                && old.local_mmproj == cfg.local_mmproj
+                && old.port == cfg.port
+                && old.device == cfg.device
+                && old.threads == cfg.threads
+                && old.llama_server == cfg.llama_server
+                && matches!(child.try_wait(), Ok(None))
+        });
+    if same && alive_at(&cfg.host, cfg.port, 1.0) {
         return true;
     }
-    if !(Path::new(&cfg.llama_server).is_file()
-        && Path::new(&cfg.local_model).is_file()
-        && Path::new(&cfg.local_mmproj).is_file())
-    {
-        crate::log!("asr skip: missing files");
-        note_err("缺少语音模型文件");
+    stop_owned();
+    if alive_at(&cfg.host, cfg.port, 0.5) {
+        if server_matches(cfg) {
+            return true;
+        }
+        note_err("本地端口已被其他服务或模型占用");
+        return false;
+    }
+    if !Path::new(&cfg.llama_server).is_file() {
+        note_err("缺少本地运行时 llama.cpp\\llama-server.exe");
         return false;
     }
     let device = resolve_device(cfg);
@@ -524,12 +504,14 @@ fn start_server(cfg: &AsrCfg, wait: f64) -> bool {
         args.push("-t".to_string());
         args.push(std::cmp::min(4usize, phys_cores()).to_string());
     } else {
-        let t = resolve_threads(cfg.threads).to_string();
+        args.extend(["-ngl".into(), "0".into(), "--no-mmproj-offload".into()]);
+        let t = cfg.threads.to_string();
         args.push("-t".to_string());
         args.push(t.clone());
         args.push("-tb".to_string());
         args.push(t);
     }
+    args.push("--offline".to_string());
     args.push("--no-webui".to_string());
     args.push("--no-warmup".to_string());
     crate::log!("asr device={}", device);
@@ -549,37 +531,54 @@ fn start_server(cfg: &AsrCfg, wait: f64) -> bool {
         use std::os::windows::process::CommandExt;
         cmd.creation_flags(CREATE_NO_WINDOW);
     }
-    match cmd.spawn() {
-        Ok(child) => store_server(child),
-        Err(e) => {
-            crate::log!("asr spawn failed: {}", py_repr(&format!("{}", e)));
-            note_err("识别服务启动失败");
+    {
+        let mut server = SERVER.lock().unwrap_or_else(|e| e.into_inner());
+        if EXITING.load(std::sync::atomic::Ordering::Acquire) {
             return false;
+        }
+        match cmd.spawn() {
+            Ok(child) => *server = Some((child, cfg.clone())),
+            Err(e) => {
+                crate::log!("asr spawn failed: {}", e);
+                note_err("识别服务启动失败，请检查 llama.cpp 运行时");
+                return false;
+            }
         }
     }
     let t0 = Instant::now();
     while t0.elapsed().as_secs_f64() < wait {
-        if alive_at(&cfg.host, cfg.port, 2.0) {
+        let ready = alive_at(&cfg.host, cfg.port, 2.0);
+        let running = SERVER
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .as_mut()
+            .is_some_and(|(child, _)| matches!(child.try_wait(), Ok(None)));
+        if !running {
+            stop_owned();
+            note_err("本地识别服务已退出，请检查 llama.cpp 版本和模型");
+            return false;
+        }
+        if ready {
+            if !server_matches(cfg) {
+                stop_owned();
+                note_err("本地服务未加载所选模型，请检查端口和运行时版本");
+                return false;
+            }
             crate::log!("asr server ready in {:.1}s", t0.elapsed().as_secs_f64());
             return true;
         }
         std::thread::sleep(Duration::from_millis(500));
     }
-    crate::log!("asr server not ready after {}s", wait as i64);
-    note_err("识别服务未就绪（本地服务没响应）");
+    stop_owned();
+    note_err("本地识别服务启动超时");
     false
 }
 
-/// 云端模式不拉起本地 server（省 ~800MB）；否则「已运行就直接复用」，再按需启动。
 pub fn ensure_local(cfg: &AsrCfg) -> bool {
     if is_cloud_backend(cfg) {
-        crate::log!("asr warmup skipped: backend=cloud");
         return true;
     }
-    if alive_at(&cfg.host, cfg.port, 0.5) {
-        crate::log!("asr server already running");
-        return true;
-    }
+    let _request = LOCAL_REQUEST.lock().unwrap_or_else(|e| e.into_inner());
     start_server(cfg, ASR_BOOT_TIMEOUT)
 }
 
@@ -777,12 +776,8 @@ fn post_multipart(
             return None;
         }
     };
-    if resp.status >= 400 {
-        crate::log!(
-            "{} http error: {}",
-            tag,
-            py_repr(&format!("HTTP Error {}", resp.status))
-        );
+    if !(200..300).contains(&resp.status) {
+        crate::log!("{} http error: {}", tag, resp.status);
         note_err(format!(
             "识别服务返回 HTTP {}：{}",
             resp.status,
@@ -790,32 +785,22 @@ fn post_multipart(
         ));
         return None;
     }
-    let raw = String::from_utf8_lossy(&resp.body).to_string();
-    match parse_json(&raw) {
-        Some(J::Obj(_)) => {
-            let text = match parse_json(&raw).and_then(|v| {
-                v.get("text").cloned().map(|t| match t {
-                    J::Str(s) => s,
-                    J::Null => String::new(),
-                    other => py_str(&other),
-                })
-            }) {
-                Some(t) => t,
-                None => String::new(),
-            };
-            Some(text)
-        }
+    let data = parse_json(&String::from_utf8_lossy(&resp.body));
+    match data.as_ref().and_then(|v| v.get("text")) {
+        Some(J::Str(text)) => Some(text.clone()),
         _ => {
-            crate::log!("{} bad response: {}", tag, trunc_chars(&raw, 200));
-            note_err("识别服务返回异常（不是预期的 JSON）");
+            note_err("识别服务返回异常（缺少 text 字段）");
             None
         }
     }
 }
 
 fn recognize_local(cfg: &AsrCfg, wav: &[u8]) -> Option<String> {
+    let _request = LOCAL_REQUEST.lock().unwrap_or_else(|e| e.into_inner());
+    if !start_server(cfg, ASR_BOOT_TIMEOUT) {
+        return None;
+    }
     let url = format!("http://{}:{}/v1/audio/transcriptions", cfg.host, cfg.port);
-    // 本地模型名/语言在 Python 里是硬编码的 "qwen3-asr" / "zh"
     post_multipart(&url, wav, "qwen3-asr", "zh", ASR_TIMEOUT, &[], "asr").map(|t| clean(&t))
 }
 
@@ -1168,7 +1153,28 @@ fn recognize_cloud(
         return None;
     }
     let base = base_url_now(cfg);
-    let key = key_now(cfg);
+    let key = match crate::cfg::api_key("asr_api_key") {
+        Ok(v) => v.unwrap_or_default(),
+        Err(_) => {
+            note_err("无法读取云端识别密钥，请在设置中重新保存");
+            return None;
+        }
+    };
+    // 云端录音期间若切换了服务，不能把新密钥和录音发到旧地址。
+    let current = crate::cfg::read_raw();
+    let current_url = current
+        .get("asr_base_url")
+        .map(String::as_str)
+        .unwrap_or_default();
+    if !current
+        .get("asr_backend")
+        .is_some_and(|s| s.eq_ignore_ascii_case("cloud"))
+        || base_url_now_from(current_url) != base
+        || current.get("asr_model") != Some(&model)
+    {
+        note_err("云端识别设置已更改，请重新录音");
+        return None;
+    }
     let mut headers: Vec<(String, String)> = Vec::new();
     if key.is_empty() {
         crate::log!("asr cloud: asr_api_key empty, request without Authorization");
@@ -1527,4 +1533,134 @@ fn py_repr(s: &str) -> String {
     }
     o.push(quote);
     o
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::net::TcpListener;
+
+    #[test]
+    fn explicit_directory_never_mixes_models_or_uses_legacy_files() {
+        let dir = std::env::temp_dir().join(format!("文枢 ASR {}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let model = dir.join("Qwen3-ASR-1.7B-Q8_0.gguf");
+        let projector = dir.join("mmproj-Qwen3-ASR-1.7B-Q8_0.gguf");
+        let legacy = dir.join("legacy");
+        fs::create_dir(&legacy).unwrap();
+        for name in [LOCAL_MODEL_NAME, LOCAL_MMPROJ_NAME] {
+            fs::write(legacy.join(name), b"GGUF").unwrap();
+        }
+        let resolve = |d| local_pair(d, std::slice::from_ref(&legacy));
+        assert_eq!(resolve("").unwrap().0, legacy.join(LOCAL_MODEL_NAME));
+        let selected = dir.to_str().unwrap();
+        assert!(resolve(selected).is_none());
+        fs::write(&model, b"GGUF").unwrap();
+        fs::write(dir.join(LOCAL_MMPROJ_NAME), b"GGUF").unwrap();
+        assert!(resolve(selected).is_none());
+        fs::write(&projector, b"GGUF").unwrap();
+        assert_eq!(resolve(selected), Some((model, projector)));
+        fs::write(dir.join(LOCAL_MODEL_NAME), b"GGUF").unwrap();
+        assert!(
+            resolve(selected).is_none(),
+            "two complete pairs are ambiguous"
+        );
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn verify_server_model_before_sending_wav() {
+        use std::io::{BufRead, BufReader, Write};
+        let dir = std::env::temp_dir().join(format!("文枢 服务 {}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let mut cfg = load_cfg();
+        cfg.backend = "local".into();
+        cfg.llama_server.clear();
+        cfg.local_model = dir.join(LOCAL_MODEL_NAME).to_string_lossy().into_owned();
+        cfg.local_mmproj = dir.join(LOCAL_MMPROJ_NAME).to_string_lossy().into_owned();
+        fs::write(&cfg.local_model, b"GGUF").unwrap();
+        fs::write(&cfg.local_mmproj, b"GGUF").unwrap();
+        let listener = TcpListener::bind((ASR_HOST_DEFAULT, 0)).unwrap();
+        cfg.port = listener.local_addr().unwrap().port();
+        let props = format!(r#"{{"model_path":{}}}"#, jstr(&cfg.local_model));
+        let mock = std::thread::spawn(move || {
+            for (path, response) in [
+                ("GET /health", "{}"),
+                ("GET /props", r#"{"model_path":"other.gguf"}"#),
+                ("GET /health", "{}"),
+                ("GET /props", &props),
+                (
+                    "POST /v1/audio/transcriptions",
+                    r#"{"text":"language Chinese<asr_text>本地测试"}"#,
+                ),
+            ] {
+                let (mut peer, _) = listener.accept().unwrap();
+                peer.set_read_timeout(Some(Duration::from_secs(3))).unwrap();
+                let mut reader = BufReader::new(&peer);
+                let mut lines = reader.by_ref().lines().map(Result::unwrap);
+                assert!(lines.next().unwrap().starts_with(path));
+                let headers = lines
+                    .take_while(|s| !s.is_empty())
+                    .collect::<Vec<_>>()
+                    .join(
+                        "
+",
+                    )
+                    .to_ascii_lowercase();
+                assert!(!headers.contains("authorization:"));
+                if path.starts_with("POST") {
+                    let size = headers
+                        .lines()
+                        .find_map(|s| s.strip_prefix("content-length: "))
+                        .unwrap()
+                        .parse()
+                        .unwrap();
+                    let mut bytes = vec![0; size];
+                    reader.read_exact(&mut bytes).unwrap();
+                    let form = String::from_utf8_lossy(&bytes);
+                    assert!(form.contains("qwen3-asr") && form.contains("RIFF"));
+                }
+                write!(
+                    peer,
+                    "HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: {}
+Connection: close
+
+{}",
+                    response.len(),
+                    response
+                )
+                .unwrap();
+            }
+        });
+        let wav = wav_bytes(&[0; 10]);
+        assert!(transcribe(&cfg, &wav).is_none());
+        assert!(take_err().contains("占用"));
+        assert_eq!(transcribe(&cfg, &wav).as_deref(), Some("本地测试"));
+        mock.join().unwrap();
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn local_failures_never_send_to_cloud_or_invoke_stream_callback() {
+        let cloud = TcpListener::bind((ASR_HOST_DEFAULT, 0)).unwrap();
+        cloud.set_nonblocking(true).unwrap();
+        let mut cfg = load_cfg();
+        cfg.backend = "local".into();
+        cfg.cloud_url = format!("http://{}/v1", cloud.local_addr().unwrap());
+        cfg.cloud_model = "mimo-test".into();
+        cfg.local_model.clear();
+        cfg.local_mmproj.clear();
+        assert!(transcribe(&cfg, b"speech").is_none());
+        assert!(take_err().contains("GGUF"));
+        cfg.backend = "typo".into();
+        assert!(transcribe_stream(&cfg, b"speech", &mut |_| panic!()).is_none());
+        assert!(take_err().contains("GGUF"));
+        cfg.backend = "cloud".into();
+        assert!(transcribe(&cfg, b"speech").is_none());
+        assert!(!take_err().is_empty());
+        assert!(cloud.accept().is_err());
+    }
 }

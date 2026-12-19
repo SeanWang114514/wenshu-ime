@@ -13,7 +13,8 @@ use std::sync::{mpsc, Arc, Mutex};
 use windows::core::{GUID, PCWSTR};
 use windows::Win32::Foundation::PROPERTYKEY;
 use windows::Win32::Media::Audio::{
-    eCapture, eConsole, IAudioCaptureClient, IAudioClient, IMMDevice, IMMDeviceEnumerator,
+    eCapture, eRender, eConsole, IAudioCaptureClient, IAudioClient, IMMDevice, IMMDeviceEnumerator,
+    AUDCLNT_STREAMFLAGS_LOOPBACK, AUDCLNT_BUFFERFLAGS_TIMESTAMP_ERROR,
     AUDCLNT_SHAREMODE_SHARED, DEVICE_STATE_ACTIVE, MMDeviceEnumerator, WAVEFORMATEX,
     WAVEFORMATEXTENSIBLE,
 };
@@ -112,7 +113,7 @@ impl AudioBuf {
     }
 
     /// 采集线程内部使用：追加一段 i16，并按块更新平滑包络。
-    fn push_samples(&self, out: &[i16]) {
+    fn push_samples(&self, offset: usize, out: &[i16], mix: bool) {
         if out.is_empty() {
             return;
         }
@@ -125,7 +126,15 @@ impl AudioBuf {
             *lv = *lv * LEVEL_DECAY + (v as f32) * LEVEL_NEW;
         }
         if let Ok(mut d) = self.data.lock() {
-            d.extend_from_slice(out);
+            let end = offset + out.len();
+            if d.len() < end { d.resize(end, 0); }
+            if mix {
+                for (dst, &src) in d[offset..end].iter_mut().zip(out) {
+                    *dst = dst.saturating_add(src / 2);
+                }
+            } else {
+                d[offset..end].copy_from_slice(out);
+            }
         }
     }
 }
@@ -135,10 +144,15 @@ impl AudioBuf {
 /// 采集句柄；stop() 置停止标志并等待采集线程退出（退出时释放 COM）。
 pub struct CaptureHandle {
     stop: Arc<AtomicBool>,
+    failed: Arc<AtomicBool>,
     join: Mutex<Option<std::thread::JoinHandle<()>>>,
 }
 
 impl CaptureHandle {
+    pub fn interrupted(&self) -> bool {
+        self.failed.load(Ordering::SeqCst)
+    }
+
     pub fn stop(&self) {
         self.stop.store(true, Ordering::SeqCst);
         if let Ok(mut g) = self.join.lock() {
@@ -213,30 +227,15 @@ pub fn default_device_name() -> String {
     }
 }
 
-/// "索引|名字" 形式的一行，供 voice-settings.txt 的 mic_device 读回兼容。
-/// "default"/空 -> "default"；解析不到设备 -> "default"。
+/// 设备断开时保留原选择，不将别的设备写回配置。
 pub fn device_line(spec: &str) -> String {
+    let sel = parse_spec(spec);
+    if matches!(sel, Selector::Default) { return "default".into(); }
     let devs = list_devices();
-    match parse_spec(spec) {
-        Selector::Default => "default".to_string(),
-        Selector::IndexName(idx, name) => devs
-            .iter()
-            .find(|d| d.index == idx && d.name == name)
-            .or_else(|| devs.iter().find(|d| d.name == name))
-            .or_else(|| devs.iter().find(|d| d.index == idx))
-            .map(|d| format!("{}|{}", d.index, d.name))
-            .unwrap_or_else(|| "default".to_string()),
-        Selector::Name(name) => devs
-            .iter()
-            .find(|d| d.name == name)
-            .map(|d| format!("{}|{}", d.index, d.name))
-            .unwrap_or_else(|| "default".to_string()),
-        Selector::Index(idx) => devs
-            .iter()
-            .find(|d| d.index == idx)
-            .map(|d| format!("{}|{}", d.index, d.name))
-            .unwrap_or_else(|| "default".to_string()),
-    }
+    select_index(devs.iter().map(|d| (d.index, d.name.as_str())), sel).ok()
+        .and_then(|idx| devs.iter().find(|d| d.index == idx))
+        .map(|d| format!("{}|{}", d.index, d.name))
+        .unwrap_or_else(|| spec.trim().to_string())
 }
 
 // ---------------------------------------------------------------- 设备解析
@@ -404,21 +403,50 @@ unsafe fn read_friendly_name_from_registry(guid: &str) -> Option<String> {
 
 // ---------------------------------------------------------------- 启动采集
 
-/// spec 形如 "3|麦克风 (Realtek)"、"3"、"名字" 或 "default"。
-/// 解析优先级：索引+名字 -> 名字首条 -> 索引 -> 系统默认；失败返回可读原因。
-pub fn start_capture(spec: &str) -> Result<(AudioBuf, CaptureHandle), String> {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Input { Mic, System }
+
+fn inputs(action: &str, source: &str) -> Result<&'static [Input], String> {
+    use Input::*;
+    if action != "meeting" { return Ok(&[Mic]); }
+    match source.trim().to_ascii_lowercase().as_str() {
+        "" | "mic" => Ok(&[Mic]),
+        "system" => Ok(&[System]),
+        "both" => Ok(&[Mic, System]),
+        _ => Err("会议音源无效，请重新选择".into()),
+    }
+}
+
+// WASAPI 的 QPC 单位为 100 ns。允许环录停顿，但不允许坏时间戳造成巨量分配。
+#[derive(Default)]
+struct PacketClock(Option<u64>);
+impl PacketClock {
+    fn offset(&mut self, qpc: Option<u64>, cursor: usize, elapsed: usize, count: usize) -> usize {
+        let fallback = cursor.max(elapsed.saturating_sub(count));
+        let Some(t) = qpc else { return fallback; };
+        let origin = *self.0.get_or_insert(t);
+        let sample = (t.saturating_sub(origin) / 625) as usize;
+        if sample > elapsed + 1600 { return fallback; }
+        if sample <= cursor + 32 { cursor } else { sample }
+    }
+}
+
+pub fn start_capture(spec: &str, action: &str, source: &str) -> Result<(AudioBuf, CaptureHandle), String> {
+    let requested = inputs(action, source)?;
     let buf = AudioBuf::new();
     let stop = Arc::new(AtomicBool::new(false));
     let (tx, rx) = mpsc::channel::<Result<(), String>>();
 
     let buf_thread = buf.clone();
     let stop_thread = stop.clone();
+    let failed = Arc::new(AtomicBool::new(false));
+    let failed_thread = failed.clone();
     let spec_owned = spec.to_string();
 
     let handle = std::thread::Builder::new()
         .name("wasapi-capture".to_string())
         .spawn(move || {
-            run_capture(&spec_owned, buf_thread, stop_thread, tx);
+            run_capture(&spec_owned, requested, buf_thread, stop_thread, failed_thread, tx);
         })
         .map_err(|e| format!("spawn capture thread failed: {e}"))?;
 
@@ -427,6 +455,7 @@ pub fn start_capture(spec: &str) -> Result<(AudioBuf, CaptureHandle), String> {
             buf,
             CaptureHandle {
                 stop,
+                failed,
                 join: Mutex::new(Some(handle)),
             },
         )),
@@ -448,137 +477,83 @@ struct CaptureSession {
     fs_in: f64,
 }
 
-fn run_capture(spec: &str, buf: AudioBuf, stop: Arc<AtomicBool>, tx: mpsc::Sender<Result<(), String>>) {
-    unsafe {
-        let needs_uninit = com_init();
+fn run_capture(spec: &str, requested: &[Input], buf: AudioBuf, stop: Arc<AtomicBool>, failed: Arc<AtomicBool>, tx: mpsc::Sender<Result<(), String>>) {
+    let uninit = com_init();
+    let result = unsafe { capture_packets(spec, requested, &buf, &stop, &tx) };
+    if let Err(err) = result {
+        failed.store(true, Ordering::SeqCst);
+        stop.store(true, Ordering::SeqCst);
+        log!("capture failed: {}", err);
+        let _ = tx.send(Err(err));
+    }
+    if uninit { unsafe { CoUninitialize(); } }
+}
 
-        let opened = open_capture(spec).and_then(|sess| {
-            sess.client
-                .Start()
-                .map_err(|e| format!("mic start failed: {e}"))
-                .map(|_| sess)
-        });
-
-        let sess = match opened {
-            Ok(s) => s,
-            Err(e) => {
-                let _ = tx.send(Err(e));
-                if needs_uninit {
-                    CoUninitialize();
+unsafe fn capture_packets(spec: &str, requested: &[Input], buf: &AudioBuf, stop: &AtomicBool, tx: &mpsc::Sender<Result<(), String>>) -> Result<(), String> {
+    let enumr = create_enumerator().map_err(|e| e.to_string())?;
+    let mut sessions = Vec::new();
+    for &input in requested {
+        let dev = match input {
+            Input::System => enumr.GetDefaultAudioEndpoint(eRender, eConsole).map_err(|_| "找不到默认播放设备")?,
+            Input::Mic => match parse_spec(spec) {
+                Selector::Default => enumr.GetDefaultAudioEndpoint(eCapture, eConsole).map_err(|_| "找不到默认麦克风")?,
+                sel => {
+                    let devs = collect_devices(&enumr);
+                    let idx = select_index(devs.iter().map(|d| (d.index, d.name.as_str())), sel)?;
+                    devs.into_iter().find(|d| d.index == idx).ok_or("麦克风已断开")?.device
                 }
-                return;
-            }
+            },
         };
-
-        // 通知 start_capture 已成功打开
-        let _ = tx.send(Ok(()));
-
-        let mut resampler = Resampler::new(sess.fs_in);
-        let mut dead = false;
-
-        'outer: loop {
-            if stop.load(Ordering::SeqCst) {
-                break;
-            }
-            loop {
-                match sess.capture.GetNextPacketSize() {
-                    Ok(0) => break,
-                    Ok(_) => {
-                        let mut ptr: *mut u8 = std::ptr::null_mut();
-                        let mut frames: u32 = 0;
-                        let mut flags: u32 = 0;
-                        match sess
-                            .capture
-                            .GetBuffer(&mut ptr, &mut frames, &mut flags, None, None)
-                        {
-                            Ok(()) => {
-                                if frames > 0 {
-                                    let mono = if (flags & AUDCLNT_BUFFERFLAGS_SILENT) != 0 {
-                                        vec![0f32; frames as usize]
-                                    } else {
-                                        read_mono(ptr, frames as usize, &sess.info)
-                                    };
-                                    let out = resampler.push(&mono);
-                                    if !out.is_empty() {
-                                        buf.push_samples(&out);
-                                    }
-                                }
-                                let _ = sess.capture.ReleaseBuffer(frames);
-                            }
-                            Err(e) => {
-                                log!("mic capture read failed: {}", e);
-                                dead = true;
-                                break;
-                            }
-                        }
-                    }
-                    Err(e) => {
-                        log!("mic capture read failed: {}", e);
-                        dead = true;
-                        break;
-                    }
-                }
-            }
-            if dead {
-                break 'outer;
-            }
-            std::thread::sleep(std::time::Duration::from_millis(10));
-        }
-
-        let _ = sess.client.Stop();
-        drop(sess);
-        if needs_uninit {
-            CoUninitialize();
-        }
+        let sess = activate(&dev, input == Input::System)?;
+        let resampler = Resampler::new(sess.fs_in);
+        sessions.push((sess, resampler, 0usize));
     }
+    let start = std::time::Instant::now();
+    for (sess, _, _) in &sessions { sess.client.Start().map_err(|e| format!("无法开始采集：{e}"))?; }
+    let _ = tx.send(Ok(()));
+    let mut clock = PacketClock::default();
+    while !stop.load(Ordering::SeqCst) {
+        for (sess, resampler, cursor) in &mut sessions {
+            while !stop.load(Ordering::SeqCst) && sess.capture.GetNextPacketSize().map_err(|e| e.to_string())? != 0 {
+                let (mut ptr, mut frames, mut flags, mut qpc) = (std::ptr::null_mut(), 0, 0, 0);
+                sess.capture.GetBuffer(&mut ptr, &mut frames, &mut flags, None, Some(&mut qpc)).map_err(|e| e.to_string())?;
+                let mono = if flags & AUDCLNT_BUFFERFLAGS_SILENT != 0 || ptr.is_null() {
+                    vec![0f32; frames as usize]
+                } else {
+                    read_mono(ptr, frames as usize, &sess.info)
+                };
+                sess.capture.ReleaseBuffer(frames).map_err(|e| e.to_string())?;
+                let out = resampler.push(&mono);
+                let time = (flags & AUDCLNT_BUFFERFLAGS_TIMESTAMP_ERROR.0 as u32 == 0 && qpc != 0).then_some(qpc);
+                let elapsed = (start.elapsed().as_secs_f64() * TARGET_RATE) as usize;
+                let off = clock.offset(time, *cursor, elapsed, out.len());
+                buf.push_samples(off, &out, requested.len() == 2);
+                *cursor = off + out.len();
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    for (sess, _, _) in sessions { let _ = sess.client.Stop(); }
+    Ok(())
 }
 
-unsafe fn open_capture(spec: &str) -> Result<CaptureSession, String> {
-    let enumr = create_enumerator().map_err(|e| format!("create MMDeviceEnumerator failed: {e}"))?;
-    let devs = collect_devices(&enumr);
-
-    // 与 Python 一致：只有 spec 为空/default 时才用系统默认；
-    // 具体设备（含解析不到的情况）失败一律返回 Err，由调用方（main）决定是否回退默认。
-    match parse_spec(spec) {
-        Selector::Default => {
-            let dev = enumr
-                .GetDefaultAudioEndpoint(eCapture, eConsole)
-                .map_err(|e| format!("no default capture device: {e}"))?;
-            activate(&dev).map_err(|e| format!("open capture failed on 'system default': {e}"))
-        }
-        sel => {
-            let (dev, name) = resolve_device(&devs, sel)?;
-            activate(&dev).map_err(|e| format!("open capture failed on '{}': {e}", name))
+fn select_index<'a>(devs: impl Iterator<Item = (i64, &'a str)>, sel: Selector) -> Result<i64, String> {
+    let mut found = None;
+    let mut ambiguous = false;
+    for (idx, name) in devs {
+        match &sel {
+            Selector::Index(i) if idx == *i => return Ok(idx),
+            Selector::IndexName(i, n) if !n.is_empty() && idx == *i && name == n => return Ok(idx),
+            Selector::IndexName(_, n) | Selector::Name(n) if !n.is_empty() && name == n => {
+                ambiguous |= found.replace(idx).is_some();
+            }
+            _ => {}
         }
     }
+    found.filter(|_| !ambiguous).ok_or_else(|| "所选麦克风已断开或存在同名设备，请重新选择".into())
 }
 
-/// 在已枚举设备中按优先级解析出具体端点（索引+名字 -> 同名首条 -> 索引）。
-/// 解析不到直接返回可读错误，不再回退系统默认（回退由调用方负责）。
-fn resolve_device(devs: &[DevEntry], sel: Selector) -> Result<(IMMDevice, String), String> {
-    match sel {
-        Selector::Default => Err("internal: default should be handled by caller".to_string()),
-        Selector::IndexName(idx, name) => devs
-            .iter()
-            .find(|d| d.index == idx && d.name == name)
-            .or_else(|| devs.iter().find(|d| d.name == name))
-            .or_else(|| devs.iter().find(|d| d.index == idx))
-            .map(|d| (d.device.clone(), d.name.clone()))
-            .ok_or_else(|| format!("device not found: '{}|{}'", idx, name)),
-        Selector::Name(name) => devs
-            .iter()
-            .find(|d| d.name == name)
-            .map(|d| (d.device.clone(), d.name.clone()))
-            .ok_or_else(|| format!("device not found: '{}'", name)),
-        Selector::Index(idx) => devs
-            .iter()
-            .find(|d| d.index == idx)
-            .map(|d| (d.device.clone(), d.name.clone()))
-            .ok_or_else(|| format!("device not found: '{}'", idx)),
-    }
-}
-
-unsafe fn activate(dev: &IMMDevice) -> Result<CaptureSession, String> {
+unsafe fn activate(dev: &IMMDevice, loopback: bool) -> Result<CaptureSession, String> {
     let client: IAudioClient = dev
         .Activate(CLSCTX_ALL, None)
         .map_err(|e| format!("activate IAudioClient failed: {e}"))?;
@@ -598,7 +573,7 @@ unsafe fn activate(dev: &IMMDevice) -> Result<CaptureSession, String> {
     let hns_buffer: i64 = 10_000_000;
     let init = client.Initialize(
         AUDCLNT_SHAREMODE_SHARED,
-        0,
+        if loopback { AUDCLNT_STREAMFLAGS_LOOPBACK } else { 0 },
         hns_buffer,
         0,
         pfmt,
@@ -869,4 +844,60 @@ fn design_lowpass(n: usize, fc_norm: f64) -> Vec<f32> {
         }
     }
     h.into_iter().map(|v| v as f32).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn meeting_uses_only_requested_endpoints() {
+        use Input::*;
+        assert_eq!(inputs("meeting", " SYSTEM ").unwrap(), &[System]);
+        assert_eq!(inputs("meeting", "both").unwrap(), &[Mic, System]);
+        assert_eq!(inputs("meeting", "").unwrap(), &[Mic]);
+        assert_eq!(inputs("transcribe", "both").unwrap(), &[Mic]);
+        assert!(inputs("meeting", "broken").is_err());
+    }
+
+    #[test]
+    fn unplugging_does_not_select_an_unrelated_mic() {
+        let devices = [(3, "USB"), (7, "蓝牙 耳机")];
+        let pick = |s| select_index(devices.iter().copied(), parse_spec(s));
+        assert_eq!(pick("3|蓝牙  耳机"), Ok(7));
+        assert_eq!(pick("USB"), Ok(3));
+        assert_eq!(pick("3"), Ok(3));
+        assert!(pick("3|missing").is_err());
+        assert!(pick("3|").is_err());
+        assert!(select_index([(1, "USB"), (2, "USB")].into_iter(), parse_spec("3|USB")).is_err());
+    }
+
+    #[test]
+    fn intermittent_loopback_stays_on_the_mic_timeline() {
+        let mut clock = PacketClock::default();
+        let mic = clock.offset(Some(1_000_000), 0, 160, 160);
+        let system = clock.offset(Some(1_100_000), 0, 320, 160);
+        let resumed = clock.offset(Some(2_000_000), 320, 1760, 160);
+        assert_eq!((mic, system, resumed), (0, 160, 1600));
+        assert_eq!(clock.offset(None, 320, 480, 160), 320);
+        assert_eq!(clock.offset(Some(u64::MAX), 320, 480, 160), 320);
+        let buf = AudioBuf::new();
+        buf.push_samples(mic, &[1000; 320], true);
+        buf.push_samples(system, &[3000; 160], true);
+        buf.push_samples(resumed, &[i16::MIN; 160], true);
+        let samples = buf.samples();
+        assert_eq!(samples.len(), 1760);
+        assert_eq!((samples[0], samples[160], samples[321], samples[1600]), (500, 2000, 0, -16384));
+    }
+
+    #[test]
+    fn mixed_rates_downsample_to_the_same_duration() {
+        for rate in [44_100, 48_000] {
+            let mut resampler = Resampler::new(rate as f64);
+            let packet = vec![0.5; rate / 100];
+            let output: Vec<_> = (0..20).flat_map(|_| resampler.push(&packet)).collect();
+            assert!(output.len().abs_diff(3200) < 16);
+            assert!(output.iter().all(|s| s.abs_diff(16384) <= 1));
+        }
+    }
 }

@@ -66,6 +66,10 @@ pub struct App {
     pub clock: String,
     pub viewport: RECT,
     pub tab_rects: Vec<RECT>,
+    pub independent: bool,
+    pub independent_button: RECT,
+    /// 已把窗口交给独立进程：原进程保留互斥体但隐藏窗口，避免 watcher 立刻把它拉回来。
+    pub handed_off: bool,
 }
 
 impl Fonts {
@@ -132,11 +136,11 @@ fn wide(s: &str) -> Vec<u16> {
 }
 
 pub fn resolve_rime_dir(explicit: Option<&str>) -> PathBuf {
-    // 严格对齐 C# Data.ResolveRimeDir 的顺序：
-    //   显式参数 -> 环境变量 RIME_DIR -> 注册表 HKCU\Software\Rime\Weasel 的 RimeUserDir
-    //   -> %APPDATA%\Rime -> 旧开发目录 D:\rime-sandbox -> 原样返回 explicit。
-    // 关键：注册表 RimeUserDir 才是输入法（WeaselServer）真正在用的用户目录，
-    // 必须排在 D:\rime-sandbox 之前，否则面板读的目录和输入法读的不是同一个。
+    // 显式参数 -> 环境变量 RIME_DIR -> 注册表 RimeUserDir
+    //   -> %APPDATA%\Wenshu -> %APPDATA%\Rime -> 旧开发目录 D:\rime-sandbox -> explicit。
+    // 关键：文枢安装写 HKCU\Software\Wenshu\IME 的 RimeUserDir；纯文枢机器上没有
+    // 小狼毫的 Software\Rime\Weasel 键。读不到文枢键才回退 Weasel（兼容开发机 /
+    // 小狼毫共存环境）。watcher 会显式传 --rime，但用户直接双击 exe 时必须靠这里。
     if let Some(p) = explicit {
         let pb = PathBuf::from(p);
         if pb.is_dir() {
@@ -154,10 +158,16 @@ pub fn resolve_rime_dir(explicit: Option<&str>) -> PathBuf {
             return p;
         }
     }
+    // 纯文枢安装的用户目录是 %APPDATA%\Wenshu（install.ps1 复制 user/* 到这里），
+    // 不是小狼毫的 %APPDATA%\Rime。必须先试文枢目录。
     if let Ok(appdata) = std::env::var("APPDATA") {
-        let pb = PathBuf::from(appdata).join("Rime");
-        if pb.is_dir() {
-            return pb;
+        let wenshu = PathBuf::from(&appdata).join("Wenshu");
+        if wenshu.is_dir() {
+            return wenshu;
+        }
+        let rime = PathBuf::from(appdata).join("Rime");
+        if rime.is_dir() {
+            return rime;
         }
     }
     let sandbox = PathBuf::from("D:\\rime-sandbox");
@@ -167,15 +177,23 @@ pub fn resolve_rime_dir(explicit: Option<&str>) -> PathBuf {
     explicit.map(PathBuf::from).unwrap_or_else(|| PathBuf::from("D:\\rime-sandbox"))
 }
 
-/// 读 HKCU\Software\Rime\Weasel 的 RimeUserDir（REGSZ）。
+/// 读 RimeUserDir（REGSZ）：先文枢键 HKCU\Software\Wenshu\IME，再回退
+/// HKCU\Software\Rime\Weasel。纯文枢安装没有小狼毫键，只认后者会找不到配置。
 fn reg_rime_user_dir() -> Option<PathBuf> {
+    if let Some(p) = reg_rime_user_dir_from("Software\\Wenshu\\IME") {
+        return Some(p);
+    }
+    reg_rime_user_dir_from("Software\\Rime\\Weasel")
+}
+
+fn reg_rime_user_dir_from(sub_key: &str) -> Option<PathBuf> {
     use std::ffi::OsString;
     use std::os::windows::ffi::OsStringExt;
     use windows::core::PCWSTR;
     use windows::Win32::System::Registry::{
         RegCloseKey, RegOpenKeyExW, RegQueryValueExW, HKEY_CURRENT_USER, KEY_READ, REG_SZ,
     };
-    let sub: Vec<u16> = "Software\\Rime\\Weasel\0".encode_utf16().collect();
+    let sub: Vec<u16> = format!("{}\0", sub_key).encode_utf16().collect();
     let mut hkey = windows::Win32::System::Registry::HKEY::default();
     let rc = unsafe {
         RegOpenKeyExW(
@@ -231,12 +249,27 @@ fn reg_rime_user_dir() -> Option<PathBuf> {
 }
 
 // 标记文件协议：open / hide / quit / tab:N
-fn spawn_flag_watcher(hwnd: HWND, rime: PathBuf) {
+// 独立窗口用单独的 flag，避免与主面板互相删除/抢消息。
+fn settings_flag_file(rime: &std::path::Path, independent: bool) -> PathBuf {
+    rime.join(if independent { "independent-settings.flag" } else { "open-settings.flag" })
+}
+
+/// 命名内核对象名不能含反斜杠；把 rime 路径折成安全片段，给独立设置进程做单实例名。
+fn independent_mutex_name(rime: &std::path::Path) -> String {
+    let raw = rime.to_string_lossy();
+    let part: String = raw
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-') { c } else { '_' })
+        .collect();
+    format!("WenshuVMenuSettingsGui.Independent.{}", part)
+}
+
+fn spawn_flag_watcher(hwnd: HWND, rime: PathBuf, independent: bool) {
     // HWND 不是 Send：线程里只带原始指针值（窗口活到进程结束，指针不会失效）
     let hw = hwnd.0 as isize;
     std::thread::spawn(move || {
         let hwnd = HWND(hw as *mut c_void);
-        let flag = rime.join("open-settings.flag");
+        let flag = settings_flag_file(&rime, independent);
         loop {
             std::thread::sleep(std::time::Duration::from_millis(60));
             if let Ok(s) = std::fs::read_to_string(&flag) {
@@ -244,7 +277,6 @@ fn spawn_flag_watcher(hwnd: HWND, rime: PathBuf) {
                 if t.is_empty() {
                     continue;
                 }
-                let _ = std::fs::remove_file(&flag);
                 let mut cmd = 0u32;
                 let mut tab: usize = usize::MAX;
                 if t == "open" {
@@ -254,8 +286,10 @@ fn spawn_flag_watcher(hwnd: HWND, rime: PathBuf) {
                 } else if t == "quit" {
                     cmd = 3;
                 } else if let Some(n) = t.strip_prefix("tab:") {
-                    cmd = 1;
-                    tab = n.trim().parse().unwrap_or(0);
+                    if let Ok(n) = n.trim().parse::<usize>() {
+                        cmd = 1;
+                        tab = n;
+                    }
                 } else if t.bytes().all(|b| b.is_ascii_digit()) {
                     // 兼容 lua（lua/vmenu_core.lua 的 M.request_gui）写入的 Unix 时间戳。
                     // 旧协议只有 PowerShell 守护脚本用「文件是否存在」判断，内容随意；
@@ -263,6 +297,11 @@ fn spawn_flag_watcher(hwnd: HWND, rime: PathBuf) {
                     // 以 60ms 的轮询抢先删掉标记文件、却不弹窗（旧脚本也再也看不到它）。
                     cmd = 1;
                 }
+                // 只有完整识别到指令才删除标记，避免 fs::write 写入一半时丢请求。
+                if cmd == 0 {
+                    continue;
+                }
+                let _ = std::fs::remove_file(&flag);
                 unsafe {
                     let _ = PostMessageW(Some(hwnd), WM_APP_FLAG, WPARAM(cmd as usize), LPARAM(tab as isize));
                 }
@@ -397,7 +436,9 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             SetTimer(Some(hwnd), ID_TIMER_CLOCK, 10_000, None);
             SetTimer(Some(hwnd), ID_TIMER_POLL, 1_500, None);
             SetTimer(Some(hwnd), ID_TIMER_CLICK, 60, None);
-            SetTimer(Some(hwnd), ID_TIMER_WD, 10_000, None);
+            if !a.independent {
+                SetTimer(Some(hwnd), ID_TIMER_WD, 10_000, None);
+            }
             // 隐藏创建的窗口收不到 WM_SIZE（实测），必须自己取一次客户区，
             // 否则 viewport 一直是 0，首帧 paint 整个空白。
             a.viewport = client_rect(hwnd);
@@ -474,7 +515,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                 // Esc：有弹层（下拉）先收弹层，没有才收窗口。焦点在 EDIT 子控件里时收不到这条消息，
                 // 那种情况下点外面或再按 Esc（焦点回到主窗口）都能收起。
                 let handled = page_event(|p, ctx| p.on_escape(ctx));
-                if !handled {
+                if !handled && !app().independent {
                     conceal(hwnd);
                 }
             }
@@ -531,7 +572,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                             let _ = GetWindowThreadProcessId(next, Some(&mut next_pid as *mut u32));
                         }
                         // 跳到自己进程的其它窗口（弹层、无边框对话框）不算「外面」
-                        if next.is_invalid() || next_pid != my_pid {
+                        if !app().independent && (next.is_invalid() || next_pid != my_pid) {
                             conceal(hwnd);
                         }
                     }
@@ -593,14 +634,36 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             let tab = lp.0 as usize;
             match cmd {
                 1 => {
-                    if tab != usize::MAX {
-                        app().switch_tab(tab);
+                    if app().handed_off && !app().independent {
+                        // 原窗口已交给独立进程：v→1 只转发给独立窗口，不让原窗口复活。
+                        let rime = app().rime_dir.clone();
+                        let independent_mutex = independent_mutex_name(&rime);
+                        if mutex_alive(&independent_mutex) {
+                            let flag = settings_flag_file(&rime, true);
+                            let payload = if tab != usize::MAX { format!("tab:{}", tab) } else { "open".to_string() };
+                            let _ = std::fs::write(flag, payload);
+                        } else {
+                            app().handed_off = false;
+                            if tab != usize::MAX { app().switch_tab(tab); }
+                            place_top(hwnd);
+                            raise(hwnd);
+                        }
+                    } else {
+                        if tab != usize::MAX {
+                            app().switch_tab(tab);
+                        }
+                        if app().independent {
+                            unsafe { let _ = ShowWindow(hwnd, SW_RESTORE); }
+                            force_foreground(hwnd);
+                        } else {
+                            // 每次按下 v1 弹出都回到屏幕最上方，并压到所有普通窗口之上
+                            place_top(hwnd);
+                            raise(hwnd);
+                        }
                     }
-                    // 每次按下 v1 弹出都回到屏幕最上方，并压到所有普通窗口之上
-                    place_top(hwnd);
-                    raise(hwnd);
                 }
-                2 => conceal(hwnd),
+                2 if !app().independent => conceal(hwnd),
+                2 => {},
                 3 => unsafe {
                     let _ = DestroyWindow(hwnd);
                 },
@@ -629,7 +692,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                                 || pt.x >= wr.right
                                 || pt.y < wr.top
                                 || pt.y >= wr.bottom;
-                            if outside {
+                            if outside && !app().independent {
                                 conceal(hwnd);
                             }
                         }
@@ -681,6 +744,8 @@ fn relayout_and_invalidate() {
         a.tab_rects.push(rect(x, tab_top, x + tw, tab_top + scale(30, a.dpi)));
         x += tw + scale(6, a.dpi);
     }
+    let bw = scale(92, a.dpi);
+    a.independent_button = rect((w - bw - scale(14, a.dpi)).max(scale(8, a.dpi)), tab_top, w - scale(14, a.dpi), tab_top + scale(30, a.dpi));
     // C# 的 ApplePage 从标签栏正下方开始（标签栏高 40 逻辑像素），页面自己留 48px 顶部说明行间距
     let top = scale(40, a.dpi);
     // 页面视口 = 标签栏与状态条之间的完整客户区，左右不再内缩
@@ -806,6 +871,43 @@ fn place_top(hwnd: HWND) {
 /// 标签栏点击：命中返回 true（页面不再收到这次点击）。
 fn on_click(x: i32, y: i32) -> bool {
     let a = app();
+    let b = a.independent_button;
+        if x >= b.left && x < b.right && y >= b.top && y < b.bottom {
+            if !a.independent {
+                if a.handed_off { return true; }
+                let exe = std::env::current_exe();
+                let mutex = independent_mutex_name(&a.rime_dir);
+                // 把原窗口的位置原样交给独立窗口：原窗口退出后，新窗口在同一矩形覆盖弹出。
+                let mut wr = RECT::default();
+                let rect_arg = if unsafe { GetWindowRect(a.hwnd, &mut wr) }.is_ok() {
+                    format!("--rect={},{},{},{}", wr.left, wr.top, wr.right, wr.bottom)
+                } else {
+                    String::new()
+                };
+                let result = exe.ok().map(|exe| {
+                    let mut cmd = std::process::Command::new(exe);
+                    cmd.arg("--independent").arg("--show").arg("--tab").arg(a.cur.to_string())
+                        .arg("--rime").arg(&a.rime_dir).arg("--mutex").arg(mutex);
+                    if !rect_arg.is_empty() {
+                        cmd.arg(rect_arg);
+                    }
+                    cmd.spawn()
+                });
+                a.status = match result {
+                    Some(Ok(_)) => {
+                        a.handed_off = true;
+                        conceal(a.hwnd);
+                        "已在原位置打开独立设置".into()
+                    },
+                    Some(Err(e)) => { a.handed_off = false; format!("独立窗口启动失败：{}", e) },
+                    None => { a.handed_off = false; "独立窗口启动失败：无法定位程序".into() },
+                };
+            a.status_ok = a.status.starts_with("已在");
+            a.status_err = !a.status_ok;
+            unsafe { let _ = InvalidateRect(Some(a.hwnd), None, false); }
+        }
+        return true;
+    }
     for i in 0..a.tab_rects.len() {
         let r = a.tab_rects[i];
         if x >= r.left && x < r.right && y >= r.top && y < r.bottom {
@@ -945,6 +1047,18 @@ fn paint(hwnd: HWND) {
             }
         }
 
+        // 右上角独立窗口入口：启动第二个独立进程打开设置，不抢占主面板的互斥体与 flag。
+        let ib = a.independent_button;
+        if ib.right > ib.left {
+            d.round_rect(ib, scale(15, a.dpi), if a.independent { TAB_PILL } else { TAB_HOVER_BG }, None);
+            d.text_left(
+                rect(ib.left + scale(13, a.dpi), ib.top, ib.right, ib.bottom),
+                if a.independent { "✓ 已独立打开" } else { "↗ 独立窗口" },
+                a.fonts.hint,
+                if a.independent { TEXT } else { SUB },
+            );
+        }
+
         // 页面内容
         let vp = a.viewport;
         let idx = a.cur;
@@ -985,7 +1099,11 @@ fn main() {
     let mut show_now = false;
     let mut tab: i32 = -1;
     let mut no_mutex = false;
+    let mut independent = false;
+    let mut mutex_explicit = false;
     let mut restart_overlay = false;
+    // 独立窗口继承原窗口矩形；不传则保持原来的居中显示。
+    let mut restore_rect: Option<RECT> = None;
     // 单实例互斥体名。默认与 Rime(Weasel) 线一致；文枢线用 --mutex WenshuVMenuSettingsGui，
     // 让两条线的面板各占一个互斥体、互不顶掉（对齐 C# Program.cs 的 --mutex）。
     let mut mutex_name = String::from("RimeVMenuSettingsGui");
@@ -998,6 +1116,8 @@ fn main() {
             continue;
         } else if lo == "--show" || lo == "-show" || lo == "-shownow" {
             show_now = true;
+        } else if lo == "--independent" {
+            independent = true;
         } else if lo == "--nomutex" {
             // 仅开发自测：绕过单实例互斥体（正式启动不要带）
             no_mutex = true;
@@ -1007,6 +1127,7 @@ fn main() {
             restart_overlay = true;
         } else if lo == "--mutex" && i + 1 < args.len() {
             mutex_name = args[i + 1].clone();
+            mutex_explicit = true;
             i += 2;
             continue;
         } else if lo == "--hotkeytest" || lo == "-hotkeytest" {
@@ -1019,10 +1140,18 @@ fn main() {
             tab = args[i + 1].parse().unwrap_or(-1);
             i += 2;
             continue;
+        } else if let Some(v) = args[i].strip_prefix("--rect=") {
+            let p: Vec<i32> = v.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+            if p.len() == 4 && p[2] > p[0] && p[3] > p[1] {
+                restore_rect = Some(RECT { left: p[0], top: p[1], right: p[2], bottom: p[3] });
+            }
         }
         i += 1;
     }
     let rime_dir = resolve_rime_dir(rime.as_deref());
+    if independent && !mutex_explicit {
+        mutex_name = independent_mutex_name(&rime_dir);
+    }
 
     // --restart-overlay：只负责重启语音悬浮球，完毕即退出（对齐 C# OverlayProcess.Restart）。
     // 不建窗口、不抢 RimeVMenuSettingsGui 互斥体，避免与常驻面板互相顶掉。
@@ -1032,13 +1161,18 @@ fn main() {
 
     unsafe {
         let mname = wide(&mutex_name);
+        SetLastError(WIN32_ERROR(0));
         let m = CreateMutexW(None, true, PCWSTR(mname.as_ptr()));
         let err = GetLastError();
         let first = no_mutex || (m.is_ok() && err.0 != 183u32);
         FIRST_INSTANCE.store(first, Ordering::SeqCst);
         if !first {
             if show_now {
-                let _ = std::fs::write(rime_dir.join("open-settings.flag"), "open");
+                let flag = settings_flag_file(&rime_dir, independent);
+                // 重复打开时把目标页一起带给已存在的实例，否则 cmd=1 的 tab=usize::MAX
+                // 会让独立窗口只回到前台、不切换到按钮所在页。
+                let payload = if tab >= 0 { format!("tab:{}", tab) } else { "open".to_string() };
+                let _ = std::fs::write(flag, payload);
             }
             return;
         }
@@ -1092,6 +1226,9 @@ fn main() {
         clock: now_clock(),
         viewport: RECT::default(),
         tab_rects: Vec::new(),
+        independent,
+        independent_button: RECT::default(),
+        handed_off: false,
     });
     let raw = Box::into_raw(app_box);
     unsafe {
@@ -1099,10 +1236,14 @@ fn main() {
         // 否则在 150% 缩放下窗口只有 976 物理像素宽（看起来极小）。布局内部一律用 sc() 缩放。
         let sd = { let v = GetDpiForSystem() as i32; if v > 0 { v } else { 96 } };
         let (ww, wh) = (976 * sd / 96, 659 * sd / 96);
+        let title_main = wide("文枢输入法 · 可视化设置");
+        let title_independent = wide("文枢输入法 · 独立设置");
+        let title = if independent { title_independent.as_ptr() } else { title_main.as_ptr() };
+        let ex_style = if independent { WINDOW_EX_STYLE::default() } else { WS_EX_TOPMOST };
         let hwnd = CreateWindowExW(
-            WS_EX_TOPMOST,
+            ex_style,
             cls,
-            w!("小狼 v 功能 · 可视化设置"),
+            PCWSTR(title),
             WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
             CW_USEDEFAULT,
             CW_USEDEFAULT,
@@ -1116,13 +1257,22 @@ fn main() {
         .unwrap();
         let a = app();
         a.hwnd = hwnd;
-        place_top(hwnd);
-        // 初始可见性：常驻进程默认隐藏（与 C# 版一致：开机自启不弹窗）
         a.pages[a.cur].set_visible(true);
-        if show_now {
-            raise(hwnd);
+        if independent {
+            // 独立设置窗口是普通层级的可持久窗口：外部点击不收起，但用户可以正常切换/最小化/关闭。
+            if let Some(rc) = restore_rect {
+                let _ = SetWindowPos(hwnd, None, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, SWP_NOZORDER | SWP_NOACTIVATE);
+            }
+            let _ = ShowWindow(hwnd, SW_SHOW);
+            force_foreground(hwnd);
+        } else {
+            place_top(hwnd);
+            // 初始可见性：常驻进程默认隐藏（与 C# 版一致：开机自启不弹窗）
+            if show_now {
+                raise(hwnd);
+            }
         }
-        spawn_flag_watcher(hwnd, rime_dir.clone());
+        spawn_flag_watcher(hwnd, rime_dir.clone(), independent);
         let mut msg = MSG::default();
         while GetMessageW(&mut msg, None, 0, 0).into() {
             let _ = TranslateMessage(&msg);

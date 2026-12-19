@@ -4,6 +4,15 @@ local M = {}
 
 function M.init(env)
   D.load()
+  env.commit_conn = env.engine.context.commit_notifier:connect(function(ctx)
+    ctx:set_property("num_live_buf", "")
+    ctx:set_property("num_live_pending", "")
+    ctx:set_property("num_live_back", "")
+  end)
+end
+
+function M.fini(env)
+  if env.commit_conn then env.commit_conn:disconnect() end
 end
 
 function M.func(input, seg, env)
@@ -19,11 +28,12 @@ function M.func(input, seg, env)
   local list = D.common(buf)
   if #list == 0 then return end
   local dbg = {} for i = 1, math.min(6, #list) do dbg[#dbg + 1] = list[i].text end
-  local f = io.open(rime_api.get_user_data_dir() .. "/num-live.log", "a")
-  if f then f:write(os.date("%H:%M:%S") .. " trans buf=" .. buf .. " n=" .. #list .. " :: " .. table.concat(dbg, " | ") .. "\n") f:close() end
+  -- 性能：这里原来每键 io.open/append/close；诊断需要时在 dev 副本里恢复。
   for i, e in ipairs(list) do
     if i > 45 then break end
-    local c = Candidate("num_live", seg.start, seg._end, e.text, "")
+    local text = e.text
+    if text:sub(1, #buf) == buf then text = text:sub(#buf + 1) end
+    local c = Candidate("num_live", seg.start, seg._end, text, "")
     c.quality = 1000 - i
     yield(c)
   end

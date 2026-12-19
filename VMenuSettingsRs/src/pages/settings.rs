@@ -6,7 +6,6 @@ use crate::pages::{data, dlg, ui, Ctx, Page};
 use crate::theme::*;
 use crate::Fonts;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::Graphics::Gdi::{GetDC, InvalidateRect, ReleaseDC, HFONT};
 use windows::Win32::UI::WindowsAndMessaging::GetClientRect;
@@ -22,7 +21,6 @@ const ID_PAGE_SAVE: u32 = 120;
 const ID_GRID_SAVE: u32 = 121;
 const ID_CLEAR_CLIP: u32 = 130;
 const ID_CLEAR_FAV: u32 = 131;
-const ID_NATIVE: u32 = 140;
 const ID_F_PAGE: u32 = 200;
 const ID_F_GC: u32 = 201;
 const ID_F_GE: u32 = 202;
@@ -36,7 +34,7 @@ const T_PAGE_CARD: &str = "剪贴板列表默认显示条数";
 const T_GRID_CARD: &str = "候选栏每行数量";
 const T_CLEAR_CARD: &str = "缓存清理（二次确认）";
 const T_FILES_CARD: &str = "文件位置（改动即时写入）";
-const T_NATIVE_CARD: &str = "小狼毫原生设置";
+const T_BRAND_CARD: &str = "候选窗 · 文枢样式";
 
 const T_CHK_FUZZY: &str = "允许模糊输入（前鼻音当后鼻音打也能出词）";
 const T_FZ_PAIR: &str = "逐对开关（关掉后这一对不再互相猜，其它对不受影响）：";
@@ -57,7 +55,7 @@ const T_GC: &str = "未展开时每行：";
 const T_GE: &str = "展开栏每行：";
 const T_GRID_HINT: &str = "「未展开时每行」= 平时那条单行候选显示几个；\n「展开栏每行」= 按 ↓ 展开成多行网格后，每行显示几个（默认 6）。\n保存后即时生效，不用重启输入法；正在输入的候选栏会在下一次按键时按新列数排版。";
 const T_CLEAR: &str = "清空剪贴板历史缓存：删除 clipboard-cache.txt 里的全部内容，不可恢复。";
-const T_NATIVE: &str = "托盘图标右键菜单里的「输入法设置 (S)」打开的就是本窗口。\n小狼毫自带的设置对话框（配色 / 字体 / 候选窗口样式）用下面的按钮打开。";
+const T_BRAND: &str = "候选窗使用文枢·墨白外观；中英文状态图标保留「A / 中」。底层仍由 Rime 驱动，文枢词库与联想规则照常生效。";
 
 const CAPS_TEXTS: [&str; 3] = ["清空输入", "切换中英文", "屏蔽"];
 const CAPS_VALS: [&str; 3] = ["clear", "commit_code", "noop"];
@@ -93,8 +91,7 @@ struct Geo {
     btn_cc: RECT,
     btn_cf: RECT,
     tb_files: RECT,
-    lbl_native: RECT,
-    btn_native: RECT,
+    lbl_brand: RECT,
     cw: i32,
     content_h: i32,
 }
@@ -288,8 +285,7 @@ impl SettingsPage {
 
         // 卡7 原生设置
         let c7 = tops[6];
-        g.lbl_native = rw(18, c7 + 34, cw - sc(36), 36);
-        g.btn_native = rw(18, c7 + 74, 200, 32);
+        g.lbl_brand = rw(18, c7 + 34, cw - sc(36), 60);
 
         unsafe {
             ReleaseDC(None, hdc);
@@ -421,7 +417,7 @@ impl SettingsPage {
         ctx.set_status(format!("{} 已保存，正在重启输入法服务（约 2 秒）…", what), true);
         // 重启会 taskkill + spawn + sleep，必须后台线程（C# 同）
         std::thread::spawn(move || {
-            data::restart_weasel();
+            data::restart_input_server();
         });
         self.inv();
     }
@@ -537,21 +533,6 @@ impl SettingsPage {
                     self.inv();
                 }
             }
-            ID_NATIVE => {
-                // 原来写死 C:\Program Files\Rime\weasel-0.17.4 —— 文枢版把程序装在
-                // C:\Program Files\Wenshu（部署器也改名成 WenshuDeployer.exe），老路径在本机上
-                // 必然落到「打不开」。改成按「本 exe 所在目录 → 安装根 → 老路径」逐个探。
-                match find_deployer() {
-                    Some(real) => match Command::new(&real).spawn() {
-                        Ok(_) => ctx.set_status("已打开小狼毫原生设置", true),
-                        Err(e) => ctx.set_status(format!("打不开 {}：{}", real.display(), e), false),
-                    },
-                    None => ctx.set_error(
-                        "找不到小狼毫部署器（WenshuDeployer.exe / WeaselDeployer.exe），请确认输入法安装位置",
-                    ),
-                }
-                self.inv();
-            }
             _ => {}
         }
     }
@@ -578,9 +559,8 @@ impl SettingsPage {
                 return id;
             }
         }
-        let rows2: [(RECT, u32); 4] = [
+        let rows2: [(RECT, u32); 3] = [
             (g.btn_cf, ID_CLEAR_FAV),
-            (g.btn_native, ID_NATIVE),
             (g.fld_caps, ID_F_CAPS),
             (g.fld_page, ID_F_PAGE),
         ];
@@ -673,7 +653,7 @@ impl Page for SettingsPage {
             (T_GRID_CARD, TEXT),
             (T_CLEAR_CARD, DANGER),
             (T_FILES_CARD, TEXT),
-            (T_NATIVE_CARD, TEXT),
+            (T_BRAND_CARD, TEXT),
         ];
         for i in 0..7 {
             ui::card(d, g.cards[i], self.dpi);
@@ -765,10 +745,8 @@ impl Page for SettingsPage {
         }
         d.pop_clip();
 
-        // ---- 卡7 原生设置
-        self.para(d, g.lbl_native, T_NATIVE, fonts.hint, SUB);
-        let b = Self::btn(g.btn_native, "打开小狼毫原生设置", ui::BTN_PRIMARY, ID_NATIVE);
-        ui::paint_btn(d, &b, &fonts, self.dpi, self.hover == ID_NATIVE, self.down == ID_NATIVE);
+        // ---- 卡7 品牌外观（保留 Rime 状态图标）
+        self.para(d, g.lbl_brand, T_BRAND, fonts.hint, SUB);
 
         self.paint_popup(d, &fonts, &g);
         self.paint_bar(d, &g);
@@ -793,13 +771,12 @@ impl Page for SettingsPage {
             ID_GRID_SAVE,
             ID_CLEAR_CLIP,
             ID_CLEAR_FAV,
-            ID_NATIVE,
             ID_F_CAPS,
             ID_F_PAGE,
             ID_F_GC,
             ID_F_GE,
         ];
-        let rs: [RECT; 19] = [
+        let rs: [RECT; 18] = [
             g.chk_fuzzy,
             g.chk_pair[0],
             g.chk_pair[1],
@@ -814,7 +791,6 @@ impl Page for SettingsPage {
             g.btn_grid,
             g.btn_cc,
             g.btn_cf,
-            g.btn_native,
             g.fld_caps,
             g.fld_page,
             g.fld_gc,
@@ -900,41 +876,4 @@ impl Page for SettingsPage {
         }
         false
     }
-}
-
-/// 找小狼毫/文枢自带的部署器。
-/// 顺序：本 exe 所在目录 → 安装根（exe 的上级目录）→ %ProgramFiles%\Wenshu → 老 weasel 目录。
-/// 每个目录依次试品牌化名与原生名（.real.exe 是 Rime 线热更新的落地名）。
-fn find_deployer() -> Option<PathBuf> {
-    const NAMES: [&str; 4] = [
-        "WenshuDeployer.real.exe",
-        "WenshuDeployer.exe",
-        "WeaselDeployer.real.exe",
-        "WeaselDeployer.exe",
-    ];
-    let mut dirs: Vec<PathBuf> = Vec::new();
-    if let Ok(exe) = std::env::current_exe() {
-        if let Some(d) = exe.parent() {
-            dirs.push(d.to_path_buf());
-            if let Some(root) = d.parent() {
-                dirs.push(root.to_path_buf());
-            }
-        }
-    }
-    for var in ["ProgramFiles", "ProgramW6432"] {
-        if let Ok(base) = std::env::var(var) {
-            dirs.push(PathBuf::from(base).join("Wenshu"));
-        }
-    }
-    dirs.push(PathBuf::from(r"C:\Program Files\Wenshu"));
-    dirs.push(PathBuf::from(r"C:\Program Files\Rime\weasel-0.17.4"));
-    for d in dirs {
-        for n in NAMES {
-            let p = d.join(n);
-            if p.is_file() {
-                return Some(p);
-            }
-        }
-    }
-    None
 }

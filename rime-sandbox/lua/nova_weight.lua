@@ -8,6 +8,9 @@
 --      b) 用户单字输入频率较高的候选（nova_lm/user_freq.txt 的计数加成）打破。
 --   3. 只输入单字（一个音节）时，Nova 权重临时降到 single_syllable_base，
 --      常规输入法的最高权重候选排第一。
+--   3b. 例外：predict_filter 用上文 bigram 顶到第一的那个字（context_win）。
+--      单音节时它代表「读上文」的结论（例：上屏「一」后输入 ge → 个），
+--      不再被常规最高权重候选推翻；用户词（custom_phrase≈99.5）仍优先。
 --   4. 末尾音节是 de 时按左侧上下文给 的/得/地 排序（de_context）。
 --
 -- 识别 Nova 是否改写：nova_bridge 在 C++ nova_lm_filter 之前把「交给引擎的首候选」
@@ -26,6 +29,9 @@
 --   nova_weight/freq_ttl: 5                # user_freq.txt 缓存秒数
 --   nova_weight/de_context: true           # de 按左上下文排序
 --   nova_weight/de_window: 6               # de 改序只看前 N 个候选
+--   nova_weight/context_win: true          # 单音节尊重 predict_filter 的上文胜出候选
+--   nova_weight/context_win_user_quality: 50 # 该分数以上的候选（用户词）不受影响
+--   nova_weight/context_win_window: 10     # 只在最前面 N 个候选里找上文胜出候选
 --   nova_weight/debug: false               # 写 %APPDATA%\Wenshu\nova_weight.log
 --   nova_weight/freq_path: ""              # 覆盖 user_freq.txt 路径（空=用默认）
 --   nova_weight/log_path: ""               # 覆盖日志路径（空=用默认）
@@ -42,6 +48,8 @@ local PROP_TEXT = "nova_weight/text"
 local PROP_REWRITTEN = "nova_weight/rewritten"
 local PROP_INPUT = "nova_weight/input"
 local PROP_PRE = "nova_weight/pre"
+local PROP_CTX_WIN = "predict_context/winner"
+local PROP_CTX_SCORE = "predict_context/score"
 
 -- 配置/属性访问一律走 pcall：配置写错或宿主没实现某个 getter 时，
 -- 过滤器退化成「原样放行」，绝不能因为读配置把整条输入链抛异常。
@@ -72,9 +80,12 @@ local function read_cfg(env)
     word_freq = cfg(c, "get_double", "word_freq_weight", 0.02),
     freq_cap = math.max(0, cfg(c, "get_double", "freq_cap", 5.0)),
     freq_ttl = math.max(0, math.floor(cfg(c, "get_double", "freq_ttl", 5))),
-    de_context = cfg(c, "get_bool", "de_context", true),
-    de_window = math.max(1, math.floor(cfg(c, "get_double", "de_window", 6))),
-    debug = cfg(c, "get_bool", "debug", false),
+      de_context = cfg(c, "get_bool", "de_context", true),
+      de_window = math.max(1, math.floor(cfg(c, "get_double", "de_window", 6))),
+      context_win = cfg(c, "get_bool", "context_win", true),
+      context_win_q = cfg(c, "get_double", "context_win_user_quality", 50.0),
+      context_win_window = math.max(1, math.floor(cfg(c, "get_double", "context_win_window", 10))),
+      debug = cfg(c, "get_bool", "debug", false),
     freq_path = (freq ~= "" and freq) or DEFAULT_FREQ,
     log_path = (log ~= "" and log) or DEFAULT_LOG,
   }
@@ -124,6 +135,25 @@ local function ends_with(s, suf)
   return #s >= #suf and s:sub(-#suf) == suf
 end
 
+-- 退化输入：同一个音节（1-6 字节）在尾部连续出现 3 次以上，例如 duoduoduoduo…。
+-- 小模型在这种上下文里只会拼出「很好了哦力度多多都铎多读多多」这类胡话（用字全在
+-- 常用字表里，靠字符集守卫抓不住），所以直接不采用它的任何改写/造句结果。
+local function degenerate_tail(raw)
+  local n = #raw
+  for u = 1, 6 do
+    if n >= u * 3 then
+      local unit = raw:sub(n - u + 1)
+      local cnt, i = 0, n - u
+      while i - u + 1 >= 1 and raw:sub(i - u + 1, i) == unit do
+        cnt = cnt + 1
+        i = i - u
+      end
+      if cnt >= 2 then return true end
+    end
+  end
+  return false
+end
+
 -- 常见单字动词：它们后面接 de 时优先「得」（跑得快 / 说得好）
 local DE_VERBS = {}
 for _, ch in ipairs({
@@ -153,15 +183,30 @@ local function prop_str(ctx, key)
   return v
 end
 
--- 根据已经上屏的当前分句判断 de 该写哪个字。只有能判断时才返回，
--- 拿不准就返回 nil（保持引擎原顺序，不乱改）。
-local function de_preference(ctx)
+-- 常用字集合（rime-sandbox/lua/nova_common_chars.lua，由 base.dict.yaml 生成）。
+-- 缺模块时退化为空表：幻觉字回退只剩「候选池」一道判定，不会让过滤器挂掉。
+local COMMON_CHARS
+local function common_chars()
+  if COMMON_CHARS == nil then
+    local ok, m = pcall(function() return require("nova_common_chars") end)
+    COMMON_CHARS = (ok and type(m) == "table") and m or {}
+  end
+  return COMMON_CHARS
+end
+
+local function clause_history(ctx)
   -- nova_lm_filter 会清空 nova_lm_history（nova_lm.cc:546），
   -- 这里优先读 nova_context 另存的副本。
   local h = prop_str(ctx, "nova_context/text")
   if h == "" then h = prop_str(ctx, "nova_lm_history") end
-  if h == "-" then h = "" end
-  h = h:gsub("%s+$", "")
+  if h == "-" then return "" end
+  return (h:gsub("%s+$", ""))
+end
+
+-- 根据已经上屏的当前分句判断 de 该写哪个字。只有能判断时才返回，
+-- 拿不准就返回 nil（保持引擎原顺序，不乱改）。
+local function de_preference(ctx)
+  local h = clause_history(ctx)
   if h == "" then return nil end
 
   local chars = utf8_chars(h)
@@ -289,12 +334,48 @@ function M.func(input, env)
   -- 缓存被清掉但 rewritten=1 没有文本时，退回「未改写」语义，避免把 nil 当候选。
   if rewritten and not nova_text then rewritten = false end
 
+  -- 防御（幻觉字回退）：GPT-2 在退化上下文（长串叠字等）里可能「发明」词典里根本没有的字，
+  -- 例如 多多多多… 之后把首候选改写成 茤（茤 在 cn_dicts 里根本不是 duo 的候选）。
+  -- C++ 的 nova_lm_filter 是「原地替换 taken[0]」：合法改写用字通常还留在候选池里
+  -- （词典原位），所以「改写文本的字全部不在候选池」= 幻觉。此时整个改写回退为
+  -- 引擎原首候选（pre），不让 LM 的幻觉字上屏。
+  -- 只拦多音节：单音节的改写本来就被 single_syllable_base 压到垫底，到不了首位；
+  -- 只看当前流而不是缓存标志：C++ 每次迭代都会重新改写，重入也必须拦得住。
+  local syl = syllable_count(raw)
+  local deg = degenerate_tail(raw)
+  do
+    local first_now = list[1] and list[1].text or ""
+    if pre ~= "" and first_now ~= "" and first_now ~= pre
+        and raw ~= "wenshu" and (deg or syl >= 2) and #list >= 2 then
+      local pool = {}
+      for i = 2, #list do
+        for _, ch in ipairs(utf8_chars(list[i].text)) do pool[ch] = true end
+      end
+      local ok_all = true
+      local cm = common_chars()
+      for _, ch in ipairs(utf8_chars(first_now)) do
+        if not pool[ch] and not cm[ch] then ok_all = false; break end
+      end
+      -- 退化输入里用字再「常见」也不可信：整条改写直接回退。
+      if deg or not ok_all then
+        list[1] = ShadowCandidate(list[1], "nova_weight", pre, list[1].comment)
+        if nova_text == first_now then
+          rewritten = false
+          nova_text = nil
+        end
+        call(ctx, "set_property", PROP_REWRITTEN, "0")
+        call(ctx, "set_property", PROP_TEXT, "")
+      end
+    end
+  end
+
   -- 参与计分的锚点文本：改写时是 Nova 的候选，未改写时是引擎首候选（pre）。
   local anchor = nova_text or pre
   if anchor == "" then anchor = list[1].text end
 
-  local q_own = 0
+  local q_own, has_pre = 0, false
   for _, cand in ipairs(list) do
+    if cand.text == pre then has_pre = true end
     if cand.text == anchor then
       local q = cand.quality or 0
       if q > q_own then q_own = q end
@@ -312,7 +393,6 @@ function M.func(input, env)
     return v
   end
 
-  local syl = syllable_count(raw)
   local base
   if rewritten then
     base = (syl <= 1) and cfg_now.single_base or cfg_now.base
@@ -341,14 +421,53 @@ function M.func(input, env)
       if i ~= best_idx then out[#out + 1] = cand end
     end
   end
+
+  -- 上文 bigram 已经把某个候选顶到第 1 位（predict_filter 写入 predict_context/winner）：
+  -- 单音节时它就是「读上文」的结论，不能被上面这轮「常规 quality 复活」推翻，
+  -- 否则「一 + ge」会从 个 退回词典默认的 各。用户词优先级更高，不参与。
+  local ctx_win
+  if cfg_now.context_win and syl <= 1 then
+    local want = prop_str(ctx, PROP_CTX_WIN)
+    local top = out[1]
+    if want ~= "" and top and want ~= top.text
+        and (top.quality or 0) < cfg_now.context_win_q then
+      local limit = math.min(#out, cfg_now.context_win_window)
+      for i = 2, limit do
+        if out[i] and out[i].text == want then
+          local moved = { out[i] }
+          for j, cand in ipairs(out) do
+            if j ~= i then moved[#moved + 1] = cand end
+          end
+          out = moved
+          local p = prop_str(ctx, PROP_CTX_SCORE)
+          ctx_win = want .. (p ~= "" and ("@" .. p) or "")
+          break
+        end
+      end
+    end
+  end
+
+  -- C++ 重选把原词换成同范围、quality=0 的 SimpleCandidate，原首选可能已不在池里。
+  -- 只补回无上文的完整一、二字词；不改整句、补全、用户选词及有学习依据的排序。
+  local first = list[1]
+  if rewritten and not has_pre and syl <= 2 and first.text == nova_text and first.type == "phrase"
+      and first.quality == 0 and first.start == 0 and first._end == #raw
+      and utf8.len(pre) == syl and utf8.len(nova_text) == syl
+      and prop_str(ctx, "nova_bridge/input") == raw and clause_history(ctx) == ""
+      and prop_str(ctx, "nova_pins") == "" and prop_str(ctx, "nova_sel") == ""
+      and prop_str(ctx, PROP_CTX_WIN) == "" and best_score < cfg_now.context_win_q
+      and math.max(freq_bonus(nova_text), freq_bonus(out[1].text)) <= freq_bonus(pre) then
+    table.insert(out, 1, ShadowCandidate(first, "nova_weight", pre, ""))
+  end
+
   out = de_rank(out, ctx, raw, cfg_now)
 
   if cfg_now.debug then
     append_log(cfg_now, string.format(
-      "%s\traw=%s\tsyl=%d\tpre=%s\trw=%d\tnova=%s\tq_own=%.3f\tnova_score=%.3f\tbest=%s\tbest_score=%.3f\tpromote=%d\ttop=%s\n",
-      os.date("%H:%M:%S"), raw, syl, pre, rewritten and 1 or 0, anchor,
-      q_own, nova_score, best and best.text or "", best_score,
-      promote and 1 or 0, out[1] and out[1].text or ""))
+    "%s\traw=%s\tsyl=%d\tpre=%s\trw=%d\tnova=%s\tq_own=%.3f\tnova_score=%.3f\tbest=%s\tbest_score=%.3f\tpromote=%d\ttop=%s\tctxwin=%s\n",
+    os.date("%H:%M:%S"), raw, syl, pre, rewritten and 1 or 0, anchor,
+    q_own, nova_score, best and best.text or "", best_score,
+    promote and 1 or 0, out[1] and out[1].text or "", ctx_win or ""))
   end
 
   for _, cand in ipairs(out) do yield(cand) end

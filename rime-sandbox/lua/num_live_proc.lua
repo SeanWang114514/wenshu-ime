@@ -4,8 +4,6 @@ local DEBUG = false
 local LOG = nil
 local ZW = "\226\128\139"
 
-NUM_LIVE = NUM_LIVE or { buf = "" }
-
 local function log(s)
   if not DEBUG then return end
   if not LOG then LOG = rime_api.get_user_data_dir() .. "/num-live.log" end
@@ -26,62 +24,105 @@ local function is_ghost(input)
   return input:match("^[\226\128\139]+$") ~= nil
 end
 
+-- 纯数字残留不应进入拼字；数字路径的候选仅由 num_live_trans 提供。
+local function is_digits(input)
+  if input == "" then return false end
+  return input:match("^%d+$") ~= nil
+end
+
 local function clear_buf(ctx)
-  NUM_LIVE.buf = ""
   ctx:set_property("num_live_buf", "")
+  ctx:set_property("num_live_pending", "")
+  ctx:set_property("num_live_back", "")
 end
 
 local function handle(key, env)
-  if key:release() then return 2 end
   local engine = env.engine
   local ctx = engine.context
   local before = ctx.input
-
-  if before ~= "" and not is_ghost(before) then return 2 end
-
+  local buf = ctx:get_property("num_live_buf") or ""
+  local pending = ctx:get_property("num_live_pending") or ""
   local d = digit_of(key)
-  if d == nil then
-    local kc = key.keycode
-    if is_ghost(before) and (kc == 0x20 or kc == 0x0d or kc == 0xff0d) then
-      local ok, cand = pcall(function() return ctx:get_selected_candidate() end)
-      if ok and cand ~= nil then
-        engine:commit_text(cand.text)
-        log("select " .. cand.text)
+  if key:release() then
+    if d ~= pending or pending == "" then
+      -- 退格松开时若仍有 ≥3 位，重建零宽 composition 让常用词候选继续显示。
+      if (key.keycode == 0xff08 or key.keycode == 0x08) and before == "" and (ctx:get_property("num_live_back") or "") == "1" then
+        ctx:set_property("num_live_back", "")
+        local b = ctx:get_property("num_live_buf") or ""
+        if #b >= 3 and b:sub(1, 1) ~= "-" then ctx.input = string.rep(ZW, #b) return 1 end
       end
+      return 2
+    end
+    ctx:set_property("num_live_pending", "")
+    if before ~= "" or ctx:get_option("ascii_mode") or #buf < 3 then
       clear_buf(ctx)
-      ctx:clear()
+      return 2
+    end
+    ctx.input = string.rep(ZW, #buf)
+    return 1
+  end
+  if pending ~= "" then ctx:set_property("num_live_pending", "") end
+  local ghost = is_ghost(before)
+  if key:ctrl() or key:alt() or key:super() or key:shift() then
+    if ghost then ctx:clear() end
+    if buf ~= "" then clear_buf(ctx) end
+    return 2
+  end
+  if before ~= "" and not ghost and not is_digits(before) then
+    if buf ~= "" then clear_buf(ctx) end
+    return 2
+  end
+  if is_digits(before) then ctx:clear() end
+  if not d or ctx:get_option("ascii_mode") then
+    local kc = key.keycode
+    local select = ghost and (kc == 0x20 or kc == 0x0d or kc == 0xff0d or kc == 0xff8d)
+    local cand = select and ctx:get_selected_candidate()
+    local text = cand and cand.type == "num_live" and cand.text
+    -- 候选已由翻译器去掉屏上已有前缀；键盘与鼠标提交相同余量。
+    if ghost then ctx:clear() end
+    if buf ~= "" or ghost then clear_buf(ctx) end
+    if select then
+      if text and text ~= "" then engine:commit_text(text) end
       return 1
     end
-    if NUM_LIVE.buf ~= "" then
-      clear_buf(ctx)
-      ctx:clear()
-      log("leave digit seq by keycode=" .. tostring(kc))
+    -- 退格只删一位：屏上数字由应用删除，这里同步缩短缓冲，后续补位仍能命中常用词。
+    if (kc == 0xff08 or kc == 0x08) and buf ~= "" and buf:sub(1, 1) ~= "-" then
+      buf = buf:sub(1, -2)
+      if buf ~= "" then
+        ctx:set_property("num_live_buf", buf)
+        ctx:set_property("num_live_back", "1")
+      end
     end
     return 2
   end
-
-  if ctx:get_option("ascii_mode") then
-    clear_buf(ctx)
-    return 2
-  end
-
-  local buf = NUM_LIVE.buf .. d
+  buf = buf .. d
+  ctx:clear()
   engine:commit_text(d)
-  local hits = D.query(buf)
-  NUM_LIVE.buf = buf
+  -- 保留未命中的完整数字串，退格才能恢复；不截取尾数另行匹配。
   ctx:set_property("num_live_buf", buf)
-  -- 未满三位：数字已直接上屏，不设 composition（无下划线、Enter 换行）。
-  -- 满三位且命中：用等长零宽串触发候选窗，preedit 不可见；buf 靠 property 传给 translator。
-  if #hits > 0 and #buf >= 3 then
-    ctx.input = string.rep(ZW, #buf)
-  else
-    if is_ghost(ctx.input) then ctx:clear() end
-  end
-  log("digit=" .. d .. " buf=" .. buf .. " hits=" .. #hits)
+  if #buf >= 3 and #D.common(buf) > 0 then ctx:set_property("num_live_pending", d) end
   return 1
 end
 
+local last_presentation = nil
+local function publish_presentation(engine)
+  local ctx = engine.context
+  local ok, err = pcall(function()
+    local id = tostring(engine.schema.schema_id or "")
+    local state = id .. ":" .. (ctx:get_option("ascii_mode") and "ascii" or "text")
+    ctx:set_property("wenshu_presentation", state)
+    if state ~= last_presentation then
+      local path = rime_api.get_user_data_dir() .. "/wenshu-input-state.txt"
+      local f = io.open(path, "w")
+      if f then f:write(state) f:close() last_presentation = state end
+    end
+  end)
+  if not ok then log("PRESENTATION ERR " .. tostring(err)) end
+end
+
 local function processor(key, env)
+  local ctx = env.engine.context
+  publish_presentation(env.engine)
   local ok, res = pcall(handle, key, env)
   if ok and type(res) == "number" then return res end
   log("HANDLER ERR " .. tostring(res))

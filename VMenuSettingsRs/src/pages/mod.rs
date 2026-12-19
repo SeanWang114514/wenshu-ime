@@ -11,6 +11,7 @@ pub mod phrases;
 pub mod dict;
 pub mod settings;
 pub mod voice;
+pub mod model_install;
 pub mod antimiss;
 pub mod nova;
 

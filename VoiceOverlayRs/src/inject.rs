@@ -1052,6 +1052,30 @@ pub fn get_clipboard_text() -> String {
     String::new()
 }
 
+/// 清空剪贴板（用于选区读取失败后恢复空剪贴板）。
+pub fn clear_clipboard() -> bool {
+    if !open_clipboard_retry() {
+        return false;
+    }
+    let ok = unsafe { EmptyClipboard() }.is_ok();
+    unsafe { let _ = CloseClipboard(); }
+    ok
+}
+
+/// post_insert_key=enter：成功注入后补一次 VK_RETURN。
+pub fn send_return_key() -> bool {
+    if !wait_modifiers_up(1.0) {
+        return false;
+    }
+    const VK_RETURN: u8 = 0x0d;
+    unsafe {
+        keybd_event(VK_RETURN, 0, KEYBD_EVENT_FLAGS(0), 0);
+        std::thread::sleep(Duration::from_millis(20));
+        keybd_event(VK_RETURN, 0, KEYEVENTF_KEYUP, 0);
+    }
+    true
+}
+
 // ============================================================= CLI：--probe-focus 8 行
 /// --probe-focus 的输出行（顺序稳定；UIA 焦点元素一行仅在拿到 ControlType 时出现）。
 pub fn probe_focus_lines() -> Vec<String> {

@@ -6,8 +6,13 @@
 //   * 写文件一律「临时文件 + 原子替换」，避免读方看到半截文件。
 //   * 配置是给人手改的：布尔值认 1/true/on/yes（忽略大小写），读坏了退回默认。
 
-use std::collections::HashMap;
+#[path = "../../../shared/voice_keys.rs"]
+mod voice_keys;
+
+use std::collections::{HashMap, HashSet};
 use std::fs;
+use std::io::{self, Write};
+use std::os::windows::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
 use windows::core::PCWSTR;
@@ -81,10 +86,8 @@ impl Paths {
 // 基础读写
 // =========================================================================
 
-fn wide(s: &str) -> Vec<u16> {
-    let mut v: Vec<u16> = s.encode_utf16().collect();
-    v.push(0);
-    v
+fn wide(path: &Path) -> Vec<u16> {
+    path.as_os_str().encode_wide().chain([0]).collect()
 }
 
 pub fn read_text(path: &Path) -> Option<String> {
@@ -104,26 +107,37 @@ pub fn read_all_lines(path: &Path) -> Vec<String> {
     }
 }
 
-/// 临时文件 + 原子替换，失败静默（与 C# 的 WriteTextFile 一致）。
+/// 保持旧调用方的静默语义；语音设置必须向上报告失败。
 pub fn write_text(path: &Path, text: &str) {
+    let _ = try_write_text(path, text);
+}
+
+fn try_write_text(path: &Path, text: &str) -> io::Result<()> {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static NEXT: AtomicU64 = AtomicU64::new(0);
     if let Some(dir) = path.parent() {
-        let _ = fs::create_dir_all(dir);
+        fs::create_dir_all(dir)?;
     }
-    let tmp = PathBuf::from(format!("{}.tmp", path.display()));
-    if fs::write(&tmp, text.as_bytes()).is_err() {
-        return;
-    }
-    let (t, d) = (wide(&tmp.to_string_lossy()), wide(&path.to_string_lossy()));
-    unsafe {
-        let ok = MoveFileExW(
-            PCWSTR(t.as_ptr()),
-            PCWSTR(d.as_ptr()),
-            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH,
-        );
-        if ok.is_err() {
-            let _ = fs::remove_file(&tmp);
+    let id = NEXT.fetch_add(1, Ordering::Relaxed);
+    let tmp = path.with_extension(format!("{}.{}.tmp", std::process::id(), id));
+    let mut file = fs::File::create_new(&tmp)?;
+    let result = file.write_all(text.as_bytes()).and_then(|_| file.sync_all());
+    drop(file);
+    let result = result.and_then(|_| {
+        let (t, d) = (wide(&tmp), wide(path));
+        unsafe {
+            MoveFileExW(
+                PCWSTR(t.as_ptr()),
+                PCWSTR(d.as_ptr()),
+                MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH,
+            )
+            .map_err(io::Error::other)
         }
+    });
+    if result.is_err() {
+        let _ = fs::remove_file(tmp);
     }
+    result
 }
 
 // =========================================================================
@@ -239,12 +253,14 @@ pub struct NovaDebug {
     pub badge: bool,
     /// 每个键写一行到 nova_lm/status.log（运行状况页的数据源）
     pub log: bool,
+    /// 候选词后显示可能性百分比 / 条形图（nova_badge.lua 的 prob 开关）
+    pub prob: bool,
 }
 
 impl Default for NovaDebug {
     fn default() -> Self {
         // 标记要用户主动开（会改画面），日志默认开（页面上才看得到东西）
-        NovaDebug { badge: false, log: true }
+        NovaDebug { badge: false, log: true, prob: true }
     }
 }
 
@@ -258,15 +274,44 @@ impl NovaDebug {
         if let Some(v) = kv_bool(&text, "log") {
             n.log = v;
         }
+        if let Some(v) = kv_bool(&text, "prob") {
+            n.prob = v;
+        }
         n
     }
 
     pub fn save(&self, p: &Paths) {
-        let txt = format!(
-            "# Nova 调试开关（设置窗「Nova 调试」页写入，lua 立即生效，无需部署）\nbadge={}\nlog={}\n",
-            if self.badge { 1 } else { 0 },
-            if self.log { 1 } else { 0 }
-        );
+        // 只改 badge/log/prob 三个键，保留 prob_style/prob_min/prob_temp/prob_bars 等
+        // 手工或部署脚本写入的配置（nova_badge.lua 每个新输入重读整个文件）。
+        let old = read_text(&p.nova_debug).unwrap_or_default();
+        let mut seen = HashSet::new();
+        let mut lines: Vec<String> = Vec::new();
+        for line in old.lines() {
+            let key = line.trim_start().split_once('=').map(|(k, _)| k.trim()).unwrap_or("");
+            let val = match key {
+                "badge" => Some(if self.badge { 1 } else { 0 }),
+                "log" => Some(if self.log { 1 } else { 0 }),
+                "prob" => Some(if self.prob { 1 } else { 0 }),
+                _ => None,
+            };
+            if let Some(v) = val {
+                lines.push(format!("{}={}", key, v));
+                seen.insert(key.to_string());
+            } else {
+                lines.push(line.to_string());
+            }
+        }
+        for (key, v) in [
+            ("badge", if self.badge { 1 } else { 0 }),
+            ("log", if self.log { 1 } else { 0 }),
+            ("prob", if self.prob { 1 } else { 0 }),
+        ] {
+            if !seen.contains(key) {
+                lines.push(format!("{}={}", key, v));
+            }
+        }
+        let mut txt = lines.join("\n");
+        txt.push('\n');
         write_text(&p.nova_debug, &txt);
     }
 }
@@ -921,59 +966,171 @@ pub fn write_keys_files(p: &Paths, k: &Keys) {
     }
 }
 
-/// 重启 WeaselServer 让 ascii_composer 的新配置生效（约 2 秒）。
-/// 必须在后台线程调用，别卡 UI（本函数自己 sleep 1.2s）。
-pub fn restart_weasel() {
+fn active_rime_server() -> Option<(u32, PathBuf)> {
     use std::os::windows::process::CommandExt;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-
-    // 先记住原来跑着的 exe 路径（拿不到就用默认安装路径）
-    let mut exe: Option<PathBuf> = None;
-    if let Ok(out) = std::process::Command::new("tasklist")
-        .args(["/FI", "IMAGENAME eq WeaselServer.exe", "/FO", "CSV", "/NH"])
+    const SCRIPT: &str = r#"Get-Process -Name WenshuServer,WeaselServer -ErrorAction SilentlyContinue | ForEach-Object { try { if ($_.Path) { '{0}|{1}' -f $_.Id,$_.Path } } catch {} }"#;
+    let output = std::process::Command::new("powershell.exe")
+        .args(["-NoProfile", "-NonInteractive", "-Command", SCRIPT])
         .creation_flags(CREATE_NO_WINDOW)
         .output()
-    {
-        let s = String::from_utf8_lossy(&out.stdout).into_owned();
-        if s.contains("WeaselServer.exe") {
-            // tasklist 不给路径，只能事后查注册表/默认路径
-            exe = None;
-        }
-    }
-    let _ = std::process::Command::new("taskkill")
-        .args(["/F", "/IM", "WeaselServer.exe"])
-        .creation_flags(CREATE_NO_WINDOW)
-        .output();
+        .ok()?;
+    if !output.status.success() { return None; }
 
-    if exe.is_none() {
-        for cand in [
-            "C:\\Program Files\\Rime\\weasel-0.17.4\\WeaselServer.exe",
-            "D:\\软件\\小狼毫输入法改版\\weasel-0.17.4\\WeaselServer.exe",
-        ] {
-            let pb = PathBuf::from(cand);
-            if pb.is_file() {
-                exe = Some(pb);
-                break;
-            }
-        }
+    let mut servers = Vec::new();
+    for line in String::from_utf8_lossy(&output.stdout).lines() {
+        let Some((pid, path)) = line.trim().split_once('|') else { continue };
+        let (Ok(pid), path) = (pid.parse::<u32>(), PathBuf::from(path)) else { continue };
+        if pid != 0 && path.is_file() { servers.push((pid, path)); }
     }
-    if let Some(e) = exe {
-        let dir = e.parent().map(|p| p.to_path_buf());
-        let mut cmd = std::process::Command::new(&e);
-        if let Some(d) = dir {
-            cmd.current_dir(d);
-        }
-        let _ = cmd.spawn();
+    if servers.len() == 1 { return servers.pop(); }
+
+    // If both engines are running, only restart the one adjacent to this settings app.
+    // If there is still ambiguity, leave both untouched rather than killing the wrong IME.
+    let settings_dir = std::env::current_exe().ok()?.parent()?.to_path_buf();
+    let mut matching = servers.into_iter().filter(|(_, path)| {
+        path.parent().is_some_and(|dir| dir.to_string_lossy().eq_ignore_ascii_case(&settings_dir.to_string_lossy()))
+    });
+    let selected = matching.next()?;
+    if matching.next().is_none() { Some(selected) } else { None }
+}
+
+/// Restart only the running Rime server identified by its PID and executable path.
+/// Call on a background thread: restarting the active server takes about two seconds.
+pub fn restart_input_server() {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    let Some((pid, exe)) = active_rime_server() else { return };
+
+    let pid_arg = pid.to_string();
+    let stopped = std::process::Command::new("taskkill")
+        .args(["/F", "/PID", pid_arg.as_str()])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .is_ok_and(|output| output.status.success());
+    if !stopped { return; }
+
+    std::thread::sleep(std::time::Duration::from_millis(250));
+    let mut cmd = std::process::Command::new(&exe);
+    if let Some(dir) = exe.parent() { cmd.current_dir(dir); }
+    cmd.creation_flags(CREATE_NO_WINDOW);
+    if cmd.spawn().is_ok() {
         std::thread::sleep(std::time::Duration::from_millis(1200));
     }
 }
 
+#[cfg(test)]
+mod settings_tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn temp_paths(tag: &str) -> Paths {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let dir = std::env::temp_dir().join(format!("wenshu-{}-{}-{}", tag, std::process::id(), nanos));
+        Paths::new(&dir)
+    }
+
+    #[test]
+    fn voice_dpapi_migration_and_failed_replacement() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let p = temp_paths("语音 keys");
+        fs::create_dir(&p.rime).unwrap();
+        let old = "\u{feff}asr_api_key=fake-asr=key\r\nllm_api_key=测试-key\r\nllm_model=test";
+        fs::write(&p.voice, old).unwrap();
+        let mut v = Voice::load(&p);
+        assert_eq!(v.asr_api_key, "fake-asr=key");
+        assert_eq!(v.llm_api_key, "测试-key");
+        assert_eq!(fs::read_to_string(&p.voice).unwrap(), old);
+        v.save(&p).unwrap();
+        let stored = fs::read_to_string(&p.voice).unwrap();
+        for (key, secret) in [("asr_api_key", "fake-asr=key"), ("llm_api_key", "测试-key")] {
+            assert!(stored.contains(&format!("dpapi_{key}=v1:")));
+            assert!(!stored.contains(secret));
+            assert_eq!(voice_keys::read(&stored, key).unwrap().as_deref(), Some(secret));
+        }
+        let loaded = Voice::load(&p);
+        assert_eq!(loaded.llm_model, "test");
+        assert_eq!(loaded.asr_api_key, v.asr_api_key);
+        assert_eq!(loaded.llm_api_key, v.llm_api_key);
+
+        // Deny FILE_SHARE_DELETE: replacement must fail without truncating the old file.
+        let guard = fs::OpenOptions::new().read(true).share_mode(1).open(&p.voice).unwrap();
+        v.llm_api_key.clear();
+        assert!(v.save(&p).is_err());
+        drop(guard);
+        assert_eq!(fs::read_to_string(&p.voice).unwrap(), stored);
+        assert_eq!(fs::read_dir(&p.rime).unwrap().count(), 1);
+        v.save(&p).unwrap();
+        assert!(Voice::load(&p).llm_api_key.is_empty());
+
+        let swapped = voice_keys::setting("llm_api_key", "fake-llm").unwrap()
+            .replace("dpapi_llm_api_key", "dpapi_asr_api_key");
+        for damaged in [swapped.as_bytes(), b"dpapi_llm_api_key=v1:00\nllm_api_key=fallback", b"dpapi_asr_api_key=v1:ZZ", b"\xff"] {
+            fs::write(&p.voice, damaged).unwrap();
+            let bad = Voice::load(&p);
+            assert!(bad.key_error);
+            assert!(bad.save(&p).is_err());
+            assert!(v.save(&p).is_err());
+            assert_eq!(fs::read(&p.voice).unwrap(), damaged);
+        }
+        fs::remove_dir_all(p.rime).unwrap();
+    }
+
+    #[test]
+    fn save_preserves_extra_keys_and_roundtrips() {
+        let p = temp_paths("nova-debug");
+        write_text(
+            &p.nova_debug,
+            "# Nova 调试开关\nbadge=0\nlog=0\nprob=0\nprob_style=percent\nprob_min=0.01\nprob_temp=1.0\nprob_bars=5\n",
+        );
+
+        NovaDebug { badge: true, log: false, prob: true }.save(&p);
+
+        let text = read_text(&p.nova_debug).unwrap();
+        assert!(text.contains("# Nova 调试开关"));
+        assert!(text.contains("badge=1"));
+        assert!(text.contains("log=0"));
+        assert!(text.contains("prob=1"));
+        // 手工/部署脚本写入的展示参数不能被开关覆盖掉
+        assert!(text.contains("prob_style=percent"));
+        assert!(text.contains("prob_min=0.01"));
+        assert!(text.contains("prob_temp=1.0"));
+        assert!(text.contains("prob_bars=5"));
+
+        let loaded = NovaDebug::load(&p);
+        assert!(loaded.badge);
+        assert!(!loaded.log);
+        assert!(loaded.prob);
+
+        let _ = std::fs::remove_dir_all(p.rime);
+    }
+
+    #[test]
+    fn save_appends_missing_keys() {
+        let p = temp_paths("nova-debug-missing");
+        write_text(&p.nova_debug, "badge=0\n");
+
+        NovaDebug::default().save(&p);
+
+        let text = read_text(&p.nova_debug).unwrap();
+        assert!(text.contains("badge=0"));
+        assert!(text.contains("log=1"));
+        assert!(text.contains("prob=1"));
+
+        let _ = std::fs::remove_dir_all(p.rime);
+    }
+}
+
 // =========================================================================
-// 语音设置（voice-settings.txt，voice-overlay.py 读取）
+// 语音设置（voice-settings.txt，非空密钥仅由当前 Windows 用户解密）
 // =========================================================================
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct Voice {
+    pub key_error: bool,
     pub punct_to_space: bool,
     pub hotkey: String,
     pub asr_threads: i32,
@@ -987,6 +1144,29 @@ pub struct Voice {
     pub asr_model: String,
     pub asr_language: String,
     pub hotkey_recorder_pid: u32,
+    pub voice_action: String,
+    pub llm_enabled: bool,
+    pub llm_base_url: String,
+    pub llm_api_key: String,
+    pub llm_model: String,
+    pub llm_translate_target: String,
+    pub llm_prompt: String,
+    pub llm_timeout_secs: i32,
+    pub selection_mode: String,
+    pub post_insert_key: String,
+    pub history_enabled: bool,
+    pub history_dir: String,
+    pub history_keep_audio: bool,
+    pub notes_enabled: bool,
+    pub notes_dir: String,
+    pub dict_enabled: bool,
+    pub dict_file: String,
+    pub app_rules_enabled: bool,
+    pub app_rules_file: String,
+    pub meeting_enabled: bool,
+    pub meeting_dir: String,
+    pub meeting_source: String,
+    pub model_dir: String,
 }
 
 pub const RECONCILE_MIN: f64 = 0.0;
@@ -995,6 +1175,7 @@ pub const RECONCILE_MAX: f64 = 3.0;
 impl Default for Voice {
     fn default() -> Self {
         Voice {
+            key_error: false,
             punct_to_space: true,
             hotkey: "ctrl+win".into(),
             asr_threads: 4,
@@ -1008,6 +1189,29 @@ impl Default for Voice {
             asr_model: String::new(),
             asr_language: "zh".into(),
             hotkey_recorder_pid: 0,
+            voice_action: "transcribe".into(),
+            llm_enabled: false,
+            llm_base_url: "http://127.0.0.1:8080/v1".into(),
+            llm_api_key: String::new(),
+            llm_model: String::new(),
+            llm_translate_target: "简体中文".into(),
+            llm_prompt: String::new(),
+            llm_timeout_secs: 20,
+            selection_mode: "selection_first".into(),
+            post_insert_key: "none".into(),
+            history_enabled: true,
+            history_dir: String::new(),
+            history_keep_audio: false,
+            notes_enabled: false,
+            notes_dir: String::new(),
+            dict_enabled: false,
+            dict_file: String::new(),
+            app_rules_enabled: false,
+            app_rules_file: String::new(),
+            meeting_enabled: false,
+            meeting_dir: String::new(),
+            meeting_source: "mic".into(),
+            model_dir: String::new(),
         }
     }
 }
@@ -1028,10 +1232,28 @@ pub fn normalize_base_url(u: &str) -> String {
     u.trim().trim_end_matches('/').to_string()
 }
 
+fn voice_text(path: &Path) -> io::Result<String> {
+    match fs::read_to_string(path) {
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(String::new()),
+        other => other,
+    }
+}
+
 impl Voice {
     pub fn load(p: &Paths) -> Self {
-        let text = read_text(&p.voice).unwrap_or_default();
         let mut v = Voice::default();
+        let Ok(text) = voice_text(&p.voice) else {
+            v.key_error = true;
+            return v;
+        };
+        let text = text.trim_start_matches('\u{feff}');
+        for (name, field) in [("asr_api_key", &mut v.asr_api_key), ("llm_api_key", &mut v.llm_api_key)] {
+            match voice_keys::read(text, name) {
+                Ok(Some(value)) => *field = value,
+                Ok(None) => {}
+                Err(_) => v.key_error = true,
+            }
+        }
         if let Some(x) = kv_raw(&text, "punct_to_space") {
             v.punct_to_space = flag_on(&x);
         }
@@ -1076,9 +1298,6 @@ impl Voice {
                 v.asr_base_url = n;
             }
         }
-        if let Some(x) = kv_raw(&text, "asr_api_key") {
-            v.asr_api_key = x;
-        }
         if let Some(x) = kv_raw(&text, "asr_model") {
             v.asr_model = x;
         }
@@ -1087,6 +1306,86 @@ impl Voice {
                 v.asr_language = x;
             }
         }
+        if let Some(x) = kv_raw(&text, "voice_action") {
+            if !x.is_empty() {
+                v.voice_action = x;
+            }
+        }
+        if let Some(x) = kv_raw(&text, "llm_enabled") {
+            v.llm_enabled = flag_on(&x);
+        }
+        if let Some(x) = kv_raw(&text, "llm_base_url") {
+            if !x.is_empty() {
+                v.llm_base_url = x;
+            }
+        }
+        if let Some(x) = kv_raw(&text, "llm_model") {
+            v.llm_model = x;
+        }
+        if let Some(x) = kv_raw(&text, "llm_translate_target") {
+            if !x.is_empty() {
+                v.llm_translate_target = x;
+            }
+        }
+        if let Some(x) = kv_raw(&text, "llm_prompt") {
+            v.llm_prompt = x;
+        }
+        if let Some(n) = kv_int(&text, "llm_timeout_secs") {
+            if (1..=600).contains(&n) {
+                v.llm_timeout_secs = n;
+            }
+        }
+        if let Some(x) = kv_raw(&text, "selection_mode") {
+            if !x.is_empty() {
+                v.selection_mode = x;
+            }
+        }
+        if let Some(x) = kv_raw(&text, "post_insert_key") {
+            if !x.is_empty() {
+                v.post_insert_key = x;
+            }
+        }
+        if let Some(x) = kv_raw(&text, "history_enabled") {
+            v.history_enabled = flag_on(&x);
+        }
+        if let Some(x) = kv_raw(&text, "history_dir") {
+            v.history_dir = x;
+        }
+        if let Some(x) = kv_raw(&text, "history_keep_audio") {
+            v.history_keep_audio = flag_on(&x);
+        }
+        if let Some(x) = kv_raw(&text, "notes_enabled") {
+            v.notes_enabled = flag_on(&x);
+        }
+        if let Some(x) = kv_raw(&text, "notes_dir") {
+            v.notes_dir = x;
+        }
+        if let Some(x) = kv_raw(&text, "dict_enabled") {
+            v.dict_enabled = flag_on(&x);
+        }
+        if let Some(x) = kv_raw(&text, "dict_file") {
+            v.dict_file = x;
+        }
+        if let Some(x) = kv_raw(&text, "app_rules_enabled") {
+            v.app_rules_enabled = flag_on(&x);
+        }
+        if let Some(x) = kv_raw(&text, "app_rules_file") {
+            v.app_rules_file = x;
+        }
+        if let Some(x) = kv_raw(&text, "meeting_enabled") {
+            v.meeting_enabled = flag_on(&x);
+        }
+        if let Some(x) = kv_raw(&text, "meeting_dir") {
+            v.meeting_dir = x;
+        }
+        if let Some(x) = kv_raw(&text, "meeting_source") {
+            if !x.is_empty() {
+                v.meeting_source = x;
+            }
+        }
+        if let Some(x) = kv_raw(&text, "model_dir") {
+            v.model_dir = x;
+        }
         // 启动时上一轮录制必然已经死了，pid 不认旧值
         v.hotkey_recorder_pid = 0;
         v
@@ -1094,7 +1393,16 @@ impl Voice {
 
     /// ★ 整文件重写：新增字段必须在这里补一行，否则用户动别的开关就会把它抹掉
     ///   （历史事故：asr_threads 被静默清空）。
-    pub fn save(&self, p: &Paths) {
+    pub fn save(&self, p: &Paths) -> io::Result<()> {
+        if self.key_error {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "语音设置读取异常，请修复后重新加载"));
+        }
+        // 文件可能在页面打开后才被替换或损坏；不能用 UI 中的空值覆盖坏密文。
+        let current = voice_text(&p.voice)?;
+        voice_keys::read(&current, "asr_api_key")?;
+        voice_keys::read(&current, "llm_api_key")?;
+        let asr = voice_keys::setting("asr_api_key", &self.asr_api_key)?;
+        let llm = voice_keys::setting("llm_api_key", &self.llm_api_key)?;
         let b = |v: bool| if v { "true" } else { "false" };
         let lang = if self.asr_language.trim().is_empty() {
             "zh".to_string()
@@ -1103,10 +1411,10 @@ impl Voice {
         };
         let secs = format!("{}", round4(self.reconcile_secs));
         let mut txt = format!(
-            "# 语音输入设置（voice-overlay.py 读取）\n\
+            "# 语音输入设置（非空密钥使用当前 Windows 账户加密）\n\
              punct_to_space={}\nhotkey={}\nasr_threads={}\nasr_device={}\n\
              asr_input_device={}\nreconcile_secs={}\nfast_delete={}\n\
-             asr_backend={}\nasr_base_url={}\nasr_api_key={}\nasr_model={}\nasr_language={}\n",
+             asr_backend={}\nasr_base_url={}\n{}\nasr_model={}\nasr_language={}\n",
             b(self.punct_to_space),
             one_line(&self.hotkey),
             self.asr_threads,
@@ -1116,14 +1424,45 @@ impl Voice {
             b(self.fast_delete),
             if self.asr_backend == "cloud" { "cloud" } else { "local" },
             one_line(&normalize_base_url(&self.asr_base_url)),
-            one_line(&self.asr_api_key),
+            asr,
             one_line(&self.asr_model),
             one_line(&lang)
         );
+        txt.push_str(&format!(
+            "voice_action={}\nllm_enabled={}\nllm_base_url={}\n{}\n\
+             llm_model={}\nllm_translate_target={}\nllm_prompt={}\nllm_timeout_secs={}\n\
+             selection_mode={}\npost_insert_key={}\nhistory_enabled={}\nhistory_dir={}\n\
+             history_keep_audio={}\nnotes_enabled={}\nnotes_dir={}\ndict_enabled={}\n\
+             dict_file={}\napp_rules_enabled={}\napp_rules_file={}\nmeeting_enabled={}\n\
+             meeting_dir={}\nmeeting_source={}\nmodel_dir={}\n",
+            one_line(&self.voice_action),
+            b(self.llm_enabled),
+            one_line(&self.llm_base_url),
+            llm,
+            one_line(&self.llm_model),
+            one_line(&self.llm_translate_target),
+            one_line(&self.llm_prompt),
+            self.llm_timeout_secs,
+            one_line(&self.selection_mode),
+            one_line(&self.post_insert_key),
+            b(self.history_enabled),
+            one_line(&self.history_dir),
+            b(self.history_keep_audio),
+            b(self.notes_enabled),
+            one_line(&self.notes_dir),
+            b(self.dict_enabled),
+            one_line(&self.dict_file),
+            b(self.app_rules_enabled),
+            one_line(&self.app_rules_file),
+            b(self.meeting_enabled),
+            one_line(&self.meeting_dir),
+            one_line(&self.meeting_source),
+            one_line(&self.model_dir)
+        ));
         if self.hotkey_recorder_pid > 0 {
             txt.push_str(&format!("hotkey_recorder_pid={}\n", self.hotkey_recorder_pid));
         }
-        write_text(&p.voice, &txt);
+        try_write_text(&p.voice, &txt)
     }
 }
 

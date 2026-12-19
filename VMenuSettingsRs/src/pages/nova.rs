@@ -1,7 +1,7 @@
-// nova.rs —— Nova 调试页：GPT-2 改写标记开关 + 运行状况日志
+// nova.rs —— Nova 调试页：GPT-2 改写标记 / 候选可能性开关 + 运行状况日志
 //
-// 两件事：
-//   1) 开关「在 GPT-2 改写的候选后显示 nova」——写 %APPDATA%\Rime\nova-debug.txt，
+// 三件事：
+//   1) 开关「nova 标记」与「候选可能性百分比」——写 %APPDATA%\Wenshu\nova-debug.txt，
 //      lua/nova_badge.lua 每个新输入重读一次，所以**不用重新部署**就生效。
 //   2) 运行状况：读 nova_lm/status.log（nova_badge.lua 每键一行），
 //      显示按键数 / 平均 LM 耗时 / 换块率 / nova 标记数 + 最近 30 条明细。
@@ -20,12 +20,14 @@ const ID_LOG: u32 = 501;
 const ID_REFRESH: u32 = 502;
 const ID_CLEAR: u32 = 503;
 const ID_FOLDER: u32 = 504;
+const ID_PROB: u32 = 505;
 
 const T_TITLE_A: &str = "GPT-2 调试";
 const T_BADGE: &str = "在 GPT-2 改写过的候选后显示「nova」标记";
 const T_LOG: &str = "记录运行状况日志（nova_lm/status.log，每个按键一行）";
-const T_NOTE: &str = "标记只加在候选的注释位（词后面那一小段），上屏的文字不变。改完立刻生效，不用重新部署；\n\
-如果看不到标记，说明这个键的首候选没被 GPT-2 改写（面板上就是引擎原候选）。";
+const T_PROB: &str = "在候选词后显示可能性百分比（nova_badge.lua 的 prob 开关）";
+const T_NOTE: &str = "标记与百分比都只加在候选的注释位（词后面那一小段），上屏文字不变；改完立刻生效，无需重新部署。\n\
+百分比是按 Rime 排序权重换算的相对可能性，不是校准过的 LM 概率。";
 const T_TITLE_B: &str = "运行状况";
 const T_TITLE_C: &str = "最近日志（nova_badge.lua 每键一行）";
 const T_REFRESH: &str = "刷新";
@@ -57,6 +59,7 @@ pub struct NovaPage {
     vp: RECT,
     badge: bool,
     log: bool,
+    prob: bool,
     st: Stats,
     rows: Vec<Vec<String>>,
     list: ui::ListView,
@@ -76,6 +79,7 @@ impl NovaPage {
             vp: RECT::default(),
             badge: false,
             log: true,
+            prob: true,
             st: Stats::default(),
             rows: Vec::new(),
             list: ui::ListView::new(
@@ -112,6 +116,7 @@ impl NovaPage {
         let n = data::NovaDebug::load(&p);
         self.badge = n.badge;
         self.log = n.log;
+        self.prob = n.prob;
         let (st, rows) = parse_status(&self.status_log());
         self.st = st;
         self.rows = rows;
@@ -121,7 +126,7 @@ impl NovaPage {
 
     fn save_cfg(&mut self, ctx: &mut Ctx, msg: &str) {
         let p = self.paths();
-        data::NovaDebug { badge: self.badge, log: self.log }.save(&p);
+        data::NovaDebug { badge: self.badge, log: self.log, prob: self.prob }.save(&p);
         ctx.set_status(msg, true);
         self.inv();
     }
@@ -153,15 +158,15 @@ impl NovaPage {
     /// 卡片 C 的高度（逻辑像素）
     fn card_c_h(&self) -> i32 {
         let page_h = self.lg(self.vp.bottom - self.vp.top);
-        (page_h - 312 - 16).max(150)
+        (page_h - 340 - 16).max(150)
     }
 
     fn geo(&self) -> [RECT; 3] {
         let cw = self.cw();
         [
-            self.rr(0, 0, cw, 168),
-            self.rr(0, 180, cw, 128),
-            self.rr(0, 320, cw, self.card_c_h()),
+            self.rr(0, 0, cw, 196),
+            self.rr(0, 208, cw, 128),
+            self.rr(0, 348, cw, self.card_c_h()),
         ]
     }
 
@@ -177,7 +182,7 @@ impl NovaPage {
         let mut out = [RECT::default(); 4];
         for i in 0..4 {
             let x = 16 + (w + gap) * i as i32;
-            out[i] = self.rr(x, 222, w, 50); // 卡片 B（y=180）+ 42
+            out[i] = self.rr(x, 250, w, 50); // 卡片 B（y=208）+ 42
         }
         out
     }
@@ -187,7 +192,7 @@ impl NovaPage {
         let cw = self.cw();
         let h = 26;
         let w = 74;
-        let y = 332; // 卡片 C（y=320）+ 12
+        let y = 360; // 卡片 C（y=348）+ 12
         [
             self.rr(cw - 16 - w, y, w, h),            // 刷新
             self.rr(cw - 16 - w * 2 - 8, y, w, h),    // 清空
@@ -198,7 +203,7 @@ impl NovaPage {
     fn list_area(&self) -> RECT {
         let cw = self.cw();
         let h = (self.card_c_h() - 58).max(80);
-        self.rr(16, 366, cw - 32, h) // 卡片 C（y=320）+ 46
+        self.rr(16, 394, cw - 32, h) // 卡片 C（y=348）+ 46
     }
 }
 
@@ -262,8 +267,18 @@ impl Page for NovaPage {
             fonts.ui,
             if self.log { TEXT } else { SUB },
         );
+        // 勾选 3：可能性百分比
+        let r3 = rect(g[0].left + s(16), g[0].top + s(104), g[0].right - s(16), g[0].top + s(126));
+        let cb3 = rect(r3.left, r3.top + s(3), r3.left + s(16), r3.top + s(19));
+        ui::paint_check(d, cb3, self.prob, self.hover == ID_PROB, &fonts);
+        d.text_left(
+            rect(cb3.right + s(8), r3.top, r3.right, r3.bottom),
+            T_PROB,
+            fonts.ui,
+            if self.prob { TEXT } else { SUB },
+        );
         // 说明
-        let note = rect(g[0].left + s(16), g[0].top + s(104), g[0].right - s(16), g[0].top + s(158));
+        let note = rect(g[0].left + s(16), g[0].top + s(134), g[0].right - s(16), g[0].top + s(188));
         d.text_wrap(note, T_NOTE, fonts.hint, SUB);
 
         // ---- 卡片 B：运行状况 ----
@@ -337,11 +352,14 @@ impl Page for NovaPage {
         let mut hov = 0u32;
         let r1 = rect(g[0].left + self.sc(16), g[0].top + self.sc(44), g[0].right - self.sc(16), g[0].top + self.sc(66));
         let r2 = rect(g[0].left + self.sc(16), g[0].top + self.sc(74), g[0].right - self.sc(16), g[0].top + self.sc(96));
+        let r3 = rect(g[0].left + self.sc(16), g[0].top + self.sc(104), g[0].right - self.sc(16), g[0].top + self.sc(126));
         let btns = self.btns();
         if ui::hit(r1, x, y) {
             hov = ID_BADGE;
         } else if ui::hit(r2, x, y) {
             hov = ID_LOG;
+        } else if ui::hit(r3, x, y) {
+            hov = ID_PROB;
         } else if ui::hit(btns[0], x, y) {
             hov = ID_REFRESH;
         } else if ui::hit(btns[1], x, y) {
@@ -359,6 +377,7 @@ impl Page for NovaPage {
         let g = self.geo();
         let r1 = rect(g[0].left + self.sc(16), g[0].top + self.sc(44), g[0].right - self.sc(16), g[0].top + self.sc(66));
         let r2 = rect(g[0].left + self.sc(16), g[0].top + self.sc(74), g[0].right - self.sc(16), g[0].top + self.sc(96));
+        let r3 = rect(g[0].left + self.sc(16), g[0].top + self.sc(104), g[0].right - self.sc(16), g[0].top + self.sc(126));
         let btns = self.btns();
         if ui::hit(r1, x, y) {
             self.badge = !self.badge;
@@ -378,6 +397,17 @@ impl Page for NovaPage {
                 "已打开运行状况日志"
             } else {
                 "已关闭运行状况日志"
+            };
+            self.save_cfg(ctx, msg);
+            return true;
+        }
+        if ui::hit(r3, x, y) {
+            self.prob = !self.prob;
+            self.down = ID_PROB;
+            let msg = if self.prob {
+                "已打开候选可能性百分比"
+            } else {
+                "已关闭候选可能性百分比"
             };
             self.save_cfg(ctx, msg);
             return true;

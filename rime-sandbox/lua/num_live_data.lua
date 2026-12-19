@@ -8,7 +8,7 @@
 -- 自动格式（中文数字/人民币大写/日期）保留在 M.formats()，但默认不再弹窗：
 -- 数字候选只走 M.common()，即「常用词编码前 3 位命中」才出候选。
 local M = { entries = {} }
-local DEBUG = true
+local DEBUG = false   -- 性能：数字词条只在初始化时装载，逐键日志没有价值
 local LOG = nil
 
 local function log(s)

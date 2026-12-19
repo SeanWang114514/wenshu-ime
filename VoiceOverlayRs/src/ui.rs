@@ -9,13 +9,13 @@ use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering};
 use std::sync::{mpsc, Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use windows::core::{HSTRING, PCWSTR};
+use windows::core::{BOOL, HSTRING, PCWSTR};
 use windows::Win32::Foundation::{COLORREF, HWND, LPARAM, LRESULT, POINT, RECT, SIZE, WPARAM};
 use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::GetCurrentThreadId;
 use windows::Win32::UI::HiDpi::{
-    GetDpiForSystem, SetProcessDpiAwareness, SetProcessDpiAwarenessContext,
+    GetDpiForSystem, GetDpiForWindow, SetProcessDpiAwareness, SetProcessDpiAwarenessContext,
     DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, PROCESS_PER_MONITOR_DPI_AWARE,
 };
 use windows::Win32::UI::WindowsAndMessaging::*;
@@ -533,6 +533,30 @@ impl Pill {
         true
     }
 
+    /// Apply the effective DPI of the monitor hosting the candidate window.
+    /// The process is per-monitor-DPI aware, so all window coordinates are physical pixels.
+    unsafe fn set_scale(&mut self, k: f32) -> bool {
+        let k = k.clamp(1.0, 4.0);
+        if (k - self.k).abs() < 0.01 {
+            return false;
+        }
+        for (_, font) in self.fonts.drain() {
+            if !font.0.is_null() {
+                let _ = DeleteObject(font.into());
+            }
+        }
+        self.k = k;
+        self.w = (((self.dw + 2.0 * DPAD) * k).round() as i32).max(1);
+        self.h = (((DH + 2.0 * DPAD) * k).round() as i32).max(1);
+        self.font_state = false;
+        self.font_face = None;
+        self.font_ok = false;
+        self.tfont_px = 0;
+        self.tshown.clear();
+        self.cache = None;
+        true
+    }
+
     unsafe fn font(&mut self, px: i32) -> HFONT {
         if let Some(f) = self.fonts.get(&px) {
             return *f;
@@ -832,6 +856,8 @@ extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
     unsafe {
         match msg {
             WM_DESTROY | WM_CLOSE => LRESULT(0),
+            // Keep clicks on the pill from activating it or stealing the IME focus.
+            WM_MOUSEACTIVATE => LRESULT(MA_NOACTIVATE as isize),
             _ => DefWindowProcW(hwnd, msg, wp, lp),
         }
     }
@@ -996,11 +1022,122 @@ fn work_area() -> RECT {
     wa
 }
 
-fn place(pill: &Pill) -> (RECT, i32, i32) {
+#[derive(Clone, Copy)]
+struct CandidateWindow {
+    rect: RECT,
+    dpi: u32,
+}
+
+struct CandidateSearch {
+    best: Option<CandidateWindow>,
+    score: i32,
+    area: i64,
+}
+
+// WeaselPanel is a WTL popup (normally an ATL:* class) with these styles.  The
+// class/style pair avoids treating ordinary app windows as an IME candidate list.
+const EX_TOOLWINDOW: u32 = 0x0000_0080;
+const EX_TOPMOST: u32 = 0x0000_0008;
+const EX_LAYERED: u32 = 0x0008_0000;
+const EX_NOACTIVATE: u32 = 0x0800_0000;
+const CANDIDATE_GAP_LOGIC: f32 = 6.0;
+
+unsafe extern "system" fn enum_candidate(hwnd: HWND, data: LPARAM) -> BOOL {
+    let search = &mut *(data.0 as *mut CandidateSearch);
+    if !IsWindowVisible(hwnd).as_bool() {
+        return BOOL(1);
+    }
+    let mut class_buf = [0u16; 128];
+    let n = GetClassNameW(hwnd, &mut class_buf);
+    if n <= 0 {
+        return BOOL(1);
+    }
+    let class = String::from_utf16_lossy(&class_buf[..n as usize]);
+    let class_lower = class.to_ascii_lowercase();
+    let class_is_weasel = class.starts_with("ATL:")
+        || class.eq_ignore_ascii_case("WeaselUIClass")
+        || class.eq_ignore_ascii_case("AppWindow")
+        || class_lower.contains("weasel");
+    if !class_is_weasel {
+        return BOOL(1);
+    }
+    let ex = GetWindowLongW(hwnd, GWL_EXSTYLE) as u32;
+    if ex & (EX_TOOLWINDOW | EX_LAYERED) != (EX_TOOLWINDOW | EX_LAYERED) {
+        return BOOL(1);
+    }
+    let mut rect = RECT::default();
+    if GetWindowRect(hwnd, &mut rect).is_err() || rect.right <= rect.left || rect.bottom <= rect.top {
+        return BOOL(1);
+    }
+    let area = i64::from(rect.right - rect.left) * i64::from(rect.bottom - rect.top);
+    // Prefer the explicit Weasel panel over unrelated ATL popups; AppWindow is
+    // the fallback class used by newer host integrations.
+    let mut score = if class_lower.contains("weasel") || class.eq_ignore_ascii_case("WeaselUIClass") {
+        60
+    } else if class.eq_ignore_ascii_case("AppWindow") {
+        50
+    } else if class.starts_with("ATL:") {
+        30
+    } else {
+        20
+    };
+    if ex & EX_TOPMOST != 0 {
+        score += 4;
+    }
+    if ex & EX_NOACTIVATE != 0 {
+        score += 2;
+    }
+    // Ignore zero/small transition popups and prefer the real, larger candidate panel.
+    if area < 64 || (score < search.score || (score == search.score && area <= search.area)) {
+        return BOOL(1);
+    }
+    let dpi = GetDpiForWindow(hwnd);
+    search.best = Some(CandidateWindow { rect, dpi: if dpi == 0 { 96 } else { dpi } });
+    search.score = score;
+    search.area = area;
+    BOOL(1)
+}
+
+fn candidate_window() -> Option<CandidateWindow> {
+    let mut search = CandidateSearch { best: None, score: -1, area: 0 };
+    unsafe {
+        let _ = EnumWindows(Some(enum_candidate), LPARAM(&mut search as *mut _ as isize));
+    }
+    search.best
+}
+
+fn monitor_work_area(rect: RECT) -> RECT {
+    unsafe {
+        let monitor = MonitorFromRect(&rect, MONITOR_DEFAULTTONEAREST);
+        if !monitor.0.is_null() {
+            let mut info = MONITORINFO { cbSize: std::mem::size_of::<MONITORINFO>() as u32, ..Default::default() };
+            if GetMonitorInfoW(monitor, &mut info).as_bool() {
+                return info.rcWork;
+            }
+        }
+    }
+    work_area()
+}
+
+fn clamp_position(wa: RECT, w: i32, h: i32, x: i32, y: i32) -> (i32, i32) {
+    let max_x = (wa.right - w).max(wa.left);
+    let max_y = (wa.bottom - h).max(wa.top);
+    (x.clamp(wa.left, max_x), y.clamp(wa.top, max_y))
+}
+
+fn place(pill: &mut Pill) -> (RECT, i32, i32) {
+    // Fixed home position (spec-ui.md 1.2): horizontally centred inside the work
+    // area, capsule bottom 16 logical px above the work-area bottom.  The pill no
+    // longer follows the IME candidate window, so it always returns to this spot.
+    let dpi = unsafe { system_dpi() }.clamp(96, 384);
+    let k = dpi as f32 / 96.0;
+    unsafe {
+        pill.set_scale(k);
+    }
     let wa = work_area();
-    let k = pill.k;
-    let x = wa.left + ((wa.right - wa.left - pill.w) / 2).max(0);
-    let y = wa.bottom - (16.0 * k).round() as i32 - ((DPAD + DH) * k).round() as i32;
+    let x0 = wa.left + ((wa.right - wa.left - pill.w) / 2).max(0);
+    let y0 = wa.bottom - (16.0 * k).round() as i32 - ((DPAD + DH) * k).round() as i32;
+    let (x, y) = clamp_position(wa, pill.w, pill.h, x0, y0);
     (wa, x, y)
 }
 
@@ -1060,7 +1197,7 @@ fn render(st: &mut St) {
 }
 
 fn do_show(st: &mut St) {
-    let (wa, x, y) = place(&st.pill);
+    let (wa, x, y) = place(&mut st.pill);
     st.x = x;
     st.y = y;
     st.visible = true;
@@ -1098,7 +1235,7 @@ fn handle_cmd(st: &mut St, c: Cmd) -> bool {
         Cmd::SetText(t) => {
             apply_text(st, t);
             if st.visible {
-                let (_wa, x, y) = place(&st.pill);
+                let (_wa, x, y) = place(&mut st.pill);
                 st.x = x;
                 st.y = y;
             }
@@ -1132,6 +1269,13 @@ fn on_timer(st: &mut St, queue: &Arc<Mutex<VecDeque<Cmd>>>, now: Instant) -> boo
             }
             None => break,
         }
+    }
+    // Candidate panels can move while composing (page/row changes or monitor
+    // transitions). Re-query while visible; no candidate falls back to primary.
+    if st.visible {
+        let (_wa, x, y) = place(&mut st.pill);
+        st.x = x;
+        st.y = y;
     }
     let now_secs = now.duration_since(st.t0).as_secs_f64();
     match st.vis {

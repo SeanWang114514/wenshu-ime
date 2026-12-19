@@ -8,9 +8,9 @@
 
 到 [Releases](https://github.com/SeanWang114514/wenshu-ime/releases) 下载最新 `wenshu-ime-<版本>-installer.exe`，双击安装即可（装完自动注册输入法并部署方案）。
 
-- 首次使用：`Win + Space` 切到「文枢」/「Weasel」
-- 配置目录：`%APPDATA%\Rime`
-- 卸载：控制面板 → 程序 → 小狼毫（后续版本会改成「文枢输入法」）
+- 首次使用：`Win + Space` 切到「文枢输入法」
+- 配置目录：`%APPDATA%\Wenshu`
+- 卸载：Windows「设置 → 应用 → 已安装的应用」中选择「文枢输入法」
 
 ## 它和原版小狼毫有什么不同
 
@@ -25,7 +25,7 @@
 
 - **符号 / 颜文字 / emoji 一律降权**（`lua/symbol_gate.lua`）：打 `tes` 不会再冒出「无敌幻影脚」，超长颜文字压到末页，但 `v` 符号面板照旧。
 - **英文只降权不霸屏**（`lua/en_gate.lua`）：纯英文候选排在中文之后；把 `candidate-settings.txt` 里的 `en_candidates=false` 可完全隐藏。
-- **词组优先 + 预测 + 置顶**（`phrase_first` / `predict_filter` / `pin_cand_filter`）：先出整词，再让高频词和自定置顶词压回第一位。
+- **词组优先 + 上下文联想 + 置顶**（`phrase_first` / `predict_filter` / `pin_cand_filter`）：最近词块参与字级 bigram 重排，多字候选按词内连贯度加权；`predict-phrases.txt` 可添加精确的「词块→候选词」提示。小样本评估与限制见 [预测验证报告](docs/PREDICTION-VALIDATION.md)。
 - **数字常用语**（`numfav_processor` / `numfav_translator`）：输入框为空时裸打 `131` 直接出「13122500717 常用语」，普通数字（`2026`）完全不受影响。
 - **u 部件拆字**：`u` + 部首拼音（`uriyue` → 日月，`unvzi` → 女子），支持撇号连写。
 - **v 面板**：`v` 出符号九宫格，`v1` 设置窗，常用语 / 剪贴板 / 词典管理都在里面。
@@ -34,10 +34,10 @@
 
 按 `v1`（或 `打开设置.bat`）弹出，七个标签页：剪贴板 / 常用语 / 词典 / 设置 / 语音 / 防漏词 / **Nova 调试**。
 
-> 「Nova 调试」页：勾上「在 GPT-2 改写过的候选后显示 nova 标记」后，面板里被 GPT-2 改写的那条候选会在注释位带上 `nova`（上屏文本不变）；勾上「记录运行状况日志」后每个按键写一行到 `%APPDATA%\Rime\nova_lm\status.log`，页面下方实时显示最近 40 条与平均耗时、换块率。开关写 `%APPDATA%\Rime\nova-debug.txt`，改完立刻生效，不用重新部署。
+> 「Nova 调试」页：勾上「在 GPT-2 改写过的候选后显示 nova 标记」后，面板里被 GPT-2 改写的那条候选会在注释位带上 `nova`（上屏文本不变）；勾上「记录运行状况日志」后每个按键写一行到 `%APPDATA%\Wenshu\nova_lm\status.log`，页面下方实时显示最近 40 条与平均耗时、换块率。开关写 `%APPDATA%\Wenshu\nova-debug.txt`，改完立刻生效，不用重新部署。
 
 - 贴屏幕顶部水平居中、置顶层，点窗口**外面**空白才收起，点里面不会误关。
-- 常用语、剪贴板、词典直接读写 `%APPDATA%\Rime`，改完按「重建部署」即生效。
+- 常用语、剪贴板、词典直接读写 `%APPDATA%\Wenshu`，改完按「重建部署」即生效。
 - 「重启悬浮球」按钮会重启语音悬浮球进程并等它的日志回执。
 
 ### 语音悬浮球（`VoiceOverlay.exe`，Rust）
@@ -71,16 +71,19 @@ cd ..\VoiceOverlayRs
 cargo build --release --target x86_64-pc-windows-gnu
 ```
 
-安装包（需要 NSIS 3.x）：
+Windows Release 资产核验：
 
 ```powershell
-# 把 weasel 运行库（weasel.dll / weaselx64.dll / WeaselServer.exe / rime.dll …）放进 pkg\weasel
-makensis /DPRODUCT_VERSION=0.17.4.53 /DWEASEL_VERSION=0.17.4 /DWEASEL_BUILD=53 install.nsi
+pwsh -NoProfile -File packaging\verify-release-asset.ps1 -AssetPath .\wenshu-ime-0.17.4.53-installer.exe
 ```
+
+当前仓库未包含旧 README 所写的 `install.nsi`，因此不能从此 checkout 重建目前发布的 NSIS 安装器。上面的脚本只核对锁定 Release 资产的字节数 / SHA-256，并可选检查 ZIP/NSIS 清单；不会运行安装器。首次下载资产需要网络。
+
+发布资产清单、离线语音模型缺口、打包依赖和安全的本地 DryRun 步骤见 [`packaging/RELEASE-BUILD.md`](packaging/RELEASE-BUILD.md)。
 
 ## 已知限制
 
-- 安装包内部还有「小狼毫 / Weasel」字样（引擎本体沿用上游命名），界面品牌后续版本再统一。
+- 底层仍保留 Rime/Weasel 引擎与内部符号，但设置界面、状态图标与自启项已改为文枢；本地最新自解压包包含新 UI 与语音球。
 - 语音功能需要自备 GGUF 模型（`下载Qwen模型.bat`）或填云端 ASR 参数；仓库不附带模型。
 - 已停用 Nova GPT-2 重排（`nova_lm_filter`）：它在 `u` 拆字 / `uuid` 这类非拼音候选上会让 `rime.dll` 空指针崩溃，详见 `docs/`。
 
