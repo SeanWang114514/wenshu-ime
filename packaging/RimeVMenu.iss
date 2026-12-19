@@ -1,201 +1,125 @@
-; ============================================================================
-; RimeVMenu.iss - 小狼毫全家桶 exe 直装包（Inno Setup 6）
-;
-; 装什么：完整包（RIME 配置 + lua + 词库 + VMenu/VMenuSettings/语音 exe +
-; llama.cpp CPU 运行时 + Qwen3-ASR 模型 + 一键收尾脚本）。
-; 装到哪：小狼毫的 Rime 用户目录（注册表 RimeUserDir，缺省 %APPDATA%\Rime），
-; 与 zip 包 安装.bat 的落点完全一致 —— 两种格式装出来的是同一套东西。
-;
-; 编译（build-release.ps1 调用）：
-;   iscc.exe packaging\RimeVMenu.iss
-; 输入：..\stage\RimeVMenu-1.0.1\ （由 build-release.ps1 搭好）
-; ============================================================================
-
-#define MyAppName "Rime VMenu 全家桶"
-#define MyAppNameShort "RimeVMenu"
-; 下面两个 define 用 #ifndef 包住，是为了让构建脚本能用 ISCC 的 /D 覆盖出 GPU 版：
-;   powershell -File packaging\build-release.ps1 -Gpu
-;     -> /DMyAppVersion=1.1.0-GPU /DMyStageDir=..\stage\RimeVMenu-1.1.0-GPU
-; 不加 #ifndef 的话，这里的 #define 会**永远压过**命令行 /D，GPU 版会静默编成
-; CPU 版的文件名和 stage 目录（内容却是 GPU 的），非常难查。
-; 另外 /D 的值不能带引号（带了 Inno 会把引号当值的一部分，OutputBaseFilename 非法）。
-; 下面两行就是无参数构建（CPU 版）时的默认值。
-#ifndef MyVerNum
-  #define MyVerNum "1.1.0"
-#endif
+﻿; Wenshu full-runtime installer. Program and user data stay separate.
 #ifndef MyAppVersion
   #define MyAppVersion "1.1.0"
 #endif
-#ifndef MyStageDir
-  #define MyStageDir "..\stage\RimeVMenu-1.1.0"
-#endif
-
+#define MyStageDir "..\stage\WenshuIME-" + MyAppVersion
 [Setup]
-AppId={{7C4E1B52-9A6F-4D2E-8C31-5B0A9E7D2F41}
-AppName={#MyAppName}
+AppId={{A1CD6F04-3B62-4D10-B0AE-3021165FBD69}
+AppName=文枢输入法
 AppVersion={#MyAppVersion}
-AppPublisher=SeanWang114514
-AppPublisherURL=https://github.com/SeanWang114514/weasel-vmenu-suite
-VersionInfoVersion={#MyVerNum}
-DefaultDirName={userappdata}\Rime
-; ★ 必须关掉「沿用上次安装目录」：Inno 默认 UsePreviousAppDir=yes，会把上一次安装
-; 写进 HKCU\...\Uninstall\{AppId}_is1\InstallLocation 的目录当成新默认值，
-; **同时压过 DefaultDirName 和 InitializeWizard 里按注册表算出来的 RimeUserDir**。
-; 后果很隐蔽：装了别处（或换过 RimeUserDir）之后再装，文件会静默落到旧目录，
-; 而输入法只读注册表里的 RimeUserDir —— 界面提示「安装成功」但功能一个都没生效。
-; 本包的目标目录永远是「当前的 Rime 用户目录」，所以这个默认行为必须关掉。
-; （显式 /DIR= 仍然优先，安装向导里也能手动改。）
-UsePreviousAppDir=no
+AppPublisher=文枢
+DefaultDirName={autopf}\Wenshu
+DisableDirPage=yes
 DisableProgramGroupPage=yes
-; 装到用户目录 + 改 HKCU，全程不需要管理员
-PrivilegesRequired=lowest
-OutputDir=..\out
-OutputBaseFilename={#MyAppNameShort}-Setup-{#MyAppVersion}
-Compression=lzma2/normal
-SolidCompression=no
-WizardStyle=modern
+UsePreviousAppDir=no
+PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-UninstallDisplayIcon={app}\VMenu.exe
-UninstallDisplayName={#MyAppName}
-CloseApplications=force
-LZMANumBlockThreads=2
-
+WizardStyle=modern
+OutputDir=..\out
+OutputBaseFilename=WenshuIME-Setup-{#MyAppVersion}
+Compression=lzma2/normal
+SolidCompression=no
+UninstallDisplayName=文枢输入法
+UninstallDisplayIcon={app}\brand.ico
+VersionInfoVersion=1.1.0.0
+CloseApplications=no
 [Languages]
-Name: "chs"; MessagesFile: "compiler:Default.isl"
-
+Name: "default"; MessagesFile: "compiler:Default.isl"
 [Files]
-; 注意 Flags 里**不能**用 ignoreversion（等价于 overwritereadonly + 强制替换）：
-; 大文件（Qwen3-ASR 804MB）走的是「解包到临时目录 -> MoveFile 替换目标」这条路，
-; 目标已存在时 Inno 的 MoveFile 会以 183 (ERROR_ALREADY_EXISTS) 失败 ——
-; 报错文案却说「file appears to be in use」，重试 4 次后 Abort，**整台机器的安装回滚**
-; （2026-09-27 实测：覆盖安装时模型已存在 -> 安装失败）。
-; 去掉 ignoreversion 后 Inno 用时间戳/大小判断，同内容文件直接跳过，
-; 真正需要替换时也走可以覆盖的写入路径。
-;
-; 用户数据文件（个人词库 / 常用语 / 自定义短语 / 剪贴板历史）从主条目里排除，
-; 单独用 onlyifdoesntexist + uninsneveruninstall 装：
-;   * 覆盖安装时绝不用安装包里的副本盖掉用户自己的词库（时间戳谁新谁赢＝会误删数据）；
-;   * 卸载时保留，兑现 README「你自己的词库、剪贴板历史等数据保留」的承诺
-;     （默认行为是「安装过的文件卸载时全删」，会导致用户词库凭空消失）。
-Source: "{#MyStageDir}\*"; DestDir: "{app}"; \
-  Excludes: "cn_dicts\mydict.dict.yaml,cn_dicts\favorites.dict.yaml,custom_phrase.txt,clipboard-cache.txt"; \
-  Flags: recursesubdirs createallsubdirs
-Source: "{#MyStageDir}\cn_dicts\mydict.dict.yaml"; DestDir: "{app}\cn_dicts"; \
-  Flags: onlyifdoesntexist uninsneveruninstall
-Source: "{#MyStageDir}\cn_dicts\favorites.dict.yaml"; DestDir: "{app}\cn_dicts"; \
-  Flags: onlyifdoesntexist uninsneveruninstall
-Source: "{#MyStageDir}\custom_phrase.txt"; DestDir: "{app}"; \
-  Flags: onlyifdoesntexist uninsneveruninstall
-Source: "{#MyStageDir}\clipboard-cache.txt"; DestDir: "{app}"; \
-  Flags: onlyifdoesntexist uninsneveruninstall
+; Payload stays inside the admin-only program directory: never elevate scripts from a user-writable temp dir.
+Source: "{#MyStageDir}\*"; DestDir: "{app}\payload"; Flags: recursesubdirs createallsubdirs deleteafterinstall
+[UninstallDelete]
+; Leftover only when an upgrade aborted mid-way; the normal flow already deleted it.
+Type: filesandordirs; Name: "{app}\payload"
 
 [Icons]
-Name: "{autoprograms}\{#MyAppNameShort} 设置"; Filename: "{app}\VMenu.exe"; Parameters: "open"
-Name: "{autoprograms}\{#MyAppNameShort} 语音输入悬浮球"; Filename: "{app}\语音输入-悬浮球.bat"
-Name: "{autoprograms}\{#MyAppNameShort} 使用说明"; Filename: "notepad.exe"; Parameters: """{app}\使用说明.md"""
-
-[Run]
-Filename: "{cmd}"; \
-  Parameters: "/c """"{app}\安装-收尾.bat"""""; \
-  StatusMsg: "正在完成安装：启动后台服务 / 托盘入口 / 部署输入法（首次可能需要 1 分钟）..."; \
-  Flags: runascurrentuser waituntilterminated; \
-  Check: SkipPost
-
-[UninstallDelete]
-; 部署产生的运行时文件随卸载一并清掉；userdb 等用户数据保留
-Type: files; Name: "{app}\open-settings.flag"
-Type: files; Name: "{app}\vmenu-debug.log"
-Type: files; Name: "{app}\voice-overlay.log"
-Type: files; Name: "{app}\lua-probe.txt"
-Type: files; Name: "{app}\panel-probe.txt"
-
+Name: "{autoprograms}\文枢输入法\文枢设置"; Filename: "{app}\VMenuSettings.exe"; Parameters: "--rime ""{userappdata}\Wenshu"""
+Name: "{autoprograms}\文枢输入法\SayIt 语音配置"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\sayit\配置SayIt.ps1"" -Action Open"; Check: WantSayIt
+Name: "{autoprograms}\文枢输入法\卸载文枢（保留用户数据）"; Filename: "{uninstallexe}"
 [Code]
-// 安装目录默认值 = 注册表 RimeUserDir（小狼毫自定义用户目录），否则 %APPDATA%\Rime。
-// InitializeWizard 在静默模式下同样会执行，所以 /VERYSILENT 也能拿到正确目录。
-var DefaultRimeDir: String;
-
-function ResolveDefaultDir(): String;
 var
-  s: String;
-begin
-  Result := ExpandConstant('{userappdata}\Rime');
-  if RegQueryStringValue(HKCU, 'Software\Rime\Weasel', 'RimeUserDir', s) then
-    if s <> '' then Result := s;
-end;
+  FeaturePage, VoicePage: TWizardPage;
+  Choices: TNewCheckListBox;
+  OpenVoice, SkipVoice: TNewRadioButton;
 
-// 命令行里是否显式给了 /DIR=（显式指定优先，绝不覆盖用户的选择）。
-function DirGivenOnCommandLine(): Boolean;
-var
-  i: Integer;
-  p: String;
+procedure AddText(Page: TWizardPage; const Text: String; Top, Height: Integer);
+var L: TNewStaticText;
 begin
-  Result := False;
-  for i := 1 to ParamCount do
-  begin
-    p := ParamStr(i);
-    if CompareText(Copy(p, 1, 5), '/DIR=') = 0 then
-    begin
-      Result := True;
-      exit;
-    end;
-  end;
+  L := TNewStaticText.Create(Page); L.Parent := Page.Surface;
+  L.Left := 0; L.Top := ScaleY(Top); L.Width := Page.SurfaceWidth;
+  L.Height := ScaleY(Height); L.AutoSize := False; L.WordWrap := True; L.Caption := Text;
 end;
-
+function WantSayIt(): Boolean;
+begin Result := Choices.Checked[0]; end;
+function WantOrb(): Boolean;
+begin Result := WantSayIt() and Choices.Checked[1]; end;
 procedure InitializeWizard();
 begin
-  DefaultRimeDir := ResolveDefaultDir();
-  // 只有用户没在命令行上指定 /DIR= 时，才用注册表算出来的 Rime 用户目录做默认值。
-  // 之前这里是无条件赋值：既会吃掉 /DIR=（静默安装测试时表现为 /DIR 被忽略、
-  // 直接装进注册表里的 RimeUserDir），也让 UsePreviousAppDir 的旧目录彻底无法纠正。
-  if not DirGivenOnCommandLine() then
-    WizardForm.DirEdit.Text := DefaultRimeDir;
+  FeaturePage := CreateCustomPage(wpWelcome, '文枢功能与安装配置', '文枢输入法、智能候选词与 SayIt 语音输入');
+  AddText(FeaturePage, '文枢：独立品牌与设置中心；Rime：输入引擎；Weasel 衍生框架：Windows TSF 集成。核心运行时与 GPT2 候选模型会一并安装。升级保留用户词库与个性配置。', 0, 64);
+  Choices := TNewCheckListBox.Create(FeaturePage); Choices.Parent := FeaturePage.Surface;
+  Choices.Left := 0; Choices.Top := ScaleY(70); Choices.Width := FeaturePage.SurfaceWidth;
+  Choices.Height := FeaturePage.SurfaceHeight - ScaleY(76);
+  Choices.AddCheckBox('安装 SayIt v2.2.7 语音输入', '官方独立应用；模型、API、音频设备在 SayIt 中管理', 0, True, True, False, True, nil);
+  Choices.AddCheckBox('启用 SayIt 原生悬浮球', '替代旧语音悬浮球；首次运行仍需完成 SayIt 的模型或 API 配置', 0, True, True, False, True, nil);
+  VoicePage := CreateCustomPage(wpReady, 'SayIt 语音输入配置', '安装完成后是否立即进入 SayIt 配置？');
+  AddText(VoicePage, '可在 SayIt 中选择本地模型、下载模型或配置云端 API、API Key、麦克风和识别参数。文枢设置中心提供状态摘要与打开入口。云服务可能收费；本安装包不含语音模型。', 0, 76);
+  OpenVoice := TNewRadioButton.Create(VoicePage); OpenVoice.Parent := VoicePage.Surface;
+  OpenVoice.Top := ScaleY(90); OpenVoice.Width := VoicePage.SurfaceWidth;
+  OpenVoice.Caption := '是，安装完成后打开 SayIt 配置'; OpenVoice.Checked := True;
+  SkipVoice := TNewRadioButton.Create(VoicePage); SkipVoice.Parent := VoicePage.Surface;
+  SkipVoice.Top := ScaleY(124); SkipVoice.Width := VoicePage.SurfaceWidth;
+  SkipVoice.Caption := '否，稍后从文枢设置中心打开';
 end;
-
-// 打包测试用 /SKIPPOST 跳过收尾（服务/托盘/部署），只验证解包与文件落位。
-function SkipPost(): Boolean;
-var
-  i: Integer;
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin Result := (PageID = VoicePage.ID) and not WantSayIt(); end;
+procedure RunChecked(const FileName, Params, WorkDir: String; AsUser: Boolean);
+var Code: Integer; Launched: Boolean;
 begin
-  Result := True;
-  for i := 1 to ParamCount do
-    if CompareText(ParamStr(i), '/SKIPPOST') = 0 then
-    begin
-      Result := False;
-      exit;
-    end;
+  Code := -1;
+  if AsUser then Launched := ExecAsOriginalUser(FileName, Params, WorkDir, SW_HIDE, ewWaitUntilTerminated, Code)
+  else Launched := Exec(FileName, Params, WorkDir, SW_HIDE, ewWaitUntilTerminated, Code);
+  if not Launched or (Code <> 0) then RaiseException(Format('安装步骤失败（退出码 %d）：%s。请查看安装日志，不应将本次视为安装成功。', [Code, FileName]));
 end;
-
-// 覆盖安装前先停掉常驻进程，否则正在运行的 exe 无法被替换。
-function PrepareToInstall(var NeedsRestart: Boolean): String;
-var
-  ResultCode: Integer;
-  stopBat: String;
+procedure StartUser(const FileName, Params, WorkDir: String);
+var Code: Integer;
 begin
-  Result := '';
-  stopBat := ExpandConstant('{app}\Stop-Helpers.bat');
-  if FileExists(stopBat) then
-    Exec(ExpandConstant('{cmd}'), '/c ""' + stopBat + '""', '', SW_HIDE,
-      ewWaitUntilTerminated, ResultCode);
+  if not ExecAsOriginalUser(FileName, Params, WorkDir, SW_HIDE, ewNoWait, Code) then
+    RaiseException('启动失败：' + FileName);
 end;
-
-// 卸载时：停后台服务 -> 撤销开机自启 -> 还原托盘菜单（文件删除之前执行）。
+procedure CurStepChanged(CurStep: TSetupStep);
+var Payload, PS, ProgramDir, UserDir, Args: String;
+begin
+  if CurStep <> ssPostInstall then exit;
+  Payload := ExpandConstant('{app}\payload');
+  ProgramDir := ExpandConstant('{app}'); UserDir := ExpandConstant('{userappdata}\Wenshu');
+  PS := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
+  WizardForm.StatusLabel.Caption := '正在注册文枢 TSF、合并用户配置并部署候选词模型…';
+  Args := '-NoProfile -ExecutionPolicy Bypass -File "' + Payload + '\install.ps1" -Upgrade -SkipSayIt -SkipOrb -NoLaunch';
+  RunChecked(PS, Args, Payload, False);
+  if WantSayIt() then begin
+    WizardForm.StatusLabel.Caption := '正在安装 SayIt v2.2.7…';
+    RunChecked(Payload + '\sayit\SayIt_2.2.7_x64-setup.exe', '/S', Payload, True);
+    RegWriteDWordValue(HKCU, 'Software\Wenshu\IME', 'SayItEnabled', 1);
+  end;
+  if WantOrb() then begin
+    RunChecked(PS, '-NoProfile -ExecutionPolicy Bypass -File "' + ProgramDir + '\sayit\配置SayIt.ps1" -Action EnableOrb -NoOpen', ProgramDir, True);
+  end;
+  { 旧语音方案的遗留文件随升级清掉（脚本内部容错，失败只记录不阻断）。 }
+  RunChecked(PS, '-NoProfile -ExecutionPolicy Bypass -File "' + Payload + '\PurgeLegacyVoice.ps1" -ProgramDir "' + ProgramDir + '"', Payload, False);
+  StartUser(ProgramDir + '\WenshuServer.exe', '', ProgramDir);
+  StartUser(ProgramDir + '\wenshu-tray.exe', '', ProgramDir);
+  StartUser(PS, '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + ProgramDir + '\vmenu-watcher-wenshu.ps1" -RimeDir "' + UserDir + '"', ProgramDir);
+  if WantSayIt() and OpenVoice.Checked then
+    StartUser(PS, '-NoProfile -ExecutionPolicy Bypass -File "' + ProgramDir + '\sayit\配置SayIt.ps1" -Action Open', ProgramDir);
+end;
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
-var
-  ResultCode: Integer;
+var Code: Integer; PS, Script: String;
 begin
-  if CurUninstallStep = usUninstall then
-  begin
-    if FileExists(ExpandConstant('{app}\VMenu.exe')) then
-      Exec(ExpandConstant('{app}\VMenu.exe'), 'stop', '', SW_HIDE,
-        ewWaitUntilTerminated, ResultCode);
-    Exec(ExpandConstant('{cmd}'),
-      '/c reg delete ""HKCU\Software\Microsoft\Windows\CurrentVersion\Run"" /v RimeVMenuWatcher /f',
-      '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-    if FileExists(ExpandConstant('{app}\vmenu-tray-setup.ps1')) then
-      Exec(ExpandConstant('{cmd}'),
-        '/c powershell -NoProfile -ExecutionPolicy Bypass -File "' +
-        ExpandConstant('{app}\vmenu-tray-setup.ps1') + '" -Revert',
-        '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  if CurUninstallStep = usUninstall then begin
+    PS := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'); Script := ExpandConstant('{app}\uninstall.ps1');
+    if not Exec(PS, '-NoProfile -ExecutionPolicy Bypass -File "' + Script + '"', ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, Code) or (Code <> 0) then
+      RaiseException('文枢注销失败，已保留程序文件；请关闭使用输入法的应用后重试。');
   end;
 end;

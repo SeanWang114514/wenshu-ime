@@ -2,8 +2,21 @@ param(
   [string]$RimeDir = ''
 )
 # Resolve the Rime user dir when not passed explicitly:
-# env override -> registry RimeUserDir -> %APPDATA%\Rime -> legacy dev dir.
+# env override -> 文枢 registry (HKCU\Software\Wenshu\IME) -> %APPDATA%\Wenshu
+# -> Weasel registry -> %APPDATA%\Rime -> legacy dev dir.
+# 文枢 must come before the Weasel paths: on a 文枢-only install there is no
+# %APPDATA%\Rime at all, and the old order threw 'missing required file'.
 if (-not $RimeDir) { $RimeDir = $env:RIME_DIR }
+if (-not $RimeDir) {
+  try {
+    $reg = Get-ItemProperty -Path 'HKCU:\Software\Wenshu\IME' -Name RimeUserDir -ErrorAction Stop
+    if ($reg.RimeUserDir) { $RimeDir = $reg.RimeUserDir }
+  } catch {}
+}
+if (-not $RimeDir) {
+  $p = Join-Path $env:APPDATA 'Wenshu'
+  if (Test-Path -LiteralPath $p) { $RimeDir = $p }
+}
 if (-not $RimeDir) {
   try {
     $reg = Get-ItemProperty -Path 'HKCU:\Software\Rime\Weasel' -Name RimeUserDir -ErrorAction Stop
@@ -114,8 +127,17 @@ foreach ($l in $lines) {
 # grid_guard must stay the LAST filter: it trims whatever the filters before it
 # appended. Inserted right before the processors: block.
 $addedGuard = $false
+# nova_context (punctuation/space-delimited GPT-2 left context) sits after nova_bridge.
+$addedCtx = $false
+$addedCtxSection = $false
 foreach ($l in $lines) {
   if ($l -match '^\s+- "?lua_filter@\*grid_guard"?\s*$') { $addedGuard = $true; break }
+}
+foreach ($l in $lines) {
+  if ($l -match '^\s+- "?lua_filter@\*nova_context"?\s*$') { $addedCtx = $true; break }
+}
+foreach ($l in $lines) {
+  if ($l -match '^nova_context:\s*$') { $addedCtxSection = $true; break }
 }
 # num_live_proc / num_live_trans: 数字常用词候选（num_phrase.txt 谐音表已停用）。
 # processor 必须排在 smart_punct 之后（v 菜单/选字/标点先处理，普通数字才轮到我们）。
@@ -175,6 +197,23 @@ foreach ($l in $lines) {
     $addedEn = $true
     continue
   }
+  if (-not $addedCtx -and $l -match '^(\s+)- "?lua_filter@\*nova_bridge"?\s*$') {
+    $out.Add($l)
+    $out.Add("$($Matches[1])- `"lua_filter@*nova_context`"")
+    $changes.Add('added nova_context after nova_bridge')
+    $addedCtx = $true
+    continue
+  }
+  if (-not $addedCtxSection -and $l -match '^nova_lm:\s*$') {
+    $out.Add('nova_context:')
+    $out.Add('  debug: false')
+    $out.Add('  enabled: true')
+    $out.Add('')
+    $changes.Add('added nova_context config section')
+    $addedCtxSection = $true
+    $out.Add($l)
+    continue
+  }
   if (-not $addedGuard -and $l -match '^(\s+)processors:\s*$') {
     $out.Add("$($Matches[1])  - `"lua_filter@*grid_guard`"")
     $changes.Add('added grid_guard as last filter')
@@ -211,7 +250,18 @@ for ($i = 0; $i -lt $out.Count; $i++) {
 }
 
 $text = ($out -join $nl) + $nl
-[IO.File]::WriteAllText($build, $text, (New-Object Text.UTF8Encoding $false))
+# Atomic replace. rime.dll recompiles/reads this file from other processes
+# (engine start, deploy). Writing in place leaves a window where the file is
+# truncated or half-written; yaml-cpp then fails with "illegal map value" and
+# that session runs without any lua filter/translator.
+$tmp = "$build.tmp-$PID"
+[IO.File]::WriteAllText($tmp, $text, (New-Object Text.UTF8Encoding $false))
+if ([IO.File]::Exists($build)) {
+  try { [IO.File]::Replace($tmp, $build, $null) }
+  catch { Move-Item -LiteralPath $tmp -Destination $build -Force }
+} else {
+  Move-Item -LiteralPath $tmp -Destination $build -Force
+}
 
 "patched: $build"
 "line ending: $(if ($crlf) { 'CRLF' } else { 'LF' })"
@@ -232,6 +282,8 @@ if ($verify -notmatch 'lua_filter@\*en_gate') { $bad += 'en_gate missing' }
 if ($verify -notmatch 'lua_filter@\*predict_filter') { $bad += 'predict_filter missing' }
 if ($verify -notmatch 'lua_filter@\*phrase_first') { $bad += 'phrase_first missing' }
 if ($verify -notmatch 'lua_filter@\*grid_guard') { $bad += 'grid_guard missing' }
+if ($verify -notmatch 'lua_filter@\*nova_context') { $bad += 'nova_context missing' }
+if ($verify -notmatch '(?m)^nova_context:\s*$') { $bad += 'nova_context config missing' }
 if ($verify -notmatch 'lua_processor@\*num_live_proc') { $bad += 'num_live_proc missing' }
 if ($verify -notmatch 'lua_translator@\*num_live_trans') { $bad += 'num_live_trans missing' }
 if ($verify -match 'lua_filter@\*long_word_filter') { $bad += 'stale long_word_filter still present' }

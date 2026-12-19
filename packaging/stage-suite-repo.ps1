@@ -1,4 +1,4 @@
-﻿# stage-suite-repo.ps1 —— 把工作区整理成可直接推送到 GitHub 的 weasel-vmenu-suite 仓库
+# stage-suite-repo.ps1 —— 把工作区整理成可直接推送到 GitHub 的 weasel-vmenu-suite 仓库
 # 只复制「源码 / 脚本 / 配置 / 运行时」，不复制构建产物、模型、截图、备份。
 $ErrorActionPreference = 'Stop'
 $Root = 'D:\VibeCoding\输入法'
@@ -48,7 +48,7 @@ $rootFiles = @(
   'Stop-Helpers.bat', 'clipboard-sync.bat', '设置.bat',
   'icon-reset.png', 'icon-reset-transparent.png',
   'candidate-settings.txt', 'fuzzy-settings.txt', 'smart-punct-settings.txt',
-  'vmenu-settings.txt', 'voice-settings.txt', 'predict-bigram.txt',
+  'vmenu-settings.txt', 'voice-settings.txt', 'predict-bigram.txt', 'predict-phrases.txt',
   'rime_ice.custom.yaml', 'default.custom.yaml', 'weasel.custom.yaml',
   'custom_phrase.txt', 'favorites.dict.yaml', 'predict-bigram.txt'
 ) | Sort-Object -Unique

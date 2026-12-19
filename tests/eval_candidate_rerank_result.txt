@@ -1,0 +1,27 @@
+FAITHFUL candidate-rerank evaluation (single-char, ambiguous pinyin pool>=2)
+corpus: Tatoeba cmn 120 sentences sort=random:20261213, fetched at runtime, NOT persisted
+pool: repo 8105.dict.yaml + base.dict.yaml single-char entries sharing exact pinyin
+natural = dict-weight order; filter = predict_filter.lua semantics (score>=STRONG_P=0.001 promoted, rest natural)
+score = P(next_char | last_committed_char) from repo predict-bigram.txt
+cases=947
+natural top1=0.4836  filtered top1=0.7233  delta=+24.0 pts (458->685)
+MRR natural=0.6136  filtered=0.8104
+confusion: retained=415 demoted=43 promoted=270 still_off=219
+examples promoted to top1:
+  托+尼 pool[你尼泥逆拟腻] nat=1->top1
+  天+都 pool[度独毒读杜肚] nat=12->top1
+  跑+步 pool[不部步布补怖] nat=2->top1
+  劈+腿 pool[推退腿颓褪忒] nat=2->top1
+  我+曾 pool[增赠憎曾锃缯] nat=3->top1
+  希+望 pool[王望往忘网亡] nat=1->top1
+  裡+遇 pool[与于语雨玉余] nat=6->top1
+  做+了 pool[聊料疗辽廖撩] nat=18->top1
+examples demoted from top1:
+  在+找 pool[找照招赵召罩] top1->1
+  底+做 pool[做作坐左座昨] top1->1
+  待+见 pool[见间剑件建键] top1->1
+  达+我 pool[我握窝卧沃喔] top1->2
+  后+想 pool[想向相像象响] top1->1
+  了+地 pool[地第弟底低帝] top1->2
+  得+带 pool[带代待呆袋戴] top1->1
+  们+做 pool[做作坐左座昨] top1->1

@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 chcp 65001 >nul
-powershell -NoProfile -ExecutionPolicy Bypass -STA -File "%~dp0dict-manager.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -STA -File "%~dp0tools\dict-manager.ps1"
 pause

@@ -5,6 +5,14 @@
 
 ## 未发布
 
+### 清理
+
+- 开发目录瘦身：删除 stage/out-full/shots、Rust deps 缓存、wenshu-package 历史验证输出与 1.0.10–1.0.16 旧包，D:/VibeCoding 从约 13.9 GB 降到约 760 MB；gpt2.gguf 只保留 profile-data/nova_lm 一份。
+- packaging/build-release.ps1 增加 -KeepStage：默认在出包后自动删除 stage/ 与 out-full/，避免模型副本再次堆积。
+- 根目录收敛：一次性探针移入 dev/probes/，词库工具移入 tools/（加词.bat、词库管理.bat 同步改路径），删除全部 *.bak-* 与旧语音文件。
+- 细节见 docs/TREE-CLEANUP-20261220.md。
+
+
 ### 新增
 
 - `nova_badge.lua` 增加候选词「可能性」展示：按 Rime 候选 `quality`（排序权重）做 softmax 得到相对可能性，写在候选注释位（`40%` 或 `██░░`），与原有 `nova` 改写标记共存；开关与样式在 `%APPDATA%\Wenshu\nova-debug.txt`：`prob`(默认 1)、`prob_style`(percent|bar)、`prob_min`(默认 0.01)、`prob_temp`(默认 1)、`prob_bars`(默认 5)，每次输入重读、无需重新部署。说明：这是由排序权重换算的**相对可能性**，不是校准过的语言模型概率。单测 `tests/test_nova_badge_prob.py` 覆盖 6 组场景，PASS。
@@ -76,6 +84,14 @@
 - 安装包内部仍沿用「小狼毫 / Weasel」字样与卸载项。
 - 语音模型（GGUF）与 `llama.cpp` 运行库不随仓库/安装包分发，需自行下载或改用云端 ASR。
 ## 未发布
+
+### 清理
+
+- 开发目录瘦身：删除 stage/out-full/shots、Rust deps 缓存、wenshu-package 历史验证输出与 1.0.10–1.0.16 旧包，D:/VibeCoding 从约 13.9 GB 降到约 760 MB；gpt2.gguf 只保留 profile-data/nova_lm 一份。
+- packaging/build-release.ps1 增加 -KeepStage：默认在出包后自动删除 stage/ 与 out-full/，避免模型副本再次堆积。
+- 根目录收敛：一次性探针移入 dev/probes/，词库工具移入 tools/（加词.bat、词库管理.bat 同步改路径），删除全部 *.bak-* 与旧语音文件。
+- 细节见 docs/TREE-CLEANUP-20261220.md。
+
 
 ### 修复 · 设置窗口（VMenuSettings）
 

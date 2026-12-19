@@ -1,0 +1,26 @@
+FAITHFUL candidate-rerank evaluation (single-char, ambiguous pinyin pool>=2)
+corpus: Tatoeba cmn 120 sentences sort=random:20261213, fetched at runtime, NOT persisted
+pool: repo 8105.dict.yaml + base.dict.yaml single-char entries sharing exact pinyin
+natural = dict-weight order; filter = predict_filter.lua semantics (score>=STRONG_P=0.02 promoted, rest natural)
+score = P(next_char | last_committed_char) from repo predict-bigram.txt
+cases=947
+natural top1=0.4836  filtered top1=0.6536  delta=+17.0 pts (458->619)
+MRR natural=0.6136  filtered=0.7471
+confusion: retained=451 demoted=7 promoted=168 still_off=321
+examples promoted to top1:
+  托+尼 pool[你尼泥逆拟腻] nat=1->top1
+  跑+步 pool[不部步布补怖] nat=2->top1
+  劈+腿 pool[推退腿颓褪忒] nat=2->top1
+  希+望 pool[王望往忘网亡] nat=1->top1
+  做+了 pool[聊料疗辽廖撩] nat=18->top1
+  什+么 pool[要摇药妖腰咬] nat=43->top1
+  我+的 pool[地第弟底低帝] nat=11->top1
+  朋+友 pool[有又由友游右] nat=3->top1
+examples demoted from top1:
+  种+在 pool[在再载灾宰栽] top1->1
+  全+不 pool[不部步布补怖] top1->1
+  姆+是 pool[是时事实十师] top1->1
+  加+里 pool[里力理李立离] top1->1
+  极+地 pool[地第弟底低帝] top1->1
+  色+地 pool[地第弟底低帝] top1->1
+  外+不 pool[不部步布补怖] top1->1

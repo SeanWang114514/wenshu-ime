@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "release": {
+    "repository": "SeanWang114514/wenshu-ime",
+    "tag": "v0.17.4.53-wenshu",
+    "asset": "wenshu-ime-0.17.4.53-installer.exe",
+    "url": "https://github.com/SeanWang114514/wenshu-ime/releases/download/v0.17.4.53-wenshu/wenshu-ime-0.17.4.53-installer.exe",
+    "sizeBytes": 29194428,
+    "sha256": "80b5a181ad1a75423329a0c0c866b7278ed0b30bb42941b5eeecab67e8454904",
+    "targetArchitecture": "x64",
+    "container": "NSIS 3 Unicode"
+  },
+  "archiveChecks": {
+    "contains": [
+      "profile/VMenuSettings.exe",
+      "profile/VoiceOverlay.exe",
+      "profile/rime_ice.schema.yaml",
+      "weaselx64.dll",
+      "WeaselSetup.exe",
+      "WeaselServer.exe",
+      "rime.dll"
+    ],
+    "doesNotContain": [
+      "llama-server.exe",
+      "Qwen3-ASR-0.6B-Q8_0.gguf",
+      "mmproj-Qwen3-ASR-0.6B-Q8_0.gguf"
+    ]
+  },
+  "notes": [
+    "Hash and byte count were read from GitHub release metadata and independently verified on a local download.",
+    "Archive inventory was inspected with 7-Zip; listed archive membership is not a clean-machine installation test."
+  ]
+}
