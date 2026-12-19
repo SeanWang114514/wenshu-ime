@@ -48,6 +48,9 @@ local PROP_TEXT = "nova_weight/text"
 local PROP_REWRITTEN = "nova_weight/rewritten"
 local PROP_INPUT = "nova_weight/input"
 local PROP_PRE = "nova_weight/pre"
+local PROP_CTX = "nova_context/text"
+local PROP_CTX_CACHE = "nova_weight/ctx"   -- 写入缓存那一次的上文，不能与生产者共用键
+local PROP_FIRST_PAGE = "nova_bridge/first_page"
 local PROP_CTX_WIN = "predict_context/winner"
 local PROP_CTX_SCORE = "predict_context/score"
 
@@ -183,6 +186,19 @@ local function prop_str(ctx, key)
   return v
 end
 
+-- 是否停在候选首页。menu_filter 先把候选按页切片再交给过滤器，第 2 页起的
+-- 首候选不是引擎首候选；拿它去判「Nova 是否改写」会污染首屏缓存。
+-- 优先读 nova_bridge 写下的判定；单独跑本模块时退回扫 vmenu 的页开关。
+local function on_first_page(ctx)
+  local v = prop_str(ctx, PROP_FIRST_PAGE)
+  if v ~= "" then return v ~= "0" end
+  for i = 1, 15 do
+    local ok, on = pcall(function() return ctx:get_option("vmenu_page_" .. i) end)
+    if ok and on then return false end
+  end
+  return true
+end
+
 -- 常用字集合（rime-sandbox/lua/nova_common_chars.lua，由 base.dict.yaml 生成）。
 -- 缺模块时退化为空表：幻觉字回退只剩「候选池」一道判定，不会让过滤器挂掉。
 local COMMON_CHARS
@@ -306,14 +322,34 @@ function M.func(input, env)
     return
   end
 
+  -- 第 2 页起只做原样放行：不改候选、不读写首屏缓存。
+  if not on_first_page(ctx) then
+    for cand in input:iter() do yield(cand) end
+    return
+  end
+
   local list = {}
   for cand in input:iter() do list[#list + 1] = cand end
   if #list == 0 then return end
 
   local pre = prop_str(ctx, "nova_bridge/top")
+  local ctx_text = prop_str(ctx, PROP_CTX)
+  local first = list[1].text
   local cached = (prop_str(ctx, PROP_INPUT) == raw
                   and prop_str(ctx, PROP_PRE) == pre
+                  and prop_str(ctx, PROP_CTX_CACHE) == ctx_text
                   and prop_str(ctx, PROP_REWRITTEN) ~= "")
+  -- 缓存只认「同一输入 + 同一首候选 + 同一上文」：翻页回来、C++ 重选换掉首候选、
+  -- 上屏后上文变了，都不能复用上一轮的首屏结论。
+  if cached then
+    local c_rw = prop_str(ctx, PROP_REWRITTEN) == "1"
+    local c_text = prop_str(ctx, PROP_TEXT)
+    if c_rw then
+      if c_text == "" or first ~= c_text then cached = false end
+    elseif pre ~= "" and first ~= pre then
+      cached = false
+    end
+  end
   local rewritten, nova_text
 
   if cached then
@@ -321,13 +357,14 @@ function M.func(input, env)
     nova_text = prop_str(ctx, PROP_TEXT)
     if nova_text == "" then nova_text = nil end
   else
-    local first = list[1].text
     -- wenshu_pin 会在 wenshu 输入时插入「文枢」，不是 Nova 改写。
     local pinned = (raw == "wenshu" and first == "文枢")
     rewritten = (pre ~= "" and first ~= pre and not pinned)
     nova_text = rewritten and first or nil
     call(ctx, "set_property", PROP_INPUT, raw)
     call(ctx, "set_property", PROP_PRE, pre)
+    -- 只写自己的缓存副本；nova_context/text 是 nova_context 的生产者属性，不能覆写。
+    call(ctx, "set_property", PROP_CTX_CACHE, ctx_text)
     call(ctx, "set_property", PROP_REWRITTEN, rewritten and "1" or "0")
     call(ctx, "set_property", PROP_TEXT, nova_text or "")
   end

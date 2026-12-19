@@ -22,6 +22,7 @@ LOG = TMP / "nova_weight.log"
 # ---------------------------------------------------------------- Lua 外壳
 HARNESS = r'''
 package.preload.vmenu_core = nil
+package.path = "LUADIR\\?.lua;" .. package.path
 local CFG = {}
 local M = (function()
 LUA_BODY
@@ -48,6 +49,11 @@ end
 
 local function cand(text, quality)
   return { text = text, quality = quality or 0 }
+end
+
+-- ShadowCandidate stub：nova_weight 的幻觉字回退用它重建引擎原首候选
+ShadowCandidate = function(c, typ, text, comment)
+  return { text = text, quality = c.quality, comment = comment, type = typ }
 end
 
 -- 跑一次过滤；返回 (输出文本数组, ctx)
@@ -93,6 +99,55 @@ eq(out, "1,一", "special input passthrough")
 -- 2) 单音节被 Nova 改写：Nova 候选必须被压下去
 out = run("ji", { cand("及", 0), cand("机", 2.29), cand("记", 2.25) }, "机")
 eq(out, "机,及,记", "single syllable keeps engine order")
+
+-- 2b) 上文 bigram 胜出候选（predict_context/winner）在单音节时不能被推翻。
+--     用户场景：上屏「一」后输入 ge，词典序是 各 个 哥 歌，上文说 个（P(个|一)=0.105）。
+local WIN = { ["predict_context/winner"] = "个", ["predict_context/score"] = "0.10510" }
+-- Nova 改写后的候选序：哥 各 个 歌（Nova 把 哥 提到第一，quality 仍是词典序的）
+local GE = { cand("哥", 0.9), cand("各", 1.0), cand("个", 0.95), cand("歌", 0.85) }
+out = run("ge", GE, "个", WIN)
+eq(out, "个,各,哥,歌", "context winner outranks revived regular candidate")
+-- 关掉开关回到旧行为（线上可一键回退）
+out = run("ge", GE, "个", WIN, { ["nova_weight/context_win"] = false })
+eq(out, "各,哥,个,歌", "context_win=false restores old order")
+-- 未改写分支同样要兜住：引擎首候选已是上文胜出者，但常规 quality 更高时会把它挤下去
+out = run("ge", { cand("个", 0.95), cand("各", 1.0), cand("哥", 0.9) }, "个", WIN)
+eq(out, "个,各,哥", "context winner survives the no-rewrite branch")
+-- 用户词（custom_phrase≈99.5）优先级更高，context_win 不能动它
+out = run("ge", { cand("个", 0.95), cand("各", 99.5) }, "个", WIN)
+eq(out, "各,个", "user word still outranks context winner")
+-- 多音节不受影响（Nova 主导）
+out = run("jintian", { cand("今天天气", 0), cand("今天", 2.29) }, "今天",
+          { ["predict_context/winner"] = "今天天气" })
+eq(out, "今天,今天天气", "multi syllable ignores context winner")
+-- 幂等：同一个 ctx 连跑两次结果一致
+local winprops = { ["predict_context/winner"] = "个", ["predict_context/score"] = "0.10510" }
+eq(run("ge", GE, "个", winprops), "个,各,哥,歌", "context win first pass")
+eq(run("ge", GE, "个", winprops), "个,各,哥,歌", "context win is idempotent")
+
+-- C++ 重选会以同范围、零 quality 的 SimpleCandidate 覆盖原词，原词不在后续候选中。
+local function repick(raw, pre, changed, props, rival_q, typ)
+  props = props or {}
+  props["nova_bridge/input"] = raw
+  local top = cand(changed, 0)
+  top.type, top.start, top._end = typ or "phrase", 0, #raw
+  return run(raw, { top, cand("备选", rival_q or 2.2) }, pre, props)
+end
+local short_props = { ["nova_context/text"] = "-" }
+eq(repick("yiyang", "一样", "易烊", short_props), "一样,易烊,备选", "restore lost phrase")
+eq(repick("yiyang", "一样", "易烊", short_props), "一样,易烊,备选", "restore on re-entry")
+eq(repick("ge", "个", "哥"), "个,备选,哥", "restore lost character")
+eq(repick("yiyang", "一样", "易烊", { ["nova_context/text"] = "演员" }),
+   "易烊,备选", "respect context")
+eq(repick("yiyang", "一样", "易烊", { ["nova_pins"] = "0:6:h:易烊\n" }),
+   "易烊,备选", "respect pinned text")
+eq(repick("ge", "个", "哥", nil, 99.5), "备选,哥", "respect custom phrase")
+eq(repick("xianxiazai", "向下", "先下载", nil, nil, "nova_bridge"),
+   "先下载,备选", "keep full-span completion")
+eq(repick("mingtianka", "明天卡", "明天咯"), "明天咯,备选", "leave longer phrases alone")
+FREQ_WRITE("易烊\t100\n")
+eq(repick("yiyang", "一样", "易烊"), "易烊,备选", "respect learned rewrite")
+FREQ_WRITE("")
 
 -- 3) 多音节改写：常规候选 quality 2.29 > 2.28 才反超
 out = run("jintian", { cand("今天天气", 0), cand("今天", 2.29) }, "今天")
@@ -149,7 +204,85 @@ out = run("paode", { cand("跑的", 2.20), cand("a", 2.0), cand("b", 2.0), cand(
           { ["nova_context/text"] = "跑" })
 eq(out, "跑的,a,b,c,d,e,跑得", "de_window keeps long tail in place")
 
+-- 7b) 防幻觉字：LM 在退化上下文里把首候选改写成候选池里根本不存在的字（如 多多→多茤），
+--     整个改写必须回退为引擎原首候选（pre），幻觉字不许上屏。
+--     场景来自实机：连续输入 多多多多… 后有一处变成 茤（茤 在 cn_dicts 不是 duo 候选）。
+out = run("duoduo", { cand("多茤", 2.26), cand("朵朵", 2.0), cand("哆哆", 1.9) }, "多多")
+eq(out, "多多,朵朵,哆哆", "hallucinated char reverts to engine top")
+-- 单音节不走回退分支（guard 只拦多音节），但幻觉字同样上不了首位：
+-- single_syllable_base=-1e9 把改写压到垫底，常规最高 quality 的 朵 被提为第一
+out = run("duo", { cand("茤", 2.26), cand("朵", 2.2), cand("舵", 2.1) }, "多")
+eq(out, "朵,茤,舵", "single syllable hallucination stays demoted")
+-- 7c) 退化输入（同一音节重复 3 次以上）：LM 会拼出「很好了哦力度多多都铎多读多多」这类
+--     全常用字的胡话，字符集守卫抓不住，按退化上下文整条回退为引擎原首候选。
+out = run("duoduoduoduoduo", { cand("多多多多都铎多读", 2.26), cand("多多", 2.2), cand("朵朵", 2.1) }, "多做多读")
+eq(out, "多做多读,多多,朵朵", "degenerate repetition reverts rewrite")
+-- 两连不触发（曹操 / 多多 这类正常叠词仍按模型/词典顺序）
+out = run("duoduo", { cand("多茤", 2.26), cand("多度", 2.0) }, "多多")
+eq(out, "多多,多度", "double repetition keeps normal path")
+
+-- 候选只有一条时不拦（真实场景 bridge 不会留下过期 top；此处保持原样放行）
+out = run("nosuch", { cand("x", 0) }, "y")
+eq(out, "x", "single candidate list skips guard")
+-- 合法改写保留：改写用字都在候选池里（多 出现在 多度）→ 不回退
+out = run("duoduo", { cand("多多", 2.26), cand("多度", 2.0), cand("哆哆", 1.9) }, "哆哆")
+eq(out, "多多,多度,哆哆", "legit rewrite with pooled chars stays")
+-- 回退后属性要写成未改写：第二次进入同一 ctx 不能把回退结果再当改写
+local hprops = {}
+local h1 = run("duoduo", { cand("多茤", 2.26), cand("朵朵", 2.0) }, "多多", hprops)
+local h2 = run("duoduo", { cand("多茤", 2.26), cand("朵朵", 2.0) }, "多多", hprops)
+eq(h1, "多多,朵朵", "hallucination revert first pass")
+eq(h2, "多多,朵朵", "hallucination revert is idempotent")
+
+-- 9) 翻页：第 2 页首候选不是引擎首候选，不能拿它做 Nova 纠偏，也不能污染首页缓存
+-- C++ 重选后的首候选形状：同范围、phrase、quality=0（见上面 repick 用例）
+local function zero_phrase(text, raw)
+  local c = cand(text, 0)
+  c.type, c.start, c._end = "phrase", 0, #raw
+  return c
+end
+local pg = { ["nova_bridge/input"] = "yiyang" }
+eq(run("yiyang", { zero_phrase("易烊", "yiyang"), cand("备选", 2.2) }, "一样", pg),
+   "一样,易烊,备选", "page1 seeds first-page cache")
+local pg_text, pg_rw = pg["nova_weight/text"], pg["nova_weight/rewritten"]
+pg["nova_bridge/first_page"] = "0"
+eq(run("yiyang", { cand("别的", 2.2), cand("候选", 2.1) }, "一样", pg),
+   "别的,候选", "page2 passes through without reorder")
+assert(pg["nova_weight/text"] == pg_text and pg["nova_weight/rewritten"] == pg_rw,
+       "page2 must not rewrite first-page cache")
+pg["nova_bridge/first_page"] = "1"
+eq(run("yiyang", { zero_phrase("易烊", "yiyang"), cand("备选", 2.2) }, "一样", pg),
+   "一样,易烊,备选", "page1 cache survives a page round-trip")
+-- 第 2 页从冷状态进来也不许写首屏缓存
+local cold = { ["nova_bridge/first_page"] = "0" }
+eq(run("ceshi", { cand("测试点", 2.5), cand("测试", 2.2) }, "测试", cold),
+   "测试点,测试", "cold page2 passes through")
+assert(cold["nova_weight/input"] == nil and cold["nova_weight/text"] == nil,
+       "cold page2 writes no first-page cache")
+
+-- 10) 首页同 raw：首候选变了（C++ 重选 / 引擎候选换序）不得复用旧改写
+local ch = {}
+eq(run("ceshi", { cand("测试一下", 0), cand("测试", 2.29) }, "测试", ch),
+   "测试,测试一下", "fresh rewrite seeds cache")
+eq(run("ceshi", { cand("测试结果", 0), cand("测试点", 2.5), cand("测试一下", 2.29) }, "测试", ch),
+   "测试点,测试结果,测试一下", "changed first candidate invalidates rewrite cache")
+
+-- 11) 首页同 raw、同候选：上文变了必须重算。
+-- 只改 nova_context 的生产者属性（nova_context/text），不动 nova_weight 的缓存键，
+-- 确保测的是「真实上文变化」，而不是手工伪造缓存。
+local cc = {}
+cc["nova_context/text"] = "跑"
+eq(run("de", { cand("的"), cand("得"), cand("地") }, "", cc),
+   "得,的,地", "verb + de before context change")
+assert(cc["nova_weight/ctx"] == "跑", "cache key records the context it scored")
+cc["nova_context/text"] = "慢慢"   -- nova_context.lua:123 会这样写
+eq(run("de", { cand("的"), cand("得"), cand("地") }, "", cc),
+   "地,的,得", "adverb + de after context change")
+assert(cc["nova_weight/ctx"] == "慢慢", "changed context rewrites the cache key")
+assert(cc["nova_context/text"] == "慢慢", "producer property is not overwritten by nova_weight")
+
 -- 8) 边界：空候选 / 无配置异常
+
 out = run("ji", {}, "")
 eq(out, "", "empty candidate list")
 out = run("ji", { cand("机", 2.2) }, "")
@@ -182,7 +315,8 @@ def main():
         '  local f = io.open(FREQ, "w")\n'
         '  assert(f, "cannot write " .. FREQ)\n'
         '  f:write(text); f:close()\n'
-        'end')
+        'end').replace(
+        'LUADIR', str(LUA.parent).replace("\\", "\\\\"))
 
     state = lib.luaL_newstate()
     lib.luaL_openlibs(state)

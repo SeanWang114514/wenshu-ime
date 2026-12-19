@@ -76,15 +76,12 @@ local function handle(key, env)
   if not d or ctx:get_option("ascii_mode") then
     local kc = key.keycode
     local select = ghost and (kc == 0x20 or kc == 0x0d or kc == 0xff0d or kc == 0xff8d)
-    local cand = select and ctx:get_selected_candidate()
-    local text = cand and cand.type == "num_live" and cand.text
-    -- 候选已由翻译器去掉屏上已有前缀；键盘与鼠标提交相同余量。
+    -- 空格/回车只结束数字串：屏上数字已逐键上屏，再补候选余量会把
+    -- 「131」变成收藏里的整串（如 13122500717），用户看到的是另一串数字。
+    -- 补全只由鼠标点选候选提交，键盘不再替用户选词。
     if ghost then ctx:clear() end
     if buf ~= "" or ghost then clear_buf(ctx) end
-    if select then
-      if text and text ~= "" then engine:commit_text(text) end
-      return 1
-    end
+    if select then return 1 end
     -- 退格只删一位：屏上数字由应用删除，这里同步缩短缓冲，后续补位仍能命中常用词。
     if (kc == 0xff08 or kc == 0x08) and buf ~= "" and buf:sub(1, 1) ~= "-" then
       buf = buf:sub(1, -2)

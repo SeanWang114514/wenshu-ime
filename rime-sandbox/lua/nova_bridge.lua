@@ -874,6 +874,17 @@ function M.init(env)
   end)
 end
 
+-- 候选首页判定：menu_filter 按页切片后，第 2 页起的首候选不是引擎首候选。
+-- 非首页只做原样放行，既不重建树，也不改写 nova_bridge/top，避免污染首屏缓存。
+local PROP_FIRST_PAGE = "nova_bridge/first_page"
+local function on_first_page(ctx)
+  for i = 1, 15 do
+    local ok, on = pcall(function() return ctx:get_option("vmenu_page_" .. i) end)
+    if ok and on then return false end
+  end
+  return true
+end
+
 function M.func(input, env)
   local ctx = env.engine.context
   local raw = ctx.input or ""
@@ -886,6 +897,20 @@ function M.func(input, env)
   -- 特殊功能（含纯数字）不调用 GPT-2：清空树并原样放过上游候选。
   if is_special_input(raw) then
     pass_through(input, env, raw)
+    return
+  end
+  local first_page = on_first_page(ctx)
+  ctx:set_property(PROP_FIRST_PAGE, first_page and "1" or "0")
+  if not first_page then
+    -- 非首页不能把首屏树留给下游 C++：nova_lm_filter 无条件读 nova_tree/
+    -- nova_redecode 并据此改本页首候选。清掉这三个只对首屏有效的输入，
+    -- 但保留 nova_bridge/top、nova_pins/nova_sel 和 bridge 自身缓存。
+    -- 回到首页时 nova_tree 为空，下面 same_input 的 tree ~= "" 短路失效，
+    -- 必然走 build_tree 重建，不会拿旧缓存冒充本页。
+    ctx:set_property("nova_tree", "")
+    ctx:set_property("nova_tree_groups", "")
+    ctx:set_property("nova_redecode", "")
+    for c in input:iter() do yield(c) end
     return
   end
   local it, state, ctrl = input:iter()
