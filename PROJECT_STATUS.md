@@ -114,3 +114,9 @@ Next Steps:
 - 2026-12-19 09:36:47 提权运行 readback 的 install.ps1 -Upgrade，09:36:58 完成；ACCEPT_RESULT PASS 28/28；HKCU Run 四项全指向 C:\Program Files\Wenshu；用户 rime_ice.custom.yaml LastWriteTime 仍为 12/13 19:44:50 未覆盖；已安装 10 个关键文件与包内 SHA-256 相同。
 - 修复：rime-sandbox\lua\num_live_proc.lua 在 release guard 后加 modifier guard；tests\test_num_live_digit.py mock 补 ctrl/alt/super/shift。安装后 8 项引擎回归及 test_engine_context（--prepare 副本）PASS。
 - 未验证：真人长时间真实输入、真实语音识别、干净 VM。残留：C:\Program Files\Wenshu\wenshux64.dll.replaced-20261219093652 因 TSF 宿主占用删不掉。详见 docs\RELEASE-1.0.18.md。
+
+## GitHub 发布（2026-12-19）
+
+- Release: https://github.com/SeanWang114514/wenshu-ime/releases/tag/v1.0.20
+- Tag `v1.0.20` -> commit `b35324b`，main 已推送。
+- 资产 `WenshuIME-1.0.20-Setup.exe` 137,625,550 B sha256 `1a5ab709…3ad57d`；`WenshuIME-1.0.20.zip` 148,496,577 B sha256 `312dc1bb…e5b2db`；与本地一致，下载端点 HTTP 200。
