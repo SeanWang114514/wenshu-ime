@@ -82,6 +82,29 @@ fn ctrl_down() -> bool {
     unsafe { GetKeyState(VK_CONTROL.0 as i32) < 0 }
 }
 
+/// 旧选中项按文本映射到刷新后的列表；已消失的项丢弃，不保留旧下标。
+fn remap_selection_by_text(old: &[String], selected: &[usize], new: &[String]) -> Vec<usize> {
+    let mut out = Vec::new();
+    for &i in selected {
+        let Some(text) = old.get(i) else { continue };
+        if let Some(j) = (0..new.len()).find(|&j| new[j] == *text && !out.contains(&j)) {
+            out.push(j);
+        }
+    }
+    out
+}
+
+/// 按文本逐个删除，保留重复项的数量语义；返回实际删除条数。
+fn remove_texts(items: &mut Vec<String>, texts: &[String]) -> usize {
+    let before = items.len();
+    for text in texts {
+        if let Some(i) = items.iter().position(|t| t == text) {
+            items.remove(i);
+        }
+    }
+    before - items.len()
+}
+
 pub struct ClipboardPage {
     pub hwnd: HWND,
     pub dpi: i32,
@@ -99,6 +122,8 @@ pub struct ClipboardPage {
     sig: (u64, u64),
     hover: u32,
     pressed: u32,
+    /// 模态对话框打开期间跳过定时刷新（嵌套消息循环仍会派发 WM_TIMER）
+    modal: bool,
 }
 
 impl ClipboardPage {
@@ -119,6 +144,7 @@ impl ClipboardPage {
             sig: (0, 0),
             hover: 0,
             pressed: 0,
+            modal: false,
         }
     }
 
@@ -173,10 +199,11 @@ impl ClipboardPage {
     /// 自动刷新用：重读文件，但尽量保留用户的选中行与滚动位置
     fn refresh_keep(&mut self) -> usize {
         let before = self.clip.len();
+        let old = self.clip.clone();
         let sel = self.list.sel.clone();
         let scroll = self.list.scroll;
         self.refresh();
-        self.list.sel = sel.into_iter().filter(|&i| i < self.clip.len()).collect();
+        self.list.sel = remap_selection_by_text(&old, &sel, &self.clip);
         self.list.scroll = scroll.min(self.list.max_scroll(self.dpi).max(0));
         self.clip.len().saturating_sub(before)
     }
@@ -203,9 +230,30 @@ impl ClipboardPage {
         self.list.scroll = self.list.scroll.min(ms);
     }
 
-    fn save(&mut self) {
+    fn save(&mut self) -> std::io::Result<()> {
         let p = self.paths();
-        data::save_clipboard(&p, &self.clip);
+        data::save_clipboard(&p, &self.clip)
+    }
+
+    /// 保存后总是重新读盘：成功读新内容，失败读回旧内容，避免界面显示未落盘状态。
+    fn save_and_refresh(&mut self) -> std::io::Result<()> {
+        let r = self.save();
+        self.refresh();
+        r
+    }
+
+    fn show_modal(
+        &mut self,
+        title: &str,
+        message: &str,
+        fields: &[dlg::FieldSpec],
+        ok_text: &str,
+        with_cancel: bool,
+    ) -> Option<Vec<String>> {
+        self.modal = true;
+        let r = dlg::show(self.hwnd, self.dpi, title, message, fields, ok_text, with_cancel);
+        self.modal = false;
+        r
     }
 
     /// 计算所有控件坐标（全部是客户区绝对坐标）
@@ -264,26 +312,33 @@ impl ClipboardPage {
     }
 
     fn act_del(&mut self, ctx: &mut Ctx) {
-        if self.list.sel.is_empty() {
+        let mut idx = self.list.sel.clone();
+        idx.sort_unstable();
+        idx.dedup();
+        let targets: Vec<String> = idx
+            .iter()
+            .filter_map(|&i| self.clip.get(i).cloned())
+            .collect();
+        if targets.is_empty() {
             ctx.set_status("请先选中要删除的条目", false);
             return;
         }
-        let mut idx = self.list.sel.clone();
-        idx.sort_unstable_by(|a, b| b.cmp(a));
-        idx.dedup();
-        let n = idx.len();
+        let n = targets.len();
         let msg = format!("确定删除选中的 {} 条剪贴板记录？此操作不可恢复。", n);
-        if dlg::show(self.hwnd, self.dpi, "删除剪贴板记录", &msg, &[], "确定", true).is_none() {
+        if self.show_modal("删除剪贴板记录", &msg, &[], "确定", true).is_none() {
             return;
         }
-        for i in idx {
-            if i < self.clip.len() {
-                self.clip.remove(i);
-            }
-        }
-        self.save();
+        // 对话框期间磁盘可能已变化；按确认前的原文重新定位，不能沿用旧下标。
         self.refresh();
-        ctx.set_status(format!("已删除 {} 条剪贴板记录", n), true);
+        let removed = remove_texts(&mut self.clip, &targets);
+        if removed == 0 {
+            ctx.set_status("选中的剪贴板记录已不存在，未删除", false);
+            return;
+        }
+        match self.save_and_refresh() {
+            Ok(()) => ctx.set_status(format!("已删除 {} 条剪贴板记录", removed), true),
+            Err(e) => ctx.set_status(format!("保存剪贴板缓存失败：{e}"), false),
+        }
     }
 
     fn act_clear(&mut self, ctx: &mut Ctx) {
@@ -291,14 +346,29 @@ impl ClipboardPage {
             ctx.set_status("剪贴板缓存已经是空的", false);
             return;
         }
-        let msg = format!("确定清空全部 {} 条剪贴板历史？此操作不可恢复。", self.clip.len());
-        if dlg::show(self.hwnd, self.dpi, "清空剪贴板缓存", &msg, &[], "确定", true).is_none() {
+        // 只清掉确认前看到的这些文本；对话框期间新复制进来的条目保留。
+        let snapshot = self.clip.clone();
+        let msg = format!("确定清空全部 {} 条剪贴板历史？此操作不可恢复。", snapshot.len());
+        if self.show_modal("清空剪贴板缓存", &msg, &[], "确定", true).is_none() {
             return;
         }
-        self.clip.clear();
-        self.save();
         self.refresh();
-        ctx.set_status("剪贴板缓存已清空", true);
+        let removed = remove_texts(&mut self.clip, &snapshot);
+        if removed == 0 {
+            ctx.set_status("确认前的剪贴板记录已不存在，未写入更改", false);
+            return;
+        }
+        match self.save_and_refresh() {
+            Ok(()) => {
+                let left = self.clip.len();
+                if left == 0 {
+                    ctx.set_status("剪贴板缓存已清空", true);
+                } else {
+                    ctx.set_status(format!("已清空确认前的 {} 条，保留新增 {} 条", removed, left), true);
+                }
+            }
+            Err(e) => ctx.set_status(format!("保存剪贴板缓存失败：{e}"), false),
+        }
     }
 
     fn act_reload(&mut self, ctx: &mut Ctx) {
@@ -314,23 +384,33 @@ impl ClipboardPage {
         if i == 0 || i >= self.clip.len() {
             return;
         }
-        let item = self.clip.remove(i);
-        self.clip.insert(0, item);
-        self.save();
+        let text = self.clip[i].clone();
+        // 置顶同样先重读磁盘、按原文定位，避免覆盖定时器尚未刷新的新复制项。
         self.refresh();
-        ctx.set_status("已置顶", true);
+        let Some(pos) = self.clip.iter().position(|t| t == &text) else {
+            ctx.set_status("选中的剪贴板记录已不存在，未置顶", false);
+            return;
+        };
+        if pos == 0 {
+            return;
+        }
+        let item = self.clip.remove(pos);
+        self.clip.insert(0, item);
+        match self.save_and_refresh() {
+            Ok(()) => ctx.set_status("已置顶", true),
+            Err(e) => ctx.set_status(format!("保存剪贴板缓存失败：{e}"), false),
+        }
     }
 
     /// C# EditClipboard：单字段多行编辑，保存时把换行压平成空格
     fn edit(&mut self, i: usize, ctx: &mut Ctx) {
-        if i >= self.clip.len() {
-            return;
-        }
+        let original = match self.clip.get(i) {
+            Some(t) => t.clone(),
+            None => return,
+        };
         let title = format!("编辑第 {} 条", i + 1);
-        let fields = [dlg::FieldSpec::new("", &self.clip[i]).multiline()];
-        let r = dlg::show(
-            self.hwnd,
-            self.dpi,
+        let fields = [dlg::FieldSpec::new("", &original).multiline()];
+        let r = self.show_modal(
             &title,
             "内容（保存后立即生效，输入法里按 v → 2 就能取用）",
             &fields,
@@ -345,13 +425,20 @@ impl ClipboardPage {
         let v = raw.replace("\r\n", " ").replace('\n', " ").replace('\r', " ").trim().to_string();
         if v.is_empty() {
             // C# Info("内容不能为空。","提示")
-            dlg::show(self.hwnd, self.dpi, "提示", "内容不能为空。", &[], "知道了", false);
+            self.show_modal("提示", "内容不能为空。", &[], "知道了", false);
             return;
         }
-        self.clip[i] = v;
-        self.save();
+        // 确认期间可能已有新复制项插到前面；重读磁盘后按原文定位。
         self.refresh();
-        ctx.set_status(format!("已修改第 {} 条", i + 1), true);
+        let Some(pos) = self.clip.iter().position(|t| t == &original) else {
+            ctx.set_status("原剪贴板记录已不存在，未修改", false);
+            return;
+        };
+        self.clip[pos] = v;
+        match self.save_and_refresh() {
+            Ok(()) => ctx.set_status(format!("已修改第 {} 条", pos + 1), true),
+            Err(e) => ctx.set_status(format!("保存剪贴板缓存失败：{e}"), false),
+        }
     }
 }
 
@@ -419,6 +506,9 @@ impl Page for ClipboardPage {
     /// 本页在前台时每 1.5s 检查一次 clipboard-cache.txt：
     /// 输入法（VMenu.exe sync）复制到新内容会立刻写盘，这里跟上，不用手动点刷新。
     fn on_timer(&mut self, ctx: &mut Ctx) -> bool {
+        if self.modal {
+            return false;
+        }
         let now = self.sig_now();
         if now == self.sig {
             return false;
@@ -507,5 +597,67 @@ impl Page for ClipboardPage {
             return true;
         }
         false
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn temp_rime(tag: &str) -> PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        std::env::temp_dir().join(format!("wenshu-{}-{}-{}", tag, std::process::id(), nanos))
+    }
+
+    #[test]
+    fn refresh_keep_remaps_selection_by_text() {
+        let dir = temp_rime("clipboard-remap");
+        let p = data::Paths::new(&dir);
+        data::save_clipboard(&p, &["甲".to_string(), "乙".into(), "丙".into()]).unwrap();
+        let mut page = ClipboardPage::new(&dir);
+        page.refresh();
+        page.list.sel = vec![1, 2];
+
+        data::save_clipboard(&p, &["新".to_string(), "甲".into(), "乙".into(), "丙".into()]).unwrap();
+        page.refresh_keep();
+        assert_eq!(page.list.sel, vec![2, 3]);
+        let selected: Vec<&str> = page.list.sel.iter().map(|&i| page.clip[i].as_str()).collect();
+        assert_eq!(selected, vec!["乙", "丙"]);
+
+        // “丙”已被别处删除：只保留仍在盘上的“乙”的新下标，不能错选同下标的新项。
+        data::save_clipboard(&p, &["更新".to_string(), "新".into(), "甲".into(), "乙".into()]).unwrap();
+        page.refresh_keep();
+        assert_eq!(page.list.sel, vec![3]);
+        assert_eq!(page.clip[page.list.sel[0]], "乙");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn confirmed_texts_only_remove_matching_entries() {
+        let mut disk = vec!["刚复制".to_string(), "确认前甲".into(), "确认前乙".into()];
+        let confirmed = vec!["确认前甲".to_string(), "确认前乙".into()];
+        assert_eq!(remove_texts(&mut disk, &confirmed), 2);
+        assert_eq!(disk, vec!["刚复制".to_string()]);
+    }
+
+    #[test]
+    fn failed_save_is_returned_and_reloads_disk() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let dir = temp_rime("clipboard-save-failure");
+        let p = data::Paths::new(&dir);
+        data::save_clipboard(&p, &["旧内容".to_string()]).unwrap();
+        let mut page = ClipboardPage::new(&dir);
+        page.refresh();
+
+        let guard = std::fs::OpenOptions::new().read(true).share_mode(1).open(&p.clip).unwrap();
+        page.clip = vec!["未落盘的新内容".to_string()];
+        assert!(page.save_and_refresh().is_err());
+        assert_eq!(page.clip, vec!["旧内容".to_string()]);
+        drop(guard);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

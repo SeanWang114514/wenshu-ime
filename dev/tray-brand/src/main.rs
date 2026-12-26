@@ -7,6 +7,7 @@ use windows::Win32::System::{LibraryLoader::GetModuleHandleW, Threading::CreateM
 use windows::Win32::UI::{Shell::{NOTIFYICONDATAW, NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, Shell_NotifyIconW, ShellExecuteW}, WindowsAndMessaging::{WNDCLASSW, MSG, CreateWindowExW, DefWindowProcW, DispatchMessageW, TranslateMessage, GetMessageW, RegisterClassW, UnregisterClassW, RegisterWindowMessageW, WS_EX_NOACTIVATE, GetCursorPos, SetForegroundWindow, TrackPopupMenu, PostMessageW, AppendMenuW, CreatePopupMenu, DestroyMenu, SetTimer, PostQuitMessage, DestroyWindow, GetWindowLongPtrW, SetWindowLongPtrW, LoadImageW, DestroyIcon, MF_STRING, MF_SEPARATOR, WM_DESTROY, WM_COMMAND, WM_RBUTTONUP, WM_LBUTTONUP, WM_CONTEXTMENU, TPM_RETURNCMD, TPM_RIGHTBUTTON, WM_TIMER, GWLP_USERDATA, IMAGE_ICON, LR_LOADFROMFILE, SW_SHOWNORMAL}};
 
 static TASKBAR_MESSAGE: std::sync::OnceLock<u32>=std::sync::OnceLock::new();
+const SETTINGS_MUTEX: &str = "WenshuVMenuSettingsGui";
 const TRAY: u32 = 0x8001;
 const ZH: u32=101;
 const EN: u32=102;
@@ -15,6 +16,9 @@ const EXIT: u32=103;
 fn userdir()->PathBuf { PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("Wenshu") }
 fn exedir()->PathBuf { std::env::current_exe().ok().and_then(|p|p.parent().map(Path::to_path_buf)).unwrap_or_else(||PathBuf::from(".")) }
 fn wide(s:&std::ffi::OsStr)->Vec<u16> {s.encode_wide().chain(std::iter::once(0)).collect()}
+fn settings_args(rime: &Path) -> String {
+    format!("--rime \"{}\" --mutex {} --show", rime.display(), SETTINGS_MUTEX)
+}
 fn log(s:&str) {
     if let Ok(mut f)=std::fs::OpenOptions::new().create(true).append(true).open(userdir().join("wenshu-tray.log")) {
         let _=writeln!(f,"{s}");
@@ -79,7 +83,9 @@ unsafe fn open_settings(hwnd:HWND) {
     let p=exedir().join("VMenuSettings.exe");
     if !p.is_file(){log("设置程序缺失");return;}
     let w=wide(p.as_os_str());
-    let _=unsafe {ShellExecuteW(Some(hwnd),w!("open"),PCWSTR(w.as_ptr()),PCWSTR::null(),PCWSTR::null(),SW_SHOWNORMAL)};
+    let args=settings_args(&userdir());
+    let a=wide(std::ffi::OsStr::new(&args));
+    let _=unsafe {ShellExecuteW(Some(hwnd),w!("open"),PCWSTR(w.as_ptr()),PCWSTR(a.as_ptr()),PCWSTR::null(),SW_SHOWNORMAL)};
 }
 unsafe fn switch(en:bool) {
     let exe=PathBuf::from(std::env::var_os("ProgramFiles").unwrap_or_default()).join("Wenshu/WenshuServer.exe");
@@ -154,6 +160,9 @@ fn main(){
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test] fn settings_launch_uses_same_instance_and_quotes_paths(){
+        assert_eq!(settings_args(Path::new("C:/App Data/文 枢")), "--rime \"C:/App Data/文 枢\" --mutex WenshuVMenuSettingsGui --show");
+    }
     #[test] fn failed_registration_is_retried(){
         assert!(should_add(true,true));
         assert!(should_add(false,false));

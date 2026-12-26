@@ -111,7 +111,7 @@ eq(table.concat(committed7, ''), '', 'no-hit space commits nothing')
 eq(ctx7.input, '', 'no-hit space clears ghost')
 eq(r7, 1, 'no-hit space consumed')
 
--- 8) ghost 上按空格：常用词候选（num_live）仍照常上屏
+-- 8) ghost 上按空格：只收尾，不自动展开常用词
 NUM_LIVE = {buf = '131'}
 local ctx8 = new_ctx(ZW, false)
 ctx8.props.num_live_buf = '131'
@@ -121,7 +121,7 @@ local engine8 = {context = ctx8, commit_text = function(_, t) committed8[#commit
 local r8 = M({keycode = 0x20, release = function() return false end,
   ctrl = function() return false end, alt = function() return false end,
   super = function() return false end, shift = function() return false end}, {engine = engine8})
-eq(table.concat(committed8, ''), '22500717', 'favorite completes without repeating prefix')
+eq(table.concat(committed8, ''), '', 'space must not expand favorite')
 eq(r8, 1, 'favorite space consumed')
 
 print('PASS num_live_proc: direct digit commit, no residual composition, ghost hits, ascii passthrough, echo/favorite space dispatch')
@@ -161,8 +161,43 @@ assert(#emitted == 0, "no-match numeric input must not create a raw-input placeh
 print("PASS nova_bridge: numeric ghosts pass through favorites and never synthesize raw-input candidates")
 """.replace("__BRIDGE__", BRIDGE.read_text(encoding="utf-8-sig"))
 
+TRANS = Path(__file__).resolve().parents[1] / "rime-sandbox/lua/num_live_trans.lua"
+TRANS_HARNESS = r"""
+package.loaded["num_live_data"] = {common = function() return {
+  {text = "13122500717"}, {text = "张三"}, {text = "1314"},
+  {text = "1311314"}, {text = "1 · % █ \\ :"},
+} end}
+local trans = (function()
+__TRANS__
+end)()
+Candidate = function(typ, start, finish, text, comment)
+  return {type = typ, text = text, comment = comment}
+end
+local props = {num_live_buf = "131", wenshu_num_display_v1 = "1"}
+local env = {engine = {context = {get_property = function(_, k) return props[k] or "" end}}}
+local result = {}
+yield = function(candidate) result[#result + 1] = candidate end
+local ghost = string.rep("\226\128\139", 3)
+local function check(displays)
+  result = {}
+  trans.func(ghost, {start = 0, _end = #ghost}, env)
+  assert(#result == 5, "all numeric favourites preserved")
+  local full = {"13122500717", "张三", "1314", "1311314", "1 · % █ \\ :"}
+  local tails = {"22500717", "张三", "4", "1314", "1 · % █ \\ :"}
+  for i, candidate in ipairs(result) do
+    assert(candidate.text == tails[i], "selection text must not change")
+    local wanted = displays and ("\31NL1:" .. #full[i] .. ":" .. full[i]) or ""
+    assert(candidate.comment == wanted, "display metadata must use exact UTF-8 byte length")
+  end
+end
+check(true)
+props.wenshu_num_display_v1 = ""
+check(false)
+print("PASS num_live_trans: complete display metadata, mixed favourites, repeated prefix, old-client fallback")
+""".replace("__TRANS__", TRANS.read_text(encoding="utf-8-sig"))
+
 def full_harness():
-    return HARNESS + BRIDGE_HARNESS
+    return HARNESS + BRIDGE_HARNESS + TRANS_HARNESS
 
 def run_with_lupa():
     import lupa

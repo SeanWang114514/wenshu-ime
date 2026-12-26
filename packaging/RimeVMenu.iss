@@ -1,4 +1,4 @@
-﻿; Wenshu full-runtime installer. Program and user data stay separate.
+; Wenshu full-runtime installer. Program and user data stay separate.
 #ifndef MyAppVersion
   #define MyAppVersion "1.1.0"
 #endif
@@ -22,7 +22,7 @@ Compression=lzma2/normal
 SolidCompression=no
 UninstallDisplayName=文枢输入法
 UninstallDisplayIcon={app}\brand.ico
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion={#MyAppVersion}.0
 CloseApplications=no
 [Languages]
 Name: "default"; MessagesFile: "compiler:Default.isl"
@@ -34,7 +34,7 @@ Source: "{#MyStageDir}\*"; DestDir: "{app}\payload"; Flags: recursesubdirs creat
 Type: filesandordirs; Name: "{app}\payload"
 
 [Icons]
-Name: "{autoprograms}\文枢输入法\文枢设置"; Filename: "{app}\VMenuSettings.exe"; Parameters: "--rime ""{userappdata}\Wenshu"""
+Name: "{autoprograms}\文枢输入法\文枢设置"; Filename: "{app}\VMenuSettings.exe"; Parameters: "--rime ""{userappdata}\Wenshu"" --mutex WenshuVMenuSettingsGui --show"
 Name: "{autoprograms}\文枢输入法\SayIt 语音配置"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\sayit\配置SayIt.ps1"" -Action Open"; Check: WantSayIt
 Name: "{autoprograms}\文枢输入法\卸载文枢（保留用户数据）"; Filename: "{uninstallexe}"
 [Code]
@@ -57,7 +57,7 @@ begin Result := WantSayIt() and Choices.Checked[1]; end;
 procedure InitializeWizard();
 begin
   FeaturePage := CreateCustomPage(wpWelcome, '文枢功能与安装配置', '文枢输入法、智能候选词与 SayIt 语音输入');
-  AddText(FeaturePage, '文枢：独立品牌与设置中心；Rime：输入引擎；Weasel 衍生框架：Windows TSF 集成。核心运行时与 GPT2 候选模型会一并安装。升级保留用户词库与个性配置。', 0, 64);
+  AddText(FeaturePage, '文枢：独立品牌与设置中心；Rime：输入引擎；Weasel 衍生框架：Windows TSF 集成。核心运行时、GPT2 候选模型与神经预测模型会一并安装。升级保留用户词库与个性配置。', 0, 64);
   Choices := TNewCheckListBox.Create(FeaturePage); Choices.Parent := FeaturePage.Surface;
   Choices.Left := 0; Choices.Top := ScaleY(70); Choices.Width := FeaturePage.SurfaceWidth;
   Choices.Height := FeaturePage.SurfaceHeight - ScaleY(76);
@@ -110,7 +110,7 @@ begin
   RunChecked(PS, '-NoProfile -ExecutionPolicy Bypass -File "' + Payload + '\PurgeLegacyVoice.ps1" -ProgramDir "' + ProgramDir + '"', Payload, False);
   StartUser(ProgramDir + '\WenshuServer.exe', '', ProgramDir);
   StartUser(ProgramDir + '\wenshu-tray.exe', '', ProgramDir);
-  StartUser(PS, '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + ProgramDir + '\vmenu-watcher-wenshu.ps1" -RimeDir "' + UserDir + '"', ProgramDir);
+  StartUser(ProgramDir + '\VMenuSettings.exe', '--rime "' + UserDir + '" --mutex WenshuVMenuSettingsGui', ProgramDir);
   if WantSayIt() and OpenVoice.Checked then
     StartUser(PS, '-NoProfile -ExecutionPolicy Bypass -File "' + ProgramDir + '\sayit\配置SayIt.ps1" -Action Open', ProgramDir);
 end;

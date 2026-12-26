@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-// voice.rs —— 语音页 = SayIt v2.2.7 状态/配置入口。
+// voice.rs —— 语音页 = SayIt 状态/配置入口。
 // 旧 GPU/Qwen/ASR/API/热键页与后台探测已整体移除；本页只调用同目录的
 // 配置SayIt.ps1（-Action Status / -Action Open），不读任何密钥文件。
 use std::os::windows::process::CommandExt;
@@ -18,14 +18,32 @@ use crate::Fonts;
 const ID_REFRESH: u32 = 600;
 const ID_OPEN: u32 = 601;
 
-const TITLE: &str = "语音悬浮球（SayIt v2.2.7）";
+const TITLE: &str = "语音悬浮球（SayIt）";
 const NOTE: &str = "模型、API、麦克风由 SayIt 原生设置管理。点「打开 SayIt」进入设置；点「刷新状态」读取当前配置摘要。";
 const ST_INIT: &str = "尚未读取。点「刷新状态」获取 SayIt 当前状态。";
 const ST_BUSY: &str = "正在读取 SayIt 状态…";
 const ST_EMPTY: &str = "（SayIt 未返回状态）";
 const ST_NO_SCRIPT: &str = "未找到 SayIt 配置桥接脚本，请重新安装文枢。";
+const ST_WORKING: &str = "SayIt 正在处理中，请稍候…";
+const ST_OPENING: &str = "正在打开 SayIt…";
+const ST_OPENED: &str = "已请求打开 SayIt 主窗口";
 
 type StatusResult = Result<String, String>;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Action {
+    Status,
+    Open,
+}
+
+impl Action {
+    fn arg(self) -> &'static str {
+        match self {
+            Self::Status => "Status",
+            Self::Open => "Open",
+        }
+    }
+}
 
 /// ponytail: 脚本与 exe 同目录，不硬编码绝对路径；脚本负责输出安全摘要。
 fn script_path() -> Option<PathBuf> {
@@ -35,19 +53,14 @@ fn script_path() -> Option<PathBuf> {
     p.is_file().then_some(p)
 }
 
-/// 调用 配置SayIt.ps1。wait=true 读取 stdout 文本；wait=false 只拉起，不阻塞 UI。
-fn run_sayit(action: &str, wait: bool) -> StatusResult {
+/// 执行脚本并等它退出；非零退出码作为错误返回，不能当成启动成功。
+fn run_script(script: &Path, action: &str) -> StatusResult {
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-    let script = script_path().ok_or_else(|| ST_NO_SCRIPT.to_string())?;
     let mut cmd = std::process::Command::new("powershell.exe");
     cmd.args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File"])
-        .arg(&script)
+        .arg(script)
         .args(["-Action", action])
         .creation_flags(CREATE_NO_WINDOW);
-    if !wait {
-        cmd.spawn().map_err(|e| format!("启动 SayIt 失败：{}", e))?;
-        return Ok(String::new());
-    }
     let out = cmd.output().map_err(|e| format!("执行 配置SayIt.ps1 失败：{}", e))?;
     if !out.status.success() {
         let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
@@ -58,6 +71,11 @@ fn run_sayit(action: &str, wait: bool) -> StatusResult {
         });
     }
     Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
+}
+
+fn run_sayit(action: &str) -> StatusResult {
+    let script = script_path().ok_or_else(|| ST_NO_SCRIPT.to_string())?;
+    run_script(&script, action)
 }
 
 /// ponytail: 只保留前 12 行/1200 字，避免异常输出刷屏；含 api key 的行直接丢弃。
@@ -73,9 +91,16 @@ fn safe_status(s: String) -> String {
     kept.join("\n").chars().take(1200).collect()
 }
 
+fn open_notice(result: &StatusResult) -> Result<&'static str, String> {
+    match result {
+        Ok(_) => Ok(ST_OPENED),
+        Err(e) => Err(format!("打开 SayIt 失败：{}", e)),
+    }
+}
+
 /// --restart-overlay：兼容旧入口，改为拉起 SayIt 主窗口。
 pub fn cli_restart_overlay(_rime: &Path) -> i32 {
-    match run_sayit("Open", true) {
+    match run_sayit(Action::Open.arg()) {
         Ok(_) => {
             println!("已请求打开 SayIt 主窗口。");
             0
@@ -89,13 +114,13 @@ pub fn cli_restart_overlay(_rime: &Path) -> i32 {
 
 /// --hotkeytest：自检已移至 SayIt 原生设置；返回 2 表示本入口不再执行自检，不虚假通过。
 pub fn cli_hotkey_selftest() -> i32 {
-    println!("快捷键自检已移至 SayIt v2.2.7 原生设置；本入口不再执行自检（退出码 2）。");
+    println!("快捷键自检已移至 SayIt 原生设置；本入口不再执行自检（退出码 2）。");
     2
 }
 
 /// --pacetest：同上，替换时长自检已移至 SayIt 原生设置。
 pub fn cli_pace_selftest() -> i32 {
-    println!("替换时长自检已移至 SayIt v2.2.7 原生设置；本入口不再执行自检（退出码 2）。");
+    println!("替换时长自检已移至 SayIt 原生设置；本入口不再执行自检（退出码 2）。");
     2
 }
 
@@ -107,7 +132,7 @@ pub struct VoicePage {
     vp: RECT,
     status: String,
     status_err: bool,
-    rx: Option<Receiver<StatusResult>>,
+    rx: Option<(Action, Receiver<StatusResult>)>,
     hover: u32,
     down: u32,
 }
@@ -176,27 +201,34 @@ impl VoicePage {
         )
     }
 
-    /// 后台线程跑 Status；主线程只在 on_timer 里 try_recv，不阻塞 UI。
-    fn refresh(&mut self) {
+    /// 后台线程跑 Status/Open；主线程只在 on_timer 里 try_recv，不阻塞 UI。
+    fn start(&mut self, action: Action) -> bool {
         if self.rx.is_some() {
-            return;
+            return false;
         }
-        self.status = ST_BUSY.into();
-        self.status_err = false;
+        if action == Action::Status {
+            self.status = ST_BUSY.into();
+            self.status_err = false;
+        }
         let (tx, rx) = mpsc::channel();
-        self.rx = Some(rx);
+        self.rx = Some((action, rx));
         std::thread::spawn(move || {
-            let r = run_sayit("Status", true).map(safe_status);
+            let r = match action {
+                Action::Status => run_sayit(action.arg()).map(safe_status),
+                Action::Open => run_sayit(action.arg()),
+            };
             let _ = tx.send(r);
         });
+        true
     }
 
-    /// Open 只 spawn，不等脚本返回，避免卡住 UI。
-    fn open(&self, ctx: &mut Ctx) {
-        match run_sayit("Open", false) {
-            Ok(_) => ctx.set_status("已请求打开 SayIt 主窗口", true),
-            Err(e) => ctx.set_error(format!("打开 SayIt 失败：{}", e)),
-        }
+    fn refresh(&mut self) -> bool {
+        self.start(Action::Status)
+    }
+
+    /// Open 同样交给后台线程；等脚本退出后由 on_timer 汇报成功/失败。
+    fn open(&mut self) -> bool {
+        self.start(Action::Open)
     }
 }
 
@@ -288,14 +320,21 @@ impl Page for VoicePage {
         let (rb, ob) = self.btn_rects();
         if ui::hit(rb, x, y) {
             self.down = ID_REFRESH;
-            self.refresh();
-            ctx.set_status(ST_BUSY, true);
+            if self.refresh() {
+                ctx.set_status(ST_BUSY, true);
+            } else {
+                ctx.set_status(ST_WORKING, false);
+            }
             self.inv();
             return true;
         }
         if ui::hit(ob, x, y) {
             self.down = ID_OPEN;
-            self.open(ctx);
+            if self.open() {
+                ctx.set_status(ST_OPENING, true);
+            } else {
+                ctx.set_status(ST_WORKING, false);
+            }
             self.inv();
             return true;
         }
@@ -310,31 +349,86 @@ impl Page for VoicePage {
     }
 
     fn on_timer(&mut self, ctx: &mut Ctx) -> bool {
-        let Some(rx) = &self.rx else {
-            return false;
+        let result = match &self.rx {
+            Some((_, rx)) => rx.try_recv(),
+            None => return false,
         };
-        match rx.try_recv() {
-            Ok(Ok(t)) => {
-                self.status = if t.is_empty() { ST_EMPTY.into() } else { t };
-                self.status_err = false;
-                self.rx = None;
-                ctx.set_status("SayIt 状态已刷新", true);
-                true
-            }
-            Ok(Err(e)) => {
-                self.status = format!("读取状态失败：{}", e);
-                self.status_err = true;
-                self.rx = None;
-                ctx.set_error("读取 SayIt 状态失败");
+        match result {
+            Ok(result) => {
+                let Some((action, _)) = self.rx.take() else {
+                    return false;
+                };
+                match (action, result) {
+                    (Action::Status, Ok(t)) => {
+                        self.status = if t.is_empty() { ST_EMPTY.into() } else { t };
+                        self.status_err = false;
+                        ctx.set_status("SayIt 状态已刷新", true);
+                    }
+                    (Action::Status, Err(e)) => {
+                        self.status = format!("读取状态失败：{}", e);
+                        self.status_err = true;
+                        ctx.set_error("读取 SayIt 状态失败");
+                    }
+                    (Action::Open, result) => match open_notice(&result) {
+                        Ok(msg) => ctx.set_status(msg, true),
+                        Err(msg) => ctx.set_error(msg),
+                    },
+                }
                 true
             }
             Err(mpsc::TryRecvError::Empty) => false,
             Err(mpsc::TryRecvError::Disconnected) => {
-                self.status = "读取状态失败：后台线程已退出".into();
-                self.status_err = true;
-                self.rx = None;
+                let Some((action, _)) = self.rx.take() else {
+                    return false;
+                };
+                match action {
+                    Action::Status => {
+                        self.status = "读取状态失败：后台线程已退出".into();
+                        self.status_err = true;
+                        ctx.set_error("读取 SayIt 状态失败");
+                    }
+                    Action::Open => ctx.set_error("打开 SayIt 失败：后台线程已退出"),
+                }
                 true
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn open_notice_reports_script_result() {
+        assert_eq!(open_notice(&Ok(String::new())), Ok(ST_OPENED));
+        let err = open_notice(&Err("boom".into())).unwrap_err();
+        assert!(err.contains("打开 SayIt 失败"));
+        assert!(err.contains("boom"));
+    }
+
+    #[test]
+    fn safe_status_keeps_summary_without_api_key() {
+        let s = "SayIt：已安装\napi_key=secret\n运行状态：运行中".to_string();
+        assert_eq!(safe_status(s), "SayIt：已安装\n运行状态：运行中");
+    }
+
+    #[test]
+    fn run_script_waits_and_propagates_exit_code() {
+        let dir = std::env::temp_dir().join(format!("wenshu-voice-check-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let script = dir.join("check.ps1");
+        std::fs::write(
+            &script,
+            "param([string]$Action)\nif ($Action -eq 'Open') { [Console]::Error.WriteLine('open-failed'); exit 7 }\nif ($Action -eq 'Quiet') { exit 9 }\nWrite-Output 'status-ok'\n",
+        )
+        .unwrap();
+        assert_eq!(run_script(&script, "Status").unwrap(), "status-ok");
+        let err = run_script(&script, "Open").unwrap_err();
+        assert!(err.contains("open-failed"), "unexpected error: {err}");
+        let err = run_script(&script, "Quiet").unwrap_err();
+        assert!(err.contains("退出码 Some(9)"), "unexpected error: {err}");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

@@ -1,0 +1,528 @@
+"""prediction_capture / prediction_filter / nova_weight guard_only 的 mock Lua 测试。
+
+用 ctypes 加载 rime.dll 里的 Lua，把 Lua 模块当普通模块跑：
+- 注入 rime_api.get_user_data_dir()，指向临时目录；
+- 覆写 package.loadlib，提供可控的 mock wenshu_neural 模块；
+- 伪造 engine.context / config / 候选迭代器，只验证排序与属性发布，不启动输入法。
+
+用法：python tests\\test_prediction_filter.py <rime.dll 路径> [仓库根目录]
+"""
+import ctypes
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+DLL = Path(sys.argv[1])
+ROOT = (Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parents[1])
+LUA_DIR = ROOT / "rime-sandbox" / "lua"
+TMP = Path(tempfile.mkdtemp(prefix="prediction_filter_test_"))
+NW_FREQ = TMP / "user_freq.txt"
+NW_LOG = TMP / "nova_weight.log"
+
+HARNESS = r'''
+package.preload.vmenu_core = nil
+package.path = "__LUADIR__\\?.lua;" .. package.path
+
+local CFG = {}
+local NW_FREQ = "__NW_FREQ__"
+local NW_LOG = "__NW_LOG__"
+
+local USER_DIR = "__USER_DIR__"
+local MOCK = {
+  missing = false, load_err = nil, score_err = nil,
+  scores = nil, context = nil, texts = nil,
+  load_calls = 0, score_calls = 0, path = nil,
+  real = false,
+  info = { backend = "mock", max_candidates = 12, max_chars = 64 },
+  version = "mock-neural-1",
+}
+local real_loadlib = package.loadlib
+package.loadlib = function(path, sym)
+  if sym == "luaopen_wenshu_neural" and not MOCK.real then
+    if MOCK.missing then return nil, "mock missing" end
+    return function()
+      local m = {
+        _VERSION = MOCK.version,
+        -- 严格匹配真实 DLL 的 function-style 导出：没有 self 参数。
+        load = function(p)
+          MOCK.load_calls = MOCK.load_calls + 1
+          MOCK.path = p
+          if MOCK.load_err then return nil, MOCK.load_err end
+          return true
+        end,
+        score = function(context, texts)
+          MOCK.score_calls = MOCK.score_calls + 1
+          MOCK.context, MOCK.texts = context, texts
+          if MOCK.score_err then return nil, MOCK.score_err end
+          local src, out = MOCK.scores or {}, {}
+          if MOCK.exact_scores then return src, 1.25 end
+          for i = 1, #texts do out[i] = src[i] or 0 end
+          return out, 1.25
+        end,
+        info = function() return MOCK.info end,
+      }
+      return m
+    end
+  end
+  return real_loadlib(path, sym)
+end
+rime_api = { get_user_data_dir = function() return USER_DIR end }
+
+local function config()
+  return {
+    get_bool = function(_, k) local v = CFG[k]; if type(v) == "boolean" then return v end end,
+    get_int = function(_, k) local v = CFG[k]; if type(v) == "number" then return math.floor(v) end end,
+    get_double = function(_, k) local v = CFG[k]; if type(v) == "number" then return v end end,
+    get_string = function(_, k) local v = CFG[k]; if type(v) == "string" then return v end end,
+  }
+end
+
+local NW = (function()
+__NOVA_WEIGHT_BODY__
+end)()
+
+local PF = (function()
+__PREDICTION_FILTER_BODY__
+end)()
+
+local PC = (function()
+__CAPTURE_BODY__
+end)()
+
+ShadowCandidate = function(c, typ, text, comment)
+  return {
+    text = text, quality = c.quality, comment = comment,
+    type = typ, start = c.start, _end = c._end, preedit = c.preedit,
+  }
+end
+
+local function reset_cfg(overrides)
+  for k in pairs(CFG) do CFG[k] = nil end
+  CFG["nova_weight/freq_path"] = NW_FREQ
+  CFG["nova_weight/log_path"] = NW_LOG
+  CFG["nova_weight/enabled"] = true
+  CFG["nova_weight/guard_only"] = false
+  CFG["nova_weight/global_pool"] = false
+  CFG["prediction/enabled"] = true
+  CFG["prediction/mode"] = "hybrid"
+  CFG["prediction/max_candidates"] = 12
+  CFG["prediction/strength"] = 0.65
+  if overrides then for k, v in pairs(overrides) do CFG[k] = v end end
+end
+
+local function newctx(raw, props, opts)
+  local p, o = props or {}, opts or {}
+  return {
+    input = raw,
+    caret_pos = o.caret or 0,
+    props = p,
+    get_property = function(_, k) local v = p[k]; if v == nil then return "" end return tostring(v) end,
+    set_property = function(_, k, v) p[k] = v == nil and "" or tostring(v) end,
+    get_caret_pos = function(_) return o.caret or 0 end,
+    get_option = function(_, k)
+      if k == "ascii_mode" then return o.ascii == true end
+      if k == "vmenu_page_1" then return o.page == 1 end
+      if k == "vmenu_page_2" then return o.page == 2 end
+      return false
+    end,
+  }
+end
+
+local function cand(text, q, typ, start, finish, comment, preedit)
+  return {
+    text = text, quality = q or 0, type = typ or "phrase",
+    start = start or 0, _end = finish or #text,
+    comment = comment or "", preedit = preedit or "",
+  }
+end
+
+local function full(text, raw, q, typ, comment)
+  return cand(text, q or 0, typ or "phrase", 0, #raw, comment or "", "")
+end
+
+local function run_filter(mod, raw, cands, props, cfg_overrides, opts)
+  reset_cfg(cfg_overrides)
+  local ctx = newctx(raw, props, opts)
+  local env = { engine = { context = ctx, schema = { config = config() } } }
+  local i, out = 0, {}
+  local input = { iter = function()
+    return function() i = i + 1; return cands[i] end
+  end }
+  yield = function(c) out[#out + 1] = c end
+  mod.func(input, env)
+  return out, ctx, env
+end
+
+local function texts(out)
+  local t = {}
+  for i, c in ipairs(out) do t[i] = tostring(c.text) end
+  return table.concat(t, ",")
+end
+
+local function eq(got, want, label)
+  local function hex(s)
+    return (tostring(s):gsub(".", function(c) return string.format("%02X", c:byte()) end))
+  end
+  assert(got == want, label .. ": got [" .. hex(got) .. "] want [" .. hex(want) .. "]")
+end
+
+local function capture_props(raw, base)
+  return {
+    ["prediction/captured"] = "1",
+    ["prediction/baseline_raw"] = raw,
+    ["prediction/baseline_text"] = base,
+    ["prediction/baseline_quality"] = "0",
+    ["prediction/baseline_start"] = "0",
+    ["prediction/baseline_end"] = tostring(#raw),
+    ["prediction/baseline_type"] = "phrase",
+    ["prediction/baseline_comment"] = "",
+    ["prediction/baseline_preedit"] = "",
+    ["prediction/baseline_key"] = "base-key",
+    ["prediction/pre_native_top"] = base,
+  }
+end
+
+__TEST_CODE__
+
+'''
+
+LIB = ctypes.CDLL(str(DLL))
+LIB.luaL_newstate.restype = ctypes.c_void_p
+LIB.luaL_openlibs.argtypes = [ctypes.c_void_p]
+LIB.luaL_loadstring.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+LIB.lua_pcallk.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int,
+                           ctypes.c_int, ctypes.c_ssize_t, ctypes.c_void_p]
+LIB.lua_tolstring.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p]
+LIB.lua_tolstring.restype = ctypes.c_char_p
+LIB.lua_close.argtypes = [ctypes.c_void_p]
+
+
+def run_lua(test_code: str):
+    source = (HARNESS
+              .replace("__LUADIR__", str(LUA_DIR).replace("\\", "\\\\"))
+              .replace("__NW_FREQ__", str(NW_FREQ).replace("\\", "\\\\"))
+              .replace("__NW_LOG__", str(NW_LOG).replace("\\", "\\\\"))
+              .replace("__USER_DIR__", str(TMP).replace("\\", "\\\\"))
+              .replace("__NOVA_WEIGHT_BODY__",
+                       (LUA_DIR / "nova_weight.lua").read_text(encoding="utf-8"))
+              .replace("__PREDICTION_FILTER_BODY__",
+                       (LUA_DIR / "prediction_filter.lua").read_text(encoding="utf-8"))
+              .replace("__CAPTURE_BODY__",
+                       (LUA_DIR / "prediction_capture.lua").read_text(encoding="utf-8"))
+              .replace("__TEST_CODE__", test_code))
+    state = LIB.luaL_newstate()
+    LIB.luaL_openlibs(state)
+    try:
+        code = source.encode("utf-8")
+        rc = LIB.luaL_loadstring(state, code)
+        if rc != 0:
+            raise RuntimeError(LIB.lua_tolstring(state, -1, None).decode("utf-8", "replace"))
+        rc = LIB.lua_pcallk(state, 0, 0, 0, 0, None)
+        if rc != 0:
+            raise AssertionError(LIB.lua_tolstring(state, -1, None).decode("utf-8", "replace"))
+    finally:
+        LIB.lua_close(state)
+
+
+TESTS = r'''
+-- 1) 成功重排：模型 rank 压过基准 rank；quality/logprob 不相加。
+do
+  local raw = "jintian"
+  local cs = { full("今天", raw), full("今天天", raw), full("今日", raw) }
+  MOCK.scores = { -3, -2, -1 }  -- 归一化后 今日 > 今天天 > 今天
+  local out, ctx = run_filter(PF, raw, cs)
+  eq(texts(out), "今日,今天天,今天", "successful model rerank")
+  eq(ctx.props["prediction/status"], "ok", "rerank status")
+  eq(ctx.props["prediction/source"], "msime", "rerank source")
+  eq(ctx.props["prediction/top"], "今日", "rerank top")
+  local base = run_filter(PF, raw, cs, nil, { ["prediction/strength"] = 0 })
+  eq(texts(base), "今天,今天天,今日", "zero strength")
+end
+
+-- 2) Nova 来源 + 原首选恢复：只补 capture 快照，不从 tree 造词。
+do
+  local raw = "jintian"
+  local props = capture_props(raw, "今天")
+  local cs = { full("今日", raw), full("备选", raw) }
+  MOCK.scores = { -10, -20, -30 }
+  local out, ctx = run_filter(PF, raw, cs, props)
+  eq(texts(out), "今天,今日,备选", "restore captured baseline first")
+  eq(ctx.props["prediction/source"], "rime", "restored baseline source")
+  eq(ctx.props["prediction/nova_text"], "今日", "nova_text published")
+end
+
+-- 3) 同 range 保护：非完整覆盖的候选留在原位。
+do
+  local raw = "jintian"
+  local cs = {
+    full("今天", raw),
+    cand("今", 0, "phrase", 0, 3, "", ""),
+    full("今日", raw),
+  }
+  MOCK.scores = { -3, -1 }
+  local out = run_filter(PF, raw, cs, nil, { ["prediction/strength"] = 1.0 })
+  eq(texts(out), "今日,今,今天", "partial range candidate protected")
+end
+
+-- 4) 长短偏差：native 返回未归一化 logP 和；Lua 按字符数归一化后长句可胜出。
+do
+  local raw = "wenshudangqian"
+  local cs = { full("文", raw), full("文书当前", raw) }
+  MOCK.scores = { -1, -3 }  -- 总分偏爱短句，归一化后长句更高
+  local out = run_filter(PF, raw, cs, nil, { ["prediction/strength"] = 1.0 })
+  eq(texts(out), "文书当前,文", "length normalized model ranking")
+end
+
+-- 5) pins/sel 锁定：整段跳过，原序放行。
+do
+  local raw = "jintian"
+  local cs = { full("今天", raw), full("今天天", raw), full("今日", raw) }
+  MOCK.scores = { -3, -2, -1 }
+  local out, ctx = run_filter(PF, raw, cs, { ["nova_pins"] = "0:7:h:今天\n" })
+  eq(texts(out), "今天,今天天,今日", "pins passthrough")
+  eq(ctx.props["prediction/status"], "pins_skipped", "pins status")
+end
+
+-- 6) 特殊输入 u/v/数字/英文态：不跑模型，原序放行。
+do
+  local raw = "u1234"
+  local cs = { full("于", raw), full("与", raw) }
+  MOCK.scores = { -10, -1 }
+  local out, ctx = run_filter(PF, raw, cs)
+  eq(texts(out), "于,与", "special input passthrough")
+  eq(ctx.props["prediction/status"], "special_input", "special input status")
+end
+
+-- 7) 缺模型：原序放行 + fallback。
+do
+  local raw = "jintian"
+  local cs = { full("今天", raw), full("今日", raw) }
+  MOCK.missing = true
+  local out, ctx = run_filter(PF, raw, cs)
+  eq(texts(out), "今天,今日", "missing model passthrough")
+  eq(ctx.props["prediction/status"], "no_model", "missing model status")
+  eq(ctx.props["prediction/source"], "fallback", "missing model source")
+  MOCK.missing = false
+end
+
+-- 8) 非 finite 分数：原序放行 + status。
+do
+  local raw = "jintian"
+  local cs = { full("今天", raw), full("今天天", raw), full("今日", raw) }
+  MOCK.scores = { 0, math.huge, 1 }
+  local out, ctx = run_filter(PF, raw, cs)
+  eq(texts(out), "今天,今天天,今日", "nonfinite passthrough")
+  eq(ctx.props["prediction/status"], "nonfinite", "nonfinite status")
+end
+
+-- 9) count 不匹配：原序放行 + status。
+do
+  local raw = "jintian"
+  local cs = { full("今天", raw), full("今天天", raw), full("今日", raw) }
+  MOCK.scores = { 1, 2 }
+  MOCK.exact_scores = true
+  local out, ctx = run_filter(PF, raw, cs)
+  eq(texts(out), "今天,今天天,今日", "count error passthrough")
+  eq(ctx.props["prediction/status"], "count_error", "count error status")
+end
+
+-- 10) 两个 session 隔离：各自的 env cache，不互相污染。
+do
+  local raw = "jintian"
+  local a = { full("甲一", raw), full("甲二", raw), full("甲三", raw) }
+  MOCK.scores = { -3, -2, -1 }
+  local oa = run_filter(PF, raw, a)
+  eq(texts(oa), "甲三,甲二,甲一", "session A rerank")
+  local b = { full("乙一", raw), full("乙二", raw), full("乙三", raw) }
+  MOCK.scores = { -1, -2, -3 }
+  local ob = run_filter(PF, raw, b)
+  eq(texts(ob), "乙一,乙二,乙三", "session B isolated")
+end
+
+-- 11) guard 已回退：不重新引入被拦的 Nova 文本。
+do
+  local raw = "jintian"
+  local props = capture_props(raw, "今天")
+  props["prediction/guard_reverted"] = "1"
+  props["prediction/guard_blocked_text"] = "今日"
+  props["prediction/pre_native_top"] = "今日"  -- 模拟 Nova 已改写首候选，但 guard 已回退
+  local cs = { full("今天", raw), full("今日", raw) }
+  MOCK.scores = { -10, -1 }
+  local out, ctx = run_filter(PF, raw, cs, props)
+  eq(texts(out), "今天,今日", "guard reverted keeps blocked nova out of top")
+  eq(ctx.props["prediction/top"], "今天", "guard reverted top")
+  eq(ctx.props["prediction/source"], "rime", "guard reverted source is not nova")
+end
+
+-- 12) custom_phrase quality>=50 保护在首位。
+do
+  local raw = "jintian"
+  local cs = {
+    full("今天", raw, 99.5, "custom_phrase"),
+    full("今日", raw),
+  }
+  MOCK.scores = { -10, -1 }
+  local out = run_filter(PF, raw, cs)
+  eq(texts(out), "今天,今日", "custom_phrase protected")
+end
+
+-- 13) off 只关本 filter；空候选清空属性。
+do
+  local raw = "jintian"
+  local cs = { full("今天", raw), full("今日", raw) }
+  local out, ctx = run_filter(PF, raw, cs, nil, { ["prediction/mode"] = "off" })
+  eq(texts(out), "今天,今日", "off passthrough")
+  eq(ctx.props["prediction/status"], "off", "off status")
+  local out2, ctx2 = run_filter(PF, raw, {})
+  eq(#out2, 0, "empty candidates")
+  eq(ctx2.props["prediction/status"], "empty", "empty status")
+end
+
+-- 14) 全局跨 3 页顺序：prediction_filter 与页面无关。
+do
+  local raw = "jintian"
+  local cs = { full("今天", raw), full("今天天", raw), full("今日", raw) }
+  MOCK.scores = { -3, -2, -1 }
+  local a = texts(run_filter(PF, raw, cs, nil, nil, { page = 0 }))
+  local b = texts(run_filter(PF, raw, cs, nil, nil, { page = 1 }))
+  local c = texts(run_filter(PF, raw, cs, nil, nil, { page = 2 }))
+  eq(a, "今日,今天天,今天", "global page0")
+  eq(b, a, "global page1")
+  eq(c, a, "global page2")
+end
+
+-- 15) nova_weight guard_only + global_pool：三页都守卫，非首页旧模式仍放行。
+do
+  local raw = "duoduoduoduo"
+  local cs = {}
+  cs[1] = full("茤", raw)
+  for i = 2, 36 do cs[i] = full("多多", raw) end
+  local props = { ["nova_bridge/top"] = "多多" }
+  local cfg = {
+    ["nova_weight/guard_only"] = true,
+    ["nova_weight/global_pool"] = true,
+  }
+  for page = 0, 2 do
+    local out, ctx = run_filter(NW, raw, cs, props, cfg, { page = page })
+    eq(texts(out):match("^[^,]+"), "多多", "guard_only global page" .. page)
+    eq(#out, 36, "guard_only global page count" .. page)
+    eq(ctx.props["prediction/guard_reverted"], "1", "guard flag page" .. page)
+  end
+  local old = run_filter(NW, raw, cs, props, {
+    ["nova_weight/guard_only"] = true,
+    ["nova_weight/global_pool"] = false,
+  }, { page = 1 })
+  eq(texts(old):match("^[^,]+"), "茤", "old non-first-page gate preserved")
+end
+
+-- 16) 尾部不丢：NW guard_only 与 PF 都只处理固定前缀。
+do
+  local raw = "jintian"
+  local cs = {}
+  for i = 1, 130 do cs[i] = full("c" .. i, raw) end
+  MOCK.scores = {}
+  local nw_out = run_filter(NW, raw, cs, nil, { ["nova_weight/guard_only"] = true })
+  eq(#nw_out, 130, "guard_only tail count")
+  eq(tostring(nw_out[130].text), "c130", "guard_only tail identity")
+  local pf_out = run_filter(PF, raw, cs, nil, { ["prediction/strength"] = 0.65 })
+  eq(#pf_out, 130, "prediction tail count")
+  eq(tostring(pf_out[130].text), "c130", "prediction tail identity")
+end
+
+-- 17) nova_bridge global_pool 配置接线（只验 init 写入 env，不跑整棵树）。
+do
+  reset_cfg({ ["nova_bridge/global_pool"] = true, ["nova_bridge/enabled"] = false })
+  local ctx = newctx("jintian", {}, {})
+  local notifier = { connect = function() end }
+  ctx.commit_notifier = { connect = function() end }
+  ctx.update_notifier = { connect = function() end }
+  local env = { engine = { context = ctx, schema = { config = config() } },
+                global_pool = false }
+  local ok, err = pcall(function() return require("nova_bridge").init(env) end)
+  assert(ok, "nova_bridge init failed: " .. tostring(err))
+  eq(tostring(env.global_pool), "true", "nova_bridge global_pool config")
+end
+
+-- 18) prediction_capture：写完整快照、空候选清空属性。
+do
+  local raw = "jintian"
+  local cs = { full("今天", raw), full("今日", raw) }
+  local out, ctx = run_filter(PC, raw, cs)
+  eq(texts(out), "今天,今日", "capture passthrough")
+  eq(ctx.props["prediction/captured"], "1", "capture flag")
+  eq(ctx.props["prediction/baseline_text"], "今天", "capture baseline text")
+  eq(ctx.props["prediction/pre_native_top"], "今天", "capture pre-native top")
+  eq(ctx.props["prediction/baseline_end"], tostring(#raw), "capture range")
+  local _, ctx2 = run_filter(PC, raw, {})
+  eq(ctx2.props["prediction/captured"], "0", "capture clear on empty")
+end
+
+-- 19) 真实 DLL + 轻量模型端到端：function-style API，filter 真调 score 成功。
+do
+  MOCK.real = true
+  local dll_path = USER_DIR .. "/lua/wenshu_neural.dll"
+  local model_path = USER_DIR .. "/neural/sentence-model.safetensors"
+  local opener = assert(real_loadlib(dll_path, "luaopen_wenshu_neural"))
+  local rm = assert(opener())
+  eq(rm._VERSION, "wenshu_neural 2.0", "real module version")
+  local loaded, load_err = rm.load(model_path)
+  eq(tostring(loaded), "true", "real model load: " .. tostring(load_err))
+
+  -- 真模块直接打分：确认 function-style 调用成立，并给出期望首位。
+  local context = "今天"
+  local words = { "今天添气真不措", "今天天气真不错", "今天天气不错" }
+  local scores, ms = rm.score(context, words)
+  eq(tostring(type(scores)), "table", "real score returns table")
+  eq(tostring(#scores), tostring(#words), "real score count matches")
+  eq(tostring(type(ms)), "number", "real score returns elapsed_ms")
+  local best, best_score = 1, scores[1]
+  for i = 2, #scores do
+    if scores[i] > best_score then best, best_score = i, scores[i] end
+  end
+
+  -- 同一批词走 filter：strength=1 时顺序应完全跟随真实模型 rank。
+  local raw = "jintiantianqizhenbucuo"
+  local cs = {}
+  for i, w in ipairs(words) do cs[i] = full(w, raw, 100 - i) end
+  local out, ctx = run_filter(PF, raw, cs,
+    { ["nova_context/text"] = context },
+    { ["prediction/strength"] = 1.0 })
+  eq(ctx.props["prediction/status"], "ok", "real DLL filter status is ok")
+  eq(tostring(#out), tostring(#words), "real DLL filter candidate count")
+  local seen = {}
+  for _, c in ipairs(out) do seen[tostring(c.text)] = true end
+  for _, w in ipairs(words) do
+    eq(tostring(seen[w] == true), "true", "real DLL filter keeps " .. w)
+  end
+  eq(ctx.props["prediction/top"], words[best], "real DLL filter top follows real score")
+  local want_source = (best == 1) and "rime" or "msime"
+  eq(ctx.props["prediction/source"], want_source, "real DLL filter source")
+end
+'''
+
+
+def main():
+    NW_FREQ.write_text("", encoding="utf-8")
+    # 真实 DLL + 轻量模型只复制到临时目录，不碰仓库文件。
+    (TMP / "lua").mkdir(parents=True, exist_ok=True)
+    (TMP / "neural").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "dev" / "temp" / "neural" / "wenshu_neural.dll",
+                    TMP / "lua" / "wenshu_neural.dll")
+    shutil.copyfile(ROOT / "packaging" / "assets" / "neural" / "sentence-model.safetensors",
+                    TMP / "neural" / "sentence-model.safetensors")
+    # 每个用例新建 Lua state：native 模块/模型缓存是进程级的，测试之间必须隔离。
+    blocks = [b for b in re.split(r"(?m)^(?=-- \d+\))", TESTS) if b.strip()]
+    for block in blocks:
+        run_lua(block)
+    print("PASS prediction filter: successful rerank, nova/msime source, baseline restore, "
+          "same-range protection, length normalization, pins/special/off/empty passthrough, "
+          "no-model/nonfinite/count fallback, two-session isolation, guard-revert source safety, "
+          "capture snapshot, real DLL + model end-to-end, "
+          "custom_phrase protection, global 3-page order, guard_only tail streaming, "
+          "nova_bridge global_pool config")
+
+
+if __name__ == "__main__":
+    main()

@@ -26,10 +26,10 @@ function Get-StatePath {
   return (Join-Path $root 'say-it-state.json')
 }
 $exe=Find-SayItExe; $statePath=Get-StatePath; $state=$null
-if(Test-Path -LiteralPath $statePath){$state=Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json}
+if($Action -ne 'Open' -and (Test-Path -LiteralPath $statePath)){$state=Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json}
 $running=@(Get-Process -Name SayIt -ErrorAction SilentlyContinue)
 if($Action -eq 'Status') {
-  if(-not $exe){Write-Output 'SayIt：未安装'}else{Write-Output 'SayIt v2.2.7：已安装'}
+  if(-not $exe){Write-Output 'SayIt：未安装'}else{Write-Output 'SayIt：已安装'}
   if($running.Count){Write-Output '运行状态：运行中'}else{Write-Output '运行状态：未运行'}
   if($null -eq $state){Write-Output '配置：尚未完成首次运行'}else{
     if($state.floating_orb.enabled){Write-Output '悬浮球：已启用'}else{Write-Output '悬浮球：未启用'}
@@ -40,7 +40,7 @@ if($Action -eq 'Status') {
 if(-not $exe){throw '未找到 SayIt，请在文枢安装向导中勾选 SayIt。'}
 if($Action -eq 'EnableOrb') {
   # Do not terminate an active dictation session or rewrite its live state.
-  if($null -eq $state){Write-Output '首次运行后请在 SayIt 设置中启用悬浮球。'}
+  if($null -eq $state){throw '首次运行后请在 SayIt 设置中启用悬浮球。'}
   elseif(-not $state.floating_orb.enabled) {
     if($running.Count){throw 'SayIt 正在运行，请结束录音并从其托盘菜单启用悬浮球；未修改运行中的配置。'}
     if($null -eq $state.floating_orb){$state|Add-Member -NotePropertyName floating_orb -NotePropertyValue ([pscustomobject]@{enabled=$true})}else{$state.floating_orb|Add-Member -NotePropertyName enabled -NotePropertyValue $true -Force}

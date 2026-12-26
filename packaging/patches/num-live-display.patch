@@ -1,0 +1,166 @@
+diff --git a/RimeWithWeasel/RimeWithWeasel.cpp b/RimeWithWeasel/RimeWithWeasel.cpp
+index 5a560ee..63c27ba 100644
+--- a/RimeWithWeasel/RimeWithWeasel.cpp
++++ b/RimeWithWeasel/RimeWithWeasel.cpp
+@@ -1344,6 +1344,7 @@ void RimeWithWeaselHandler::_ReadClientInfo(WeaselSessionId ipc_id,
+   }
+   // ime | tsf
+   rime_api->set_property(session_id, "client_type", client_type.c_str());
++  rime_api->set_property(session_id, "wenshu_num_display_v1", "1");
+   // inline preedit
+   bool inline_preedit =
+       session_status.style.inline_preedit && (client_type == "tsf");
+@@ -1352,16 +1353,43 @@ void RimeWithWeaselHandler::_ReadClientInfo(WeaselSessionId ipc_id,
+   rime_api->set_option(session_id, "soft_cursor", Bool(!inline_preedit));
+ }
+ 
+-void RimeWithWeaselHandler::_GetCandidateInfo(CandidateInfo& cinfo,
+-                                              RimeContext& ctx) {
++// Display-only metadata; Rime retains the original suffix for candidate selection.
++inline bool _NumLiveDisplay(const char* comment, std::string* display) {
++  const std::string value = comment ? comment : "";
++  const std::string marker = "\x1f" "NL1:";
++  if (value.compare(0, marker.size(), marker) != 0)
++    return false;
++  size_t pos = marker.size(), length = 0, begin = pos;
++  for (; pos < value.size() && value[pos] >= '0' && value[pos] <= '9'; ++pos) {
++    const size_t digit = value[pos] - '0';
++    if (digit > value.size() || length > (value.size() - digit) / 10)
++      return false;
++    length = length * 10 + digit;
++  }
++  if (pos == begin || pos >= value.size() || value[pos] != ':' ||
++      length == 0 || length > value.size() - pos - 1)
++    return false;
++  *display = value.substr(pos + 1, length);
++  return true;
++}
++
++int RimeWithWeaselHandler::_GetCandidateInfo(CandidateInfo& cinfo,
++                                             RimeContext& ctx) {
++  int num_live_candidates = 0;
+   cinfo.candies.resize(ctx.menu.num_candidates);
+   cinfo.comments.resize(ctx.menu.num_candidates);
+   cinfo.labels.resize(ctx.menu.num_candidates);
+   for (int i = 0; i < ctx.menu.num_candidates; ++i) {
+-    cinfo.candies[i].str = escape_string(u8tow(ctx.menu.candidates[i].text));
+-    if (ctx.menu.candidates[i].comment) {
+-      cinfo.comments[i].str =
+-          escape_string(u8tow(ctx.menu.candidates[i].comment));
++    std::string display;
++    const char* comment = ctx.menu.candidates[i].comment;
++    const bool numeric = _NumLiveDisplay(comment, &display);
++    cinfo.candies[i].str = escape_string(u8tow(
++        numeric ? display.c_str() : ctx.menu.candidates[i].text));
++    cinfo.comments[i].str.clear();
++    if (numeric) {
++      ++num_live_candidates;
++    } else if (comment && static_cast<unsigned char>(*comment) != 0x1f) {
++      cinfo.comments[i].str = escape_string(u8tow(comment));
+     }
+     if (RIME_STRUCT_HAS_MEMBER(ctx, ctx.select_labels) && ctx.select_labels) {
+       cinfo.labels[i].str = escape_string(u8tow(ctx.select_labels[i]));
+@@ -1375,6 +1403,7 @@ void RimeWithWeaselHandler::_GetCandidateInfo(CandidateInfo& cinfo,
+   cinfo.highlighted = ctx.menu.highlighted_candidate_index;
+   cinfo.currentPage = ctx.menu.page_no;
+   cinfo.is_last_page = ctx.menu.is_last_page;
++  return num_live_candidates;
+ }
+ 
+ void RimeWithWeaselHandler::StartMaintenance() {
+@@ -1833,6 +1863,7 @@ bool RimeWithWeaselHandler::_Respond(WeaselSessionId ipc_id, EatLine eat) {
+ 
+   RIME_STRUCT(RimeContext, ctx);
+   if (rime_api->get_context(session_id, &ctx)) {
++    int num_live_candidates = 0;
+     if (is_composing) {
+       actions.insert("ctx");
+       switch (session_status.style.preedit_type) {
+@@ -1885,7 +1916,10 @@ bool RimeWithWeaselHandler::_Respond(WeaselSessionId ipc_id, EatLine eat) {
+         }
+         case UIStyle::PREVIEW_ALL: {
+           CandidateInfo cinfo;
+-          _GetCandidateInfo(cinfo, ctx);
++          const int numeric = _GetCandidateInfo(cinfo, ctx);
++          const bool numeric_preview = ctx.menu.num_candidates > 0 &&
++              numeric == ctx.menu.num_candidates &&
++              !_IsVMenu(rime_api, session_id, ctx.composition.preedit);
+           std::string vlabel;
+           const bool v_menu = _VMenuLabel(rime_api, session_id,
+                                           ctx.composition.preedit, &vlabel);
+@@ -1896,7 +1930,7 @@ bool RimeWithWeaselHandler::_Respond(WeaselSessionId ipc_id, EatLine eat) {
+                                "  [";
+           for (auto i = 0; i < ctx.menu.num_candidates; i++) {
+             std::string label =
+-                session_status.style.label_font_point > 0
++                !numeric_preview && session_status.style.label_font_point > 0
+                     ? _GetLabelText(
+                           cinfo.labels, i,
+                           session_status.style.label_text_format.c_str())
+@@ -1910,7 +1944,7 @@ bool RimeWithWeaselHandler::_Respond(WeaselSessionId ipc_id, EatLine eat) {
+             std::string prefix =
+                 (i != ctx.menu.highlighted_candidate_index) ? "" : mark_text;
+             topush += " " + prefix + escape_string(label) +
+-                      escape_string<char>(ctx.menu.candidates[i].text) + " " +
++                      wtou8(cinfo.candies[i].str) + " " +
+                       escape_string(comment);
+           }
+           messages.push_back(topush + " ]\n");
+@@ -1935,7 +1969,7 @@ bool RimeWithWeaselHandler::_Respond(WeaselSessionId ipc_id, EatLine eat) {
+       CandidateInfo cinfo;
+       std::wstringstream ss;
+       boost::archive::text_woarchive oa(ss);
+-      _GetCandidateInfo(cinfo, ctx);
++      num_live_candidates = _GetCandidateInfo(cinfo, ctx);
+ 
+       oa << cinfo;
+ 
+@@ -1953,15 +1987,14 @@ bool RimeWithWeaselHandler::_Respond(WeaselSessionId ipc_id, EatLine eat) {
+         std::string("ctx.grid_cols=") +
+         std::to_string(_VMenuCols(rime_api, session_id, preedit_str.c_str())) +
+         '\n');
+-    // [vmenu-grid] 序号算法：1 = 按「行 × 列」（列表 / 普通打字的展开网格），
+-    // 0 = 按 1..N 顺序（静态 v 菜单：v 主菜单 5 项、v3 快捷输入 7 项，数字键就是顺序选），
+-    // 2 = 不画序号（纯数字编码输入且只剩 1 条候选，见 _VMenuSeqMode）。
+-    // 同样每次都发；老服务端不发这一行时前端默认 1 = 原来的行为。
++    // Numeric favourites use mouse selection; number keys keep typing digits.
++    const bool numeric_menu = ctx.menu.num_candidates > 0 &&
++        num_live_candidates == ctx.menu.num_candidates &&
++        !_IsVMenu(rime_api, session_id, preedit_str.c_str());
+     messages.push_back(
+         std::string("ctx.grid_2d=") +
+-        std::to_string(_VMenuSeqMode(rime_api, session_id,
+-                                     preedit_str.c_str(),
+-                                     ctx.menu.num_candidates)) +
++        std::to_string(numeric_menu ? 2 : _VMenuSeqMode(
++            rime_api, session_id, preedit_str.c_str(), ctx.menu.num_candidates)) +
+         '\n');
+     // [vpick] 符号面板的大类个数（当前恒为 4）。只有真在符号面板时才发，
+     //   别的时候发 0 = 「不是符号面板」。
+@@ -2535,7 +2568,12 @@ void RimeWithWeaselHandler::_GetContext(Context& weasel_context,
+     }
+     if (ctx.menu.num_candidates) {
+       CandidateInfo& cinfo(weasel_context.cinfo);
+-      _GetCandidateInfo(cinfo, ctx);
++      const int numeric = _GetCandidateInfo(cinfo, ctx);
++      const char* code = ctx.composition.preedit ? ctx.composition.preedit : "";
++      weasel_context.grid_cols = _VMenuCols(rime_api, session_id, code);
++      weasel_context.grid_2d =
++          numeric == ctx.menu.num_candidates && !_IsVMenu(rime_api, session_id, code)
++              ? 2 : _VMenuSeqMode(rime_api, session_id, code, ctx.menu.num_candidates);
+     }
+     rime_api->free_context(&ctx);
+   }
+diff --git a/include/RimeWithWeasel.h b/include/RimeWithWeasel.h
+index 1fc5a80..2787296 100644
+--- a/include/RimeWithWeasel.h
++++ b/include/RimeWithWeasel.h
+@@ -75,7 +75,7 @@ class RimeWithWeaselHandler : public weasel::RequestHandler {
+   bool _ShowMessage(weasel::Context& ctx, weasel::Status& status);
+   bool _Respond(WeaselSessionId ipc_id, EatLine eat);
+   void _ReadClientInfo(WeaselSessionId ipc_id, LPWSTR buffer);
+-  void _GetCandidateInfo(weasel::CandidateInfo& cinfo, RimeContext& ctx);
++  int _GetCandidateInfo(weasel::CandidateInfo& cinfo, RimeContext& ctx);
+   void _GetStatus(weasel::Status& stat,
+                   WeaselSessionId ipc_id,
+                   weasel::Context& ctx);

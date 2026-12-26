@@ -486,7 +486,7 @@ pub fn load_clipboard(p: &Paths) -> Vec<String> {
     out
 }
 
-pub fn save_clipboard(p: &Paths, items: &[String]) {
+pub fn save_clipboard(p: &Paths, items: &[String]) -> io::Result<()> {
     let mut txt = String::new();
     for (i, it) in items.iter().enumerate() {
         if i > 0 {
@@ -497,7 +497,7 @@ pub fn save_clipboard(p: &Paths, items: &[String]) {
     if !items.is_empty() {
         txt.push('\n');
     }
-    write_text(&p.clip, &txt);
+    try_write_text(&p.clip, &txt)
 }
 
 // =========================================================================
@@ -1121,6 +1121,25 @@ mod settings_tests {
         assert!(text.contains("prob=1"));
 
         let _ = std::fs::remove_dir_all(p.rime);
+    }
+
+    #[test]
+    fn clipboard_save_reports_failure_without_replacing_file() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let p = temp_paths("clipboard-save-failure");
+        fs::create_dir_all(&p.rime).unwrap();
+        save_clipboard(&p, &["旧内容".to_string()]).unwrap();
+
+        // Deny FILE_SHARE_DELETE: atomic replacement must fail and keep the old file.
+        let guard = fs::OpenOptions::new().read(true).share_mode(1).open(&p.clip).unwrap();
+        assert!(save_clipboard(&p, &["新内容".to_string()]).is_err());
+        drop(guard);
+        assert_eq!(load_clipboard(&p), vec!["旧内容".to_string()]);
+        assert_eq!(fs::read_dir(&p.rime).unwrap().count(), 1);
+
+        save_clipboard(&p, &["新内容".to_string()]).unwrap();
+        assert_eq!(load_clipboard(&p), vec!["新内容".to_string()]);
+        let _ = fs::remove_dir_all(p.rime);
     }
 }
 

@@ -31,9 +31,17 @@ function M.func(input, seg, env)
   -- 性能：这里原来每键 io.open/append/close；诊断需要时在 dev 副本里恢复。
   for i, e in ipairs(list) do
     if i > 45 then break end
-    local text = e.text
+    -- Rime 候选文本同时用于绘制和提交，保留需要上屏的实际文本。
+    -- 在 comment 中附上自定界的完整显示文本；Weasel 展示层读取后隐藏标记，
+    -- 鼠标选词仍通过 Rime 原候选提交 text，不会重复上屏已输入数字。
+    local full = e.text
+    local text = full
     if text:sub(1, #buf) == buf then text = text:sub(#buf + 1) end
-    local c = Candidate("num_live", seg.start, seg._end, text, "")
+    local marker = ""
+    if ctx and ctx:get_property("wenshu_num_display_v1") == "1" then
+      marker = "\31NL1:" .. #full .. ":" .. full
+    end
+    local c = Candidate("num_live", seg.start, seg._end, text, marker)
     c.quality = 1000 - i
     yield(c)
   end

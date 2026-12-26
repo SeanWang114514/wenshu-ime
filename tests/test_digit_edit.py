@@ -5,7 +5,12 @@ from test_engine_context import Engine
 live = Path(os.environ['APPDATA']) / 'Wenshu'
 tmp = Path(tempfile.mkdtemp(prefix='digit_edit_'))
 prof = tmp / 'profile'
-shutil.copytree(live, prof, ignore=shutil.ignore_patterns('*.userdb', '*.log'))
+def copy_file(src, dst):
+    if Path(src).suffix.lower() == '.gguf':
+        os.link(src, dst)
+        return dst
+    return shutil.copy2(src, dst)
+shutil.copytree(live, prof, ignore=shutil.ignore_patterns('*.userdb', '*.log'), copy_function=copy_file)
 for name in ('num_live_proc.lua', 'num_live_trans.lua'):
     shutil.copy(Path(__file__).resolve().parents[1] / 'rime-sandbox/lua' / name, prof / 'lua' / name)
 e = Engine('C:/Program Files/Wenshu/rime.dll', str(prof)); e.open()
@@ -28,8 +33,8 @@ try:
     fav = last[0] if last else ''
     key(e.sid, 0x20, 0); key(e.sid, 0x20, 1 << 30)
     got = e.take_commit()
-    print('select ->', repr(got), 'expected', repr(fav))
-    if fav and (got != fav or got.startswith('131')): fails.append('selection appended full number: %r' % got)
+    print('space ends digits ->', repr(got))
+    if got: fails.append('space unexpectedly expanded favorite: %r' % got)
     e.keys(chr(27))
     # Native candidate-index selection (the click path) must commit the same suffix.
     for ch in '131': tap(ord(ch))
@@ -54,5 +59,6 @@ try:
     if len(e.candidates()) != 0: fails.append('unexpected favorites for 77')
 finally:
     e.finish()
+    shutil.rmtree(tmp)
 print('FAILS', fails) if fails else print('PASS digit edit')
 sys.exit(1 if fails else 0)

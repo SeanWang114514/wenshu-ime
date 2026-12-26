@@ -843,6 +843,11 @@ function M.init(env)
   -- 把解码结果提到首位（=用户要的「GPT-2 那套词以最高权重排上去」），
   -- 只是不额外造 Nova 的多条整句候选：首位一条，其余仍是引擎原候选（去重）。
   env.fuzzy = cfg:get_bool("nova_bridge/fuzzy") or false
+  -- 新链把 menu_filter 后置；翻页时本滤镜仍看到全量候选。
+  -- global_pool=true 时取消“非首页不放行”的旧闸门，让 1/2/3 页共用同一棵全局树。
+  -- 默认 false，旧链（menu_filter 在 Nova 前）行为不变。
+  local gp = cfg:get_bool("nova_bridge/global_pool")
+  env.global_pool = (gp == true)
   -- 默认不自己插候选：C++ 的 repick 已经会把 GPT-2 选中的词写进第一条候选文本，
   -- 再插一条会出重复项（面板出现两条几乎一样的候选）。需要时 nova_bridge/promote: true 打开。
   env.promote = cfg:get_bool("nova_bridge/promote") or false
@@ -877,7 +882,8 @@ end
 -- 候选首页判定：menu_filter 按页切片后，第 2 页起的首候选不是引擎首候选。
 -- 非首页只做原样放行，既不重建树，也不改写 nova_bridge/top，避免污染首屏缓存。
 local PROP_FIRST_PAGE = "nova_bridge/first_page"
-local function on_first_page(ctx)
+local function on_first_page(ctx, env)
+  if env and env.global_pool then return true end
   for i = 1, 15 do
     local ok, on = pcall(function() return ctx:get_option("vmenu_page_" .. i) end)
     if ok and on then return false end
@@ -899,7 +905,7 @@ function M.func(input, env)
     pass_through(input, env, raw)
     return
   end
-  local first_page = on_first_page(ctx)
+  local first_page = on_first_page(ctx, env)
   ctx:set_property(PROP_FIRST_PAGE, first_page and "1" or "0")
   if not first_page then
     -- 非首页不能把首屏树留给下游 C++：nova_lm_filter 无条件读 nova_tree/

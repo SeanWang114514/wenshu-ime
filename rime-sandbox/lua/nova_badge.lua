@@ -193,20 +193,29 @@ function M.func(input, env)
   local n = #list
   local probs = cfg.prob and compute_probs(list, cfg) or nil
 
-  -- nova_lm_filter 之前那条首候选的文本；空 = 这次没走桥接（v 菜单 / 拆字 / 英文）
-  local pre = ctx:get_property("nova_bridge/top") or ""
+  -- 神经重排之后以 prediction/* 为准（跨页一致、且已排除被守卫回退的 Nova 幻觉）；
+  -- 未接入 prediction_filter 时回退到 nova_bridge/top，保持旧行为与单测兼容。
+  local pred_status = ctx:get_property("prediction/status") or ""
+  local pre = (pred_status ~= "")
+      and (ctx:get_property("prediction/nova_text") or "")
+      or (ctx:get_property("nova_bridge/top") or "")
   local first_text = list[1] and list[1].text
   local rewritten = (pre ~= "" and first_text ~= nil and first_text ~= pre)
   local marked = false
 
   for i = 1, n do
     local cand = list[i]
-    -- GPT-2 把首候选改成引擎原本第 2/3 条文本时，丢掉后续重复候选。
-    if i > 1 and rewritten and cand.text == first_text then
+    -- 只有确认是 GPT-2 改写（而非神经重排会把原首候选挪到第 2 位）才去重。
+    local dedup_text = (pred_status ~= "")
+        and (ctx:get_property("prediction/top") or first_text)
+        or first_text
+    if i > 1 and rewritten and cand.text == dedup_text then
       -- skip
     else
       local cmt = cand.comment or ""
-      if i == 1 and cfg.badge and rewritten then
+      local from_nova = rewritten or (pred_status ~= ""
+          and (ctx:get_property("prediction/source") or "") == "nova")
+      if i == 1 and cfg.badge and from_nova then
         marked = true
         cmt = (cmt ~= "") and (cmt .. " · nova") or "nova"
       end

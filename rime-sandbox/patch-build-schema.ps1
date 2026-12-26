@@ -1,4 +1,4 @@
-﻿param(
+param(
   [string]$RimeDir = ''
 )
 # Resolve the Rime user dir when not passed explicitly:
@@ -171,6 +171,17 @@ for ($i = 0; $i -lt $out.Count; $i++) {
     $out[$i] = "  limit: $phraseLimit"
     $changes.Add("phrase_first.limit -> $phraseLimit")
   }
+}
+
+# Keep the empty radical-input fallback last; it must observe the final menu.
+if ($customText -match 'lua_filter@\*u_fallback' -and
+    ($out -join "`n") -notmatch 'lua_filter@\*u_fallback') {
+  $filterStart = $out.IndexOf('  filters:')
+  if ($filterStart -lt 0) { throw 'engine/filters missing' }
+  $filterEnd = $filterStart + 1
+  while ($filterEnd -lt $out.Count -and $out[$filterEnd] -match '^    ') { $filterEnd++ }
+  $out.Insert($filterEnd, '    - "lua_filter@*u_fallback"')
+  $changes.Add('added u_fallback as last filter')
 }
 
 $text = ($out -join $nl) + $nl

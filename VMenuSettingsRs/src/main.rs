@@ -3,6 +3,7 @@
 mod gdi;
 mod pages;
 mod theme;
+mod clipboard_sync;
 
 use gdi::{make_font, rect, Draw};
 use pages::{Ctx, Page};
@@ -11,14 +12,12 @@ use std::ffi::c_void;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use theme::*;
-use windows::core::{w, PCWSTR, PWSTR};
+use windows::core::{w, PCWSTR};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
-use windows::Win32::System::SystemInformation::GetTickCount64;
 use windows::Win32::System::Threading::{
-    AttachThreadInput, CreateMutexW, CreateProcessW, GetCurrentThreadId, OpenMutexW,
-    CREATE_NO_WINDOW, PROCESS_INFORMATION, STARTF_USESHOWWINDOW, STARTUPINFOW,
+    AttachThreadInput, CreateMutexW, GetCurrentProcessId, GetCurrentThreadId, OpenMutexW,
     SYNCHRONIZATION_ACCESS_RIGHTS,
 };
 use windows::Win32::UI::HiDpi::{SetProcessDpiAwarenessContext, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2};
@@ -37,8 +36,8 @@ const ID_TIMER_CLOCK: usize = 2;
 const ID_TIMER_POLL: usize = 3;
 /// 「点窗口外面就收起」的鼠标轮询（本机 SetWindowPos/激活都不可靠，只能自己看光标）
 const ID_TIMER_CLICK: usize = 4;
-/// 守护：每 10 秒确认 VMenu.exe 的 sync / watch 还在跑（对齐 C# MainForm.MainTick）
-const ID_TIMER_WD: usize = 5;
+/// 剪贴板历史采集：设置进程内每 250ms 比较一次剪贴板序号。
+const ID_TIMER_CLIP: usize = 6;
 
 #[derive(Clone, Copy)]
 pub struct Fonts {
@@ -70,6 +69,8 @@ pub struct App {
     pub independent_button: RECT,
     /// 已把窗口交给独立进程：原进程保留互斥体但隐藏窗口，避免 watcher 立刻把它拉回来。
     pub handed_off: bool,
+    /// 设置进程内自带的剪贴板采集器；已有旧同步进程占用互斥体时为 None。
+    pub clipboard_sync: Option<clipboard_sync::ClipboardSync>,
 }
 
 impl Fonts {
@@ -310,20 +311,8 @@ fn spawn_flag_watcher(hwnd: HWND, rime: PathBuf, independent: bool) {
     });
 }
 
-// ===================== 守护：VMenu.exe 的 sync / watch 掉了就拉起 =====================
-//
-// 对齐 C# MainForm.MainTick（VMenuSettingsSrc/MainForm.cs:477-503）：每 10 秒用互斥体探活，
-// 缺了就起 exe 同目录的 VMenu.exe `mode --rime <dir>`（隐藏窗口），拉起的子进程自己会用
-// 同名互斥体做单实例判定，所以重复拉起只会立刻退出。
-//
-// 探活的互斥体名与 VMenu.cs:46-48 完全一致；注意 VMenu.exe 的 sync 循环必须每轮
-// GC.KeepAlive(syncMutex)，否则句柄被终结器关掉、具名互斥体提前消失，这里就会每 10 秒
-// 误判一次并不断拉起新进程（历史事故：堆了 10 个 sync 进程）。所以拉起还要有 30 秒退避。
 
-static WD_LAST_SYNC: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-static WD_LAST_WATCH: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
-const WD_GAP_MS: u64 = 30_000;
-
+/// 只探活另一个设置实例的互斥体（独立窗口 / 主窗口去重用）。
 fn mutex_alive(name: &str) -> bool {
     let n = wide(name);
     unsafe {
@@ -336,81 +325,6 @@ fn mutex_alive(name: &str) -> bool {
             Err(_) => false,
         }
     }
-}
-
-/// 起一个隐藏窗口的 VMenu.exe 子进程。成功返回 pid。
-fn spawn_helper(mode: &str, rime: &std::path::Path) -> Option<u32> {
-    let exe = std::env::current_exe().ok()?.parent()?.join("VMenu.exe");
-    if !exe.is_file() {
-        return None;
-    }
-    let exe_s = exe.to_string_lossy().to_string();
-    let dir_s = exe.parent()?.to_string_lossy().to_string();
-    let rime_s = rime.to_string_lossy().to_string();
-    let mut cmd: Vec<u16> = format!("\"{}\" {} --rime \"{}\"", exe_s, mode, rime_s)
-        .encode_utf16()
-        .chain(std::iter::once(0))
-        .collect();
-    let app = wide(&exe_s);
-    let cwd = wide(&dir_s);
-    let mut si = STARTUPINFOW::default();
-    si.cb = std::mem::size_of::<STARTUPINFOW>() as u32;
-    si.dwFlags = STARTF_USESHOWWINDOW;
-    si.wShowWindow = SW_HIDE.0 as u16;
-    let mut pi = PROCESS_INFORMATION::default();
-    let r = unsafe {
-        CreateProcessW(
-            PCWSTR(app.as_ptr()),
-            Some(PWSTR(cmd.as_mut_ptr())),
-            None,
-            None,
-            false,
-            CREATE_NO_WINDOW,
-            None,
-            PCWSTR(cwd.as_ptr()),
-            &si,
-            &mut pi,
-        )
-    };
-    if r.is_err() {
-        return None;
-    }
-    unsafe {
-        let _ = CloseHandle(pi.hProcess);
-        let _ = CloseHandle(pi.hThread);
-    }
-    Some(pi.dwProcessId)
-}
-
-fn wd_one(
-    mode: &str,
-    mutex: &str,
-    last: &std::sync::atomic::AtomicU64,
-    now: u64,
-    rime: &std::path::Path,
-) {
-    if mutex_alive(mutex) {
-        return;
-    }
-    let prev = last.load(Ordering::SeqCst);
-    if prev != 0 && now.saturating_sub(prev) < WD_GAP_MS {
-        return;
-    }
-    last.store(now, Ordering::SeqCst);
-    match spawn_helper(mode, rime) {
-        Some(pid) => winlog(&format!(
-            "keepalive: {mode} 未在运行（{mutex} 不存在），已拉起 VMenu.exe pid={pid}"
-        )),
-        None => winlog(&format!(
-            "keepalive: {mode} 未在运行（{mutex} 不存在），拉起 VMenu.exe 失败"
-        )),
-    }
-}
-
-fn keepalive_tick(rime: &std::path::Path) {
-    let now = unsafe { GetTickCount64() };
-    wd_one("sync", "RimeClipboardSync", &WD_LAST_SYNC, now, rime);
-    wd_one("watch", "RimeVMenuWatcher", &WD_LAST_WATCH, now, rime);
 }
 
 unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
@@ -436,9 +350,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             SetTimer(Some(hwnd), ID_TIMER_CLOCK, 10_000, None);
             SetTimer(Some(hwnd), ID_TIMER_POLL, 1_500, None);
             SetTimer(Some(hwnd), ID_TIMER_CLICK, 60, None);
-            if !a.independent {
-                SetTimer(Some(hwnd), ID_TIMER_WD, 10_000, None);
-            }
+            SetTimer(Some(hwnd), ID_TIMER_CLIP, 250, None);
             // 隐藏创建的窗口收不到 WM_SIZE（实测），必须自己取一次客户区，
             // 否则 viewport 一直是 0，首帧 paint 整个空白。
             a.viewport = client_rect(hwnd);
@@ -692,20 +604,31 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                                 || pt.x >= wr.right
                                 || pt.y < wr.top
                                 || pt.y >= wr.bottom;
-                            if outside && !app().independent {
+                            // 模态对话框（编辑/删除确认）是本进程的 owned 弹窗：
+                            // 用户把它拖到主窗外面点输入框时，前景窗仍属于本进程，不能把主窗收起。
+                            let own_foreground = {
+                                let fg = GetForegroundWindow();
+                                let mut pid = 0u32;
+                                let _ = GetWindowThreadProcessId(fg, Some(&mut pid));
+                                pid == GetCurrentProcessId()
+                            };
+                            if outside && !own_foreground && !app().independent {
                                 conceal(hwnd);
                             }
                         }
                     }
                 }
-            } else if wp.0 == ID_TIMER_WD {
-                let r = app().rime_dir.clone();
-                keepalive_tick(&r);
             } else if wp.0 == ID_TIMER_POLL {
                 // 当前页自己决定要不要重读文件（剪贴板页做 mtime 轮询）
                 let changed = page_event(|p, ctx| p.on_timer(ctx));
                 if changed {
                     relayout_and_invalidate();
+                }
+            } else if wp.0 == ID_TIMER_CLIP {
+                let a = app();
+                if let Some(sync) = a.clipboard_sync.as_mut() {
+                    let r = a.rime_dir.clone();
+                    sync.tick(&r);
                 }
             }
             LRESULT(0)
@@ -967,13 +890,14 @@ fn page_event<R>(f: impl FnOnce(&mut Box<dyn Page>, &mut Ctx) -> R) -> R {
 
 impl App {
     pub fn switch_tab(&mut self, idx: usize) {
-        if idx >= self.pages.len() || idx == self.cur {
+        if idx >= self.pages.len() {
             return;
         }
-        let old = self.cur;
-        self.pages[old].set_visible(false);
-        self.cur = idx;
-        self.pages[idx].set_visible(true);
+        if idx != self.cur {
+            self.pages[self.cur].set_visible(false);
+            self.cur = idx;
+            self.pages[idx].set_visible(true);
+        }
         let hwnd = self.hwnd;
         let dpi = self.dpi;
         let rime = self.rime_dir.clone();
@@ -1229,6 +1153,7 @@ fn main() {
         independent,
         independent_button: RECT::default(),
         handed_off: false,
+        clipboard_sync: clipboard_sync::ClipboardSync::new(),
     });
     let raw = Box::into_raw(app_box);
     unsafe {
@@ -1258,6 +1183,7 @@ fn main() {
         let a = app();
         a.hwnd = hwnd;
         a.pages[a.cur].set_visible(true);
+        page_event(|p, ctx| p.on_show(ctx));
         if independent {
             // 独立设置窗口是普通层级的可持久窗口：外部点击不收起，但用户可以正常切换/最小化/关闭。
             if let Some(rc) = restore_rect {

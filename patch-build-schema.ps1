@@ -67,6 +67,14 @@ if ($customText -match '(?m)^\s*phrase_first/limit:\s*(\d+)\s*$') {
 if ($customText -match '(?m)^\s*melt_eng/enable_completion:\s*(true|false)\s*$') {
   $meltCompletion = $Matches[1].ToLowerInvariant()
 }
+$npEnabled = $null
+$npMode = $null
+if ($customText -match '(?m)^\s*prediction/enabled:\s*(true|false)\s*$') {
+  $npEnabled = $Matches[1].ToLowerInvariant()
+}
+if ($customText -match '(?m)^\s*prediction/mode:\s*(\w+)\s*$') {
+  $npMode = $Matches[1].ToLowerInvariant()
+}
 
 Copy-Item $build "$build.prebuild-bak" -Force
 $raw = Get-Content $build -Raw -Encoding UTF8
@@ -130,6 +138,11 @@ $addedGuard = $false
 # nova_context (punctuation/space-delimited GPT-2 left context) sits after nova_bridge.
 $addedCtx = $false
 $addedCtxSection = $false
+$addedCapture = $false
+$addedNFilter = $false
+$addedNPSection = $false
+$addedMenu = $false
+$menuEntry = $null
 foreach ($l in $lines) {
   if ($l -match '^\s+- "?lua_filter@\*grid_guard"?\s*$') { $addedGuard = $true; break }
 }
@@ -137,7 +150,28 @@ foreach ($l in $lines) {
   if ($l -match '^\s+- "?lua_filter@\*nova_context"?\s*$') { $addedCtx = $true; break }
 }
 foreach ($l in $lines) {
+  if ($l -match '^\s+- "?lua_filter@\*prediction_capture"?\s*$') { $addedCapture = $true; break }
+}
+foreach ($l in $lines) {
+  if ($l -match '^\s+- "?lua_filter@\*prediction_filter"?\s*$') { $addedNFilter = $true; break }
+}
+foreach ($l in $lines) {
+  if ($l -match '^prediction:\s*$') { $addedNPSection = $true; break }
+}
+foreach ($l in $lines) {
   if ($l -match '^nova_context:\s*$') { $addedCtxSection = $true; break }
+}
+# Idempotency: if the compiled schema already carries menu_filter AFTER
+# prediction_filter (and before grid_guard), leave it alone.
+$lineMenu = -1; $linePF = -1; $lineGuard = -1
+for ($i = 0; $i -lt $lines.Count; $i++) {
+  if ($lines[$i] -match 'lua_filter@\*menu_filter') { $lineMenu = $i }
+  if ($lines[$i] -match 'lua_filter@\*prediction_filter') { $linePF = $i }
+  if ($lines[$i] -match 'lua_filter@\*grid_guard') { $lineGuard = $i }
+}
+if ($lineMenu -ge 0 -and $linePF -ge 0 -and $lineMenu -gt $linePF -and
+    ($lineGuard -lt 0 -or $lineMenu -lt $lineGuard)) {
+  $addedMenu = $true
 }
 # num_live_proc / num_live_trans: 数字常用词候选（num_phrase.txt 谐音表已停用）。
 # processor 必须排在 smart_punct 之后（v 菜单/选字/标点先处理，普通数字才轮到我们）。
@@ -204,6 +238,27 @@ foreach ($l in $lines) {
     $addedCtx = $true
     continue
   }
+  if (-not $addedCapture -and $l -match '^(\s+)- "?lua_filter@\*nova_context"?\s*$') {
+    $out.Add($l)
+    $out.Add("$($Matches[1])- `"lua_filter@*prediction_capture`"")
+    $changes.Add('added prediction_capture after nova_context')
+    $addedCapture = $true
+    continue
+  }
+  if (-not $addedNFilter -and $l -match '^(\s+)- "?lua_filter@\*nova_weight"?\s*$') {
+    $out.Add($l)
+    $out.Add("$($Matches[1])- `"lua_filter@*prediction_filter`"")
+    $changes.Add('added prediction_filter after nova_weight')
+    $addedNFilter = $true
+    continue
+  }
+  if (-not $addedMenu -and $l -match '^(\s+)- "?lua_filter@\*nova_probe"?\s*$') {
+    $out.Add($l)
+    $out.Add("$($Matches[1])- `"lua_filter@*menu_filter`"")
+    $changes.Add('moved menu_filter after prediction_filter')
+    $addedMenu = $true
+    continue
+  }
   if (-not $addedCtxSection -and $l -match '^nova_lm:\s*$') {
     $out.Add('nova_context:')
     $out.Add('  debug: false')
@@ -214,6 +269,19 @@ foreach ($l in $lines) {
     $out.Add($l)
     continue
   }
+  if (-not $addedNPSection -and $l -match '^nova_weight:\s*$') {
+    $out.Add('prediction:')
+    $out.Add('  enabled: true')
+    $out.Add('  mode: hybrid')
+    $out.Add('  max_candidates: 12')
+    $out.Add('  strength: 0.65')
+    $out.Add('')
+    $changes.Add('added prediction config section')
+    $addedNPSection = $true
+    $out.Add($l)
+    continue
+  }
+
   if (-not $addedGuard -and $l -match '^(\s+)processors:\s*$') {
     $out.Add("$($Matches[1])  - `"lua_filter@*grid_guard`"")
     $changes.Add('added grid_guard as last filter')
@@ -222,6 +290,12 @@ foreach ($l in $lines) {
     continue
   }
   if ($drop -contains $l) { $changes.Add("removed: $($l.Trim())"); continue }
+  # menu_filter slices the pool to the visible window; moving it AFTER the neural
+  # rerank lets every candidate page see one consistent full-pool order.
+  if (-not $addedMenu -and $l -match '^(\s+)- "?lua_filter@\*menu_filter"?\s*$') {
+    $changes.Add('removed menu_filter from old position')
+    continue
+  }
   if ($l -match '^(\s+)v2: \[\]\s*$') { $out.Add("$($Matches[1])v2: $v2"); $changes.Add('restored punctuator/symbols/v2'); continue }
   if ($l -match '^(\s+)v3: \[\]\s*$') { $out.Add("$($Matches[1])v3: $v3"); $changes.Add('restored punctuator/symbols/v3'); continue }
   if ($l -match '^(\s+)rime_ice\.custom:\s*\d+\s*$') { $out.Add("$($Matches[1])rime_ice.custom: $epoch"); $changes.Add("rime_ice.custom -> $epoch"); continue }
@@ -236,6 +310,9 @@ for ($i = 0; $i -lt $out.Count; $i++) {
   $line = $out[$i]
   if ($line -match '^melt_eng:\s*$') { $section = 'melt'; continue }
   if ($line -match '^phrase_first:\s*$') { $section = 'phrase'; continue }
+  if ($line -match '^prediction:\s*$') { $section = 'prediction'; continue }
+  if ($line -match '^nova_bridge:\s*$') { $section = 'bridge'; continue }
+  if ($line -match '^nova_weight:\s*$') { $section = 'weight'; continue }
   if ($line -match '^\S') { $section = '' }
   if ($section -eq 'melt' -and $null -ne $meltCompletion -and
       $line -match '^\s+enable_completion:\s*') {
@@ -246,6 +323,55 @@ for ($i = 0; $i -lt $out.Count; $i++) {
       $line -match '^\s+limit:\s*') {
     $out[$i] = "  limit: $phraseLimit"
     $changes.Add("phrase_first.limit -> $phraseLimit")
+  }
+  if ($section -eq 'prediction' -and $null -ne $npEnabled -and
+      $line -match '^\s+enabled:\s*') {
+    $out[$i] = "  enabled: $npEnabled"
+    $changes.Add("prediction.enabled -> $npEnabled")
+  }
+  if ($section -eq 'prediction' -and $null -ne $npMode -and
+      $line -match '^\s+mode:\s*') {
+    $out[$i] = "  mode: $npMode"
+    $changes.Add("prediction.mode -> $npMode")
+  }
+  if ($section -eq 'bridge' -and $line -match '^\s+global_pool:\s*') {
+    $out[$i] = '  global_pool: true'
+    $changes.Add('nova_bridge.global_pool -> true')
+  }
+  if ($section -eq 'weight' -and $line -match '^\s+(global_pool|guard_only):\s*') {
+    $out[$i] = "  $($Matches[1]): true"
+    $changes.Add("nova_weight.$($Matches[1]) -> true")
+  }
+}
+
+# Scalar-only settings the deployer failed to merge from custom.yaml.
+# Insert them right after `enabled:` in the corresponding section when absent.
+for ($i = 0; $i -lt $out.Count; $i++) {
+  $line = $out[$i]
+  if ($line -match '^nova_bridge:\s*$') {
+    $sec = 'bridge'; $end = $i + 1
+    while ($end -lt $out.Count -and $out[$end] -match '^\s') { $end++ }
+    $has = $false
+    for ($j = $i + 1; $j -lt $end; $j++) { if ($out[$j] -match '^\s+global_pool:') { $has = $true } }
+    if (-not $has) {
+      $out.Insert($end, '  global_pool: true')
+      $changes.Add('added nova_bridge.global_pool: true')
+      $i = $end
+    }
+  }
+  if ($line -match '^nova_weight:\s*$') {
+    $end = $i + 1
+    while ($end -lt $out.Count -and $out[$end] -match '^\s') { $end++ }
+    $ins = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($k in @('global_pool', 'guard_only')) {
+      $has = $false
+      for ($j = $i + 1; $j -lt $end; $j++) { if ($out[$j] -match "^\s+${k}:") { $has = $true } }
+      if (-not $has) { $ins.Add("  ${k}: true"); $changes.Add("added nova_weight.${k}: true") }
+    }
+    if ($ins.Count -gt 0) {
+      $out.InsertRange($end, $ins)
+      $i = $end + $ins.Count - 1
+    }
   }
 }
 
@@ -284,6 +410,22 @@ if ($verify -notmatch 'lua_filter@\*phrase_first') { $bad += 'phrase_first missi
 if ($verify -notmatch 'lua_filter@\*grid_guard') { $bad += 'grid_guard missing' }
 if ($verify -notmatch 'lua_filter@\*nova_context') { $bad += 'nova_context missing' }
 if ($verify -notmatch '(?m)^nova_context:\s*$') { $bad += 'nova_context config missing' }
+if ($verify -notmatch 'lua_filter@\*prediction_capture') { $bad += 'prediction_capture missing' }
+if ($verify -notmatch 'lua_filter@\*prediction_filter') { $bad += 'prediction_filter missing' }
+if ($verify -notmatch '(?m)^prediction:\s*$') { $bad += 'prediction config missing' }
+$fStart = -1
+for ($i = 0; $i -lt $out.Count; $i++) { if ($out[$i] -match '^\s+filters:\s*$') { $fStart = $i; break } }
+$fEnd = $fStart + 1
+while ($fEnd -lt $out.Count -and $out[$fEnd] -match '^ {4}\S') { $fEnd++ }
+$slice = $out.GetRange($fStart, [Math]::Max(0, $fEnd - $fStart))
+$idxMenu = -1; $idxPF = -1; $idxGuard = -1
+for ($i = 0; $i -lt $slice.Count; $i++) {
+  if ($slice[$i] -match 'lua_filter@\*menu_filter') { $idxMenu = $i }
+  if ($slice[$i] -match 'lua_filter@\*prediction_filter') { $idxPF = $i }
+  if ($slice[$i] -match 'lua_filter@\*grid_guard') { $idxGuard = $i }
+}
+if ($idxMenu -ge 0 -and $idxPF -ge 0 -and $idxMenu -lt $idxPF) { $bad += 'menu_filter must follow prediction_filter' }
+if ($idxGuard -ge 0 -and $idxMenu -ge 0 -and $idxMenu -gt $idxGuard) { $bad += 'grid_guard must be after menu_filter' }
 if ($verify -notmatch 'lua_processor@\*num_live_proc') { $bad += 'num_live_proc missing' }
 if ($verify -notmatch 'lua_translator@\*num_live_trans') { $bad += 'num_live_trans missing' }
 if ($verify -match 'lua_filter@\*long_word_filter') { $bad += 'stale long_word_filter still present' }

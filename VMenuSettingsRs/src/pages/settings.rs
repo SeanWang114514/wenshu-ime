@@ -520,8 +520,10 @@ impl SettingsPage {
             ID_CLEAR_CLIP => {
                 let msg = "确定清理剪贴板历史缓存？\n\n这会删除 clipboard-cache.txt 的全部内容，不可恢复。";
                 if dlg::show(self.hwnd, self.dpi, "清理缓存 · 二次确认", msg, &[], "确定", true).is_some() {
-                    data::save_clipboard(&p, &[]);
-                    ctx.set_status("剪贴板缓存已清理", true);
+                    match data::save_clipboard(&p, &[]) {
+                        Ok(()) => ctx.set_status("剪贴板缓存已清理", true),
+                        Err(e) => ctx.set_error(format!("清理剪贴板缓存失败：{e}")),
+                    }
                     self.inv();
                 }
             }

@@ -35,8 +35,12 @@
 --   nova_weight/debug: false               # 写 %APPDATA%\Wenshu\nova_weight.log
 --   nova_weight/freq_path: ""              # 覆盖 user_freq.txt 路径（空=用默认）
 --   nova_weight/log_path: ""               # 覆盖日志路径（空=用默认）
+--   nova_weight/guard_only: false          # true=只保留幻觉/退化守卫，不做旧权重融合
+--   nova_weight/global_pool: false         # true=翻页时仍按全量候选做守卫（menu_filter 后置）
 
 local M = {}
+
+local GUARD_WINDOW = 128  -- 守卫只看固定前缀；尾部原样流式放行，绝不吞候选
 
 local APP = os.getenv("APPDATA") or os.getenv("HOME") or "."
 local DEFAULT_FREQ = APP .. "/Wenshu/nova_lm/user_freq.txt"
@@ -89,6 +93,8 @@ local function read_cfg(env)
       context_win_q = cfg(c, "get_double", "context_win_user_quality", 50.0),
       context_win_window = math.max(1, math.floor(cfg(c, "get_double", "context_win_window", 10))),
       debug = cfg(c, "get_bool", "debug", false),
+      guard_only = cfg(c, "get_bool", "guard_only", false),
+      global_pool = cfg(c, "get_bool", "global_pool", false),
     freq_path = (freq ~= "" and freq) or DEFAULT_FREQ,
     log_path = (log ~= "" and log) or DEFAULT_LOG,
   }
@@ -189,7 +195,8 @@ end
 -- 是否停在候选首页。menu_filter 先把候选按页切片再交给过滤器，第 2 页起的
 -- 首候选不是引擎首候选；拿它去判「Nova 是否改写」会污染首屏缓存。
 -- 优先读 nova_bridge 写下的判定；单独跑本模块时退回扫 vmenu 的页开关。
-local function on_first_page(ctx)
+local function on_first_page(ctx, cfg_now)
+  if cfg_now and cfg_now.global_pool then return true end
   local v = prop_str(ctx, PROP_FIRST_PAGE)
   if v ~= "" then return v ~= "0" end
   for i = 1, 15 do
@@ -312,10 +319,79 @@ local function append_log(cfg, line)
   f:close()
 end
 
+-- 幻觉守卫：Nova 原地覆盖 taken[0] 后，若新首候选的用字既不在候选池也不在常用字表
+-- （或输入是退化叠字），回退到引擎原首候选 pre。只改顺序/文本，不造新候选。
+local function guard_first(list, ctx, raw, pre, syl, deg)
+  local first_now = list[1] and list[1].text or ""
+  if pre == "" or first_now == "" or first_now == pre or raw == "wenshu"
+      or not (deg or syl >= 2) or #list < 2 then
+    return false
+  end
+  local pool = {}
+  for i = 2, #list do
+    for _, ch in ipairs(utf8_chars(list[i].text)) do pool[ch] = true end
+  end
+  local ok_all, cm = true, common_chars()
+  for _, ch in ipairs(utf8_chars(first_now)) do
+    if not pool[ch] and not cm[ch] then ok_all = false; break end
+  end
+  if not (deg or not ok_all) then return false end
+  list[1] = ShadowCandidate(list[1], "nova_weight", pre, list[1].comment)
+  call(ctx, "set_property", PROP_REWRITTEN, "0")
+  call(ctx, "set_property", PROP_TEXT, "")
+  call(ctx, "set_property", "prediction/guard_reverted", "1")
+  call(ctx, "set_property", "prediction/guard_blocked_text", first_now)
+  return true
+end
+
+-- 新融合链专用：只做守卫，不碰 base / quality / 旧 bigram / 的得地。
+-- 固定前缀参与守卫，前缀之后的候选原样流式放行（不进缓存、不进排序）。
+local function guard_only_func(input, env, cfg)
+  local ctx = env.engine.context
+  local raw = call(ctx, "get_input") or ctx.input or ""
+  if not cfg.enabled or is_special(raw) then
+    for cand in input:iter() do yield(cand) end
+    return
+  end
+  if not on_first_page(ctx, cfg) then
+    for cand in input:iter() do yield(cand) end
+    return
+  end
+  local it, state, ctrl = input:iter()
+  local list = {}
+  for i = 1, GUARD_WINDOW do
+    local c = it(state, ctrl)
+    if not c then break end
+    list[i] = c
+    ctrl = c
+  end
+  if #list > 0 then
+    -- 新链里 prediction_capture 在 C++ 改写前记录基准首候选；优先用它，
+    -- 老链没有这个属性时回退到 nova_bridge/top。
+    local pre = prop_str(ctx, "prediction/pre_native_top")
+    if pre == "" then pre = prop_str(ctx, "nova_bridge/top") end
+    local blocked = guard_first(list, ctx, raw, pre, syllable_count(raw), degenerate_tail(raw))
+    call(ctx, "set_property", "prediction/guard_status", blocked and "reverted" or "ok")
+    for _, cand in ipairs(list) do yield(cand) end
+  end
+  -- 尾部：拿到一个就放一个，不缓存 Candidate 对象。
+  while true do
+    local c = it(state, ctrl)
+    if not c then break end
+    yield(c)
+    ctrl = c
+  end
+end
+
 function M.func(input, env)
   local cfg_now = read_cfg(env)
   local ctx = env.engine.context
   local raw = call(ctx, "get_input") or ctx.input or ""
+
+  if cfg_now.guard_only then
+    guard_only_func(input, env, cfg_now)
+    return
+  end
 
   if not cfg_now.enabled or is_special(raw) then
     for cand in input:iter() do yield(cand) end
@@ -323,7 +399,7 @@ function M.func(input, env)
   end
 
   -- 第 2 页起只做原样放行：不改候选、不读写首屏缓存。
-  if not on_first_page(ctx) then
+  if not on_first_page(ctx, cfg_now) then
     for cand in input:iter() do yield(cand) end
     return
   end
@@ -382,27 +458,11 @@ function M.func(input, env)
   local deg = degenerate_tail(raw)
   do
     local first_now = list[1] and list[1].text or ""
-    if pre ~= "" and first_now ~= "" and first_now ~= pre
-        and raw ~= "wenshu" and (deg or syl >= 2) and #list >= 2 then
-      local pool = {}
-      for i = 2, #list do
-        for _, ch in ipairs(utf8_chars(list[i].text)) do pool[ch] = true end
-      end
-      local ok_all = true
-      local cm = common_chars()
-      for _, ch in ipairs(utf8_chars(first_now)) do
-        if not pool[ch] and not cm[ch] then ok_all = false; break end
-      end
-      -- 退化输入里用字再「常见」也不可信：整条改写直接回退。
-      if deg or not ok_all then
-        list[1] = ShadowCandidate(list[1], "nova_weight", pre, list[1].comment)
+    if guard_first(list, ctx, raw, pre, syl, deg) then
         if nova_text == first_now then
           rewritten = false
           nova_text = nil
         end
-        call(ctx, "set_property", PROP_REWRITTEN, "0")
-        call(ctx, "set_property", PROP_TEXT, "")
-      end
     end
   end
 
