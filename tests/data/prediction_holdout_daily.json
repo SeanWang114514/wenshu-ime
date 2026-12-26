@@ -1,0 +1,24 @@
+{
+  "name": "daily",
+  "description": "日常生活留出集：短上文、逐词提交、多字目标词；含两个无上文 case。",
+  "cases": [
+    {"id": "daily-01", "context": "今天天气", "context_parts": [["jintian", "今天"], ["tianqi", "天气"]], "input": "zenmeyang", "target": "怎么样", "tags": ["weather"]},
+    {"id": "daily-02", "context": "我们一起去", "context_parts": [["women", "我们"], ["yiqi", "一起"], ["qu", "去"]], "input": "chifan", "target": "吃饭", "tags": ["meal"]},
+    {"id": "daily-03", "context": "请问你", "context_parts": [["qingwen", "请问"], ["ni", "你"]], "input": "shenmeshihou", "target": "什么时候", "tags": ["question"]},
+    {"id": "daily-04", "context": "我每天早上", "context_parts": [["wo", "我"], ["meitian", "每天"], ["zaoshang", "早上"]], "input": "duanlian", "target": "锻炼", "tags": ["habit"]},
+    {"id": "daily-05", "context": "他昨天已经", "context_parts": [["ta", "他"], ["zuotian", "昨天"], ["yijing", "已经"]], "input": "chufa", "target": "出发", "tags": ["travel"]},
+    {"id": "daily-06", "context": "这个周末我们打算", "context_parts": [["zhege", "这个"], ["zhoumo", "周末"], ["women", "我们"], ["dasuan", "打算"]], "input": "kandianying", "target": "看电影", "tags": ["weekend"]},
+    {"id": "daily-07", "context": "妈妈正在厨房", "context_parts": [["mama", "妈妈"], ["zhengzai", "正在"], ["chufang", "厨房"]], "input": "zuofan", "target": "做饭", "tags": ["home"]},
+    {"id": "daily-08", "context": "外面突然下起了", "context_parts": [["waimian", "外面"], ["turan", "突然"], ["xiaqi", "下起"], ["le", "了"]], "input": "dayu", "target": "大雨", "tags": ["weather"]},
+    {"id": "daily-09", "context": "孩子已经", "context_parts": [["haizi", "孩子"], ["yijing", "已经"]], "input": "shuijiao", "target": "睡觉", "tags": ["family"]},
+    {"id": "daily-10", "context": "请把窗户", "context_parts": [["qing", "请"], ["ba", "把"], ["chuanghu", "窗户"]], "input": "guanhao", "target": "关好", "tags": ["request"]},
+    {"id": "daily-11", "context": "我刚刚收到", "context_parts": [["wo", "我"], ["ganggang", "刚刚"], ["shoudao", "收到"]], "input": "xiaoxi", "target": "消息", "tags": ["message"]},
+    {"id": "daily-12", "context": "明天上午我们", "context_parts": [["mingtian", "明天"], ["shangwu", "上午"], ["women", "我们"]], "input": "kaihui", "target": "开会", "tags": ["schedule"]},
+    {"id": "daily-13", "context": "这家餐厅的", "context_parts": [["zhejia", "这家"], ["canting", "餐厅"], ["de", "的"]], "input": "fuwu", "target": "服务", "tags": ["dining"]},
+    {"id": "daily-14", "context": "他每天早上都", "context_parts": [["ta", "他"], ["meitian", "每天"], ["zaoshang", "早上"], ["dou", "都"]], "input": "hekafei", "target": "喝咖啡", "tags": ["habit"]},
+    {"id": "daily-15", "context": "请记得", "context_parts": [["qing", "请"], ["jide", "记得"]], "input": "dadianhua", "target": "打电话", "tags": ["request"]},
+    {"id": "daily-16", "context": "我们约好", "context_parts": [["women", "我们"], ["yuehao", "约好"]], "input": "jianmian", "target": "见面", "tags": ["appointment"]},
+    {"id": "daily-17", "context": "", "context_parts": [], "input": "dazi", "target": "打字", "tags": ["no-context"]},
+    {"id": "daily-18", "context": "", "context_parts": [], "input": "weilai", "target": "未来", "tags": ["no-context"]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "tech",
+  "description": "工作/技术留出集：项目、测试、部署、沟通场景；逐词提交上文。",
+  "cases": [
+    {"id": "tech-01", "context": "这个项目", "context_parts": [["zhege", "这个"], ["xiangmu", "项目"]], "input": "jindu", "target": "进度", "tags": ["project"]},
+    {"id": "tech-02", "context": "我们需要", "context_parts": [["women", "我们"], ["xuyao", "需要"]], "input": "ceshi", "target": "测试", "tags": ["testing"]},
+    {"id": "tech-03", "context": "请先", "context_parts": [["qing", "请"], ["xian", "先"]], "input": "beifen", "target": "备份", "tags": ["ops"]},
+    {"id": "tech-04", "context": "服务器", "context_parts": [["fuwuqi", "服务器"]], "input": "rizhi", "target": "日志", "tags": ["ops"]},
+    {"id": "tech-05", "context": "这段代码", "context_parts": [["zheduan", "这段"], ["daima", "代码"]], "input": "xingneng", "target": "性能", "tags": ["code"]},
+    {"id": "tech-06", "context": "数据库", "context_parts": [["shujuku", "数据库"]], "input": "lianjie", "target": "连接", "tags": ["database"]},
+    {"id": "tech-07", "context": "请检查", "context_parts": [["qing", "请"], ["jiancha", "检查"]], "input": "cuowu", "target": "错误", "tags": ["debug"]},
+    {"id": "tech-08", "context": "今天下午", "context_parts": [["jintian", "今天"], ["xiawu", "下午"]], "input": "huiyi", "target": "会议", "tags": ["schedule"]},
+    {"id": "tech-09", "context": "请把结果", "context_parts": [["qing", "请"], ["ba", "把"], ["jieguo", "结果"]], "input": "fasong", "target": "发送", "tags": ["communication"]},
+    {"id": "tech-10", "context": "我们需要", "context_parts": [["women", "我们"], ["xuyao", "需要"]], "input": "taolun", "target": "讨论", "tags": ["communication"]},
+    {"id": "tech-11", "context": "这个版本", "context_parts": [["zhege", "这个"], ["banben", "版本"]], "input": "wending", "target": "稳定", "tags": ["release"]},
+    {"id": "tech-12", "context": "请及时", "context_parts": [["qing", "请"], ["jishi", "及时"]], "input": "gengxin", "target": "更新", "tags": ["release"]},
+    {"id": "tech-13", "context": "客户希望", "context_parts": [["kehu", "客户"], ["xiwang", "希望"]], "input": "jinkuai", "target": "尽快", "tags": ["communication"]},
+    {"id": "tech-14", "context": "这个接口", "context_parts": [["zhege", "这个"], ["jiekou", "接口"]], "input": "fanhui", "target": "返回", "tags": ["api"]},
+    {"id": "tech-15", "context": "请确认", "context_parts": [["qing", "请"], ["queren", "确认"]], "input": "shuju", "target": "数据", "tags": ["data"]},
+    {"id": "tech-16", "context": "我们正在", "context_parts": [["women", "我们"], ["zhengzai", "正在"]], "input": "youhua", "target": "优化", "tags": ["performance"]},
+    {"id": "tech-17", "context": "请把日志", "context_parts": [["qing", "请"], ["ba", "把"], ["rizhi", "日志"]], "input": "baocun", "target": "保存", "tags": ["ops"]},
+    {"id": "tech-18", "context": "这个问题", "context_parts": [["zhege", "这个"], ["wenti", "问题"]], "input": "yingxiang", "target": "影响", "tags": ["debug"]}
+  ]
+}

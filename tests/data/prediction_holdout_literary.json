@@ -1,0 +1,24 @@
+{
+  "name": "literary",
+  "description": "古诗词留出集：上文为诗句，目标为下一句开头；逐词提交，避免整句候选缺失。",
+  "cases": [
+    {"id": "lit-01", "context": "举头望明月", "context_parts": [["jutou", "举头"], ["wang", "望"], ["mingyue", "明月"]], "input": "ditou", "target": "低头", "tags": ["poetry"]},
+    {"id": "lit-02", "context": "春眠不觉晓", "context_parts": [["chunmian", "春眠"], ["bu", "不"], ["jue", "觉"], ["xiao", "晓"]], "input": "chuchu", "target": "处处", "tags": ["poetry"]},
+    {"id": "lit-03", "context": "夜来风雨声", "context_parts": [["yelai", "夜来"], ["fengyu", "风雨"], ["sheng", "声"]], "input": "hualuo", "target": "花落", "tags": ["poetry"]},
+    {"id": "lit-04", "context": "白日依山尽", "context_parts": [["bairi", "白日"], ["yishan", "依山"], ["jin", "尽"]], "input": "huanghe", "target": "黄河", "tags": ["poetry"]},
+    {"id": "lit-05", "context": "欲穷千里目", "context_parts": [["yu", "欲"], ["qiong", "穷"], ["qianli", "千里"], ["mu", "目"]], "input": "gengshang", "target": "更上", "tags": ["poetry"]},
+    {"id": "lit-06", "context": "海内存知己", "context_parts": [["hainei", "海内"], ["cun", "存"], ["zhiji", "知己"]], "input": "tianya", "target": "天涯", "tags": ["poetry"]},
+    {"id": "lit-07", "context": "会当凌绝顶", "context_parts": [["huidang", "会当"], ["ling", "凌"], ["jueding", "绝顶"]], "input": "yilan", "target": "一览", "tags": ["poetry"]},
+    {"id": "lit-08", "context": "长风破浪会有时", "context_parts": [["changfeng", "长风"], ["polang", "破浪"], ["huiyoushi", "会有时"]], "input": "zhigua", "target": "直挂", "tags": ["poetry"]},
+    {"id": "lit-09", "context": "山重水复", "context_parts": [["shan", "山"], ["chong", "重"], ["shui", "水"], ["fu", "复"]], "input": "liuan", "target": "柳暗", "tags": ["poetry"]},
+    {"id": "lit-10", "context": "落霞与孤", "context_parts": [["luoxia", "落霞"], ["yu", "与"], ["gu", "孤"]], "input": "qiushui", "target": "秋水", "tags": ["poetry"]},
+    {"id": "lit-11", "context": "人生自古谁无死", "context_parts": [["rensheng", "人生"], ["zigu", "自古"], ["shui", "谁"], ["wu", "无"], ["si", "死"]], "input": "liuqu", "target": "留取", "tags": ["poetry"]},
+    {"id": "lit-12", "context": "但愿人长久", "context_parts": [["danyuan", "但愿"], ["renchangjiu", "人长久"]], "input": "qianli", "target": "千里", "tags": ["poetry"]},
+    {"id": "lit-13", "context": "不知细叶谁", "context_parts": [["buzhi", "不知"], ["xiye", "细叶"], ["shui", "谁"]], "input": "eryue", "target": "二月", "tags": ["poetry"]},
+    {"id": "lit-14", "context": "接天莲叶无穷碧", "context_parts": [["jietian", "接天"], ["lianye", "莲叶"], ["wuqiongbi", "无穷碧"]], "input": "yingri", "target": "映日", "tags": ["poetry"]},
+    {"id": "lit-15", "context": "孤帆远影碧空尽", "context_parts": [["gufan", "孤帆"], ["yuan", "远"], ["ying", "影"], ["bikongjin", "碧空尽"]], "input": "weijian", "target": "唯见", "tags": ["poetry"]},
+    {"id": "lit-16", "context": "千山鸟飞绝", "context_parts": [["qianshan", "千山"], ["niaofeijue", "鸟飞绝"]], "input": "wanjing", "target": "万径", "tags": ["poetry"]},
+    {"id": "lit-17", "context": "两个黄鹂鸣翠柳", "context_parts": [["liangge", "两个"], ["huangli", "黄鹂"], ["mingcuiliu", "鸣翠柳"]], "input": "yihang", "target": "一行", "tags": ["poetry"]},
+    {"id": "lit-18", "context": "窗含西岭千秋雪", "context_parts": [["chuang", "窗"], ["han", "含"], ["xiling", "西岭"], ["qianqiuxue", "千秋雪"]], "input": "menbo", "target": "门泊", "tags": ["poetry"]}
+  ]
+}
