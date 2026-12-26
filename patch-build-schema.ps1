@@ -1,11 +1,9 @@
-param(
+﻿param(
   [string]$RimeDir = ''
 )
-# Resolve the Rime user dir when not passed explicitly:
-# env override -> 文枢 registry (HKCU\Software\Wenshu\IME) -> %APPDATA%\Wenshu
-# -> Weasel registry -> %APPDATA%\Rime -> legacy dev dir.
-# 文枢 must come before the Weasel paths: on a 文枢-only install there is no
-# %APPDATA%\Rime at all, and the old order threw 'missing required file'.
+# Resolve the user dir when not passed explicitly:
+# env override -> 文枢 registry (HKCU\Software\Wenshu\IME) -> %APPDATA%\Wenshu.
+# 独立文枢安装不再回退或读取任何小狼毫目录/注册表。
 if (-not $RimeDir) { $RimeDir = $env:RIME_DIR }
 if (-not $RimeDir) {
   try {
@@ -17,13 +15,7 @@ if (-not $RimeDir) {
   $p = Join-Path $env:APPDATA 'Wenshu'
   if (Test-Path -LiteralPath $p) { $RimeDir = $p }
 }
-if (-not $RimeDir) {
-  try {
-    $reg = Get-ItemProperty -Path 'HKCU:\Software\Rime\Weasel' -Name RimeUserDir -ErrorAction Stop
-    if ($reg.RimeUserDir) { $RimeDir = $reg.RimeUserDir }
-  } catch {}
-}
-if (-not $RimeDir) { $RimeDir = Join-Path $env:APPDATA 'Rime' }
+if (-not $RimeDir) { $RimeDir = Join-Path $env:APPDATA 'Wenshu' }
 if (-not (Test-Path -LiteralPath $RimeDir) -and (Test-Path -LiteralPath 'D:\rime-sandbox')) { $RimeDir = 'D:\rime-sandbox' }
 # Weasel 0.17 in this environment never rebuilds build\<schema>.schema.yaml when
 # only *.custom.yaml changed: WeaselDeployer /deploy loads the schemas and then

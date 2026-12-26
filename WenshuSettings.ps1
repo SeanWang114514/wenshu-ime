@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'SilentlyContinue'
+﻿$ErrorActionPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
@@ -105,7 +105,7 @@ function Add-Label([string]$text, [int]$top) {
   $form.Controls.Add($l); return $l
 }
 
-Add-Label '文枢输入法 · 自己的设置面板（底层引擎仍为 Rime/Weasel）' $y
+Add-Label '文枢输入法 · 自己的设置面板（内置 Rime 引擎）' $y
 $y += 28
 Add-Label '外观 / Appearance' $y
 $y += 24

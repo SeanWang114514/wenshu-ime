@@ -6,7 +6,9 @@
 
 ## 下载安装
 
-到 [Releases](https://github.com/SeanWang114514/wenshu-ime/releases) 下载最新 `wenshu-ime-<版本>-installer.exe`，双击安装即可（装完自动注册输入法并部署方案）。
+到 [Releases](https://github.com/SeanWang114514/wenshu-ime/releases) 下载最新 `WenshuIME-Setup-<版本>.exe`（或 `WenshuIME-<版本>.zip`），双击安装即可（装完自动注册输入法并部署方案）。
+
+安装包是自包含的：自带 `WenshuServer.exe`、`WenshuDeployer.exe`、`WenshuSetup.exe`、`wenshu.dll` / `wenshux64.dll`、`rime.dll` 以及模型与配置，**不依赖系统里预装的小狼毫（Weasel）**，也不会读写小狼毫的注册表或用户目录。
 
 - 首次使用：`Win + Space` 切到「文枢输入法」
 - 配置目录：`%APPDATA%\Wenshu`
@@ -83,7 +85,7 @@ pwsh -NoProfile -File packaging\verify-release-asset.ps1 -AssetPath .\wenshu-ime
 
 ## 已知限制
 
-- 底层仍保留 Rime/Weasel 引擎与内部符号，但设置界面、状态图标与自启项已改为文枢；本地最新自解压包包含新 UI 与语音球。
+- 运行时自带 Rime 引擎及其内部符号（部分内部配置文件名/日志仍含 Weasel 字样），但**不依赖外部安装的小狼毫**；设置界面、状态图标、注册表键与自启项均为文枢自己的。
 - 语音功能需要自备 GGUF 模型（`下载Qwen模型.bat`）或填云端 ASR 参数；仓库不附带模型。
 - 已停用 Nova GPT-2 重排（`nova_lm_filter`）：它在 `u` 拆字 / `uuid` 这类非拼音候选上会让 `rime.dll` 空指针崩溃，详见 `docs/`。
 

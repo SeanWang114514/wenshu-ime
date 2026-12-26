@@ -57,7 +57,7 @@ begin Result := WantSayIt() and Choices.Checked[1]; end;
 procedure InitializeWizard();
 begin
   FeaturePage := CreateCustomPage(wpWelcome, '文枢功能与安装配置', '文枢输入法、智能候选词与 SayIt 语音输入');
-  AddText(FeaturePage, '文枢：独立品牌与设置中心；Rime：输入引擎；Weasel 衍生框架：Windows TSF 集成。核心运行时、GPT2 候选模型与神经预测模型会一并安装。升级保留用户词库与个性配置。', 0, 64);
+  AddText(FeaturePage, '文枢：独立品牌与设置中心；内置 Rime 输入引擎与 Windows TSF 集成。核心运行时、GPT2 候选模型与神经预测模型随包自包含安装，无需另行安装其他输入法运行库。升级保留用户词库与个性配置。', 0, 64);
   Choices := TNewCheckListBox.Create(FeaturePage); Choices.Parent := FeaturePage.Surface;
   Choices.Left := 0; Choices.Top := ScaleY(70); Choices.Width := FeaturePage.SurfaceWidth;
   Choices.Height := FeaturePage.SurfaceHeight - ScaleY(76);
