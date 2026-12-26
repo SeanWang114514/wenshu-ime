@@ -123,3 +123,11 @@ Next Steps:
 - Release: https://github.com/SeanWang114514/wenshu-ime/releases/tag/v1.0.20
 - Tag `v1.0.20` -> commit `b35324b`，main 已推送。
 - 资产 `WenshuIME-1.0.20-Setup.exe` 137,625,550 B sha256 `1a5ab709…3ad57d`；`WenshuIME-1.0.20.zip` 148,496,577 B sha256 `312dc1bb…e5b2db`；与本地一致，下载端点 HTTP 200。
+
+## 安装器独立于小狼毫与 1.1.4 发布（2026-12-27）
+
+- 源码提交 `2f967ca fix(packaging): make installer self-contained without Weasel`：安装器文案、`repair-wenshu.ps1`、`WenshuSettings.ps1`、根目录安装/重建部署/补丁脚本去除外部小狼毫依赖与回退；`install.ps1` 补齐程序目录 `install.ps1` 复制，`verify-install.ps1` SayIt 检查按布局判断。
+- 构建输入：恢复 `D:\VibeCoding\wenshu-package\profile-data\nova_lm\gpt2.gguf`（116,198,144 B，SHA-256 `b72e0c8728e05454677373c700aba7860c8595c589d73b39683e3de2671708e3`）；charmap.tsv SHA-256 `dd2acac0bbf15361653be94d6fe74736f38ed365702b1d7b799167b3366e77a6`。
+- 产物：`D:\VibeCoding\wenshu-ime\out\WenshuIME-1.1.4.zip` 210,213,662 B SHA-256 `F7F14FAD7782B4AD8C703B56048B744E4FB258191DC634123B63A5441110E3D2`；`WenshuIME-Setup-1.1.4.exe` 202,325,613 B SHA-256 `5C2A2A0A1587A84896664420FA6AA67F5D173E4395E3360FCD6E35D15EECF5BE`（Inno Setup 6，256 ZIP entries）。
+- 验证：解包 `Assert-WenshuPackage` PASS；源码回放 `ACCEPT_RESULT: PASS 30/30`；隔离安装布局回放 `ACCEPT_RESULT: PASS 30/30`；包内 `repair-wenshu.ps1` 无 Weasel GUID/配置项，`install.ps1`/`uninstall.ps1`/`verify-install.ps1` UTF-8 BOM + PS5 Parser 通过。详见 `docs/RELEASE-1.1.4.md`。
+- GitHub Release: `v1.1.4`（资产 `WenshuIME-Setup-1.1.4.exe`、`WenshuIME-1.1.4.zip`）。

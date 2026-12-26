@@ -3,6 +3,16 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 本项目在真机（Windows 11 + Weasel 0.17.4 + librime 1.13.1 + rime-ice）上验证。
 
+## v1.1.4（2026-12-27）
+
+### 修复
+
+- 安装包改为完全独立于小狼毫：`WenshuIME-Setup-1.1.4.exe` 自带全部文枢运行时与模型，不要求预装 Weasel；安装器功能页文案改为内置 Rime 引擎自包含安装。
+- `repair-wenshu.ps1` 不再读取或写入小狼毫的语言配置项；只调整文枢在 zh-Hans 输入法列表中的顺序。
+- 根目录 `安装-收尾.ps1`、`重建部署.bat`、`patch-build-schema.ps1` 改用 `HKCU\Software\Wenshu\IME`、`%APPDATA%\Wenshu`、`WenshuServer.exe` / `WenshuDeployer.exe`，去掉 Weasel 路径与注册表回退。
+- `WenshuSettings.ps1` 与包内 `README.txt` 改为独立版文案；安装时额外复制 `install.ps1` 到程序目录，修复安装后 `verify-install.bat` 缺 `install.ps1` 的问题；`verify-install.ps1` 的 SayIt 检查按源码/安装布局分别判断。
+- 产物：`out\WenshuIME-1.1.4.zip` 210,213,662 B SHA-256 `F7F14FAD7782B4AD8C703B56048B744E4FB258191DC634123B63A5441110E3D2`；`out\WenshuIME-Setup-1.1.4.exe` 202,325,613 B SHA-256 `5C2A2A0A1587A84896664420FA6AA67F5D173E4395E3360FCD6E35D15EECF5BE`。隔离源码回放与安装布局回放均 PASS 30/30；详见 docs/RELEASE-1.1.4.md。
+
 ## 未发布
 
 ### 清理
