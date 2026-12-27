@@ -1,6 +1,6 @@
 ﻿# build-release.ps1 — build the complete Wenshu runtime payload, then wrap it with the SayIt wizard.
 param(
-  [string]$Version = '1.1.0',
+  [string]$Version = '1.1.5',
   [switch]$SkipZip,
   [switch]$SkipExe,
   [switch]$KeepStage

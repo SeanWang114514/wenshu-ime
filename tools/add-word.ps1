@@ -5,24 +5,23 @@
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $ErrorActionPreference = 'Stop'
 
-# Rime 用户目录解析：环境变量覆盖 -> 注册表 RimeUserDir -> %APPDATA%\Rime -> 旧开发目录
+# 文枢用户目录解析：环境变量覆盖 -> HKCU\Software\Wenshu\IME -> %APPDATA%\Wenshu
 $rimeDir = $env:RIME_DIR
 if (-not $rimeDir) {
     try {
-        $reg = Get-ItemProperty -Path 'HKCU:\Software\Rime\Weasel' -Name RimeUserDir -ErrorAction Stop
+        $reg = Get-ItemProperty -Path 'HKCU:\Software\Wenshu\IME' -Name RimeUserDir -ErrorAction Stop
         if ($reg.RimeUserDir) { $rimeDir = $reg.RimeUserDir }
     } catch {}
 }
-if (-not $rimeDir) { $rimeDir = Join-Path $env:APPDATA 'Rime' }
-if (-not (Test-Path -LiteralPath $rimeDir) -and (Test-Path -LiteralPath 'D:\rime-sandbox')) { $rimeDir = 'D:\rime-sandbox' }
+if (-not $rimeDir) { $rimeDir = Join-Path $env:APPDATA 'Wenshu' }
 $charDict = Join-Path $rimeDir 'cn_dicts\8105.dict.yaml'
 $mydict   = Join-Path $rimeDir 'cn_dicts\mydict.dict.yaml'
 
-# 从运行中的 WeaselServer 定位部署程序（不硬编码安装路径）
+# 从运行中的 WenshuServer 定位文枢部署程序（不硬编码安装路径）
 $deployer = $null
-$proc = Get-Process WeaselServer -ErrorAction SilentlyContinue | Select-Object -First 1
+$proc = Get-Process WenshuServer -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($proc -and $proc.Path) {
-    $cand = Join-Path (Split-Path $proc.Path) 'WeaselDeployer.exe'
+    $cand = Join-Path (Split-Path $proc.Path) 'WenshuDeployer.exe'
     if (Test-Path $cand) { $deployer = $cand }
 }
 
@@ -120,10 +119,10 @@ function Main {
                 Write-Host '正在启动部署程序…' -ForegroundColor Cyan
                 Start-Process $deployer
             } else {
-                Write-Host '没找到 WeaselDeployer.exe，请右键任务栏小狼毫图标 →【重新部署】' -ForegroundColor Yellow
+                Write-Host '没找到 WenshuDeployer.exe，请运行「修复文枢」或重新运行安装包。' -ForegroundColor Yellow
             }
         } else {
-            Write-Host '记得稍后右键任务栏小狼毫图标 →【重新部署】，新词才会生效' -ForegroundColor Yellow
+            Write-Host '记得稍后运行「修复文枢」重新部署，新词才会生效' -ForegroundColor Yellow
         }
     }
 }

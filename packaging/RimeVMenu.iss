@@ -1,6 +1,6 @@
 ; Wenshu full-runtime installer. Program and user data stay separate.
 #ifndef MyAppVersion
-  #define MyAppVersion "1.1.4"
+  #define MyAppVersion "1.1.5"
 #endif
 #define MyStageDir "..\stage\WenshuIME-" + MyAppVersion
 [Setup]
@@ -11,11 +11,15 @@ AppPublisher=文枢
 DefaultDirName={autopf}\Wenshu
 DisableDirPage=yes
 DisableProgramGroupPage=yes
+DisableWelcomePage=no
+DisableReadyPage=no
+DisableFinishedPage=no
 UsePreviousAppDir=no
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 WizardStyle=modern
+SetupIconFile=..\dev\tray-brand\src\brand.ico
 OutputDir=..\out
 OutputBaseFilename=WenshuIME-Setup-{#MyAppVersion}
 Compression=lzma2/normal
@@ -56,12 +60,13 @@ function WantOrb(): Boolean;
 begin Result := WantSayIt() and Choices.Checked[1]; end;
 procedure InitializeWizard();
 begin
-  FeaturePage := CreateCustomPage(wpWelcome, '文枢功能与安装配置', '文枢输入法、智能候选词与 SayIt 语音输入');
-  AddText(FeaturePage, '文枢：独立品牌与设置中心；内置 Rime 输入引擎与 Windows TSF 集成。核心运行时、GPT2 候选模型与神经预测模型随包自包含安装，无需另行安装其他输入法运行库。升级保留用户词库与个性配置。', 0, 64);
+  FeaturePage := CreateCustomPage(wpWelcome, '文枢独立安装向导', '完全自包含，无需预装小狼毫或其他 Rime 前端');
+  AddText(FeaturePage, '本安装包是文枢输入法完整独立版：WenshuServer、WenshuDeployer、WenshuSetup、rime.dll、Windows TSF 集成、配置、词库、GPT-2 候选模型与神经预测模型全部随包提供。安装不会读取、修改或依赖外部小狼毫。升级保留用户词库与个性配置。', 0, 78);
+  AddText(FeaturePage, '可选组件：SayIt 语音输入安装包已内嵌，不联网下载；本地语音模型或云端 API 需在首次运行时自行配置。', 84, 42);
   Choices := TNewCheckListBox.Create(FeaturePage); Choices.Parent := FeaturePage.Surface;
-  Choices.Left := 0; Choices.Top := ScaleY(70); Choices.Width := FeaturePage.SurfaceWidth;
-  Choices.Height := FeaturePage.SurfaceHeight - ScaleY(76);
-  Choices.AddCheckBox('安装 SayIt v2.2.7 语音输入', '官方独立应用；模型、API、音频设备在 SayIt 中管理', 0, True, True, False, True, nil);
+  Choices.Left := 0; Choices.Top := ScaleY(130); Choices.Width := FeaturePage.SurfaceWidth;
+  Choices.Height := FeaturePage.SurfaceHeight - ScaleY(136);
+  Choices.AddCheckBox('安装 SayIt v2.2.7 语音输入（可选）', '安装包已内嵌；模型、API、音频设备在 SayIt 中管理', 0, True, True, False, True, nil);
   Choices.AddCheckBox('启用 SayIt 原生悬浮球', '替代旧语音悬浮球；首次运行仍需完成 SayIt 的模型或 API 配置', 0, True, True, False, True, nil);
   VoicePage := CreateCustomPage(wpReady, 'SayIt 语音输入配置', '安装完成后是否立即进入 SayIt 配置？');
   AddText(VoicePage, '可在 SayIt 中选择本地模型、下载模型或配置云端 API、API Key、麦克风和识别参数。文枢设置中心提供状态摘要与打开入口。云服务可能收费；本安装包不含语音模型。', 0, 76);

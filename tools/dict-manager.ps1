@@ -12,7 +12,7 @@ $ErrorActionPreference = 'Stop'
 $rimeDir = 'D:\rime-sandbox'
 if (-not (Test-Path -LiteralPath $rimeDir)) {
   try {
-    $reg = Get-ItemProperty -Path 'HKCU:\Software\Rime\Weasel' -Name RimeUserDir -ErrorAction Stop
+    $reg = Get-ItemProperty -Path 'HKCU:\Software\Wenshu\IME' -Name RimeUserDir -ErrorAction Stop
     if ($reg.RimeUserDir -and (Test-Path -LiteralPath $reg.RimeUserDir)) { $rimeDir = $reg.RimeUserDir }
   } catch { }
 }
@@ -308,7 +308,7 @@ function New-ManagerWindow {
           <TextBlock x:Name="lblPath" FontSize="12" Foreground="#605E5C" TextWrapping="Wrap"/>
           <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
             <Button x:Name="btnOpenFolder" Content="打开所在文件夹" Style="{StaticResource BtnDefault}"/>
-            <TextBlock Text="改完记得重新部署输入法（右键任务栏小狼毫图标 → 重新部署）"
+            <TextBlock Text="改完记得重新部署输入法（运行「修复文枢」）"
                        FontSize="12" Foreground="#A19F9D" VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap"/>
           </StackPanel>
         </StackPanel>

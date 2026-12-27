@@ -32,6 +32,7 @@ shots/
 backup/
 _backup-*/
 _dict-staging/
+tests/results/
 __pycache__/
 *.pyc
 ps2exe_pkg/
