@@ -1,0 +1,1010 @@
+{
+ "name": "v2_dev",
+ "description": "自建独立评测集：诗词/日常/科技/口语/无上文/单字。每例含 split 字段。",
+ "cases": [
+  {
+   "id": "v2-003",
+   "context": "海内存知己天涯若",
+   "context_parts": [
+    [
+     "hainei",
+     "海内"
+    ],
+    [
+     "cun",
+     "存"
+    ],
+    [
+     "zhiji",
+     "知己"
+    ],
+    [
+     "tianya",
+     "天涯"
+    ],
+    [
+     "ruo",
+     "若"
+    ]
+   ],
+   "input": "bilin",
+   "target": "比邻",
+   "tags": [
+    "poetry"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-006",
+   "context": "无可奈何花落去似曾相识燕",
+   "context_parts": [
+    [
+     "wukenaihe",
+     "无可奈何"
+    ],
+    [
+     "hualuoqu",
+     "花落去"
+    ],
+    [
+     "sicengxiangshi",
+     "似曾相识"
+    ],
+    [
+     "yan",
+     "燕"
+    ]
+   ],
+   "input": "guilai",
+   "target": "归来",
+   "tags": [
+    "poetry"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-007",
+   "context": "大漠孤烟直长河",
+   "context_parts": [
+    [
+     "damo",
+     "大漠"
+    ],
+    [
+     "guyan",
+     "孤烟"
+    ],
+    [
+     "zhi",
+     "直"
+    ],
+    [
+     "changhe",
+     "长河"
+    ]
+   ],
+   "input": "luori",
+   "target": "落日",
+   "tags": [
+    "poetry"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-010",
+   "context": "落霞与孤鹜齐飞秋水共长天",
+   "context_parts": [
+    [
+     "luoxia",
+     "落霞"
+    ],
+    [
+     "yu",
+     "与"
+    ],
+    [
+     "guwu",
+     "孤鹜"
+    ],
+    [
+     "qifei",
+     "齐飞"
+    ],
+    [
+     "qiushui",
+     "秋水"
+    ],
+    [
+     "gong",
+     "共"
+    ],
+    [
+     "changtian",
+     "长天"
+    ]
+   ],
+   "input": "yise",
+   "target": "一色",
+   "tags": [
+    "poetry"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-014",
+   "context": "周末我们全家去",
+   "context_parts": [
+    [
+     "zhoumo",
+     "周末"
+    ],
+    [
+     "women",
+     "我们"
+    ],
+    [
+     "quanjia",
+     "全家"
+    ],
+    [
+     "qu",
+     "去"
+    ]
+   ],
+   "input": "gongyuan",
+   "target": "公园",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-016",
+   "context": "他每天晚上坚持",
+   "context_parts": [
+    [
+     "ta",
+     "他"
+    ],
+    [
+     "meitian",
+     "每天"
+    ],
+    [
+     "wanshang",
+     "晚上"
+    ],
+    [
+     "jianchi",
+     "坚持"
+    ]
+   ],
+   "input": "paobu",
+   "target": "跑步",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-024",
+   "context": "路上注意",
+   "context_parts": [
+    [
+     "lushang",
+     "路上"
+    ],
+    [
+     "zhuyi",
+     "注意"
+    ]
+   ],
+   "input": "anquan",
+   "target": "安全",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-029",
+   "context": "别担心一切都会好",
+   "context_parts": [
+    [
+     "bie",
+     "别"
+    ],
+    [
+     "danxin",
+     "担心"
+    ],
+    [
+     "yiqie",
+     "一切"
+    ],
+    [
+     "dou",
+     "都"
+    ],
+    [
+     "huihao",
+     "会好"
+    ]
+   ],
+   "input": "qilai",
+   "target": "起来",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-031",
+   "context": "周末有空一起",
+   "context_parts": [
+    [
+     "zhoumo",
+     "周末"
+    ],
+    [
+     "youkong",
+     "有空"
+    ],
+    [
+     "yiqi",
+     "一起"
+    ]
+   ],
+   "input": "guangjie",
+   "target": "逛街",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-032",
+   "context": "这家店的咖啡味道",
+   "context_parts": [
+    [
+     "zhejia",
+     "这家"
+    ],
+    [
+     "dian",
+     "店"
+    ],
+    [
+     "de",
+     "的"
+    ],
+    [
+     "kafei",
+     "咖啡"
+    ],
+    [
+     "weidao",
+     "味道"
+    ]
+   ],
+   "input": "henhao",
+   "target": "很好",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-035",
+   "context": "弟弟正在房间里写",
+   "context_parts": [
+    [
+     "didi",
+     "弟弟"
+    ],
+    [
+     "zhengzai",
+     "正在"
+    ],
+    [
+     "fangjian",
+     "房间"
+    ],
+    [
+     "li",
+     "里"
+    ],
+    [
+     "xie",
+     "写"
+    ]
+   ],
+   "input": "zuoye",
+   "target": "作业",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-038",
+   "context": "我们打算下个月去",
+   "context_parts": [
+    [
+     "women",
+     "我们"
+    ],
+    [
+     "dasuan",
+     "打算"
+    ],
+    [
+     "xiageyue",
+     "下个月"
+    ],
+    [
+     "qu",
+     "去"
+    ]
+   ],
+   "input": "lvyou",
+   "target": "旅游",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-041",
+   "context": "他昨天晚上睡得很",
+   "context_parts": [
+    [
+     "ta",
+     "他"
+    ],
+    [
+     "zuotian",
+     "昨天"
+    ],
+    [
+     "wanshang",
+     "晚上"
+    ],
+    [
+     "shui",
+     "睡"
+    ],
+    [
+     "de",
+     "得"
+    ],
+    [
+     "hen",
+     "很"
+    ]
+   ],
+   "input": "wan",
+   "target": "晚",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-043",
+   "context": "请把桌子上的书收",
+   "context_parts": [
+    [
+     "qing",
+     "请"
+    ],
+    [
+     "ba",
+     "把"
+    ],
+    [
+     "zhuozi",
+     "桌子"
+    ],
+    [
+     "shang",
+     "上"
+    ],
+    [
+     "de",
+     "的"
+    ],
+    [
+     "shu",
+     "书"
+    ],
+    [
+     "shou",
+     "收"
+    ]
+   ],
+   "input": "qilai",
+   "target": "起来",
+   "tags": [
+    "daily"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-052",
+   "context": "这段代码的运行",
+   "context_parts": [
+    [
+     "zheduan",
+     "这段"
+    ],
+    [
+     "daima",
+     "代码"
+    ],
+    [
+     "de",
+     "的"
+    ],
+    [
+     "yunxing",
+     "运行"
+    ]
+   ],
+   "input": "xingneng",
+   "target": "性能",
+   "tags": [
+    "tech"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-057",
+   "context": "我们需要进一步",
+   "context_parts": [
+    [
+     "women",
+     "我们"
+    ],
+    [
+     "xuyao",
+     "需要"
+    ],
+    [
+     "jinyibu",
+     "进一步"
+    ]
+   ],
+   "input": "taolun",
+   "target": "讨论",
+   "tags": [
+    "tech"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-061",
+   "context": "接口返回的错误",
+   "context_parts": [
+    [
+     "jiekou",
+     "接口"
+    ],
+    [
+     "fanhui",
+     "返回"
+    ],
+    [
+     "de",
+     "的"
+    ],
+    [
+     "cuowu",
+     "错误"
+    ]
+   ],
+   "input": "xinxi",
+   "target": "信息",
+   "tags": [
+    "tech"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-062",
+   "context": "请确认线上的",
+   "context_parts": [
+    [
+     "qing",
+     "请"
+    ],
+    [
+     "queren",
+     "确认"
+    ],
+    [
+     "xianshang",
+     "线上"
+    ],
+    [
+     "de",
+     "的"
+    ]
+   ],
+   "input": "shuju",
+   "target": "数据",
+   "tags": [
+    "tech"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-063",
+   "context": "我们正在优化系统",
+   "context_parts": [
+    [
+     "women",
+     "我们"
+    ],
+    [
+     "zhengzai",
+     "正在"
+    ],
+    [
+     "youhua",
+     "优化"
+    ],
+    [
+     "xitong",
+     "系统"
+    ]
+   ],
+   "input": "xingneng",
+   "target": "性能",
+   "tags": [
+    "tech"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-064",
+   "context": "请把日志文件",
+   "context_parts": [
+    [
+     "qing",
+     "请"
+    ],
+    [
+     "ba",
+     "把"
+    ],
+    [
+     "rizhi",
+     "日志"
+    ],
+    [
+     "wenjian",
+     "文件"
+    ]
+   ],
+   "input": "baocun",
+   "target": "保存",
+   "tags": [
+    "tech"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-067",
+   "context": "请在提交代码之前先",
+   "context_parts": [
+    [
+     "qing",
+     "请"
+    ],
+    [
+     "zai",
+     "在"
+    ],
+    [
+     "tijiao",
+     "提交"
+    ],
+    [
+     "daima",
+     "代码"
+    ],
+    [
+     "zhiqian",
+     "之前"
+    ],
+    [
+     "xian",
+     "先"
+    ]
+   ],
+   "input": "ceshi",
+   "target": "测试",
+   "tags": [
+    "tech"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-068",
+   "context": "防火墙拦截了异常",
+   "context_parts": [
+    [
+     "fanghuoqiang",
+     "防火墙"
+    ],
+    [
+     "lanjie",
+     "拦截"
+    ],
+    [
+     "le",
+     "了"
+    ],
+    [
+     "yichang",
+     "异常"
+    ]
+   ],
+   "input": "qingqiu",
+   "target": "请求",
+   "tags": [
+    "tech"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-075",
+   "context": "麻烦你帮我看",
+   "context_parts": [
+    [
+     "mafan",
+     "麻烦"
+    ],
+    [
+     "ni",
+     "你"
+    ],
+    [
+     "bang",
+     "帮"
+    ],
+    [
+     "wo",
+     "我"
+    ],
+    [
+     "kan",
+     "看"
+    ]
+   ],
+   "input": "yixia",
+   "target": "一下",
+   "tags": [
+    "spoken"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-085",
+   "context": "我们最好提前做",
+   "context_parts": [
+    [
+     "women",
+     "我们"
+    ],
+    [
+     "zuihao",
+     "最好"
+    ],
+    [
+     "tiqian",
+     "提前"
+    ],
+    [
+     "zuo",
+     "做"
+    ]
+   ],
+   "input": "zhunbei",
+   "target": "准备",
+   "tags": [
+    "spoken"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-086",
+   "context": "他一上午都在",
+   "context_parts": [
+    [
+     "ta",
+     "他"
+    ],
+    [
+     "yi",
+     "一"
+    ],
+    [
+     "shangwu",
+     "上午"
+    ],
+    [
+     "dou",
+     "都"
+    ],
+    [
+     "zai",
+     "在"
+    ]
+   ],
+   "input": "mang",
+   "target": "忙",
+   "tags": [
+    "spoken"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-087",
+   "context": "你们两个人都别",
+   "context_parts": [
+    [
+     "nimen",
+     "你们"
+    ],
+    [
+     "liangge",
+     "两个"
+    ],
+    [
+     "ren",
+     "人"
+    ],
+    [
+     "dou",
+     "都"
+    ],
+    [
+     "bie",
+     "别"
+    ]
+   ],
+   "input": "zou",
+   "target": "走",
+   "tags": [
+    "spoken"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-089",
+   "context": "你要是不去我也不",
+   "context_parts": [
+    [
+     "ni",
+     "你"
+    ],
+    [
+     "yaoshi",
+     "要是"
+    ],
+    [
+     "bu",
+     "不"
+    ],
+    [
+     "qu",
+     "去"
+    ],
+    [
+     "wo",
+     "我"
+    ],
+    [
+     "ye",
+     "也"
+    ],
+    [
+     "bu",
+     "不"
+    ]
+   ],
+   "input": "qu",
+   "target": "去",
+   "tags": [
+    "spoken"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-090",
+   "context": "这次考试的题目很",
+   "context_parts": [
+    [
+     "zheci",
+     "这次"
+    ],
+    [
+     "kaoshi",
+     "考试"
+    ],
+    [
+     "de",
+     "的"
+    ],
+    [
+     "timu",
+     "题目"
+    ],
+    [
+     "hen",
+     "很"
+    ]
+   ],
+   "input": "nan",
+   "target": "难",
+   "tags": [
+    "spoken"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-096",
+   "context": "",
+   "context_parts": [],
+   "input": "xuexi",
+   "target": "学习",
+   "tags": [
+    "nocontext"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-097",
+   "context": "",
+   "context_parts": [],
+   "input": "shenghuo",
+   "target": "生活",
+   "tags": [
+    "nocontext"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-099",
+   "context": "",
+   "context_parts": [],
+   "input": "diannao",
+   "target": "电脑",
+   "tags": [
+    "nocontext"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-105",
+   "context": "",
+   "context_parts": [],
+   "input": "zhongguo",
+   "target": "中国",
+   "tags": [
+    "nocontext"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-109",
+   "context": "今天心情很",
+   "context_parts": [
+    [
+     "jintian",
+     "今天"
+    ],
+    [
+     "xinqing",
+     "心情"
+    ],
+    [
+     "hen",
+     "很"
+    ]
+   ],
+   "input": "hao",
+   "target": "好",
+   "tags": [
+    "single"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-116",
+   "context": "他正在吃米",
+   "context_parts": [
+    [
+     "ta",
+     "他"
+    ],
+    [
+     "zhengzai",
+     "正在"
+    ],
+    [
+     "chi",
+     "吃"
+    ],
+    [
+     "mi",
+     "米"
+    ]
+   ],
+   "input": "fan",
+   "target": "饭",
+   "tags": [
+    "single"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-117",
+   "context": "她笑得很",
+   "context_parts": [
+    [
+     "ta",
+     "她"
+    ],
+    [
+     "xiao",
+     "笑"
+    ],
+    [
+     "de",
+     "得"
+    ],
+    [
+     "hen",
+     "很"
+    ]
+   ],
+   "input": "tian",
+   "target": "甜",
+   "tags": [
+    "single"
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "v2-119",
+   "context": "你走路慢一",
+   "context_parts": [
+    [
+     "ni",
+     "你"
+    ],
+    [
+     "zoulu",
+     "走路"
+    ],
+    [
+     "man",
+     "慢"
+    ],
+    [
+     "yi",
+     "一"
+    ]
+   ],
+   "input": "dian",
+   "target": "点",
+   "tags": [
+    "single"
+   ],
+   "split": "dev"
+  }
+ ]
+}

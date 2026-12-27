@@ -8,11 +8,15 @@
 --   prediction/model: ""          # 空=用户目录/neural/sentence-model.safetensors
 --   prediction/max_candidates: 12 # <=12
 --   prediction/strength: 0.65     # 模型 rank 占比；0=纯基准序，1=纯模型序
+--   prediction/nova_bonus: 3.0    # Nova 改写候选在上下文一致性检查通过后的名次奖励
+--   prediction/nova_max_gap: 2.5  # Nova 候选相对模型最佳的归一化分数落后上限
+--   prediction/no_context_strength: 0.35 # 无左上文时模型占比，避免压过引擎基准序
 -- `off` 只关闭本滤镜；Nova 自己的 nova_lm/enabled、nova_bridge/enabled 等开关不受影响。
 --
 -- 为什么按字符归一化：native score_sentences 返回的是逐字符 logP 之和（未归一化，
 -- sentence_model.h:147-157 / sentence_model.cpp:1189-1198）。直接用总分会让短句恒压长句。
--- 这里以 score / max(1, UTF-8 字符数) 给模型排序，再与基准 rank 融合；
+-- 这里以 score / max(1, 汉字数) 给模型排序，再与基准 rank 融合；纯 ASCII/翻译候选
+-- 没有汉字，不参加中文神经重排（避免 "Feb." 这类 4 字符候选靠长度优势压制中文词）。
 -- 绝不把 librime quality 与 logprob 相加。
 local M = {}
 
@@ -66,12 +70,22 @@ local function read_cfg(env)
   if n < 1 or n > MODEL_LIMIT then n = MODEL_LIMIT end
   local strength = cfg(c, "get_double", "strength", 0.65)
   if strength < 0 then strength = 0 elseif strength > 1 then strength = 1 end
+  local no_context_strength = cfg(c, "get_double", "no_context_strength", 0.35)
+  if no_context_strength < 0 then no_context_strength = 0
+  elseif no_context_strength > 1 then no_context_strength = 1 end
+  local nova_bonus = cfg(c, "get_double", "nova_bonus", 3.0)
+  if nova_bonus < 0 then nova_bonus = 0 end
+  local nova_max_gap = cfg(c, "get_double", "nova_max_gap", 2.5)
+  if nova_max_gap < 0 then nova_max_gap = 0 end
   return {
     enabled = cfg(c, "get_bool", "enabled", true),
     mode = mode,
     model = model,
     max_candidates = n,
     strength = strength,
+    no_context_strength = no_context_strength,
+    nova_bonus = nova_bonus,
+    nova_max_gap = nova_max_gap,
   }
 end
 
@@ -126,6 +140,32 @@ end
 
 local function char_count(s)
   return #utf8_chars(s or "")
+end
+
+local function is_han_cp(cp)
+  return (cp >= 0x3400 and cp <= 0x4DBF)
+      or (cp >= 0x4E00 and cp <= 0x9FFF)
+      or (cp >= 0xF900 and cp <= 0xFAFF)
+      or (cp >= 0x20000 and cp <= 0x2FA1F)
+end
+
+local function han_count(s)
+  local n = 0
+  for _, ch in ipairs(utf8_chars(s or "")) do
+    local a = ch:byte(1) or 0
+    local cp = a
+    if a >= 0xF0 then
+      cp = ((a % 16) * 262144) + ((ch:byte(2) or 128) % 64) * 4096
+         + ((ch:byte(3) or 128) % 64) * 64 + ((ch:byte(4) or 128) % 64)
+    elseif a >= 0xE0 then
+      cp = ((a % 16) * 4096) + ((ch:byte(2) or 128) % 64) * 64
+         + ((ch:byte(3) or 128) % 64)
+    elseif a >= 0xC0 then
+      cp = ((a % 32) * 64) + ((ch:byte(2) or 128) % 64)
+    end
+    if is_han_cp(cp) then n = n + 1 end
+  end
+  return n
 end
 
 local function truncate_bytes(s, max)
@@ -210,7 +250,7 @@ end
 local function eligible(c, raw, blocked)
   local text = field(c, "text")
   if type(text) ~= "string" or text == "" then return false end
-  if text:match("^[A-Za-z]+$") then return false end
+  if han_count(text) == 0 then return false end
   if blocked ~= "" and text == blocked then return false end
   if field(c, "start") ~= 0 or field(c, "_end") ~= #raw then return false end
   local typ = tostring(field(c, "type") or "")
@@ -260,13 +300,20 @@ local function compute(prefix, ctx, raw, cfg, env)
   if context == "-" then context = "" end
   context = truncate_bytes(context, MAX_CONTEXT_BYTES)
   local limit = math.min(#prefix, cfg.max_candidates)
-  local positions, texts = {}, {}
+  local positions, texts, dropped = {}, {}, {}
   local blocked = (get(ctx, "prediction/guard_reverted") == "1")
       and get(ctx, "prediction/guard_blocked_text") or ""
+  local seen = {}
   for i = 1, limit do
     if eligible(prefix[i], raw, blocked) then
-      positions[#positions + 1] = i
-      texts[#texts + 1] = tostring(field(prefix[i], "text"))
+      local text = tostring(field(prefix[i], "text"))
+      if seen[text] then
+        dropped[i] = true
+      else
+        seen[text] = true
+        positions[#positions + 1] = i
+        texts[#texts + 1] = text
+      end
     end
   end
   if #positions == 0 then
@@ -299,8 +346,12 @@ local function compute(prefix, ctx, raw, cfg, env)
   for j, pos in ipairs(positions) do
     ranked[#ranked + 1] = {
       pos = pos, base = j,
-      score = scores[j] / math.max(1, char_count(texts[j])),
+      score = scores[j] / math.max(1, han_count(texts[j])),
     }
+  end
+  local best_score = -math.huge
+  for _, item in ipairs(ranked) do
+    if item.score > best_score then best_score = item.score end
   end
   local by_score = {}
   for j, item in ipairs(ranked) do by_score[j] = item end
@@ -309,17 +360,48 @@ local function compute(prefix, ctx, raw, cfg, env)
     return a.base < b.base
   end)
   for j, item in ipairs(by_score) do item.rank = j end
+  local has_context = context ~= ""
+  local use_strength = cfg.strength
+  if not has_context and get(ctx, "prediction/captured") == "1" then
+    use_strength = cfg.no_context_strength
+  end
+  if use_strength == 0 then
+    local plain = {}
+    for i, c in ipairs(prefix) do plain[i] = c end
+    return plain, "ok", "rime", top, nova_text
+  end
+  for _, item in ipairs(ranked) do
+    item.fused = (1 - use_strength) * item.base + use_strength * item.rank
+  end
+  if has_context and nova_text ~= "" and cfg.nova_bonus > 0 then
+    local nova_item = nil
+    for _, item in ipairs(ranked) do
+      if texts[item.base] == nova_text then nova_item = item; break end
+    end
+    if nova_item and (best_score - nova_item.score) <= cfg.nova_max_gap then
+      nova_item.fused = nova_item.fused - cfg.nova_bonus
+    end
+  end
   table.sort(ranked, function(a, b)
-    local fa = (1 - cfg.strength) * a.base + cfg.strength * a.rank
-    local fb = (1 - cfg.strength) * b.base + cfg.strength * b.rank
-    if fa ~= fb then return fa < fb end
+    if a.fused ~= b.fused then return a.fused < b.fused end
     if a.rank ~= b.rank then return a.rank < b.rank end
     return a.base < b.base
   end)
 
   local out = {}
-  for i, c in ipairs(prefix) do out[i] = c end
-  for j, pos in ipairs(positions) do out[pos] = prefix[ranked[j].pos] end
+  local slot = {}
+  for j, pos in ipairs(positions) do slot[pos] = j end
+  for i = 1, #prefix do
+    if not dropped[i] then
+      local j = slot[i]
+      if j then
+        local item = ranked[j]
+        out[#out + 1] = prefix[item.pos]
+      else
+        out[#out + 1] = prefix[i]
+      end
+    end
+  end
   local winner = tostring(field(out[1], "text") or "")
   local source = (nova_text ~= "" and winner == nova_text) and "nova"
       or (winner ~= top and "msime" or "rime")

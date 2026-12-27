@@ -131,3 +131,12 @@ Next Steps:
 - 产物：`D:\VibeCoding\wenshu-ime\out\WenshuIME-1.1.4.zip` 210,213,662 B SHA-256 `F7F14FAD7782B4AD8C703B56048B744E4FB258191DC634123B63A5441110E3D2`；`WenshuIME-Setup-1.1.4.exe` 202,325,613 B SHA-256 `5C2A2A0A1587A84896664420FA6AA67F5D173E4395E3360FCD6E35D15EECF5BE`（Inno Setup 6，256 ZIP entries）。
 - 验证：解包 `Assert-WenshuPackage` PASS；源码回放 `ACCEPT_RESULT: PASS 30/30`；隔离安装布局回放 `ACCEPT_RESULT: PASS 30/30`；包内 `repair-wenshu.ps1` 无 Weasel GUID/配置项，`install.ps1`/`uninstall.ps1`/`verify-install.ps1` UTF-8 BOM + PS5 Parser 通过。详见 `docs/RELEASE-1.1.4.md`。
 - GitHub Release: `v1.1.4`（资产 `WenshuIME-Setup-1.1.4.exe`、`WenshuIME-1.1.4.zip`）。
+
+## 水杉神经预测 + Nova 融合优化（2026-12-27）
+
+- 代码：`rime-sandbox/lua/prediction_filter.lua` 增加汉字数归一化、非汉字候选跳过、候选去重、无上下文模型占比 `no_context_strength=0.35`、Nova 上下文奖励 `nova_bonus=3.0` / `nova_max_gap=2.5`；`rime-sandbox/rime_ice.custom.yaml`、`patch-build-schema.ps1` 同步默认值；`tests/bench_prediction_holdout.py` 临时 profile 覆盖仓库当前 Lua；`tests/test_prediction_filter.py` 新增第 20-23 组。
+- 数据：新增 `tests/data/prediction_holdout_v2_dev.json`（36 例）与 `tests/data/prediction_holdout_v2_test.json`（83 例）。
+- 实测（2026-12-27，引擎 API 回放，临时 profile）：`v2_test` 上 `baseline-off` Top-1 67.5%（MRR 0.790）→ `hybrid` 68.7% → `full` 92.8%（77/83，MRR 0.964，Hit@N 100%，0 错误，平均 562.1 ms）；修回 22 例、回归 1 例（`v2-005 婵娟`：Nova 长句改写插入 `长句按/婵举案` 压过基线首位）。`v2_dev`：`baseline-off` 91.7% → `full` 100%。
+- 回归：`test_prediction_filter.py`、`test_predict_filter.py`、`test_nova_weight.py`、`test_nova_badge_prob.py`、`bench_prediction_holdout.py --self-test` 均 PASS。
+- 证据：本地未跟踪 `tests/results/prediction_v2_test.json` / `.md`，临时 `C:\Users\SeanWang\AppData\Local\Temp\opencode\v2_dev_out.json`；详见 `docs/PREDICTION-FUSION-OPTIMIZATION-20261227.md`。
+- 边界：不是“任意测试集 90%”保证，不是 Windows TSF 端到端验收；未部署到 `%APPDATA%\Wenshu`，也未重打 1.1.4 安装包。

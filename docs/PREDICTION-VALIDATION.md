@@ -49,3 +49,15 @@
 ## 限制与下一步
 
 当前大模型仍是仓库已有的字级 bigram（生成来源注释为中文维基），本轮没有训练新模型，而是在真实候选集代理任务上校准阈值并验证泛化。要给出「最高准确率」的线上结论，仍需可分发许可、版本可复现的中文分词语料，并在真实候选菜单上做 held-out 对照；小样本分数不能用于绝对准确率承诺。
+
+## 水杉神经预测 + Nova 留出集回放（2026-12-27）
+
+本节改用真实 `rime.dll` 的完整滤镜链回放（脚本 `tests/bench_prediction_holdout.py`），并用仓库当前 `rime-sandbox/lua/*.lua` 覆盖临时 profile，避免测到线上旧部署脚本。
+
+- 自建数据：`tests/data/prediction_holdout_v2_dev.json`（36 例）与 `tests/data/prediction_holdout_v2_test.json`（83 例），覆盖诗词、日常、科技、口语、无上文、单字六类；模型按汉字数归一化、跳过非汉字候选、候选去重、无上下文降低模型占比、Nova 候选上下文奖励。
+- `v2_dev`：`baseline-off` Top-1 33/36 = 91.7%（MRR 0.949）；`full` 36/36 = 100%（MRR 1.000）。
+- `v2_test`：`baseline-off` 56/83 = 67.5%（MRR 0.790）；`hybrid` 57/83 = 68.7%（MRR 0.806）；`full` 77/83 = 92.8%（MRR 0.964，Hit@N 100%，平均 562.1 ms）。
+- `full` 相对基线修回 22 例、引入 1 例回归（`v2-005 婵娟`，Nova 长句改写插入 `长句按/婵举案` 压过基线首位）；其余 5 个未中例的目标位于第 2 位。
+- 回归：`tests/test_prediction_filter.py` 新增第 20-23 组（非汉字跳过、Nova 加分与去重、无上文保护、分数差距门限），PASS；`test_predict_filter.py`、`test_nova_weight.py`、`test_nova_badge_prob.py`、`bench_prediction_holdout.py --self-test` 均 PASS。
+- 证据（本地未跟踪）：`tests/results/prediction_v2_test.json`、`tests/results/prediction_v2_test.md`；详细见 `docs/PREDICTION-FUSION-OPTIMIZATION-20261227.md`。
+- 限制：这是 83 例自建留出集上的实测，不是“任意测试集 90%”保证，也不是 Windows TSF 端到端视觉/语音验收。

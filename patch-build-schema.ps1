@@ -267,6 +267,9 @@ foreach ($l in $lines) {
     $out.Add('  mode: hybrid')
     $out.Add('  max_candidates: 12')
     $out.Add('  strength: 0.65')
+    $out.Add('  nova_bonus: 3.0')
+    $out.Add('  nova_max_gap: 2.5')
+    $out.Add('  no_context_strength: 0.35')
     $out.Add('')
     $changes.Add('added prediction config section')
     $addedNPSection = $true

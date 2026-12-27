@@ -129,6 +129,9 @@ patch:
   prediction/model: ""                    # 空=用户目录 neural/sentence-model.safetensors
   prediction/max_candidates: 12
   prediction/strength: 0.65
+  prediction/nova_bonus: 3.0              # Nova 改写候选在上下文一致性通过后的名次奖励
+  prediction/nova_max_gap: 2.5           # Nova 候选落后模型最佳的归一化分数上限
+  prediction/no_context_strength: 0.35    # 无左上文时降低模型占比，保留基准首候选
 
   # 4) 引擎候选页容量：v5 符号面板需要 45 个槽位（9 个大栏槽位 + 36 个符号槽位）。
   # 普通输入的显示数量仍由 lua/menu_filter.lua 按收起 9 项、展开 36 项限制。

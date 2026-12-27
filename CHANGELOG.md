@@ -15,6 +15,10 @@
 
 ## 未发布
 
+### 预测融合
+
+- 水杉神经重排 + Nova 融合优化（2026-12-27）：`prediction_filter.lua` 按汉字数归一化模型分数并跳过纯 ASCII/翻译候选；候选文本去重；无上文时模型占比降到 `no_context_strength: 0.35`；有上下文时按 `nova_bonus: 3.0` / `nova_max_gap: 2.5` 对通过分数门限的 Nova 改写候选加名次奖励。新增 `rime-sandbox/rime_ice.custom.yaml` 与 `patch-build-schema.ps1` 默认值；`bench_prediction_holdout.py` 的每个临时 profile 覆盖仓库当前 Lua。自建 `v2_dev`（36 例）`full` Top-1 100%、`v2_test`（83 例）`full` 92.8% vs `baseline-off` 67.5%（+25.3 点，MRR 0.790→0.964，1 例回归）；`tests/test_prediction_filter.py` 新增 4 组回归 PASS。详见 `docs/PREDICTION-FUSION-OPTIMIZATION-20261227.md`。这是自建留出集实测，不是任意测试集 90% 保证。
+
 ### 清理
 
 - 开发目录瘦身：删除 stage/out-full/shots、Rust deps 缓存、wenshu-package 历史验证输出与 1.0.10–1.0.16 旧包，D:/VibeCoding 从约 13.9 GB 降到约 760 MB；gpt2.gguf 只保留 profile-data/nova_lm 一份。

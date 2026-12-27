@@ -500,6 +500,78 @@ do
   local want_source = (best == 1) and "rime" or "msime"
   eq(ctx.props["prediction/source"], want_source, "real DLL filter source")
 end
+
+-- 20) 纯 ASCII / 翻译候选不参加神经重排，避免英文候选按字符数占便宜。
+do
+  local raw = "eryue"
+  local cs = {
+    full("二月", raw, 2.2, "phrase"),
+    full("Feb.", raw, 2.2, "simplified"),
+    full("February", raw, 2.2, "simplified"),
+    full("而与", raw, 2.0, "phrase"),
+  }
+  MOCK.scores = { -14.9, -23.7 }
+  MOCK.context, MOCK.texts = nil, nil
+  local out, ctx = run_filter(PF, raw, cs, nil, { ["prediction/strength"] = 1.0 })
+  eq(texts(out), "二月,Feb.,February,而与", "non-Han candidates excluded from model pool")
+  eq(#(MOCK.texts or {}), 2, "model sees only Han candidates")
+  eq(MOCK.texts[1], "二月", "model first Han candidate")
+  eq(MOCK.texts[2], "而与", "model second Han candidate")
+end
+
+-- 21) 上下文存在时，Nova 改写候选按先验加分；重复文本去重。
+do
+  local raw = "liuqu"
+  local props = capture_props(raw, "六区")
+  props["prediction/pre_native_top"] = "六区"
+  props["nova_context/text"] = "人生自古谁无死"
+  local cs = {
+    full("留取", raw, 0.0, "phrase"),
+    full("流去", raw, 2.2, "phrase"),
+    full("留取", raw, 2.2, "phrase"),
+    full("溜去", raw, 2.2, "phrase"),
+  }
+  MOCK.scores = { -17.01, -17.07, -16.41, -18.73 }
+  local out, ctx = run_filter(PF, raw, cs, props)
+  eq(texts(out), "留取,六区,流去,溜去", "nova bonus + duplicate removal")
+  eq(ctx.props["prediction/source"], "nova", "nova bonus source")
+  eq(ctx.props["prediction/nova_text"], "留取", "nova text published")
+  eq(tostring(#out), "4", "duplicate dropped")
+end
+
+-- 22) 无上文时降低模型占比，基准首候选守住首位，且不触发 Nova 奖励。
+do
+  local raw = "liuqu"
+  local props = capture_props(raw, "六区")
+  props["prediction/pre_native_top"] = "六区"
+  local cs = {
+    full("留取", raw, 0.0, "phrase"),
+    full("流去", raw, 2.2, "phrase"),
+    full("留取", raw, 2.2, "phrase"),
+    full("溜去", raw, 2.2, "phrase"),
+  }
+  MOCK.scores = { -17.01, -17.07, -16.41, -18.73 }
+  local out, ctx = run_filter(PF, raw, cs, props)
+  eq(texts(out), "六区,流去,留取,溜去", "no-context baseline protection")
+  eq(ctx.props["prediction/source"], "rime", "no-context source rime")
+end
+
+-- 23) Nova 候选落后模型最佳过远时，不授予先验奖励。
+do
+  local raw = "liuqu"
+  local props = capture_props(raw, "六区")
+  props["prediction/pre_native_top"] = "六区"
+  props["nova_context/text"] = "人生自古谁无死"
+  local cs = {
+    full("留取", raw, 0.0, "phrase"),
+    full("流去", raw, 2.2, "phrase"),
+    full("溜去", raw, 2.2, "phrase"),
+  }
+  MOCK.scores = { -17.01, -34.0, -16.41, -18.73 }
+  local out, ctx = run_filter(PF, raw, cs, props)
+  eq(tostring(out[1].text), "六区", "nova bonus blocked by score gap")
+  eq(ctx.props["prediction/source"], "rime", "blocked nova source rime")
+end
 '''
 
 
@@ -521,7 +593,8 @@ def main():
           "no-model/nonfinite/count fallback, two-session isolation, guard-revert source safety, "
           "capture snapshot, real DLL + model end-to-end, "
           "custom_phrase protection, global 3-page order, guard_only tail streaming, "
-          "nova_bridge global_pool config")
+          "nova_bridge global_pool config, non-Han skip, Nova fusion, duplicate removal, "
+          "no-context strength, Nova gap guard")
 
 
 if __name__ == "__main__":

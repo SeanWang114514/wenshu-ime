@@ -575,6 +575,17 @@ def copy_profile(src: Path, dst: Path) -> None:
         shutil.copy2(f, dst / f.name)
 
 
+def overlay_repo_lua(profile: Path) -> None:
+    """让临时 profile 使用仓库当前 Lua，而不是只测线上已部署副本。"""
+    src = ROOT / "rime-sandbox" / "lua"
+    dst = profile / "lua"
+    if not src.is_dir() or not dst.is_dir():
+        return
+    for f in src.glob("*.lua"):
+        if f.is_file():
+            shutil.copy2(f, dst / f.name)
+
+
 def resolve_out(spec: str | None) -> Path:
     if spec:
         p = Path(spec)
@@ -705,6 +716,7 @@ def run_parent(args: argparse.Namespace) -> int:
     base_profile = temp_root / "base" / "Wenshu"
     print(f"[prepare] copying profile -> {base_profile}", file=sys.stderr, flush=True)
     copy_profile(src_profile, base_profile)
+    overlay_repo_lua(base_profile)
     result: dict[str, Any] = {
         "meta": {
             "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -714,7 +726,8 @@ def run_parent(args: argparse.Namespace) -> int:
             "variants": variants,
             "datasets": {d["name"]: {"path": d["path"], "cases": len(d["cases"])} for d in datasets},
             "overrides": overrides,
-            "note": "每个 case 新 session；每个 variant 独立临时 profile/worker；不修改生产 Lua。",
+            "note": "每个 case 新 session；每个 variant 独立临时 profile/worker；"
+                    "临时 profile 叠加仓库当前 Lua，不修改生产 Lua。",
         },
         "variants": {},
     }
