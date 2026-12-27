@@ -130,11 +130,14 @@ class Engine:
         return out
 
     def context_text(self):
+        return self.prop('nova_context/text')
+
+    def prop(self, name):
         buf = ctypes.create_string_buffer(4096)
         get = self.fn('get_property', ctypes.c_int, [ctypes.c_uint64, ctypes.c_char_p,
                                                   ctypes.c_char_p, ctypes.c_size_t])
-        if not get(self.sid, b'nova_context/text', buf, len(buf)):
-            raise RuntimeError('missing nova_context/text')
+        if not get(self.sid, name.encode('utf-8'), buf, len(buf)):
+            return ''
         return buf.value.decode('utf-8')
 
     def take_commit(self):

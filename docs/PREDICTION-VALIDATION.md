@@ -61,3 +61,13 @@
 - 回归：`tests/test_prediction_filter.py` 新增第 20-23 组（非汉字跳过、Nova 加分与去重、无上文保护、分数差距门限），PASS；`test_predict_filter.py`、`test_nova_weight.py`、`test_nova_badge_prob.py`、`bench_prediction_holdout.py --self-test` 均 PASS。
 - 证据（本地未跟踪）：`tests/results/prediction_v2_test.json`、`tests/results/prediction_v2_test.md`；详细见 `docs/PREDICTION-FUSION-OPTIMIZATION-20261227.md`。
 - 限制：这是 83 例自建留出集上的实测，不是“任意测试集 90%”保证，也不是 Windows TSF 端到端视觉/语音验收。
+
+## Nova 整句上下文与部署确认（2026-12-27）
+
+本轮修复了此前被 C++ 忽略的 Lua 上下文钩子：`nova_lm/debug: true` 时 `nova_lm_filter` 读取 `nova_lm_history`；`nova_context.lua` 输出「当前片段 + 至少上一整句」（句末标点/空白分句，逗号等句内标点不截断，预算 96 字），并同步覆盖 `nova_context/text`。真实引擎回放中，提交 `今天天气很好，我们去公园.` 后开始新句输入 `我们`、再打 `qu`，得到的 `nova_context/text` 为 `今天天气很好，我们去公园.我们`，且 `nova_lm_history` 在 `nova_lm_filter` 后为 `''`（已被消费）。
+
+- 部署后留出集（`v2_dev` + `v2_test` 共 119 例，真实 `rime.dll`、临时 profile 副本、`full`）：Top-1 **113/119 = 95.0%**，MRR **0.9748**，Hit@N 100%；`v2_dev` 36/36，`v2_test` 77/83 = 92.8%。
+- beam 40 / 20 / 12 三组在 119 例上的逐例 Top-1 与名次完全一致；回放平均耗时 200.9 / 180.5 / 167.9 ms，因此生产 `nova_lm/beam` 设为 12。
+- 同机真实 DLL 按键回放（keydown+keyup）：`jintiantianqihenhao` 988.7→762.9 ms，`womenyiqiqugongyuanwanba` 1134.8→777.6 ms，最大单键 114.1→80.1 / 111.4→67.0 ms。
+- 已同步 `%APPDATA%\Wenshu` 的 `lua/nova_context.lua`、`lua/prediction_filter.lua`、`rime_ice.custom.yaml`、`build/rime_ice.schema.yaml`，并以新进程重启 `WenshuServer`；未创建 `%APPDATA%\Wenshu\nova_lm\debug.on`，因此 `debug=true` 不写 `debug.log`。备份路径：`C:\Users\SeanWang\AppData\Roaming\Wenshu\backup\nova-sentence-20261227-121128`。
+- 证据：`docs/NOVA-SENTENCE-CONTEXT-AND-LATENCY-20261227.md`；本地 `D:\VibeCoding\微信输入法逆向\output\nova-sentence-20261227\`（`deployed_final.json/.md`、`newctx_beam40/20/12`、`perf-summary.txt`、测试日志）。仍未做 Windows TSF 真宿主视觉验收；95.0% 仅适用于该自建 119 例。

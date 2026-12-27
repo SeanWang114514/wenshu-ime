@@ -62,7 +62,7 @@ patch:
     - uniquifier
     - lua_filter@*symbol_gate                # 特殊符号/颜文字/表情包降权（必须排在 emoji 之后）
     - lua_filter@*nova_bridge
-    - lua_filter@*nova_context               # 只把当前分句（标点/空格为界）的已上屏文字喂给 GPT-2 左上下文
+    - lua_filter@*nova_context               # 把「当前片段 + 至少上一整句」的已上屏文字喂给 GPT-2 左上下文
     - lua_filter@*prediction_capture         # 在 C++ nova_lm_filter 改写前留引擎首候选快照
     # 2026-12-05: 用 nova-rime-build 重编的 rime.dll（sha 9E93EA99…）重新启用 GPT-2 重排；
     # 旧版 v1.0.5.1/1.0.5.2 上非拼音输入会因空 translation 崩溃（见 KNOWN-ISSUE-nova-lm-crash.md），
@@ -87,15 +87,15 @@ patch:
   nova_context/enabled: true
   nova_context/debug: false                # true 时写 %APPDATA%\Wenshu\nova_context.log
   nova_lm/enabled: true
-  nova_lm/debug: false              # 性能：关掉每键写 nova_lm 内部日志
+  nova_lm/debug: true               # 必要开关：让 C++ 读取 nova_context 写出的整句上下文；不开 debug.on 不写日志
   nova_lm/model: nova_lm/gpt2.gguf
   nova_lm/charmap: nova_lm/charmap.tsv
   nova_lm/rare: nova_lm/nova_rare.txt
   nova_lm/tau: 0.05
   nova_lm/sentences: 24
-  nova_lm/beam: 40
+  nova_lm/beam: 12              # 留出集 119 例与 beam40 同为 95.0%；长串按键延迟降约 26%–34%
   nova_lm/threads: 2                    # 性能：单键只有小批量，4 线程并发过载；实测 CPU -29%、候选质量不变
-  nova_lm/context: 30
+  nova_lm/context: 96               # 整句上下文预算（字数）；不足时 nova_context 只保留尾部
   nova_lm/repick: true
   nova_lm/repick_tau: 1.01               # >1 = 只要有更优备选就换（首候选必为 GPT-2 选择）
   nova_lm/reading_weight: 0.15

@@ -370,6 +370,113 @@ for ($i = 0; $i -lt $out.Count; $i++) {
   }
 }
 
+# Sync all scalar runtime settings from rime_ice.custom.yaml into the
+# compiled schema. The Weasel/文枢 deployer can skip merging custom changes
+# when the schema already exists, which used to leave beam/context/debug and
+# newer prediction keys stale after edits.
+$syncSections = @('nova_lm', 'nova_context', 'prediction', 'nova_bridge',
+                  'nova_weight', 'radical_lookup', 'melt_eng', 'phrase_first', 'menu')
+$desired = @{}
+foreach ($l in ($customText -split "`r?`n")) {
+  if ($l -match '^\s{2}([A-Za-z0-9_]+)/([A-Za-z0-9_]+):\s*(.*?)\s*$') {
+    $sec = $Matches[1]; $key = $Matches[2]; $val = $Matches[3].Trim()
+    if (-not ($val.StartsWith('"') -and $val.EndsWith('"'))) {
+      $val = ($val -replace '\s+#.*$', '').Trim()
+    }
+    if (($syncSections -contains $sec) -and $val -ne '') {
+      $desired["$sec/$key"] = $val
+    }
+  }
+}
+
+function Set-CompiledScalar {
+  param(
+    [System.Collections.Generic.List[string]]$Lines,
+    [string]$Section,
+    [string]$Key,
+    [string]$Value
+  )
+  $start = -1
+  for ($i = 0; $i -lt $Lines.Count; $i++) {
+    if ($Lines[$i] -match ('^' + [regex]::Escape($Section) + ':[ \t]*$')) {
+      $start = $i
+      break
+    }
+  }
+  if ($start -lt 0) {
+    if ($Lines.Count -gt 0 -and $Lines[$Lines.Count - 1].Trim() -ne '') { $Lines.Add('') }
+    $Lines.Add("${Section}:")
+    $Lines.Add("  ${Key}: ${Value}")
+    return $true
+  }
+  $end = $start + 1
+  while ($end -lt $Lines.Count -and $Lines[$end] -match '^[ \t]+') { $end++ }
+  for ($j = $start + 1; $j -lt $end; $j++) {
+    if ($Lines[$j] -match ('^([ \t]+)' + [regex]::Escape($Key) + ':[ \t]*(.*)$')) {
+      $want = "$($Matches[1])${Key}: ${Value}"
+      if ($Lines[$j] -ne $want) {
+        $Lines[$j] = $want
+        return $true
+      }
+      return $false
+    }
+  }
+  $Lines.Insert($end, "  ${Key}: ${Value}")
+  return $true
+}
+
+foreach ($flat in ($desired.Keys | Sort-Object)) {
+  $parts = $flat -split '/', 2
+  $changed = Set-CompiledScalar $out $parts[0] $parts[1] $desired[$flat]
+  if ($changed) { $changes.Add("synced $flat = $($desired[$flat])") }
+}
+
+# engine/filters in custom.yaml is the canonical order: when a compiled
+# schema was built by an older deployer, rebuild the list from the custom
+# source so Nova/水杉/badge/weight ordering cannot drift silently.
+$customFilterList = New-Object System.Collections.Generic.List[string]
+$inFilters = $false
+foreach ($l in ($customText -split "`r?`n")) {
+  if ($l -match '^\s{2}engine/filters:\s*$') { $inFilters = $true; continue }
+  if (-not $inFilters) { continue }
+  if ($l -match '^\s*$' -or $l -match '^\s*#') { continue }
+  if ($l -match '^\s{4}-\s+(.+?)\s*$') {
+    $item = $Matches[1].Trim()
+    $item = ($item -replace '\s+#.*$', '').Trim()
+    if ($item.Length -ge 2 -and
+        (($item.StartsWith('"') -and $item.EndsWith('"')) -or
+         ($item.StartsWith("'") -and $item.EndsWith("'")))) {
+      $item = $item.Substring(1, $item.Length - 2)
+    }
+    if ($item -ne '') { $customFilterList.Add($item) }
+  } else {
+    break
+  }
+}
+if ($customFilterList.Count -lt 10) { throw "could not parse engine/filters from $custom" }
+
+$engineLine = -1
+for ($i = 0; $i -lt $out.Count; $i++) {
+  if ($out[$i] -match '^engine:\s*$') { $engineLine = $i; break }
+}
+if ($engineLine -lt 0) { throw "engine: section missing in $build" }
+$filtersLine = -1
+for ($i = $engineLine + 1; $i -lt $out.Count; $i++) {
+  if ($out[$i] -match '^\S') { break }
+  if ($out[$i] -match '^[ \t]+filters:\s*$') { $filtersLine = $i; break }
+}
+if ($filtersLine -lt 0) { throw "engine/filters missing in $build" }
+$filtersEnd = $filtersLine + 1
+while ($filtersEnd -lt $out.Count -and $out[$filtersEnd] -match '^[ \t]{4}\S') { $filtersEnd++ }
+$newFilterLines = New-Object System.Collections.Generic.List[string]
+foreach ($item in $customFilterList) {
+  $escaped = $item.Replace('"', '\"')
+  $newFilterLines.Add("    - `"$escaped`"")
+}
+$out.RemoveRange($filtersLine + 1, $filtersEnd - ($filtersLine + 1))
+$out.InsertRange($filtersLine + 1, $newFilterLines)
+$changes.Add("synced engine/filters from custom ($($customFilterList.Count) entries)")
+
 $text = ($out -join $nl) + $nl
 # Atomic replace. rime.dll recompiles/reads this file from other processes
 # (engine start, deploy). Writing in place leaves a window where the file is
@@ -425,4 +532,32 @@ if ($verify -notmatch 'lua_processor@\*num_live_proc') { $bad += 'num_live_proc 
 if ($verify -notmatch 'lua_translator@\*num_live_trans') { $bad += 'num_live_trans missing' }
 if ($verify -match 'lua_filter@\*long_word_filter') { $bad += 'stale long_word_filter still present' }
 if ($verify -notmatch 'lua_translator@\*lua_menu') { $bad += 'lua_menu missing' }
+
+# Verify the custom -> compiled scalar mirror and exact filter order.
+foreach ($flat in ($desired.Keys | Sort-Object)) {
+  $parts = $flat -split '/', 2
+  $pat = '(?m)^' + [regex]::Escape($parts[0]) + ':[ \t]*\r?\n' +
+         '(?:[ \t]+[^\r\n]*\r?\n)*?' +
+         '[ \t]+' + [regex]::Escape($parts[1]) + ':[ \t]*' +
+         [regex]::Escape($desired[$flat]) + '[ \t]*(?:#.*)?$'
+  if ($verify -notmatch $pat) { $bad += "custom setting not synced: $flat" }
+}
+$verifyFilters = New-Object System.Collections.Generic.List[string]
+$inVerifyFilters = $false
+foreach ($line in ($verify -split "`n")) {
+  if ($line -match '^[ \t]+filters:\s*$') { $inVerifyFilters = $true; continue }
+  if (-not $inVerifyFilters) { continue }
+  if ($line -match '^[ \t]{4}-\s+(.+?)\s*$') {
+    $item = $Matches[1].Trim()
+    if ($item.Length -ge 2 -and $item.StartsWith('"') -and $item.EndsWith('"')) {
+      $item = $item.Substring(1, $item.Length - 2)
+    }
+    $verifyFilters.Add($item)
+  } elseif ($line -match '^[ \t]{2}[A-Za-z0-9_]+:' -or $line -match '^\S') {
+    break
+  }
+}
+if (($verifyFilters -join '|') -ne ($customFilterList -join '|')) {
+  $bad += 'engine/filters must match custom.yaml order'
+}
 if ($bad.Count -eq 0) { 'VERIFY OK' } else { foreach ($x in $bad) { "VERIFY FAIL: $x" }; exit 1 }

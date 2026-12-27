@@ -15,6 +15,14 @@
 
 ## 未发布
 
+### Nova 整句上下文与卡顿优化（2026-12-27）
+
+- `nova_context.lua` 改为输出「当前片段 + 至少上一整句」：句末标点/空白分句，逗号/顿号/冒号/引号与小数不截断；`nova_lm/context` 从 30 提到 96，并跳过 `thru`/`raw`。
+- `nova_lm/debug: true` 启用 C++ 的 `nova_lm_history` 上下文钩子（不创建 `debug.on` 时不写 `debug.log`），解决旧部署 Lua 上下文被 C++ 忽略的问题；真实引擎测试确认 `nova_lm_history` 被消费清空且 `nova_context/text` 含完整前句。
+- `nova_lm/beam: 40 → 12` 降低长串拼音卡顿：真实 DLL 回放中 `jintiantianqihenhao` 988.7→762.9 ms、`womenyiqiqugongyuanwanba` 1134.8→777.6 ms；留出集 119 例 beam 40/20/12 逐例名次与 Top-1 完全一致（113/119=95.0%，MRR 0.9748）。
+- `patch-build-schema.ps1` 现在同步 custom 的完整标量配置（`nova_lm`/`nova_context`/`prediction`/`nova_bridge`/`nova_weight` 等）并按 custom 顺序重写 `engine/filters`，避免 `nova_badge`/`prediction_filter`/`nova_weight` 部署漂移。
+- 新增 `tests/test_nova_context.py` 与 `tests/test_engine_sentence_context.py`；`test_engine_context.py` 增加通用属性读取。部署备份在 `%APPDATA%\Wenshu\backup\nova-sentence-20261227-121128`，`WenshuServer` 已用新配置重启（PID 11752，12:11:36）。详见 `docs/NOVA-SENTENCE-CONTEXT-AND-LATENCY-20261227.md`。
+
 ### 预测融合
 
 - 水杉神经重排 + Nova 融合优化（2026-12-27）：`prediction_filter.lua` 按汉字数归一化模型分数并跳过纯 ASCII/翻译候选；候选文本去重；无上文时模型占比降到 `no_context_strength: 0.35`；有上下文时按 `nova_bonus: 3.0` / `nova_max_gap: 2.5` 对通过分数门限的 Nova 改写候选加名次奖励。新增 `rime-sandbox/rime_ice.custom.yaml` 与 `patch-build-schema.ps1` 默认值；`bench_prediction_holdout.py` 的每个临时 profile 覆盖仓库当前 Lua。自建 `v2_dev`（36 例）`full` Top-1 100%、`v2_test`（83 例）`full` 92.8% vs `baseline-off` 67.5%（+25.3 点，MRR 0.790→0.964，1 例回归）；`tests/test_prediction_filter.py` 新增 4 组回归 PASS。详见 `docs/PREDICTION-FUSION-OPTIMIZATION-20261227.md`。这是自建留出集实测，不是任意测试集 90% 保证。

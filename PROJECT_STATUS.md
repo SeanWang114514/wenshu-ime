@@ -140,3 +140,13 @@ Next Steps:
 - 回归：`test_prediction_filter.py`、`test_predict_filter.py`、`test_nova_weight.py`、`test_nova_badge_prob.py`、`bench_prediction_holdout.py --self-test` 均 PASS。
 - 证据：本地未跟踪 `tests/results/prediction_v2_test.json` / `.md`，临时 `C:\Users\SeanWang\AppData\Local\Temp\opencode\v2_dev_out.json`；详见 `docs/PREDICTION-FUSION-OPTIMIZATION-20261227.md`。
 - 边界：不是“任意测试集 90%”保证，不是 Windows TSF 端到端验收；未部署到 `%APPDATA%\Wenshu`，也未重打 1.1.4 安装包。
+
+## Nova 整句上下文与卡顿优化（2026-12-27）
+
+- 根因与修复：旧部署 `nova_lm/debug: false` 使 C++ 忽略 Lua 写入的 `nova_lm_history`。改为 `nova_lm/debug: true`，同时确认 `%APPDATA%\Wenshu\nova_lm\debug.on` 不存在，不会写 `debug.log`；`nova_context.lua` 改为按句末标点/空白分句，输出「当前片段 + 至少上一整句」，逗号、顿号、冒号、引号及小数不截断，并受 `nova_lm/context: 96` 尾部预算约束。
+- 配置与脚本：`rime-sandbox/rime_ice.custom.yaml` 设定 `nova_lm/beam: 12`（原 40）、`nova_lm/context: 96`（原 30）、`nova_lm/debug: true`；`patch-build-schema.ps1` 同步 custom 完整标量配置并按 custom 重写 `engine/filters`，二次运行 `VERIFY OK`；新增 `tests/test_nova_context.py`、`tests/test_engine_sentence_context.py`，扩展 `tests/test_engine_context.py`。
+- 实测（部署后，真实 `rime.dll`；119 例自建留出集 `v2_dev` 36 + `v2_test` 83）：Top-1 113/119 = 95.0%，MRR 0.9748，Hit@N 100%；`v2_dev` 36/36，`v2_test` 77/83 = 92.8%；beam 40/20/12 逐例 Top-1 与名次一致（平均回放 200.9/180.5/167.9 ms，选 beam 12）。整句上下文实测 `nova_context/text='今天天气很好，我们去公园.我们'`，C++ 已消费 `nova_lm_history`。
+- 卡顿实测（真实 `rime.dll`，临时 profile 副本，keydown+keyup）：`dazi` 178.4→169.0 ms；`jintiantianqihenhao` 988.7→762.9 ms（-22.8%），最大单键 114.1→80.1 ms；`womenyiqiqugongyuanwanba` 1134.8→777.6 ms（-31.5%），最大单键 111.4→67.0 ms。
+- 部署：同步 `%APPDATA%\Wenshu` 的 `lua/nova_context.lua`、`lua/prediction_filter.lua`、`rime_ice.custom.yaml` 经 `patch-build-schema.ps1` 更新 `build/rime_ice.schema.yaml`；重启 `WenshuServer` PID 11752（2026-12-27 12:11:36）。备份：`%APPDATA%\Wenshu\backup\nova-sentence-20261227-121128`。未改注册表、方案、用户词库或 `Program Files` 二进制。
+- 证据：`docs/NOVA-SENTENCE-CONTEXT-AND-LATENCY-20261227.md`；原始留出集/耗时/回归日志归档于 `D:\VibeCoding\微信输入法逆向\output\nova-sentence-20261227\`（含 `deployed_final.json/.md`、`newctx_beam40/20/12`、`perf-summary.txt`）。回归：`test_nova_context.py`、`test_engine_sentence_context.py`、`test_engine_context.py`、`test_prediction_filter.py`、`test_nova_weight.py`、`test_predict_filter.py`、`test_nova_badge_prob.py`、`bench_prediction_holdout.py --self-test` 全部 PASS。
+- 边界：95.0% 为自建 119 例留出集实测，不是“任意测试集 90%”保证；本轮为引擎 API 级回放，未做 Windows TSF 真宿主视觉验收。`nova_context/text` 保留标点与空白；C++ 消费 `nova_lm_history` 时剥离空格/制表/换行。未重打 1.1.4 安装包；本次为 `%APPDATA%\Wenshu` 热部署与仓库源码提交。
