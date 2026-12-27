@@ -762,21 +762,83 @@ local function engine_blocks(env, sy, text)
   return blocks
 end
 
+local function frozen_blocks(env, sy, raw, prev)
+  local fix = frozen_prefix(prev, sy, raw)
+  if #fix == 0 then return nil end
+  local k = fix[#fix].last
+  local sub = {}
+  for i = k + 1, #sy do sub[#sub + 1] = sy[i] end
+  local nb, frozen, okfix = {}, {}, true
+  for _, b in ipairs(fix) do
+    nb[#nb + 1] = { first = b.first, last = b.last, text = b.text }
+    frozen[b.from .. ":" .. b.to .. ":" .. b.key] = true
+  end
+  local margin = 0
+  if #sub > 0 then
+    local t2, sp2, m2 = decode(env, sub)
+    local tail = t2 and (blocks_by_word(env, sub, t2) or split_blocks(env, sub, t2, nil))
+    if tail and #chars_of(t2) == #sub then
+      for _, b in ipairs(tail) do
+        nb[#nb + 1] = { first = b.first + k, last = b.last + k, text = b.text }
+      end
+      margin = m2 or 0
+    else
+      okfix = false
+    end
+  end
+  local covered = 0
+  for _, b in ipairs(nb) do covered = covered + (b.last - b.first + 1) end
+  if not okfix or covered ~= #sy then return nil end
+  local out = {}
+  for _, b in ipairs(nb) do out[#out + 1] = b.text end
+  return nb, table.concat(out, ""), frozen, margin, #fix
+end
+
 local function build_tree(env, raw, first_text, prev_tree, pins, sel)
   if #raw == 0 or #raw > MAX_INPUT then return nil end
   if not raw:match("^[a-z]+$") then return nil end
   local prev = previous_blocks(prev_tree)
   local segs = segment(raw, env and env.fuzzy)
-
-  -- 多条切分假设时，用「音节分 + 词层解码分」一起挑；纯全拼只有一条，行为与之前一致。
-  local sy, text, spans, margin, best = nil, nil, nil, 0, -math.huge
+  local min_n = math.huge
   for _, cand_seg in ipairs(segs or {}) do
-    local t, sp, m, dscore = decode(env, cand_seg)
-    if t then
-      local total = cand_seg.score + (dscore or 0)
-      if total > best then
-        best, sy, text, spans, margin = total, cand_seg, t, sp, m or 0
+    if #cand_seg < min_n then min_n = #cand_seg end
+  end
+  local cands = {}
+  for _, cand_seg in ipairs(segs or {}) do
+    if #cand_seg == min_n then cands[#cands + 1] = cand_seg end
+  end
+
+  -- 多条切分假设时，先按音节数取最少，再在同音节数的切分之间用「音节分 + 词层解码分」比较。
+  -- 不能跨音节数直接相加：词层 decode 每个词都加一份 log q（约 +10~15），
+  -- 多切一个音节（如 chan|ju|an 相对 chan|juan）多拿一份词分，会压过 segment 的
+  -- SYL_PEN=20 设计意图，导致「产居安」这类错误切分顶掉正确整词「婵娟」。
+  local sy, text, spans, margin, best = nil, nil, nil, 0, -math.huge
+  local blocks, frozen, nfix = nil, nil, 0
+  if #cands == 1 then
+    local fb, ft, ff, fm, fn = frozen_blocks(env, cands[1], raw, prev)
+    if fb then
+      sy, blocks, text, frozen, margin, nfix = cands[1], fb, ft, ff, fm, fn
+    end
+  end
+  if not sy then
+    local function choose(list)
+      for _, cand_seg in ipairs(list) do
+        local t, sp, m, dscore = decode(env, cand_seg)
+        if t then
+          local total = cand_seg.score + (dscore or 0)
+          if total > best then
+            best, sy, text, spans, margin = total, cand_seg, t, sp, m or 0
+          end
+        end
       end
+    end
+    choose(cands)
+    if not sy then
+      local rest = {}
+      for _, cand_seg in ipairs(segs or {}) do
+        if #cand_seg ~= min_n then rest[#rest + 1] = cand_seg end
+      end
+      choose(rest)
     end
   end
   local fuzzy = false
@@ -805,46 +867,21 @@ local function build_tree(env, raw, first_text, prev_tree, pins, sel)
   if not text then return nil end
   -- 块划分统一走「候选质量 DP」（单字块有固定罚分），比按解码 span 硬切更稳：
   -- 解码 span 会把 我们一起去 切成 我们一|起，DP 会给 我们|一起|去。
-  local blocks = blocks_by_word(env, sy, text) or split_blocks(env, sy, text, spans)
-  if not blocks then return nil end
+  if not blocks then
+    blocks = blocks_by_word(env, sy, text) or split_blocks(env, sy, text, spans)
+    if not blocks then return nil end
+  end
 
   -- 稳定段：上一次的树里已经稳了两个音节的块（且字节/编码都对得上）钉住，
   -- 只重解它后面的音节（nova_sentences 的 frozen_lines + parse_pins 的等价物）。
   -- 好处是「已定的词不会被后面的字重新拼走」，长串还能少查几次。
   local ages = block_ages(prev, 1)
-  local frozen = {}
-  local fix = frozen_prefix(prev, sy, raw)
-  if #fix > 0 then
-    local k = fix[#fix].last
-    local sub = {}
-    for i = k + 1, #sy do sub[#sub + 1] = sy[i] end
-    local nb, okfix = {}, true
-    for _, b in ipairs(fix) do
-      nb[#nb + 1] = { first = b.first, last = b.last, text = b.text }
-      frozen[b.from .. ":" .. b.to .. ":" .. b.key] = true
-    end
-    if #sub > 0 then
-      local t2 = decode(env, sub)
-      local tail = t2 and (blocks_by_word(env, sub, t2) or split_blocks(env, sub, t2, nil))
-      if tail and #chars_of(t2) == #sub then
-        for _, b in ipairs(tail) do
-          nb[#nb + 1] = { first = b.first + k, last = b.last + k, text = b.text }
-        end
-      else
-        okfix = false
-      end
-    end
-    local covered = 0
-    for _, b in ipairs(nb) do covered = covered + (b.last - b.first + 1) end
-    if okfix and covered == #sy then
-      blocks = nb
-      local t = {}
-      for _, b in ipairs(blocks) do t[#t + 1] = b.text end
-      text = table.concat(t, "")
+  if not frozen then
+    local fb, ft, ff, fm, fn = frozen_blocks(env, sy, raw, prev)
+    if fb then
+      blocks, text, frozen, margin, nfix = fb, ft, ff, fm, fn
       log_line(env, "%s  FROZEN raw=%s frozen=%d syl=%d text=%s\n",
-        os.date("%H:%M:%S"), raw, #fix, #sy, tostring(text))
-    else
-      frozen = {}
+        os.date("%H:%M:%S"), raw, nfix, #sy, tostring(text))
     end
   end
 
@@ -1090,7 +1127,11 @@ function M.func(input, env)
   end
   -- 引擎偶尔把整串拼音读成「一个字的词 + 缩写尾巴」，例如 renghe -> 人（he 成了尾巴）。
   -- 这时解码器覆盖了全部音节、引擎首候选却只占一个音节：整词更可信，直接抢首位。
+  local first_end = tonumber(first._end or #raw) or #raw
+  local first_start = tonumber(first.start or 0) or 0
+  local first_partial = (first_start > 0) or (first_end < #raw)
   if not promoted and top and nsy >= 2 and not fuzzy and top ~= first.text
+     and first_partial
      and char_count(first.text) < nsy and char_count(top) >= nsy then
     promoted = top
     local c = Candidate("nova_bridge", 0, #raw, top, "Nova")

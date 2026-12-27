@@ -171,3 +171,15 @@ Next Steps:
 - 证据：`docs/RELEASE-1.1.5.md`；调研工作区 `D:\VibeCoding\微信输入法逆向\output\nova-package-1.1.5-20261227\`（构建日志、`build-info.json`、产物哈希、包校验与源码回放输出、ZIP 条目清单、ZIP 关键哈希、独立性扫描）。
 - GitHub 发布：`v1.1.5`（https://github.com/SeanWang114514/wenshu-ime/releases/tag/v1.1.5），tag 指向 `becba8d0705a8a41d2f703d8828aedf2bbc70a6b`；两个资产 GitHub digest、大小与本地一致，下载端点 HTTP 200。
 - 边界：本轮未运行 `WenshuIME-Setup-1.1.5.exe` 覆盖本机 `C:\Program Files\Wenshu` 或修改注册表；本机仍使用 `%APPDATA%\Wenshu` 热修复。未做真实干净 Windows VM 安装/卸载与 TSF GUI 验收。
+
+## Nova GPT-2 卡顿优化：KV 复用 + 批量写盘 + 桥接快路径（2026-12-27）
+
+- 关联上游仓库：`D:\VibeCoding\nova-rime-build` 已推送 `origin/main`，最终提交 `8507d5662f55053a7dc2a923df8c6131bac74e9c`（`1d5387d` KV 前缀复用 + 词频批写，`d3124e8` 强制历史同后缀不重建 KV，`a560a70`/`8507d56` KV 复用窗口 `context+64`）。
+- 根因：旧 C++ `prepare()` 每次 `truncate(0)` 重算整段上下文；`learn_from_commit()` 每次提交同步重写 `user_freq.txt`；`Apply()` 看到 Lua 每键写入的 `nova_lm_history` 就清空 `history_` 并重建，抵消增量 KV 导致 130–180ms 尖峰；Lua `nova_bridge.lua` 每键完整重解码，且多切分跨音节数相加会让错误多切分盖过 `SYL_PEN`。
+- Lua/配置：`rime-sandbox/lua/nova_bridge.lua` 新增 `frozen_blocks()` 稳定前缀快路径、多切分先取最少音节再评分、冻结日志 `nfix` 修正、整词 `promote` 增加 `first_partial` 守卫；`rime-sandbox/rime_ice.custom.yaml` 将 `nova_lm/threads` 从 2 改为 4。新增 `tests/bench_key_latency.py`。
+- 实测延迟（真实 `rime.dll`，ASCII 临时 profile，每键 keydown+keyup，12 轮多序列）：约 72% 内存下旧 DLL 按键 down 均值 39.12ms / P95 72.29ms、上屏 commit 均值 119.42ms / 最大 179.64ms；最终 DLL（`threads=4`）按键 down 均值 32.76ms / P95 60.63ms / 最大 70.92ms、上屏 commit 均值 25.69ms / P95 90.79ms / 最大 98.2ms（`at_go=71.79%`）。正常内存：down 均值 32.86ms / P95 61.44ms，commit 均值 24.56ms / 最大 90.08ms。
+- 实测质量：127 例自建留出集（`v2_dev` 36 + `v2_test` 83 + `sentence_regression` 8）Top-1 123/127 = **96.9%**，MRR **0.984251968503937**，Hit@N 100%，平均 174.7ms，来源 `msime=12, nova=17, rime=98`；与旧 DLL 同 127 例逐例 `rank`/`prediction_source`/候选顺序差异均为 0。9 项回归单测（bridge/context/fuzzy/prediction/badge/predict/engine sentence context 等）PASS。
+- 部署：`C:\Program Files\Wenshu\rime.dll` 已替换为 SHA-256 `980605D9E5676BA7E3DC199D0B50E6AABC8093E0F061026804224F0BDEA9828B`（旧 `3DD45EBC78EF941DD2CD408C43D6291C514D1792B1E3FBE62102B18800163185` 备份于 `D:\VibeCoding\wenshu-package\deploy-1.1.6\backup-rime-20261227-184249\`）；`%APPDATA%\Wenshu\lua\nova_bridge.lua` 与仓库均为 `B8C281C0…7BA2B4`；`rime_ice.custom.yaml`/`build/rime_ice.schema.yaml` 均 `threads: 4`；重启 `WenshuServer` PID 24988（2026-12-27 18:42:49）；`nova_lm/debug.on` 不存在；`gpt2.gguf`/`charmap.tsv` 摘要与基线一致。
+- 部署后验证：`test_engine_sentence_context.py` PASS（整句上下文进入、`nova_lm_history` 被消费、目标候选可上屏）；`bench_key_latency.py --cycles 2` `nova_lm_ready=true`，down 均值 31.68ms / P95 61.64ms、commit 均值 8.91ms；9 项单测全 PASS。
+- 证据：`docs/NOVA-LATENCY-KV-REUSE-20261227.md`；调研工作区 `D:\VibeCoding\微信输入法逆向\output\nova-latency-20261227\`（`results/`、`deploy/`、`parity_127.json`、`ci_final64/`）。
+- 限制：96.9% 为自建 127 例留出集实测，不是任意测试集 90% 保证；延迟为引擎 API 回放 + 合成内存压力，未做 TSF GUI 人工体感或长时间真人输入；词频批写异常退出最多丢窗口内 3 次提交累计；KV 窗口 `context+64` 为有意权衡；未修改用户词库、注册表、方案。
