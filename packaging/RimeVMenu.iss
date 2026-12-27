@@ -1,6 +1,6 @@
 ; Wenshu full-runtime installer. Program and user data stay separate.
 #ifndef MyAppVersion
-  #define MyAppVersion "1.1.5"
+  #define MyAppVersion "1.1.6"
 #endif
 #define MyStageDir "..\stage\WenshuIME-" + MyAppVersion
 [Setup]

@@ -11,6 +11,14 @@ class WenshuBrandingTests(unittest.TestCase):
         self.assertIn("schema/ascii_icon: en.ico", config)
         self.assertTrue((ROOT / "rime-sandbox/zh.ico").is_file())
         self.assertTrue((ROOT / "rime-sandbox/en.ico").is_file())
+        self.assertTrue((ROOT / "rime-sandbox/caps.ico").is_file())
+
+    def test_caps_lock_uses_caps_icon(self):
+        rc = (ROOT / "dev/tray-brand/app.rc").read_text(encoding="utf-8")
+        tray = (ROOT / "dev/tray-brand/src/main.rs").read_text(encoding="utf-8")
+        self.assertIn('4 ICON "src/caps.ico"', rc)
+        self.assertIn("VK_CAPITAL", tray)
+        self.assertIn('"caps"', tray)
 
     def test_brand_phrase_hint_is_packaged(self):
         phrases = ROOT / "rime-sandbox/predict-phrases.txt"

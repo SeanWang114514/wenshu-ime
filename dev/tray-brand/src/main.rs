@@ -4,6 +4,7 @@ use std::{path::{Path,PathBuf}, os::windows::ffi::OsStrExt, io::Write};
 use windows::core::{w,PCWSTR};
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM, HINSTANCE, POINT, ERROR_ALREADY_EXISTS, GetLastError};
 use windows::Win32::System::{LibraryLoader::GetModuleHandleW, Threading::CreateMutexW, SystemInformation::GetTickCount64};
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetKeyState, VK_CAPITAL};
 use windows::Win32::UI::{Shell::{NOTIFYICONDATAW, NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, Shell_NotifyIconW, ShellExecuteW}, WindowsAndMessaging::{WNDCLASSW, MSG, CreateWindowExW, DefWindowProcW, DispatchMessageW, TranslateMessage, GetMessageW, RegisterClassW, UnregisterClassW, RegisterWindowMessageW, WS_EX_NOACTIVATE, GetCursorPos, SetForegroundWindow, TrackPopupMenu, PostMessageW, AppendMenuW, CreatePopupMenu, DestroyMenu, SetTimer, PostQuitMessage, DestroyWindow, GetWindowLongPtrW, SetWindowLongPtrW, LoadImageW, DestroyIcon, MF_STRING, MF_SEPARATOR, WM_DESTROY, WM_COMMAND, WM_RBUTTONUP, WM_LBUTTONUP, WM_CONTEXTMENU, TPM_RETURNCMD, TPM_RIGHTBUTTON, WM_TIMER, GWLP_USERDATA, IMAGE_ICON, LR_LOADFROMFILE, SW_SHOWNORMAL}};
 
 static TASKBAR_MESSAGE: std::sync::OnceLock<u32>=std::sync::OnceLock::new();
@@ -24,8 +25,17 @@ fn log(s:&str) {
         let _=writeln!(f,"{s}");
     }
 }
+fn caps_lock_on()->bool {
+    unsafe {(GetKeyState(VK_CAPITAL.0 as i32)&0x0001)!=0}
+}
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 enum State { Zh, En, Brand }
+fn icon_name(state:State,caps_on:bool)->&'static str {
+    if caps_on && state!=State::Brand {"caps"} else {match state {State::Zh=>"zh",State::En=>"en",State::Brand=>"brand"}}
+}
+fn tray_label(state:State,caps_on:bool)->&'static str {
+    if caps_on && state!=State::Brand {"文枢 · 大写锁定"} else {match state {State::Zh=>"文枢 · 中文",State::En=>"文枢 · 英文",State::Brand=>"文枢 · Melt 英文方案"}}
+}
 fn decode(s:&str)->Option<State> {
     let value=s.trim_end_matches([char::from(0),char::from(10),char::from(13)]).trim();
     match value {
@@ -49,32 +59,33 @@ fn read_state()->Option<State> {
     let count=std::fs::File::open(userdir().join("wenshu-input-state.txt")).ok()?.read(&mut raw).ok()?;
     std::str::from_utf8(&raw[..count]).ok().and_then(decode)
 }
-struct Tray { nid:NOTIFYICONDATAW, active:State, next_check:u64, registered:bool }
+struct Tray { nid:NOTIFYICONDATAW, active:State, caps_on:bool, next_check:u64, registered:bool }
 fn should_add(requested_add:bool,registered:bool)->bool { requested_add || !registered }
 impl Tray {
-    fn bitmap(&mut self,state:State,requested_add:bool)->bool {
+    fn bitmap(&mut self,state:State,requested_add:bool,caps_on:bool)->bool {
         let add=should_add(requested_add,self.registered);
-        if !add && state==self.active {return false;}
-        let name=match state {State::Zh=>"zh",State::En=>"en",State::Brand=>"brand"};
+        if !add && state==self.active && caps_on==self.caps_on {return false;}
+        let name=icon_name(state,caps_on);
         let path=exedir().join(format!("{name}.ico"));
         let icon=unsafe {LoadImageW(None,PCWSTR(wide(path.as_os_str()).as_ptr()),IMAGE_ICON,32,32,LR_LOADFROMFILE).map(|h|windows::Win32::UI::WindowsAndMessaging::HICON(h.0))};
         let Ok(icon)=icon else {log(&format!("图标读取失败: {}",path.display())); return false;};
         let mut next=self.nid;
         next.uFlags=NIF_ICON|NIF_MESSAGE|NIF_TIP;
         next.hIcon=icon;
-        let label=match state {State::Zh=>"文枢 · 中文", State::En=>"文枢 · 英文", State::Brand=>"文枢 · Melt 英文方案"};
+        let label=tray_label(state,caps_on);
         next.szTip=[0;128];
         for (i,c) in label.encode_utf16().enumerate() { next.szTip[i]=c; }
         let ok=unsafe {Shell_NotifyIconW(if add {NIM_ADD}else{NIM_MODIFY},&next)}.as_bool();
         let _=unsafe {DestroyIcon(next.hIcon)};
-        if ok {self.active=state; self.nid.szTip=next.szTip; self.registered=true;} ok
+        if ok {self.active=state; self.caps_on=caps_on; self.nid.szTip=next.szTip; self.registered=true;} ok
     }
     fn refresh(&mut self) {
         // 状态文件由输入法只在状态变化时写入；旧文件也代表最后已知状态，不能按 mtime 丢弃。
         let now=unsafe{GetTickCount64()};
         if self.next_check==0 || now>=self.next_check {
             let state=read_state().unwrap_or(self.active);
-            let _=self.bitmap(state,false);
+            let caps=caps_lock_on();
+            let _=self.bitmap(state,false,caps);
             self.next_check=now+65;
         }
     }
@@ -113,7 +124,8 @@ unsafe extern "system" fn wndproc(hwnd:HWND,msg:u32,w:WPARAM,l:LPARAM)->LRESULT 
     if taskbar_message!=0 && msg==taskbar_message && !ptr.is_null() {
         unsafe {(*ptr).registered=false;}
         let state=read_state().unwrap_or(unsafe {(*ptr).active});
-        let _=unsafe {(*ptr).bitmap(state,true)};
+        let caps=caps_lock_on();
+        let _=unsafe {(*ptr).bitmap(state,true,caps)};
         return LRESULT(0);
     }
     match msg {
@@ -145,11 +157,12 @@ fn main(){
     if unsafe {RegisterClassW(&wc)}==0 {return;}
     let Ok(hwnd)=(unsafe {CreateWindowExW(WS_EX_NOACTIVATE,class,w!(""),Default::default(),0,0,0,0,None,None,Some(inst),None)}) else{return;};
     let initial_state=read_state().unwrap_or(State::Brand);
-    let mut tray=Box::new(Tray{nid:NOTIFYICONDATAW{cbSize:std::mem::size_of::<NOTIFYICONDATAW>() as u32,hWnd:hwnd,uID:1,uCallbackMessage:TRAY,..Default::default()},active:initial_state,next_check:0,registered:false});
+    let initial_caps=caps_lock_on();
+    let mut tray=Box::new(Tray{nid:NOTIFYICONDATAW{cbSize:std::mem::size_of::<NOTIFYICONDATAW>() as u32,hWnd:hwnd,uID:1,uCallbackMessage:TRAY,..Default::default()},active:initial_state,caps_on:initial_caps,next_check:0,registered:false});
     tray.nid.uFlags=NIF_ICON|NIF_MESSAGE|NIF_TIP;
     let label=wide(std::ffi::OsStr::new("文枢输入法"));
     for (i,c) in label.iter().enumerate(){tray.nid.szTip[i]=*c;}
-    if !tray.bitmap(initial_state,true) {log("托盘注册失败");let _=unsafe {DestroyWindow(hwnd)};return;}
+    if !tray.bitmap(initial_state,true,initial_caps) {log("托盘注册失败");let _=unsafe {DestroyWindow(hwnd)};return;}
     let ptr=Box::into_raw(tray);
     unsafe {SetWindowLongPtrW(hwnd,GWLP_USERDATA,ptr as isize); (*ptr).refresh(); SetTimer(Some(hwnd),0,200,None);}
     let mut msg=MSG::default();
@@ -177,5 +190,13 @@ mod tests {
         assert_eq!(decode("melt_eng:text"),Some(State::En));
         assert_eq!(decode("rime_ice:unknown"),None);
         assert_eq!(decode("1:garbage"),None);
+    }
+    #[test] fn caps_lock_prefers_a_icon(){
+        assert_eq!(icon_name(State::Zh,false),"zh");
+        assert_eq!(icon_name(State::En,false),"en");
+        assert_eq!(icon_name(State::En,true),"caps");
+        assert_eq!(icon_name(State::Zh,true),"caps");
+        assert_eq!(icon_name(State::Brand,true),"brand");
+        assert_eq!(tray_label(State::En,true),"文枢 · 大写锁定");
     }
 }
