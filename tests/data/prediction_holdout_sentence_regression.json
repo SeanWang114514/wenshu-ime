@@ -1,0 +1,66 @@
+{
+  "name": "sentence_regression",
+  "description": "整句全拼与带上下文短句回归：覆盖 prediction_filter 的 sentence 候选参与重排、Nova 来源判断与无上下文基准保护。",
+  "cases": [
+    {
+      "id": "sr-01",
+      "input": "jintiantianqihenhao",
+      "target": "今天天气很好",
+      "tags": ["sentence", "no_context"],
+      "split": "regression"
+    },
+    {
+      "id": "sr-02",
+      "input": "womenyiqiqugongyuanwan",
+      "target": "我们一起去公园玩",
+      "tags": ["sentence", "no_context"],
+      "split": "regression"
+    },
+    {
+      "id": "sr-03",
+      "input": "mingtianwomenyiqichifan",
+      "target": "明天我们一起吃饭",
+      "tags": ["sentence", "no_context"],
+      "split": "regression"
+    },
+    {
+      "id": "sr-04",
+      "input": "zheshiyigehenhaodejihui",
+      "target": "这是一个很好的机会",
+      "tags": ["sentence", "no_context"],
+      "split": "regression"
+    },
+    {
+      "id": "sr-05",
+      "input": "woxiangqubeijinglvyou",
+      "target": "我想去北京旅游",
+      "tags": ["sentence", "no_context"],
+      "split": "regression"
+    },
+    {
+      "id": "sr-06",
+      "input": "xianzaiqushangban",
+      "target": "现在去上班",
+      "tags": ["sentence", "no_context"],
+      "split": "regression"
+    },
+    {
+      "id": "sr-07",
+      "context": "我",
+      "context_parts": [["wo", "我"]],
+      "input": "xianggefangan",
+      "target": "想个方案",
+      "tags": ["sentence", "context", "nova"],
+      "split": "regression"
+    },
+    {
+      "id": "sr-08",
+      "context": "这",
+      "context_parts": [["zhe", "这"]],
+      "input": "xianggefangan",
+      "target": "像个方案",
+      "tags": ["sentence", "context", "baseline"],
+      "split": "regression"
+    }
+  ]
+}

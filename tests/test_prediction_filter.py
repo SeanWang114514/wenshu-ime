@@ -572,6 +572,78 @@ do
   eq(tostring(out[1].text), "六区", "nova bonus blocked by score gap")
   eq(ctx.props["prediction/source"], "rime", "blocked nova source rime")
 end
+
+-- 24) 完整范围 sentence 候选进入神经重排，基准首候选仅在成功重排时并入。
+do
+  local raw = "xianggefangan"
+  local props = capture_props(raw, "像个方案")
+  props["prediction/pre_native_top"] = "像个方案"
+  props["nova_context/text"] = "我"
+  local cs = {
+    full("想个方案", raw, 0.0, "sentence"),
+    cand("向各方", 2.04, "phrase", 0, 11),
+  }
+  MOCK.scores = { -30, -3 }  -- 像个方案, 想个方案；模型更偏好 想个方案
+  local out, ctx = run_filter(PF, raw, cs, props)
+  eq(texts(out), "想个方案,像个方案,向各方", "sentence candidate participates and baseline restored")
+  eq(ctx.props["prediction/status"], "ok", "sentence rerank status")
+  eq(ctx.props["prediction/source"], "nova", "sentence rerank keeps nova source")
+  eq(ctx.props["prediction/top"], "想个方案", "sentence rerank top")
+  eq(ctx.props["prediction/nova_text"], "想个方案", "sentence rerank nova_text")
+end
+
+-- 25) no_candidates 时保持原序与 Nova 首候选，绝不恢复基准。
+do
+  local raw = "xianggefangan"
+  local props = capture_props(raw, "像个方案")
+  props["prediction/pre_native_top"] = "像个方案"
+  local cs = {
+    full("想个方案", raw, 0.0, "completion"),
+    cand("像个", 2.2, "phrase", 0, 7),
+  }
+  MOCK.scores = { -1, -2 }
+  local out, ctx = run_filter(PF, raw, cs, props)
+  eq(texts(out), "想个方案,像个", "no_candidates keeps Nova order without baseline restore")
+  eq(ctx.props["prediction/status"], "no_candidates", "no_candidates status")
+  eq(ctx.props["prediction/source"], "nova", "no_candidates top nova keeps source nova")
+  eq(ctx.props["prediction/top"], "想个方案", "no_candidates top unchanged")
+  eq(ctx.props["prediction/nova_text"], "想个方案", "no_candidates nova_text")
+end
+
+-- 26) 无模型时保持 Nova 改写顺序，不回填基准，来源仍标 nova。
+do
+  local raw = "xianggefangan"
+  local props = capture_props(raw, "像个方案")
+  props["prediction/pre_native_top"] = "像个方案"
+  local cs = {
+    full("想个方案", raw, 0.0, "sentence"),
+    cand("像个", 2.2, "phrase", 0, 7),
+  }
+  MOCK.missing = true
+  local out, ctx = run_filter(PF, raw, cs, props)
+  MOCK.missing = false
+  eq(texts(out), "想个方案,像个", "no_model keeps Nova order")
+  eq(ctx.props["prediction/status"], "no_model", "no_model status")
+  eq(ctx.props["prediction/source"], "nova", "no_model top nova source")
+  eq(ctx.props["prediction/top"], "想个方案", "no_model top unchanged")
+end
+
+-- 27) 模型分数异常时原序返回，不把基准候选掺进输出列表。
+do
+  local raw = "xianggefangan"
+  local props = capture_props(raw, "像个方案")
+  props["prediction/pre_native_top"] = "像个方案"
+  local cs = {
+    full("想个方案", raw, 0.0, "sentence"),
+    cand("向各方", 2.04, "phrase", 0, 11),
+  }
+  MOCK.scores = { math.huge, 0 }
+  local out, ctx = run_filter(PF, raw, cs, props)
+  eq(texts(out), "想个方案,向各方", "nonfinite keeps original list without baseline restore")
+  eq(ctx.props["prediction/status"], "nonfinite", "nonfinite status with Nova")
+  eq(ctx.props["prediction/source"], "nova", "nonfinite top nova source")
+  eq(ctx.props["prediction/top"], "想个方案", "nonfinite top unchanged")
+end
 '''
 
 
@@ -594,7 +666,7 @@ def main():
           "capture snapshot, real DLL + model end-to-end, "
           "custom_phrase protection, global 3-page order, guard_only tail streaming, "
           "nova_bridge global_pool config, non-Han skip, Nova fusion, duplicate removal, "
-          "no-context strength, Nova gap guard")
+          "no-context strength, Nova gap guard, sentence rerank, no_candidates safety")
 
 
 if __name__ == "__main__":

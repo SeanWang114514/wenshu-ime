@@ -196,11 +196,18 @@ function M.func(input, env)
   -- 神经重排之后以 prediction/* 为准（跨页一致、且已排除被守卫回退的 Nova 幻觉）；
   -- 未接入 prediction_filter 时回退到 nova_bridge/top，保持旧行为与单测兼容。
   local pred_status = ctx:get_property("prediction/status") or ""
-  local pre = (pred_status ~= "")
-      and (ctx:get_property("prediction/nova_text") or "")
-      or (ctx:get_property("nova_bridge/top") or "")
   local first_text = list[1] and list[1].text
-  local rewritten = (pre ~= "" and first_text ~= nil and first_text ~= pre)
+  local rewritten
+  if pred_status ~= "" then
+    -- 只有最终 source=nova 且首候选仍等于 Nova 改写文本时才打标；
+    -- prediction_filter 恢复的基准首候选（source=rime）不能再被误标成 Nova。
+    local source = ctx:get_property("prediction/source") or ""
+    local nova_text = ctx:get_property("prediction/nova_text") or ""
+    rewritten = source == "nova" and nova_text ~= "" and first_text == nova_text
+  else
+    local pre = ctx:get_property("nova_bridge/top") or ""
+    rewritten = (pre ~= "" and first_text ~= nil and first_text ~= pre)
+  end
   local marked = false
 
   for i = 1, n do
@@ -213,8 +220,7 @@ function M.func(input, env)
       -- skip
     else
       local cmt = cand.comment or ""
-      local from_nova = rewritten or (pred_status ~= ""
-          and (ctx:get_property("prediction/source") or "") == "nova")
+      local from_nova = rewritten
       if i == 1 and cfg.badge and from_nova then
         marked = true
         cmt = (cmt ~= "") and (cmt .. " · nova") or "nova"

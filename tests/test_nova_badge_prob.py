@@ -27,13 +27,14 @@ local function newM()
 __LUA__
   end)()
 end
-local function run(cfg, specs, pre, input_text)
+local function run(cfg, specs, pre, input_text, extra_props)
   CFG_TXT = cfg
   local cands = {}
   for i, s in ipairs(specs) do
     cands[i] = {text = s.text or ('c'..i), quality = s.q, comment = s.comment or '', type = s.type or 'x'}
   end
   local props = {['nova_bridge/top'] = pre or ''}
+  for k, v in pairs(extra_props or {}) do props[k] = v end
   local ctx = {input = input_text or 'jixu', get_property = function(_, k) return props[k] or '' end}
   local M = newM()
   local env = {engine = {context = ctx}}
@@ -106,7 +107,31 @@ eq(run('badge=0\nprob=1\n', {{q=2.21,text='你'}, {q=2.20}, {q=2.19}}, '', 'ni')
 -- 14) prob_decay 可调：更小的 decay 让首候选更突出
 eq(run('badge=0\nprob=1\nprob_decay=0.5\n', {{q=2.21,text='你'}, {q=2.20}, {q=2.19}}, '', 'ni'),
    '你|57%|2.21,c2|29%|2.2,c3|14%|2.19', 'prob_decay configurable')
-print('PASS nova_badge: quality-ratio x rank-decay percent/bar, placeholder guard, single guard, 99% clamp, config, badge coexistence')
+
+-- 15) prediction_filter 恢复基准后 source=rime：首候选绝不能再被误标 nova
+eq(run('badge=1\nprob=0\n', {{text='像个方案',q=0}, {text='想个方案',q=0}}, '像个方案', 'xianggefangan',
+        {['prediction/status']='no_candidates', ['prediction/source']='rime',
+         ['prediction/nova_text']='想个方案', ['prediction/top']='像个方案'}),
+   '像个方案||0,想个方案||0', 'restored baseline must not be marked nova')
+
+-- 16) prediction_filter 真正选中 Nova 改写文本：source=nova 且首候选一致才标记
+eq(run('badge=1\nprob=0\n', {{text='想个方案',q=0}, {text='像个方案',q=0}}, '像个方案', 'xianggefangan',
+        {['prediction/status']='ok', ['prediction/source']='nova',
+         ['prediction/nova_text']='想个方案', ['prediction/top']='想个方案'}),
+   '想个方案|nova|0,像个方案||0', 'confirmed nova top gets nova badge')
+
+-- 17) source=nova 但首候选已被后续滤镜替换（例如品牌词置顶）：不误标
+eq(run('badge=1\nprob=0\n', {{text='文枢',q=0}, {text='想个方案',q=0}}, '像个方案', 'wenshu',
+        {['prediction/status']='ok', ['prediction/source']='nova',
+         ['prediction/nova_text']='想个方案', ['prediction/top']='想个方案'}),
+   '文枢||0,想个方案||0', 'non-matching first candidate must not be marked nova')
+
+-- 18) 模型失败但首候选仍是 Nova 文本（prediction/source=nova）：保留 nova 标记
+eq(run('badge=1\nprob=0\n', {{text='想个方案',q=0}, {text='像个方案',q=0}}, '像个方案', 'xianggefangan',
+        {['prediction/status']='no_model', ['prediction/source']='nova',
+         ['prediction/nova_text']='想个方案', ['prediction/top']='想个方案'}),
+   '想个方案|nova|0,像个方案||0', 'nova fallback top keeps nova badge')
+print('PASS nova_badge: quality-ratio x rank-decay percent/bar, placeholder guard, single guard, 99% clamp, config, badge coexistence, prediction source guard')
 """.replace("__LUA__", LUA.read_text(encoding="utf-8-sig"))
 
 def run_with_lupa():

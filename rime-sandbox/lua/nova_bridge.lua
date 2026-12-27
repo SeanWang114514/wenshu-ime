@@ -258,6 +258,44 @@ end
 
 -- 从 first 这个音节开始，一次查 MAX_WORD_SYLLABLES 个音节，
 -- 返回 by_len[音节数] = { {text=, q=, lq=}, ... }（照 nova_sentences.words_from）
+local function norm_syllable(s)
+  s = tostring(s or ""):lower():gsub("ü", "v"):gsub("u:", "v"):gsub("['’]", "")
+  s = s:gsub("^([jqxy])ve", "%1ue"):gsub("^([jqxy])v", "%1u")
+  s = s:gsub("^([nl])ue", "%1ve")
+  return s
+end
+
+local function comment_syllables(comment)
+  local hint = comment:match("^［(.-)］$") or comment:match("［([^］]*)］")
+  if not hint then
+    hint = comment:match("^%[(.-)%]$") or comment:match("%[([^%]]*)%]")
+  end
+  if not hint then return nil end
+  local out = {}
+  for tok in hint:gmatch("%S+") do
+    tok = norm_syllable(tok)
+    if tok == "" or not tok:match("^[a-z]+$") then return {} end
+    out[#out + 1] = tok
+  end
+  return out
+end
+
+-- script_translator 的 query 会把模糊派生词（如 xiang ge -> 献歌［xian ge］）一起返回；
+-- 只保留注释读音与目标音节逐位精确一致的词，避免错误读音混进 GPT-2 词树。
+local function exact_reading_matches(comment, sy, first, count)
+  if type(comment) ~= "string" or comment == "" then return true end
+  local syls = comment_syllables(comment)
+  if syls == nil then return true end
+  if #syls ~= count then return false end
+  for i = 1, count do
+    local expected = sy[first + i - 1]
+    if not expected or norm_syllable(expected.syl) ~= syls[i] then
+      return false
+    end
+  end
+  return true
+end
+
 local function words_from(env, sy, first)
   local last = math.min(#sy, first + MAX_WORD_SYLLABLES - 1)
   local key = {}
@@ -284,7 +322,8 @@ local function words_from(env, sy, first)
       if cand.type ~= "sentence" and cand.type ~= "completion"
          and all_cjk(cand.text) then
         local count = char_count(cand.text)
-        if count >= 1 and count <= last - first + 1 then
+        if count >= 1 and count <= last - first + 1
+           and exact_reading_matches(cand.comment, sy, first, count) then
           local out = by_len[count]
           if not out then out = {}; by_len[count] = out; seen_txt[count] = {} end
           local q = cand.quality or 0

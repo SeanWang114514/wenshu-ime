@@ -136,39 +136,31 @@ end
 -- 成功返回 segs（模糊音节的 {at=字序, py=真实音节} 列表，at 为插入点）、fuzzed；
 -- 任一音节对不上或输入有剩余 → 返回 nil（原样放行）。
 local function align(raw, syls, prefer_variant)
-  local pos = 1
-  local segs = {}
-  local fuzzed = false
-  for i = 1, #syls do
+  local failed, chosen = {}, {}
+  local order = prefer_variant and { 2, 1 } or { 1, 2 }
+  local function try(i, pos)
+    if i > #syls then return pos - 1 == #raw end
+    local key = i .. ":" .. pos
+    if failed[key] then return false end
     local vs = variants_of(syls[i])
-    local pick = nil
-    if prefer_variant then
-      for _, v in ipairs(vs) do
-        if v.fuzz and raw:sub(pos, pos + #v.form - 1) == v.form then pick = v break end
-      end
-      if not pick then
-        for _, v in ipairs(vs) do
-          if not v.fuzz and raw:sub(pos, pos + #v.form - 1) == v.form then pick = v break end
-        end
-      end
-    else
-      for _, v in ipairs(vs) do
-        if not v.fuzz and raw:sub(pos, pos + #v.form - 1) == v.form then pick = v break end
-      end
-      if not pick then
-        for _, v in ipairs(vs) do
-          if v.fuzz and raw:sub(pos, pos + #v.form - 1) == v.form then pick = v break end
-        end
+    for _, idx in ipairs(order) do
+      local v = vs[idx]
+      if v and raw:sub(pos, pos + #v.form - 1) == v.form then
+        chosen[i] = v.fuzz and { at = i, py = syls[i] } or nil
+        if try(i + 1, pos + #v.form) then return true end
       end
     end
-    if not pick then return nil, false end
-    pos = pos + #pick.form
-    if pick.fuzz then
+    failed[key] = true
+    return false
+  end
+  if not try(1, 1) then return nil, false end
+  local segs, fuzzed = {}, false
+  for i = 1, #syls do
+    if chosen[i] then
       fuzzed = true
-      segs[#segs + 1] = { at = i, py = syls[i] }
+      segs[#segs + 1] = chosen[i]
     end
   end
-  if pos - 1 ~= #raw then return nil, false end
   return segs, fuzzed
 end
 
@@ -185,8 +177,18 @@ local function classify(cand, raw, pairs)
   if type(text) ~= "string" or #text == 0 then return nil end
   local nchar = cp_len(text)
   if nchar ~= #syls then return nil end        -- 音节数与字数不一致（组句/残缺）→ 放行
-  local segs, fuzzed = align(raw, syls, false)
-  if segs == nil then segs, fuzzed = align(raw, syls, true) end
+  -- 候选可能只覆盖输入的前缀/中间段（如 xianggefangan 里的 献歌），
+  -- 必须按候选自身的 start/_end 字节区间对齐，否则会绕过模糊音开关。
+  local start = tonumber(cand.start) or 0
+  local finish = tonumber(cand._end)
+  if finish == nil then
+    if start ~= 0 then return nil end
+    finish = #raw
+  end
+  if start < 0 or finish > #raw or finish <= start then return nil end
+  local span = raw:sub(start + 1, finish)
+  local segs, fuzzed = align(span, syls, false)
+  if segs == nil then segs, fuzzed = align(span, syls, true) end
   if segs == nil then return nil end           -- 对不上（简拼/补全/异拼）→ 原样放行
   local blocked = false
   if fuzzed and pairs then

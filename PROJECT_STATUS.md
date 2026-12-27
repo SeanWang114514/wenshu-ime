@@ -150,3 +150,13 @@ Next Steps:
 - 部署：同步 `%APPDATA%\Wenshu` 的 `lua/nova_context.lua`、`lua/prediction_filter.lua`、`rime_ice.custom.yaml` 经 `patch-build-schema.ps1` 更新 `build/rime_ice.schema.yaml`；重启 `WenshuServer` PID 11752（2026-12-27 12:11:36）。备份：`%APPDATA%\Wenshu\backup\nova-sentence-20261227-121128`。未改注册表、方案、用户词库或 `Program Files` 二进制。
 - 证据：`docs/NOVA-SENTENCE-CONTEXT-AND-LATENCY-20261227.md`；原始留出集/耗时/回归日志归档于 `D:\VibeCoding\微信输入法逆向\output\nova-sentence-20261227\`（含 `deployed_final.json/.md`、`newctx_beam40/20/12`、`perf-summary.txt`）。回归：`test_nova_context.py`、`test_engine_sentence_context.py`、`test_engine_context.py`、`test_prediction_filter.py`、`test_nova_weight.py`、`test_predict_filter.py`、`test_nova_badge_prob.py`、`bench_prediction_holdout.py --self-test` 全部 PASS。
 - 边界：95.0% 为自建 119 例留出集实测，不是“任意测试集 90%”保证；本轮为引擎 API 级回放，未做 Windows TSF 真宿主视觉验收。`nova_context/text` 保留标点与空白；C++ 消费 `nova_lm_history` 时剥离空格/制表/换行。未重打 1.1.4 安装包；本次为 `%APPDATA%\Wenshu` 热部署与仓库源码提交。
+
+## Nova 预测候选异常普遍性根因修复（2026-12-27）
+
+- 根因：`prediction_filter` 跳过 `sentence` 候选，并在模型确认成功前调用会直接修改入参列表的 `restore_baseline`，导致 `no_candidates` 仍把 Nova 整句改写压回基准（`想个方案` → `像个方案`）且把来源标成 `rime`；`nova_badge` 又按文本差把恢复出的基准首候选误标 `nova`。`nova_bridge.words_from` 未核对候选注释真实读音，使 `xiang ge` 查询返回的 `献歌/弦歌［xian ge］` 等模糊派生词混入 GPT-2 词树；`fuzzy_filter` 用完整输入对齐且贪婪匹配不回溯，局部候选可绕过逐对开关。
+- 修复：`prediction_filter.lua` 允许 `sentence` 重排，基准候选改为无副作用创建、仅在模型成功进入重排后并入工作副本，失败/无候选原样返回并按实际首候选发布来源；`nova_badge.lua` 仅当 `source=nova`、`nova_text` 非空且最终首候选等于 `nova_text` 时加标；`nova_bridge.lua` 增加读音注释解析与 `ü/v` 归一化精确匹配；`fuzzy_filter.lua` 按候选 `start.._end` 对齐并改为带回溯匹配。
+- 测试：扩展 `test_prediction_filter.py`、`test_nova_badge_prob.py`；新增 `test_fuzzy_filter.py`、`test_nova_bridge_words.py`、`tests/data/prediction_holdout_sentence_regression.json`。全部单测、`test_engine_sentence_context.py`、`test_neural_e2e.py` 及 `bench_prediction_holdout.py --self-test` PASS。
+- 实测（部署后，真实 `rime.dll` 引擎 API 回放）：127 例自建留出集（`v2_dev` 36 + `v2_test` 83 + `sentence_regression` 8）Top-1 **122/127 = 96.1%**，MRR **0.9803**，Hit@N 100%，平均 221.6 ms；`v2_dev` 36/36、`v2_test` 78/83 = 94.0%（较修复前 77/83 多修回 `v2-002 提鸟→啼鸟`）、`sentence_regression` 8/8。`xianggefangan` 无上文史首候选 `像个方案`（`status=ok, source=rime`），提交 `我` 后首候选 `想个方案`（`status=ok, source=nova`）；最终 145 条候选池无 `献歌/弦歌/献歌方案`，修复前 212 条含 `献歌/弦歌`。
+- 部署：只同步 `fuzzy_filter.lua`/`nova_bridge.lua`/`nova_badge.lua`/`prediction_filter.lua` 到 `%APPDATA%\Wenshu\lua` 并校验 SHA-256 一致；备份 `%APPDATA%\Wenshu\backup\nova-prediction-fix-20261227-142420`；重启 `WenshuServer` 为 PID 29184（2026-12-27 14:24:48）；未改注册表、方案、用户词库或 `Program Files` 二进制。模型摘要保持基线，未重复下载。
+- 证据：`docs/NOVA-PREDICTION-ROOTCAUSE-FIX-20261227.md`；调研工作区 `D:\VibeCoding\微信输入法逆向\output\nova-prediction-fix-20261227\`。
+- 边界：96.1% 为自建 127 例留出集实测，不是“任意测试集 90%”保证；未做 Windows TSF 真宿主视觉验收；未重打 1.1.4 安装包。

@@ -26,7 +26,7 @@ local MAX_CONTEXT_BYTES = 192
 
 local SKIP_TYPES = {
   raw = true, nova_hold = true, vact = true, vfav = true,
-  sentence = true, completion = true, nova_block = true,
+  completion = true, nova_block = true,
 }
 
 local NEURAL, MODEL_PATH, MODEL_OK, MODEL_VERSION = nil, nil, false, ""
@@ -219,32 +219,31 @@ local function shadow(c, typ, text, comment)
   return out
 end
 
--- 只补 prediction_capture 留下的基准首候选；guard 已回退时绝不重新引入 Nova 文本。
-local function restore_baseline(list, ctx, raw)
-  if get(ctx, "prediction/captured") ~= "1" then return false end
-  if get(ctx, "prediction/baseline_raw") ~= raw then return false end
+-- 只构造 prediction_capture 留下的基准首候选，不改传入列表；
+-- 真正进入神经重排时才并入工作列表，无候选/模型失败时绝不覆盖 Nova 改写。
+local function baseline_candidate(list, ctx, raw)
+  if get(ctx, "prediction/captured") ~= "1" then return nil end
+  if get(ctx, "prediction/baseline_raw") ~= raw then return nil end
   local text = get(ctx, "prediction/baseline_text")
-  if text == "" then return false end
+  if text == "" then return nil end
   local guard = get(ctx, "prediction/guard_reverted") == "1"
       or get(ctx, "nova_weight/guard_reverted") == "1"
-  if guard then return false end
+  if guard then return nil end
   local start = tonumber(get(ctx, "prediction/baseline_start")) or 0
   local finish = tonumber(get(ctx, "prediction/baseline_end")) or 0
-  if start ~= 0 or finish ~= #raw then return false end
+  if start ~= 0 or finish ~= #raw then return nil end
   local key = table.concat({
     esc(text), esc(get(ctx, "prediction/baseline_quality")), esc(start), esc(finish),
     esc(get(ctx, "prediction/baseline_type")), esc(get(ctx, "prediction/baseline_comment")),
     esc(get(ctx, "prediction/baseline_preedit")),
   }, "|")
   local first = list[1]
-  if not first or tostring(field(first, "text") or "") == text then return false end
+  if not first or tostring(field(first, "text") or "") == text then return nil end
   for _, c in ipairs(list) do
-    if key_of(c) == key then return false end
+    if key_of(c) == key then return nil end
   end
-  local restored = shadow(first, get(ctx, "prediction/baseline_type"), text,
-                          get(ctx, "prediction/baseline_comment"))
-  table.insert(list, 1, restored)
-  return true
+  return shadow(first, get(ctx, "prediction/baseline_type"), text,
+                get(ctx, "prediction/baseline_comment"))
 end
 
 local function eligible(c, raw, blocked)
@@ -257,6 +256,24 @@ local function eligible(c, raw, blocked)
   if SKIP_TYPES[typ] then return false end
   if typ == "custom_phrase" and (tonumber(field(c, "quality")) or 0) >= 50 then return false end
   return char_count(text) <= MAX_TEXT_CHARS
+end
+
+local function collect_eligible(prefix, raw, blocked, limit)
+  local positions, texts, dropped, seen = {}, {}, {}, {}
+  for i = 1, limit do
+    local c = prefix[i]
+    if c and eligible(c, raw, blocked) then
+      local text = tostring(field(c, "text"))
+      if seen[text] then
+        dropped[i] = true
+      else
+        seen[text] = true
+        positions[#positions + 1] = i
+        texts[#texts + 1] = text
+      end
+    end
+  end
+  return positions, texts, dropped
 end
 
 local function model_scores(m, context, texts)
@@ -273,62 +290,70 @@ local function model_scores(m, context, texts)
 end
 
 local function compute(prefix, ctx, raw, cfg, env)
-  local top = prefix[1] and tostring(field(prefix[1], "text") or "") or ""
+  local entry_top = prefix[1] and tostring(field(prefix[1], "text") or "") or ""
   if not cfg.enabled or cfg.mode == "off" then
-    return prefix, "off", "off", top, ""
+    return prefix, "off", "off", entry_top, ""
   end
   if is_special(raw, ctx) then
-    return prefix, "special_input", "rime", top, ""
+    return prefix, "special_input", "rime", entry_top, ""
   end
   if get(ctx, "nova_pins") ~= "" or get(ctx, "nova_sel") ~= "" then
-    return prefix, "pins_skipped", "rime", top, ""
+    return prefix, "pins_skipped", "rime", entry_top, ""
   end
 
   local pre = get(ctx, "prediction/pre_native_top")
-  local nova_text = (cfg.mode == "hybrid" and pre ~= "" and top ~= "" and top ~= pre)
-      and top or ""
+  local nova_text = (cfg.mode == "hybrid" and pre ~= "" and entry_top ~= "" and entry_top ~= pre)
+      and entry_top or ""
   -- guard 已把幻觉首候选换回基准时，不能再把它标成 Nova 来源。
   if get(ctx, "prediction/guard_reverted") == "1"
       or get(ctx, "nova_weight/guard_reverted") == "1" then
     nova_text = ""
   end
-  if cfg.strength == 0 then return prefix, "ok", nova_text ~= "" and "nova" or "rime", top, nova_text end
-  restore_baseline(prefix, ctx, raw)
-  top = prefix[1] and tostring(field(prefix[1], "text") or "") or ""
+  local function fallback_source()
+    if nova_text ~= "" and entry_top == nova_text then return "nova" end
+    return "fallback"
+  end
+  if cfg.strength == 0 then
+    return prefix, "ok", nova_text ~= "" and "nova" or "rime", entry_top, nova_text
+  end
 
   local context = get(ctx, "nova_context/text")
   if context == "-" then context = "" end
   context = truncate_bytes(context, MAX_CONTEXT_BYTES)
-  local limit = math.min(#prefix, cfg.max_candidates)
-  local positions, texts, dropped = {}, {}, {}
   local blocked = (get(ctx, "prediction/guard_reverted") == "1")
       and get(ctx, "prediction/guard_blocked_text") or ""
-  local seen = {}
-  for i = 1, limit do
-    if eligible(prefix[i], raw, blocked) then
-      local text = tostring(field(prefix[i], "text"))
-      if seen[text] then
-        dropped[i] = true
-      else
-        seen[text] = true
-        positions[#positions + 1] = i
-        texts[#texts + 1] = text
-      end
-    end
-  end
+  local limit = math.min(#prefix, cfg.max_candidates)
+  local positions, texts, dropped = collect_eligible(prefix, raw, blocked, limit)
   if #positions == 0 then
-    return prefix, "no_candidates", "rime", top, nova_text
+    -- 没有可重排候选时绝不回填基准：否则会把 Nova 整句改写压回引擎原位。
+    local source = (nova_text ~= "" and entry_top == nova_text) and "nova" or "rime"
+    return prefix, "no_candidates", source, entry_top, nova_text
   end
 
   local m = neural_module()
-  if not m then return prefix, "no_model", "fallback", top, nova_text end
+  if not m then return prefix, "no_model", fallback_source(), entry_top, nova_text end
   local model_path = cfg.model
   if model_path == "" then model_path = user_dir() .. "/neural/sentence-model.safetensors" end
   if not model_path:match('^%a:') and not model_path:match('^[/\\]') then
     model_path = user_dir() .. '/' .. model_path
   end
   local ok, reason = load_model(m, model_path)
-  if not ok then return prefix, reason or "load_failed", "fallback", top, nova_text end
+  if not ok then return prefix, reason or "load_failed", fallback_source(), entry_top, nova_text end
+
+  -- 只有确认进入神经重排，才把基准首候选并入工作副本；模型失败时原序返回。
+  local work = prefix
+  local rerank_top = entry_top
+  local extra = baseline_candidate(prefix, ctx, raw)
+  if extra then
+    work = { extra }
+    for i = 1, #prefix do work[i + 1] = prefix[i] end
+    rerank_top = tostring(field(extra, "text") or "")
+    limit = math.min(#work, cfg.max_candidates)
+    positions, texts, dropped = collect_eligible(work, raw, blocked, limit)
+    if #positions == 0 then
+      return prefix, "no_candidates", fallback_source(), entry_top, nova_text
+    end
+  end
 
   -- 仅缓存推理结果，翻页时用当前候选对象和当前强度重新融合。
   local key = table.concat({model_path, MODEL_VERSION, context, table.concat(texts, "\0")}, "\0")
@@ -340,7 +365,7 @@ local function compute(prefix, ctx, raw, cfg, env)
     scores, status = model_scores(m, context, texts)
     if scores then env._pf_cache = {key = key, scores = scores} end
   end
-  if not scores then return prefix, status, "fallback", top, nova_text end
+  if not scores then return prefix, status, fallback_source(), entry_top, nova_text end
 
   local ranked = {}
   for j, pos in ipairs(positions) do
@@ -367,8 +392,8 @@ local function compute(prefix, ctx, raw, cfg, env)
   end
   if use_strength == 0 then
     local plain = {}
-    for i, c in ipairs(prefix) do plain[i] = c end
-    return plain, "ok", "rime", top, nova_text
+    for i, c in ipairs(work) do plain[i] = c end
+    return plain, "ok", "rime", rerank_top, nova_text
   end
   for _, item in ipairs(ranked) do
     item.fused = (1 - use_strength) * item.base + use_strength * item.rank
@@ -391,20 +416,20 @@ local function compute(prefix, ctx, raw, cfg, env)
   local out = {}
   local slot = {}
   for j, pos in ipairs(positions) do slot[pos] = j end
-  for i = 1, #prefix do
+  for i = 1, #work do
     if not dropped[i] then
       local j = slot[i]
       if j then
         local item = ranked[j]
-        out[#out + 1] = prefix[item.pos]
+        out[#out + 1] = work[item.pos]
       else
-        out[#out + 1] = prefix[i]
+        out[#out + 1] = work[i]
       end
     end
   end
   local winner = tostring(field(out[1], "text") or "")
   local source = (nova_text ~= "" and winner == nova_text) and "nova"
-      or (winner ~= top and "msime" or "rime")
+      or (winner ~= rerank_top and "msime" or "rime")
   return out, status, source, winner, nova_text
 end
 
