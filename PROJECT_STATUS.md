@@ -1,6 +1,6 @@
 Project: 文枢输入法 (wenshu-ime)
 Version: 1.1.8 跨机独立安装版：1.1.7 外观 + 组合内上下文修复 + 中文用户目录模型回退（2027-01-01）
-Current Phase: 1.1.8 已构建并发布 GitHub Release v1.1.8（源码提交 c61d660，tag 见 Release 页）；本机运行安装仍为 1.1.7 + 2027-01-01 00:34 热部署的四个 Lua，本轮未运行 Setup、未改注册表/方案/用户词库。
+Current Phase: 1.1.8 已发布 GitHub Release v1.1.8（https://github.com/SeanWang114514/wenshu-ime/releases/tag/v1.1.8，源码 c61d660 + 文档 ca8041f，tag 已推送）；远端 digest 与本地哈希一致，GitHub 重新下载 ZIP 哈希一致并再次通过 ASCII/中文全新 profile 引擎探针。本机运行安装仍为 1.1.7 + 2027-01-01 00:34 热部署的四个 Lua，本轮未运行 Setup、未改注册表/方案/用户词库。
 Last Review: 2027-01-01 1.1.8 验收：干净构建 gitDirtyFiles=0；隔离安装/升级 13/13；verify-install SourceRehearsal PASS 36/36；解压 ZIP 的 ASCII 与中文用户目录全新 profile 均 deploy 成功、nova_lm_ready=1、prediction/status=ok；ZIP 221 条清单全匹配、无小狼毫运行时/用户数据。未做干净实体机/VM 真实安装、TSF 上屏与卸载验收。
 Next Steps: 在干净 Windows VM 做真实安装、自启、TSF GUI 与卸载验收；后续补充带标注通用测试集与真人长时体感。
 Icon/input fix round (2026-12-13 12:44–12:53): WenshuServer and VoiceOverlay were not running after the compatibility scare; restarted both, set /nascii, restored HKCU Run values WenshuIME/WenshuVoiceOverlay, and re-verified pinyin -> 你好 candidate window. Replaced only standard %APPDATA%\Wenshu\zh.ico / en.ico with newly drawn dashed-square 中 / A icons; added a separate always-on tray app D:\VibeCoding\wenshu-ime\wenshu-tray.exe showing a newly drawn solid rounded-square 文 brand icon. No Weasel schema brand_icon, no WeaselServer rebuild, no yaml/config edits this round — deliberately avoiding the earlier compatibility error.
