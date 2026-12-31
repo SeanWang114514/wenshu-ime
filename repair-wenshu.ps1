@@ -4,8 +4,15 @@ Safe to run repeatedly. No admin rights required for HKCU changes.
 #>
 $ErrorActionPreference = 'SilentlyContinue'
 
-$install = 'C:\Program Files\Wenshu'
-if (-not (Test-Path (Join-Path $install 'WenshuServer.exe'))) {
+$install = if (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'WenshuServer.exe')) {
+  $PSScriptRoot
+} elseif (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $PSScriptRoot) 'bin\WenshuServer.exe')) {
+  Split-Path -Parent $PSScriptRoot
+} else {
+  Join-Path $env:ProgramFiles 'Wenshu'
+}
+$binDir = if (Test-Path -LiteralPath (Join-Path $install 'bin\WenshuServer.exe')) { Join-Path $install 'bin' } else { $install }
+if (-not (Test-Path (Join-Path $binDir 'WenshuServer.exe'))) {
   Write-Error 'WenshuServer.exe not found. Install Wenshu first.'
   exit 1
 }
@@ -13,7 +20,7 @@ if (-not (Test-Path (Join-Path $install 'WenshuServer.exe'))) {
 # 1. Start the server if it is not running.
 $srv = Get-Process -Name 'WenshuServer' -ErrorAction SilentlyContinue
 if (-not $srv) {
-  Start-Process -FilePath (Join-Path $install 'WenshuServer.exe') -WorkingDirectory $install
+  Start-Process -FilePath (Join-Path $binDir 'WenshuServer.exe') -WorkingDirectory $install
   Start-Sleep -Seconds 2
   Write-Output 'WenshuServer started.'
 } else {
@@ -40,8 +47,14 @@ if (Test-Path $imeKey) {
 }
 
 # 3. Re-run deployment. A running server is not proof that deployment succeeded.
-$deployer = Join-Path $install 'WenshuDeployer.exe'
-$marker = Join-Path $env:APPDATA 'Wenshu\deploy-failed.txt'
+$deployer = Join-Path $binDir 'WenshuDeployer.exe'
+$userDir = Join-Path $env:APPDATA 'Wenshu'
+$imeKey = 'HKCU:\Software\Wenshu\IME'
+if (Test-Path -LiteralPath $imeKey) {
+  $ime = Get-ItemProperty -Path $imeKey -ErrorAction SilentlyContinue
+  if ($ime -and $ime.RimeUserDir) { $userDir = $ime.RimeUserDir }
+}
+$marker = Join-Path $userDir 'deploy-failed.txt'
 if (Test-Path $deployer) {
   Get-Process -Name 'WenshuServer' -ErrorAction SilentlyContinue | Stop-Process -Force
   Start-Sleep -Seconds 1
@@ -56,7 +69,7 @@ if (Test-Path $deployer) {
     Set-Content -LiteralPath $marker -Value $msg -Encoding UTF8
     Write-Output ('FAIL: ' + $msg)
   }
-  Start-Process -FilePath (Join-Path $install 'WenshuServer.exe') -WorkingDirectory $install
+  Start-Process -FilePath (Join-Path $binDir 'WenshuServer.exe') -WorkingDirectory $install
   Start-Sleep -Seconds 2
 } else {
   Write-Output 'FAIL: WenshuDeployer.exe not found; deployment not re-run.'

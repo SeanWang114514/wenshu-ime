@@ -49,7 +49,7 @@ local function history(entries)
   }
 end
 
-local function run(entries, overrides)
+local function run(entries, overrides, segments)
   for k in pairs(CFG) do CFG[k] = nil end
   CFG["nova_context/enabled"] = true
   CFG["nova_context/debug"] = false
@@ -64,6 +64,15 @@ local function run(entries, overrides)
     get_property = function(_, k) return props[k] or "" end,
     set_property = function(_, k, v) props[k] = v end,
   }
+  if segments then
+    ctx.input = string.rep("x", segments[#segments]._end)
+    ctx.composition = {
+      back = function() return segments[#segments] end,
+      toSegmentation = function()
+        return { get_segments = function() return segments end }
+      end,
+    }
+  end
   local env = { engine = { context = ctx, schema = { config = config() } } }
   local input = { iter = function() return function() return nil end end }
   yield = function(c) end
@@ -131,6 +140,28 @@ p = run({ { "   " } })
 eq(p["nova_context/text"], "-", "whitespace-only history is empty")
 p = run({ { "第一句。" } }, { ["nova_context/enabled"] = false })
 eq(tostring(p["nova_context/text"]), "nil", "disabled writes nothing")
+
+local function selected(start, finish, text, status)
+  return { start = start, _end = finish, status = status or "kSelected",
+           get_selected_candidate = function() return { text = text } end }
+end
+local active = { start = 3, _end = 7, status = "kVoid" }
+p = run({}, nil, { selected(0, 3, "有"), active })
+eq(p["nova_context/text"], "有", "selected prefix without commits")
+eq(p["nova_lm_history"], "有", "GPT-2 receives selected prefix")
+p = run({ { "这个菜" } }, nil, { selected(0, 3, "有"), active })
+eq(p["nova_context/text"], "这个菜有", "append selection after committed history")
+p = run({ { "这个菜" } }, nil, { selected(0, 3, "有", "kGuess"), active })
+eq(p["nova_context/text"], "这个菜", "unconfirmed guess is not context")
+p = run({}, nil, { selected(0, 3, "有"), selected(3, 5, "一", "kConfirmed"),
+                       { start = 5, _end = 9, status = "kVoid" } })
+eq(p["nova_context/text"], "有一", "multiple selected segments")
+p = run({}, nil, { selected(0, 3, "有"), { start = 3, _end = 7, status = "kVoid" },
+                       selected(7, 10, "电") })
+eq(p["nova_context/text"], "-", "never use text right of active segment")
+p = run({ { "第一句。第二句。" } }, { ["nova_lm/context"] = 6 },
+        { selected(0, 3, "有"), active })
+eq(p["nova_context/text"], "第二句。有", "selection shares history character budget")
 
 print("PASS nova_context: full sentence + current fragment, comma/quote/decimal, space, thru/raw, budget tail")
 '''.replace("__LUA_BODY__", "LUA_BODY")

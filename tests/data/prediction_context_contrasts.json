@@ -1,0 +1,25 @@
+{
+  "name": "context_contrasts",
+  "description": "2026-12-31 用户截图触发的机制诊断集，不是独立通用准确率评测；成对检测上下文对同音候选的影响，禁止针对词表硬编码。",
+  "cases": [
+    {"id":"ctx-dian-01","context_parts":[["you","有"]],"input":"dian","target":"点","tags":["reported","single"]},
+    {"id":"ctx-dian-02","context_parts":[["haiyou","还有"]],"input":"dian","target":"点","tags":["single"]},
+    {"id":"ctx-dian-03","context_parts":[["cha","差"],["yi","一"]],"input":"dian","target":"点","tags":["single"]},
+    {"id":"ctx-dian-04","context_parts":[["you","有"],["yi","一"]],"input":"dian","target":"点","tags":["single"]},
+    {"id":"ctx-dian-05","context_parts":[["ting","停"]],"input":"dian","target":"电","tags":["negative-control"]},
+    {"id":"ctx-dian-06","context_parts":[["dianchi","电池"],["haiyou","还有"]],"input":"dian","target":"电","tags":["negative-control","long-context"]},
+    {"id":"ctx-dian-07","context_parts":[["zhege","这个"],["cai","菜"],["you","有"]],"input":"dian","target":"点","tags":["long-context"]},
+    {"id":"ctx-dian-08","context_parts":[["haiyou","还有"],["hen","很"],["duo","多"]],"input":"dian","target":"店","tags":["negative-control"]},
+    {"id":"ctx-de-01","context_parts":[["ta","他"],["pao","跑"]],"input":"de","target":"得","tags":["particle"]},
+    {"id":"ctx-de-02","context_parts":[["renzhen","认真"]],"input":"de","target":"地","tags":["particle"]},
+    {"id":"ctx-de-03","context_parts":[["zheshi","这是"],["wo","我"]],"input":"de","target":"的","tags":["particle"]},
+    {"id":"ctx-ge-01","context_parts":[["yi","一"]],"input":"ge","target":"个","tags":["single"]},
+    {"id":"ctx-ge-02","context_parts":[["chang","唱"]],"input":"ge","target":"歌","tags":["negative-control"]},
+    {"id":"ctx-ji-01","context_parts":[["fei","飞"]],"input":"ji","target":"机","tags":["single"]},
+    {"id":"ctx-ji-02","context_parts":[["deng","等"]],"input":"ji","target":"级","tags":["negative-control"]},
+    {"id":"ctx-hui-01","context_parts":[["kai","开"]],"input":"hui","target":"会","tags":["single"]},
+    {"id":"ctx-hui-02","context_parts":[["fan","返"]],"input":"hui","target":"回","tags":["negative-control"]},
+    {"id":"ctx-shi-01","context_parts":[["shi","事"]],"input":"shi","target":"实","tags":["single"]},
+    {"id":"ctx-shi-02","context_parts":[["lao","老"]],"input":"shi","target":"师","tags":["negative-control"]}
+  ]
+}

@@ -30,8 +30,11 @@ local function newctx(raw, props, page)
   }
 end
 
-local function run(raw, texts, props, page, seed)
+local function run(raw, texts, props, page, seed, range)
   local ctx = newctx(raw, props, page)
+  if range then
+    ctx.composition = { back = function() return { start = range[1], _end = range[2] } end }
+  end
   local env = { enabled = false, debug = false, engine = { context = ctx } }
   for k, v in pairs(seed or {}) do env[k] = v end
   local i, out = 0, {}
@@ -77,6 +80,20 @@ run("nvzi", { "x" }, props3, 2)
 assert(props3["nova_bridge/first_page"] == "0" and props3["nova_bridge/top"] == nil
        and props3["nova_tree"] == "" and props3["nova_redecode"] == "",
        "cold page2 writes no engine top and clears C++ inputs")
+
+local stale = { ["nova_tree"] = "0a0\t0\t7\tybdm\t有点\31" .. "0" }
+local suffix, _, suffix_env = run("youdian", { "点", "电" }, stale, 0,
+  { _last_sig = "youdian||0", _last_input = "youdian", _last_start = 0, _last_end = 7 }, {3, 7})
+assert(stale["nova_tree"] == "", "selected suffix must not reuse whole-input tree")
+assert(stale["nova_redecode"] == "3:7:youdian", "scope switch invalidates native sentence carry")
+assert(stale["nova_bridge/top"] == "点", "selected suffix stores current engine top")
+assert(suffix_env._last_sig == "youdian||0|3:7", "cache signature includes candidate scope")
+assert(table.concat(suffix, ",") == "点,电", "scope switch preserves candidates")
+
+local middle = { ["nova_tree"] = "TREE" }
+run("youdian", { "有", "又" }, middle, 0,
+    { _last_sig = "youdian||0", _last_input = "youdian", _last_start = 0, _last_end = 7 }, {0, 3})
+assert(middle["nova_tree"] == "", "caret-only scope switch invalidates whole-input tree")
 return 0
 """
 

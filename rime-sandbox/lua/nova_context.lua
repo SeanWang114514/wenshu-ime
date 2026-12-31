@@ -20,6 +20,7 @@ nova_context.lua — 给 GPT-2 提供「当前片段 + 至少上一整句」的�
   nova_lm/debug: true        # C++ 读取 nova_lm_history 的必要开关
 ]]
 local M = {}
+local composition_context = require("composition_context")
 
 local APP = os.getenv("APPDATA") or os.getenv("HOME") or "."
 local LOG_PATH = APP .. "/Wenshu/nova_context.log"
@@ -135,8 +136,6 @@ end
 
 -- 从最新上屏记录往前扫到字数预算，再取最近两个句子片段（当前 + 上一整句）。
 local function build_context(ctx, max_chars)
-  local hist = ctx.commit_history
-  if not hist then return "", 0 end
   local rev, total, stop = {}, 0, false
   local function feed(text)
     if stop or type(text) ~= "string" or text == "" then return end
@@ -147,6 +146,8 @@ local function build_context(ctx, max_chars)
       total = total + 1
     end
   end
+  local start = composition_context.range(ctx, ctx.input or "")
+  feed(composition_context.selected_prefix(ctx, start))
   local walked = false
   pcall(function()
     for _, cr in ctx.commit_history:iter() do

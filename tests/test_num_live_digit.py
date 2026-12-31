@@ -130,6 +130,7 @@ print('PASS num_live_proc: direct digit commit, no residual composition, ghost h
 
 BRIDGE = Path(__file__).resolve().parents[1] / "rime-sandbox" / "lua" / "nova_bridge.lua"
 BRIDGE_HARNESS = r"""
+package.path = "__LUA_DIR__/?.lua;" .. package.path
 package.preload["nova_bridge_table"] = function() return {code = {}, freq = {}} end
 local bridge = (function()
 __BRIDGE__
@@ -159,7 +160,7 @@ local nohit = ctx_for("777")
 bridge.func(source({}), {engine = {context = nohit}})
 assert(#emitted == 0, "no-match numeric input must not create a raw-input placeholder")
 print("PASS nova_bridge: numeric ghosts pass through favorites and never synthesize raw-input candidates")
-""".replace("__BRIDGE__", BRIDGE.read_text(encoding="utf-8-sig"))
+""".replace("__BRIDGE__", BRIDGE.read_text(encoding="utf-8-sig")).replace("__LUA_DIR__", BRIDGE.parent.as_posix())
 
 TRANS = Path(__file__).resolve().parents[1] / "rime-sandbox/lua/num_live_trans.lua"
 TRANS_HARNESS = r"""

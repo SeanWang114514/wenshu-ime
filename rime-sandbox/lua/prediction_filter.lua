@@ -19,6 +19,7 @@
 -- 没有汉字，不参加中文神经重排（避免 "Feb." 这类 4 字符候选靠长度优势压制中文词）。
 -- 绝不把 librime quality 与 logprob 相加。
 local M = {}
+local composition_context = require("composition_context")
 
 local MODEL_LIMIT = 12
 local MAX_TEXT_CHARS = 64
@@ -93,6 +94,35 @@ local function user_dir()
   local ok, d = pcall(rime_api.get_user_data_dir)
   if ok and type(d) == "string" and d ~= "" then return d end
   return "."
+end
+
+local function shared_dir()
+  local ok, d = pcall(rime_api.get_shared_data_dir)
+  if ok and type(d) == "string" and d ~= "" then return d end
+  return nil
+end
+
+local function model_paths(configured)
+  local paths = {}
+  local function add(path)
+    if not path or path == "" then return end
+    for _, existing in ipairs(paths) do
+      if existing == path then return end
+    end
+    paths[#paths + 1] = path
+  end
+  if configured == "" then
+    add(user_dir() .. "/neural/sentence-model.safetensors")
+    local shared = shared_dir()
+    if shared then add(shared .. "/neural/sentence-model.safetensors") end
+  elseif not configured:match('^%a:') and not configured:match('^[/\\]') then
+    add(user_dir() .. '/' .. configured)
+    local shared = shared_dir()
+    if shared then add(shared .. '/' .. configured) end
+  else
+    add(configured)
+  end
+  return paths
 end
 
 local function neural_module()
@@ -221,7 +251,7 @@ end
 
 -- 只构造 prediction_capture 留下的基准首候选，不改传入列表；
 -- 真正进入神经重排时才并入工作列表，无候选/模型失败时绝不覆盖 Nova 改写。
-local function baseline_candidate(list, ctx, raw)
+local function baseline_candidate(list, ctx, raw, range_start, range_end)
   if get(ctx, "prediction/captured") ~= "1" then return nil end
   if get(ctx, "prediction/baseline_raw") ~= raw then return nil end
   local text = get(ctx, "prediction/baseline_text")
@@ -231,7 +261,7 @@ local function baseline_candidate(list, ctx, raw)
   if guard then return nil end
   local start = tonumber(get(ctx, "prediction/baseline_start")) or 0
   local finish = tonumber(get(ctx, "prediction/baseline_end")) or 0
-  if start ~= 0 or finish ~= #raw then return nil end
+  if start ~= range_start or finish ~= range_end then return nil end
   local key = table.concat({
     esc(text), esc(get(ctx, "prediction/baseline_quality")), esc(start), esc(finish),
     esc(get(ctx, "prediction/baseline_type")), esc(get(ctx, "prediction/baseline_comment")),
@@ -246,23 +276,23 @@ local function baseline_candidate(list, ctx, raw)
                 get(ctx, "prediction/baseline_comment"))
 end
 
-local function eligible(c, raw, blocked)
+local function eligible(c, range_start, range_end, blocked)
   local text = field(c, "text")
   if type(text) ~= "string" or text == "" then return false end
   if han_count(text) == 0 then return false end
   if blocked ~= "" and text == blocked then return false end
-  if field(c, "start") ~= 0 or field(c, "_end") ~= #raw then return false end
+  if field(c, "start") ~= range_start or field(c, "_end") ~= range_end then return false end
   local typ = tostring(field(c, "type") or "")
   if SKIP_TYPES[typ] then return false end
   if typ == "custom_phrase" and (tonumber(field(c, "quality")) or 0) >= 50 then return false end
   return char_count(text) <= MAX_TEXT_CHARS
 end
 
-local function collect_eligible(prefix, raw, blocked, limit)
+local function collect_eligible(prefix, range_start, range_end, blocked, limit)
   local positions, texts, dropped, seen = {}, {}, {}, {}
   for i = 1, limit do
     local c = prefix[i]
-    if c and eligible(c, raw, blocked) then
+    if c and eligible(c, range_start, range_end, blocked) then
       local text = tostring(field(c, "text"))
       if seen[text] then
         dropped[i] = true
@@ -294,7 +324,8 @@ local function compute(prefix, ctx, raw, cfg, env)
   if not cfg.enabled or cfg.mode == "off" then
     return prefix, "off", "off", entry_top, ""
   end
-  if is_special(raw, ctx) then
+  local range_start, range_end = composition_context.range(ctx, raw)
+  if is_special(raw:sub(range_start + 1, range_end), ctx) then
     return prefix, "special_input", "rime", entry_top, ""
   end
   if get(ctx, "nova_pins") ~= "" or get(ctx, "nova_sel") ~= "" then
@@ -323,7 +354,7 @@ local function compute(prefix, ctx, raw, cfg, env)
   local blocked = (get(ctx, "prediction/guard_reverted") == "1")
       and get(ctx, "prediction/guard_blocked_text") or ""
   local limit = math.min(#prefix, cfg.max_candidates)
-  local positions, texts, dropped = collect_eligible(prefix, raw, blocked, limit)
+  local positions, texts, dropped = collect_eligible(prefix, range_start, range_end, blocked, limit)
   if #positions == 0 then
     -- 没有可重排候选时绝不回填基准：否则会把 Nova 整句改写压回引擎原位。
     local source = (nova_text ~= "" and entry_top == nova_text) and "nova" or "rime"
@@ -332,24 +363,30 @@ local function compute(prefix, ctx, raw, cfg, env)
 
   local m = neural_module()
   if not m then return prefix, "no_model", fallback_source(), entry_top, nova_text end
-  local model_path = cfg.model
-  if model_path == "" then model_path = user_dir() .. "/neural/sentence-model.safetensors" end
-  if not model_path:match('^%a:') and not model_path:match('^[/\\]') then
-    model_path = user_dir() .. '/' .. model_path
+  local model_path, loaded, reason = nil, false, nil
+  for _, candidate in ipairs(model_paths(cfg.model)) do
+    local ok, why = load_model(m, candidate)
+    if ok then
+      model_path, loaded, reason = candidate, true, nil
+      break
+    end
+    model_path = candidate
+    reason = why or reason
   end
-  local ok, reason = load_model(m, model_path)
-  if not ok then return prefix, reason or "load_failed", fallback_source(), entry_top, nova_text end
+  if not loaded then
+    return prefix, reason or "load_failed", fallback_source(), entry_top, nova_text
+  end
 
   -- 只有确认进入神经重排，才把基准首候选并入工作副本；模型失败时原序返回。
   local work = prefix
   local rerank_top = entry_top
-  local extra = baseline_candidate(prefix, ctx, raw)
+  local extra = baseline_candidate(prefix, ctx, raw, range_start, range_end)
   if extra then
     work = { extra }
     for i = 1, #prefix do work[i + 1] = prefix[i] end
     rerank_top = tostring(field(extra, "text") or "")
     limit = math.min(#work, cfg.max_candidates)
-    positions, texts, dropped = collect_eligible(work, raw, blocked, limit)
+    positions, texts, dropped = collect_eligible(work, range_start, range_end, blocked, limit)
     if #positions == 0 then
       return prefix, "no_candidates", fallback_source(), entry_top, nova_text
     end

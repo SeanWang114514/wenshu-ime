@@ -18,6 +18,7 @@ DLL = Path(sys.argv[1])
 ROOT = (Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parents[1])
 LUA_DIR = ROOT / "rime-sandbox" / "lua"
 TMP = Path(tempfile.mkdtemp(prefix="prediction_filter_test_"))
+SHARED = Path(tempfile.mkdtemp(prefix="prediction_filter_shared_"))
 NW_FREQ = TMP / "user_freq.txt"
 NW_LOG = TMP / "nova_weight.log"
 
@@ -30,10 +31,12 @@ local NW_FREQ = "__NW_FREQ__"
 local NW_LOG = "__NW_LOG__"
 
 local USER_DIR = "__USER_DIR__"
+local SHARED_DIR = "__SHARED_DIR__"
 local MOCK = {
   missing = false, load_err = nil, score_err = nil,
   scores = nil, context = nil, texts = nil,
   load_calls = 0, score_calls = 0, path = nil,
+  load_paths = {}, fail_user = false,
   real = false,
   info = { backend = "mock", max_candidates = 12, max_chars = 64 },
   version = "mock-neural-1",
@@ -49,6 +52,10 @@ package.loadlib = function(path, sym)
         load = function(p)
           MOCK.load_calls = MOCK.load_calls + 1
           MOCK.path = p
+          MOCK.load_paths[#MOCK.load_paths + 1] = p
+          if MOCK.fail_user and p:sub(1, #USER_DIR) == USER_DIR then
+            return nil, "mock user path unavailable"
+          end
           if MOCK.load_err then return nil, MOCK.load_err end
           return true
         end,
@@ -68,7 +75,10 @@ package.loadlib = function(path, sym)
   end
   return real_loadlib(path, sym)
 end
-rime_api = { get_user_data_dir = function() return USER_DIR end }
+rime_api = {
+  get_user_data_dir = function() return USER_DIR end,
+  get_shared_data_dir = function() return SHARED_DIR end,
+}
 
 local function config()
   return {
@@ -117,6 +127,9 @@ local function newctx(raw, props, opts)
   return {
     input = raw,
     caret_pos = o.caret or 0,
+    composition = o.range and { back = function()
+      return { start = o.range[1], _end = o.range[2] }
+    end } or nil,
     props = p,
     get_property = function(_, k) local v = p[k]; if v == nil then return "" end return tostring(v) end,
     set_property = function(_, k, v) p[k] = v == nil and "" or tostring(v) end,
@@ -205,6 +218,7 @@ def run_lua(test_code: str):
               .replace("__NW_FREQ__", str(NW_FREQ).replace("\\", "\\\\"))
               .replace("__NW_LOG__", str(NW_LOG).replace("\\", "\\\\"))
               .replace("__USER_DIR__", str(TMP).replace("\\", "\\\\"))
+              .replace("__SHARED_DIR__", str(SHARED).replace("\\", "\\\\"))
               .replace("__NOVA_WEIGHT_BODY__",
                        (LUA_DIR / "nova_weight.lua").read_text(encoding="utf-8"))
               .replace("__PREDICTION_FILTER_BODY__",
@@ -644,6 +658,97 @@ do
   eq(ctx.props["prediction/source"], "nova", "nonfinite top nova source")
   eq(ctx.props["prediction/top"], "想个方案", "nonfinite top unchanged")
 end
+
+-- 28) 已选前缀后的候选按活动区间评分，不混入其它范围的候选。
+do
+  local raw = "youdian"
+  local cs = { cand("电", 0, "phrase", 3, 7), cand("点", 0, "phrase", 3, 7),
+               full("有电", raw), cand("的", 0, "phrase", 3, 5) }
+  MOCK.scores = { -9, -1 }
+  local out, ctx = run_filter(PF, raw, cs, { ["nova_context/text"] = "有" },
+                              { ["prediction/strength"] = 1 }, { range = {3, 7} })
+  eq(texts(out), "点,电,有电,的", "rerank selected suffix only")
+  eq(ctx.props["prediction/status"], "ok", "selected suffix reaches neural model")
+  eq(MOCK.context, "有", "selected suffix context")
+  eq(table.concat(MOCK.texts, ","), "电,点", "only active-range texts are scored")
+  eq(out[1].start, 3, "preserve selected prefix start")
+  eq(out[1]._end, 7, "preserve selected prefix end")
+end
+
+-- 29) 活动区间的基准首候选仍可补回，且必须拒绝旧整串基准。
+do
+  local raw = "youdian"
+  local props = capture_props(raw, "点")
+  props["prediction/baseline_start"] = "3"
+  props["nova_context/text"] = "有"
+  local cs = { cand("电", 0, "phrase", 3, 7), cand("店", 0, "phrase", 3, 7) }
+  MOCK.scores = { -1, -9, -8 }
+  local out = run_filter(PF, raw, cs, props,
+                         { ["prediction/strength"] = 1, ["prediction/nova_bonus"] = 0 },
+                         { range = {3, 7} })
+  eq(texts(out), "点,店,电", "restore suffix baseline without duplicating prefix")
+  eq(out[1].start, 3, "restored baseline range")
+  props["prediction/baseline_start"] = "0"
+  props["prediction/baseline_text"] = "有点"
+  props["prediction/pre_native_top"] = "电"
+  MOCK.scores = { -1, -9 }
+  out = run_filter(PF, raw, cs, props, nil, { range = {3, 7} })
+  eq(texts(out), "电,店", "reject stale whole-input baseline")
+end
+
+-- 30) 光标在中间时仅重排当前范围，不读取右侧未确认文本。
+do
+  local raw = "dianhua"
+  local cs = { cand("电", 0, "phrase", 0, 4), cand("点", 0, "phrase", 0, 4),
+               full("电话", raw) }
+  MOCK.scores = { -9, -1 }
+  local out = run_filter(PF, raw, cs, { ["nova_context/text"] = "有" },
+                         { ["prediction/strength"] = 1 }, { range = {0, 4} })
+  eq(texts(out), "点,电,电话", "middle caret same-range rerank")
+end
+
+-- 31) 用户目录含非 ASCII 不可读时，默认模型回退到只读共享数据目录。
+do
+  local raw = "jintiantianqizhenbucuo"
+  local cs = { full("今天天气真不错", raw), full("今天添气真不措", raw) }
+  MOCK.fail_user = true
+  MOCK.path = nil
+  MOCK.load_paths = {}
+  local out, ctx = run_filter(PF, raw, cs, { ["nova_context/text"] = "今天" },
+    { ["prediction/strength"] = 1.0 })
+  MOCK.fail_user = false
+  eq(ctx.props["prediction/status"], "ok", "shared fallback status")
+  eq(tostring(MOCK.path), SHARED_DIR .. "/neural/sentence-model.safetensors",
+     "shared fallback path")
+  eq(tostring(MOCK.load_paths[1]), USER_DIR .. "/neural/sentence-model.safetensors",
+     "user path attempted first")
+  eq(tostring(MOCK.path), tostring(MOCK.load_paths[2]), "shared path attempted second")
+  eq(texts(out), "今天天气真不错,今天添气真不措", "shared fallback keeps rerank")
+end
+
+-- 32) 显式相对模型路径同样允许共享目录回退；绝对路径不走隐式回退。
+do
+  local raw = "jintiantianqizhenbucuo"
+  local cs = { full("今天天气真不错", raw), full("今天添气真不措", raw) }
+  MOCK.fail_user = true
+  MOCK.path = nil
+  MOCK.load_paths = {}
+  local out, ctx = run_filter(PF, raw, cs, { ["nova_context/text"] = "今天" },
+    { ["prediction/strength"] = 1.0, ["prediction/model"] = "neural/custom.safetensors" })
+  MOCK.fail_user = false
+  eq(ctx.props["prediction/status"], "ok", "relative shared fallback status")
+  eq(tostring(MOCK.path), SHARED_DIR .. "/neural/custom.safetensors",
+     "relative shared fallback path")
+  local absolute = USER_DIR .. "/neural/absolute.safetensors"
+  MOCK.fail_user = true
+  MOCK.load_paths = {}
+  out, ctx = run_filter(PF, raw, cs, { ["nova_context/text"] = "今天" },
+    { ["prediction/strength"] = 1.0, ["prediction/model"] = absolute })
+  MOCK.fail_user = false
+  eq(ctx.props["prediction/status"], "mock user path unavailable",
+     "absolute model failure is surfaced")
+  eq(tostring(#MOCK.load_paths), "1", "absolute model does not fall back")
+end
 '''
 
 
@@ -652,6 +757,7 @@ def main():
     # 真实 DLL + 轻量模型只复制到临时目录，不碰仓库文件。
     (TMP / "lua").mkdir(parents=True, exist_ok=True)
     (TMP / "neural").mkdir(parents=True, exist_ok=True)
+    (SHARED / "neural").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "dev" / "temp" / "neural" / "wenshu_neural.dll",
                     TMP / "lua" / "wenshu_neural.dll")
     shutil.copyfile(ROOT / "packaging" / "assets" / "neural" / "sentence-model.safetensors",

@@ -7,6 +7,7 @@
 -- 必须排在 engine/filters 里的 nova_lm_filter 之前。
 
 local T = require("nova_bridge_table")
+local composition_context = require("composition_context")
 local CODE, FREQ = T.code, T.freq
 
 local MAX_WORD_SYLLABLES = 6   -- 一次查询覆盖的最长词（nova_sentences:8）
@@ -967,9 +968,33 @@ local function on_first_page(ctx, env)
   return true
 end
 
+local function shift_tree(tree, offset)
+  if offset == 0 then return tree end
+  return (tree:gsub("[^\n]+", function(line)
+    return (line:gsub("^([^\t]+\t)(%d+)\t(%d+)\t", function(flags, start, finish)
+      return flags .. (tonumber(start) + offset) .. "\t" .. (tonumber(finish) + offset) .. "\t"
+    end))
+  end))
+end
+
+local function shift_groups(groups, offset)
+  if offset == 0 then return groups end
+  return (groups:gsub("(%d+):(%d+)", function(start, finish)
+    return (tonumber(start) + offset) .. ":" .. (tonumber(finish) + offset)
+  end))
+end
+
+local function input_signature(raw, pins, sel, start, finish)
+  local sig = raw .. "|" .. pins .. "|" .. tostring(sel)
+  if start ~= 0 or finish ~= #raw then sig = sig .. "|" .. start .. ":" .. finish end
+  return sig
+end
+
 function M.func(input, env)
   local ctx = env.engine.context
   local raw = ctx.input or ""
+  local range_start, range_end = composition_context.range(ctx, raw)
+  local active_raw = raw:sub(range_start + 1, range_end)
   -- 数字处理器只把真实收藏词放进零宽 composition；数字自身已逐键直接上屏。
   -- 直通候选，避免 GPT-2 改序或 nova_hold「原始输入」占位候选挤掉收藏词。
   if is_num_live_ghost(raw, ctx) then
@@ -977,7 +1002,7 @@ function M.func(input, env)
     return
   end
   -- 特殊功能（含纯数字）不调用 GPT-2：清空树并原样放过上游候选。
-  if is_special_input(raw) then
+  if is_special_input(active_raw) then
     pass_through(input, env, raw)
     return
   end
@@ -1015,7 +1040,7 @@ function M.func(input, env)
   local pins_str = pins_text(pins)
   local sel = tonumber(ctx:get_property("nova_sel") or "") or 0
   -- same_input 的签名带上 pin 和焦点：只有它们都没变，才真的原样放过候选。
-  local sig = raw .. "|" .. pins_str .. "|" .. tostring(sel)
+  local sig = input_signature(raw, pins_str, sel, range_start, range_end)
 
   -- 输入没变（翻页、移动高亮、选词后刷新）：整棵树原样保留，候选也原样放过。
   -- 这就是 nova_sentences 的 same_input 分支——同一个输入不能来回跳。
@@ -1051,13 +1076,30 @@ function M.func(input, env)
   local t0 = os.clock()
   -- 上一次的树（C++ 写回来的版本，带 a 年龄 / s / o / u）是稳定段的依据
   local prev_tree = ctx:get_property("nova_tree") or ""
+  if range_start ~= (env._last_start or 0)
+      or (raw == env._last_input and range_end ~= (env._last_end or #raw)) then
+    prev_tree = ""
+    ctx:set_property("nova_redecode", range_start .. ":" .. range_end .. ":" .. raw)
+  else
+    prev_tree = shift_tree(prev_tree, -range_start)
+  end
+  local active_pins = {}
+  for _, pin in ipairs(pins) do
+    if pin.from >= range_start and pin.to <= range_end then
+      active_pins[#active_pins + 1] = {
+        from = pin.from - range_start, to = pin.to - range_start, kind = pin.kind, text = pin.text,
+      }
+    end
+  end
   if env.enabled then
-    local ok, t, g, s, d, m, nb, fz, ns = pcall(build_tree, env, raw, first.text, prev_tree, pins, sel)
+    local ok, t, g, s, d, m, nb, fz, ns = pcall(build_tree, env, active_raw, first.text, prev_tree, active_pins, sel)
     if ok then
       tree, groups, top, dbg, margin, nblocks, fuzzy, nsy =
         t, g, s, d, m or 0, nb or 0, fz or false, ns or 0
     end
   end
+  tree = tree and shift_tree(tree, range_start)
+  groups = groups and shift_groups(groups, range_start)
   local ms = (os.clock() - t0) * 1000
   -- 焦点指到不存在的块（块数变少）就取消焦点
   if sel > (nblocks or 0) then ctx:set_property("nova_sel", "") sel = 0 end
@@ -1065,7 +1107,8 @@ function M.func(input, env)
   ctx:set_property("nova_tree_groups", groups or "")
   ctx:set_property("nova_tree_input", raw)
   env._last_input = raw
-  env._last_sig = raw .. "|" .. pins_str .. "|" .. tostring(sel)
+  env._last_sig = input_signature(raw, pins_str, sel, range_start, range_end)
+  env._last_start, env._last_end = range_start, range_end
   if env.debug then
     local f = io.open((os.getenv("APPDATA") or ".") .. "/Wenshu/nova_lm/bridge.log", "a")
     if f then
@@ -1121,7 +1164,7 @@ function M.func(input, env)
      and nblocks >= env.promote_min_blocks and margin >= env.promote_margin
      and top ~= first.text then
     promoted = top
-    local c = Candidate("nova_bridge", 0, #raw, top, "Nova")
+    local c = Candidate("nova_bridge", range_start, range_end, top, "Nova")
     c.quality = 100
     yield(c)
   end
@@ -1129,12 +1172,12 @@ function M.func(input, env)
   -- 这时解码器覆盖了全部音节、引擎首候选却只占一个音节：整词更可信，直接抢首位。
   local first_end = tonumber(first._end or #raw) or #raw
   local first_start = tonumber(first.start or 0) or 0
-  local first_partial = (first_start > 0) or (first_end < #raw)
+  local first_partial = (first_start > range_start) or (first_end < range_end)
   if not promoted and top and nsy >= 2 and not fuzzy and top ~= first.text
      and first_partial
      and char_count(first.text) < nsy and char_count(top) >= nsy then
     promoted = top
-    local c = Candidate("nova_bridge", 0, #raw, top, "Nova")
+    local c = Candidate("nova_bridge", range_start, range_end, top, "Nova")
     c.quality = 100
     yield(c)
   end

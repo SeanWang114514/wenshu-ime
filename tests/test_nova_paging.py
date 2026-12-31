@@ -11,7 +11,7 @@
 用法：
   python tests/test_nova_paging.py <rime.dll> [data_dir] [input]
 省略 data_dir 时自动把 %APPDATA%\\Wenshu 复制到临时探针目录（排除 userdb），
-并把仓库里的 nova_bridge.lua / nova_weight.lua 覆盖到副本的 lua/ 下。
+并把仓库里的 nova_bridge.lua / nova_weight.lua 及 composition_context.lua 覆盖到副本的 lua/ 下。
 """
 import os
 import shutil
@@ -51,7 +51,7 @@ def prepare_probe():
     if dst.exists():
         shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(LIVE, dst, ignore=shutil.ignore_patterns("rime_ice.userdb"))
-    for name in ("nova_bridge.lua", "nova_weight.lua"):
+    for name in ("nova_bridge.lua", "nova_weight.lua", "composition_context.lua"):
         shutil.copy2(LUA / name, dst / "lua" / name)
     if (LUA / "nova_bridge.lua").read_bytes() != (dst / "lua" / "nova_bridge.lua").read_bytes():
         raise RuntimeError("overlay nova_bridge.lua failed")

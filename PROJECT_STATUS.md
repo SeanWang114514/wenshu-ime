@@ -195,3 +195,27 @@ Next Steps:
 - 本机部署：`C:\Program Files\Wenshu\rime.dll` 已替换为新 DLL 并校验 SHA-256，旧 DLL 备份于 `D:\VibeCoding\wenshu-package\deploy-1.1.6\backup-rime-20261227-184249\`；`%APPDATA%\Wenshu` 的 `lua/nova_bridge.lua`、`rime_ice.custom.yaml` 与编译 schema（`threads: 4`）已同步；重启 `WenshuServer` PID 24988（2026-12-27 18:42:49）；`nova_lm/debug.on` 不存在。部署后整句上下文引擎测试 PASS、`bench_key_latency.py --cycles 2` 确认 `nova_lm_ready=true`、9 项单测 PASS。
 - 证据：`docs/RELEASE-1.1.6.md`、`docs/NOVA-LATENCY-KV-REUSE-20261227.md`；调研工作区 `D:\VibeCoding\微信输入法逆向\output\nova-package-1.1.6-20261227\` 与 `output\nova-latency-20261227\`。
 - 边界：未在本机运行 Setup 覆盖安装/卸载或修改注册表/用户词库；未做真实干净 Windows VM 与 TSF GUI 视觉验收；96.9% 为自建 127 例留出集实测，不是任意测试集 90% 保证。
+
+## 1.1.7 安装后“输入法不可用”复查（2026-12-31）
+
+- 已实测：`C:\Program Files\Wenshu\build-info.json` 标记 1.1.7，构建源为 `b85facb` 且 `gitDirtyFiles=9`；已安装 `rime.dll`、`wenshu.dll`、`wenshux64.dll`、`WenshuServer.exe` 与托盘程序 SHA-256 均与 `stage\WenshuIME-1.1.7` 对应文件一致。`WenshuServer`、`wenshu-tray`、`ctfmon`、`TextInputHost` 均在运行。此结果只能确认文件部署和进程存活，不能证明 TSF 输入可用。
+- 已实测：此前隔离 profile 的 `test_engine_sentence_context.py` 通过；此项只覆盖 Rime 引擎 API，不覆盖真实 TSF 宿主按键、候选窗或上屏。
+- 后续已实测：用户要求继续后，在独立 Notepad 复测。初始 `user.yaml` 为 `previously_selected_schema: melt_eng`，F4 方案选单也高亮 `Easy English Nano`；选择第三项 `雾凇拼音` 后，逐键输入 `nihao` 的真实 TSF 首候选为「你好」，按空格后文档实际出现「你好」。
+- 结论/修复：本机当时处于 `melt_eng` 英文方案，而非中文 `rime_ice`，导致用户感知为输入法不能中文输入。切换至 `rime_ice` 后正常；Rime 自动把 `%APPDATA%\Wenshu\user.yaml` 持久化为 `previously_selected_schema: rime_ice`，状态文件为 `rime_ice:text`。这次未改 DLL、schema 文件、注册表、用户词库或模型。
+- 证据：用户工作区 `D:\VibeCoding\微信输入法逆向\output\ime-tsf-recovery-20261231.md`；`D:\VibeCoding\微信输入法逆向\PROJECT_STATUS.md` 同日更新；实时 Notepad TSF 画面及 `%APPDATA%\Wenshu\user.yaml` / `wenshu-input-state.txt`。干净 VM、其它宿主和重启后默认激活仍待验证；本仓库原有 1.1.7 未提交文件保持不动。
+
+## Nova 组合内上下文 / 活动分段修复（2027-01-01，未部署）
+
+- 已实测：同会话提交「有」后输入 `dian`，旧版首选已是「点」；截图精确场景缺少完整宿主上下文，尚未复现为「电」居首。另一条普通操作 `youdian → 光标移至 you 后 → 选「有」→ 剩余 dian` 则稳定复现「堤岸」首位与引擎提交「有堤岸」。
+- 根因及修复：新增 `rime-sandbox/lua/composition_context.lua` 从真实分段读取活动区间与连续已选前缀；`nova_context.lua` 将该前缀追加至提交历史；`nova_bridge.lua` 将范围加入缓存签名、仅解码活动拼音、平移树/分组与候选范围，并通过既有 `nova_redecode` 协议废弃跨分段句子 carry；`prediction_filter.lua` 将等范围收集/基准恢复改为活动分段。不加「有/点」特判，不改引擎二进制，不训练或下载模型。
+- 已实测：新 `tests/test_engine_selected_context.py` 19 项机制验收，旧版 9/19、补丁 19/19；包括 8 组上屏/组合内选择对照、2 组混合历史和新会话隔离。「有点」「停电」「电池还有电」均符合预设目标。单测新增范围/已选前缀/基准补回/光标中间/缓存失效检查，9 个 Lua 脚本 + benchmark self-test 通过；真实引擎整句上下文与翻页通过。
+- 回归：旧 127 例同条件前后均 122/127 = 96.1%，有序前 12 候选、目标名次、首选命中与来源逐例差异 0。与历史 123/127 的运行条件不同（本轮关闭学习/用户频次/用户词典），未做因素归因；不能混用结果或外推通用准确率。时延负载未受控，不作卡顿改善结论。
+- 证据：`docs/NOVA-COMPOSITION-CONTEXT-FIX-20270101.md`；`D:\VibeCoding\微信输入法逆向\output\gpt2-context-20261231\` 下 `selection-before-v2.json`、`selection-final-v2.json`、`full-regression-parity.json`、`unit-tests.log` 等。目录沿用回放开始日期 2026-12-31。
+- 部署边界：本轮仅源码与隔离回归，未提交、未推送、未部署，生产 Lua 仍为旧版；原有 UI/1.1.7 未提交改动保留。下一步需成套同步四个运行时 Lua 并做真实 TSF 分段选词验收；尚未读取宿主光标前文或验证粘贴/失焦路径。
+
+## 组合内上下文补丁本机部署（2027-01-01 00:34；桌面验收被用户停止）
+
+- 用户确认继续后，四个运行时 Lua 已成套部署至 `%APPDATA%\Wenshu\lua`，SHA-256 与通过 19 项检查的源码一致；备份 `%APPDATA%\Wenshu\backup\composition-context-20270101-003410\`，含旧文件与新增模块原本不存在的清单。原有方案、编译 schema、GPT-2、码表及 rime.dll 五项摘要不变。
+- 服务器已重启：旧 PID 6220 退出，新 PID 26704，路径 `C:\Program Files\Wenshu\WenshuServer.exe`、启动 00:34:11。从部署文件只读复制、且不覆盖仓库 Lua 的隔离分段回放为 19/19 通过；证据 `D:\VibeCoding\微信输入法逆向\output\gpt2-context-deploy-20270101\deployment.json`、`deployed-engine.json/.log`。
+- 桌面验收：Notepad 能显示拼音中文候选，`you` 首选「有」；后续出现人工输入，最终 Computer Use 明确报告用户按物理 Escape 停止操作。已停止桌面输入，不宣称本轮「有点/停电/等级」完整 TSF 上屏通过。
+- 本轮未提交、未推送、未打包；未改注册表/方案或直接编辑真实用户词库，未重新下载模型。下一步仅在用户方便时恢复真实 TSF 验收。

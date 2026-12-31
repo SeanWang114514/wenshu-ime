@@ -4,7 +4,14 @@ Add-Type -AssemblyName System.Drawing
 
 $reg = Get-ItemProperty -Path 'HKCU:\Software\Wenshu\IME'
 if ($reg -and $reg.RimeUserDir) { $rime = $reg.RimeUserDir } else { $rime = Join-Path $env:APPDATA 'Wenshu' }
-$install = 'C:\Program Files\Wenshu'
+$install = if (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'WenshuServer.exe')) {
+  $PSScriptRoot
+} elseif (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $PSScriptRoot) 'bin\WenshuServer.exe')) {
+  Split-Path -Parent $PSScriptRoot
+} else {
+  Join-Path $env:ProgramFiles 'Wenshu'
+}
+$binDir = if (Test-Path -LiteralPath (Join-Path $install 'bin\WenshuServer.exe')) { Join-Path $install 'bin' } else { $install }
 $custom = Join-Path $rime 'weasel.custom.yaml'
 $schema  = Join-Path $rime 'rime_ice.custom.yaml'
 $debug   = Join-Path $rime 'nova-debug.txt'
@@ -84,7 +91,9 @@ function Status-Text {
   $w = '0804:{5FF6AD10-5FCD-4B90-9B5F-F4FF59DCB59E}{F57D0ADD-4DEC-4AAA-8566-B9ED0DADDE14}'
   $p = Get-ItemProperty $imeKey
   if ($p -and $p.$w -eq 1) { $s += ' | 默认输入法: 文枢' } else { $s += ' | 默认输入法: 非文枢' }
-  $model = Join-Path $rime 'nova_lm\gpt2.gguf'
+  $model = Join-Path $install 'data\nova_lm\gpt2.gguf'
+  if (-not (Test-Path -LiteralPath $model)) { $model = Join-Path $install 'shared\nova_lm\gpt2.gguf' }
+  if (-not (Test-Path -LiteralPath $model)) { $model = Join-Path $rime 'nova_lm\gpt2.gguf' }
   if (Test-Path $model) { $s += ' | GPT-2 模型: 已就绪' } else { $s += ' | GPT-2 模型: 缺失' }
   return $s
 }
@@ -114,11 +123,9 @@ $cmbTheme = New-Object System.Windows.Forms.ComboBox
 $cmbTheme.Left = 20; $cmbTheme.Top = $y; $cmbTheme.Width = 420; $cmbTheme.DropDownStyle = 'DropDownList'
 [void]$cmbTheme.Items.Add('文枢·墨白（白底黑字）')
 [void]$cmbTheme.Items.Add('文枢·墨夜（黑底白字）')
-[void]$cmbTheme.Items.Add('系统原版浅色')
 $cur = Get-YamlValue $custom 'style/color_scheme'
 if ($cur -eq 'wenshu_ink_dark') { $cmbTheme.SelectedIndex = 1 }
-elseif ($cur -eq 'wenshu_ink') { $cmbTheme.SelectedIndex = 0 }
-else { $cmbTheme.SelectedIndex = 2 }
+else { $cmbTheme.SelectedIndex = 0 }
 $form.Controls.Add($cmbTheme)
 $y += 34
 
@@ -164,14 +171,14 @@ function Add-Button([string]$text, [int]$left, [int]$top, [int]$width, [scriptbl
 
 Add-Button '应用并部署' 20 $y 140 {
   try {
-    $scheme = switch ($cmbTheme.SelectedIndex) { 0 {'wenshu_ink'} 1 {'wenshu_ink_dark'} default {'purity_of_form_custom'} }
+    $scheme = switch ($cmbTheme.SelectedIndex) { 0 {'wenshu_ink'} 1 {'wenshu_ink_dark'} default {'wenshu_ink'} }
     Set-YamlValue $custom 'style/color_scheme' $scheme
     Set-YamlValue $custom 'style/font_point' ([string]$numFont.Value)
     Set-YamlValue $custom 'style/layout/max_width' ([string]$numWidth.Value)
     Set-NovaFilter $chkGpt.Checked
     Set-Badge $chkBadge.Checked
-    if (Test-Path (Join-Path $install 'WenshuDeployer.exe')) {
-      Start-Process -FilePath (Join-Path $install 'WenshuDeployer.exe') -ArgumentList '/deploy' -WorkingDirectory $install
+    if (Test-Path (Join-Path $binDir 'WenshuDeployer.exe')) {
+      Start-Process -FilePath (Join-Path $binDir 'WenshuDeployer.exe') -ArgumentList '/deploy' -WorkingDirectory $install
     }
     [System.Windows.Forms.MessageBox]::Show('设置已写入，并开始部署。几秒后候选项即可生效。', '文枢设置', 'OK', 'Information')
   } catch {
@@ -180,8 +187,8 @@ Add-Button '应用并部署' 20 $y 140 {
 }
 Add-Button '重启服务' 172 $y 140 {
   Get-Process -Name 'WenshuServer' -ErrorAction SilentlyContinue | Stop-Process -Force
-  if (Test-Path (Join-Path $install 'WenshuServer.exe')) {
-    Start-Process -FilePath (Join-Path $install 'WenshuServer.exe') -WorkingDirectory $install
+  if (Test-Path (Join-Path $binDir 'WenshuServer.exe')) {
+    Start-Process -FilePath (Join-Path $binDir 'WenshuServer.exe') -WorkingDirectory $install
   }
 }
 Add-Button '修复输入法' 324 $y 116 {
@@ -194,8 +201,8 @@ Add-Button '打开 v 菜单设置' 20 $y 140 {
   if (Test-Path $b) { Start-Process $b }
 }
 Add-Button '高级设置（原方案选单）' 172 $y 180 {
-  if (Test-Path (Join-Path $install 'WenshuDeployer.exe')) {
-    Start-Process -FilePath (Join-Path $install 'WenshuDeployer.exe') -WorkingDirectory $install
+  if (Test-Path (Join-Path $binDir 'WenshuDeployer.exe')) {
+    Start-Process -FilePath (Join-Path $binDir 'WenshuDeployer.exe') -WorkingDirectory $install
   }
 }
 Add-Button '关闭' 364 $y 76 { $form.Close() }

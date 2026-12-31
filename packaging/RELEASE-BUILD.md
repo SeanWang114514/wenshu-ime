@@ -1,5 +1,34 @@
 # Windows Release packaging and asset verification
 
+## Current release: 1.1.8 (2027-01-01)
+
+The distributable 1.1.8 artifacts are built by `packaging\build-release.ps1` and published as GitHub Release assets (`WenshuIME-Setup-1.1.8.exe`, `WenshuIME-1.1.8.zip`, `SHA256SUMS.txt`):
+
+```powershell
+pwsh -NoProfile -File packaging\build-release.ps1 -Version 1.1.8 -KeepStage
+```
+
+Build inputs outside the public checkout:
+
+- `..\wenshu-package\build-package.ps1` (full suite packager) and `..\wenshu-package\profile-data` (curated data seed; no developer `%APPDATA%`).
+- Compiled `VMenuSettingsRs\target\x86_64-pc-windows-gnu\release\vmenu-settings.exe` and `dev\tray-brand\target\x86_64-pc-windows-gnu\release\wenshu-brand-tray.exe`.
+- Inno Setup 6 (`ISCC.exe`), Windows PowerShell 5.1, and the pinned vendored runtime/model files. The public repository intentionally does not carry large model/installer binaries, so a fresh clone cannot rebuild the installer byte-for-byte from source alone; use the published Release assets or supply these inputs.
+
+`build-release.ps1` moves GPT-2 and neural models to the read-only shared program data layout, overwrites install/uninstall/verify scripts with the reviewed copies in `packaging\scripts`, checks UTF-8 BOM and PowerShell 5.1 parsing, pins SHA-256 for `rime.dll`, models, four prediction Lua modules and the tool manifest, rebuilds `SHA256SUMS.txt`, and writes the ZIP and Inno Setup EXE to `out/`.
+
+Validation after build:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_release_payload.ps1 -ReportPath output.json
+powershell -NoProfile -ExecutionPolicy Bypass -File stage\WenshuIME-1.1.8\verify-install.ps1 -ProgramDir stage\WenshuIME-1.1.8 -SourceRehearsal -SkipRegistry -SkipProcess
+```
+
+The release-specific evidence is recorded in `docs\RELEASE-1.1.8.md` and the local `output\release-1.1.8\` archive. Installer EXE and ZIP are gitignored under `out/` and attached to the GitHub Release instead of being committed.
+
+---
+
+The sections below describe older 1.0.16 / NSIS packaging history and are retained for provenance only.
+
 ## Current published asset (audited, not republished)
 
 The GitHub Release tag is **v0.17.4.53-wenshu** in `SeanWang114514/wenshu-ime`. Its single asset is `wenshu-ime-0.17.4.53-installer.exe` (29,194,428 bytes, SHA-256 `80b5a181ad1a75423329a0c0c866b7278ed0b30bb42941b5eeecab67e8454904`). The lock is [`release-assets.lock.json`](./release-assets.lock.json); validation is in [`verify-release-asset.ps1`](./verify-release-asset.ps1).

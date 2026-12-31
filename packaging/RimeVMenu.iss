@@ -1,6 +1,6 @@
 ; Wenshu full-runtime installer. Program and user data stay separate.
 #ifndef MyAppVersion
-  #define MyAppVersion "1.1.6"
+  #define MyAppVersion "1.1.8"
 #endif
 #define MyStageDir "..\stage\WenshuIME-" + MyAppVersion
 [Setup]
@@ -18,6 +18,7 @@ UsePreviousAppDir=no
 PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+MinVersion=10.0
 WizardStyle=modern
 SetupIconFile=..\dev\tray-brand\src\brand.ico
 OutputDir=..\out
@@ -61,7 +62,7 @@ begin Result := WantSayIt() and Choices.Checked[1]; end;
 procedure InitializeWizard();
 begin
   FeaturePage := CreateCustomPage(wpWelcome, '文枢独立安装向导', '完全自包含，无需预装小狼毫或其他 Rime 前端');
-  AddText(FeaturePage, '本安装包是文枢输入法完整独立版：WenshuServer、WenshuDeployer、WenshuSetup、rime.dll、Windows TSF 集成、配置、词库、GPT-2 候选模型与神经预测模型全部随包提供。安装不会读取、修改或依赖外部小狼毫。升级保留用户词库与个性配置。', 0, 78);
+  AddText(FeaturePage, '本安装包是文枢输入法 Windows 10/11 x64 完整独立版：WenshuServer、WenshuDeployer、WenshuSetup、rime.dll、Windows TSF 集成、配置、词库、GPT-2 候选模型与神经预测模型全部随包提供。模型安装到程序目录只读共享数据区，兼容中文用户名目录；安装不读取、修改或依赖外部小狼毫。升级保留用户词库与个性配置。', 0, 78);
   AddText(FeaturePage, '可选组件：SayIt 语音输入安装包已内嵌，不联网下载；本地语音模型或云端 API 需在首次运行时自行配置。', 84, 42);
   Choices := TNewCheckListBox.Create(FeaturePage); Choices.Parent := FeaturePage.Surface;
   Choices.Left := 0; Choices.Top := ScaleY(130); Choices.Width := FeaturePage.SurfaceWidth;

@@ -1,11 +1,11 @@
 # 文枢输入法 · 外观配方（墨白）
 # 黑白极简：纯白底、发丝级描边、选中项为黑底白字小药丸。
-# 说明：候选序号由 Weasel 的网格标签槽绘制（GetLabelText），这里把序号字号调小、
+# 说明：候选序号由引擎的网格标签槽绘制（GetLabelText），这里把序号字号调小、
 #       颜色压成中性灰，高亮项自动取 hilited_label_color。
 customization:
-  distribution_code_name: Weasel
+  distribution_code_name: Wenshu
   distribution_version: 0.17.4
-  generator: "Weasel::UIStyleSettings"
+  generator: "Wenshu::UIStyleSettings"
   modified_time: "Sat Nov 29 18:30:00 2026"
   rime_version: 1.13.1
 patch:
