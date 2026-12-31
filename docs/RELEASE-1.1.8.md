@@ -15,14 +15,22 @@
 
 ## 验证记录
 
+- 干净构建：源码提交 `c61d660`，`build-info.json` 为 `version=1.1.8`、`gitCommit=c61d660`、`gitDirtyFiles=0`、`missing=[]`、`unwiredFilters=[]`；Inno Setup 6.7.4 编译成功。
 - `tests\test_prediction_filter.py 'C:\Program Files\Wenshu\rime.dll'`：PASS（含真实 DLL + 模型端到端与共享回退 mock）。
-- `tests\test_release_payload.ps1`：隔离安装/升级、模型共享布局、默认 `rime_ice`、工具无机器路径、篡改 GPT-2/Lua 拒绝，全部通过。
-- 从最终 stage 与解压 ZIP 构造全新 ASCII / 中文用户目录 profile，部署 `default.yaml`、`rime_ice`、`melt_eng`，输入 `you` 后 `nova_lm_ready=1`、`prediction/status=ok`。
-- `verify-install.ps1 -SourceRehearsal -SkipRegistry -SkipProcess`：通过（跳过注册表、运行进程与编译后 schema 检查）。
+- `tests\test_release_payload.ps1`：13/13 通过（隔离安装/升级、模型共享布局、默认 `rime_ice`、工具无机器路径、篡改 GPT-2/Lua 拒绝）。
+- 从解压 ZIP 构造全新 ASCII 与中文用户目录 profile：`default.yaml`、`rime_ice`、`melt_eng` 部署成功，默认 schema 为 `rime_ice`，输入 `you` 后 `nova_lm_ready=1`（等待 1 秒）、`prediction/status=ok`，首候选「有」。
+- `verify-install.ps1 -SourceRehearsal -SkipRegistry -SkipProcess`：`ACCEPT_RESULT: PASS 36/36`（跳过注册表、运行进程与编译后 schema 检查，不代表真实安装验收）。
+- ZIP：225 条目，`SHA256SUMS.txt` 221 条全部匹配，无乱码文件名，无 `user/nova_lm`、`user/neural` 重复模型，无小狼毫运行时、用户词频库或日志。
+- 证据目录：`D:\VibeCoding\微信输入法逆向\output\release-1.1.8\`（`build-final.log`、`install-logic.json/.log`、`stage-verify.log`、`zip-check.json`、`probe-zip-ascii.json`、`probe-zip-unicode.json`、`SHA256SUMS.txt`）。
 
 ## 产物
 
-见下方发布时补记的 SHA-256 与 GitHub Release 资产。
+| 文件 | 大小 | SHA-256 |
+|---|---:|---|
+| `WenshuIME-Setup-1.1.8.exe` | 202,234,536 B | `81391b55ec13bbb181dd4f7c01b5b030ef44686ec03277219e426295c5394fe5` |
+| `WenshuIME-1.1.8.zip` | 210,854,748 B | `ae761b8161213ec0efdf96e5110f76148921be6416eafa3fd468c1c9f0508b24` |
+
+下载：https://github.com/SeanWang114514/wenshu-ime/releases/tag/v1.1.8
 
 ## 已知边界
 

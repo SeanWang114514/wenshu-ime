@@ -40,7 +40,7 @@ try {
   Check 'fresh_user_has_no_duplicate_model' (-not (Test-Path -LiteralPath (Join-Path $userDir 'nova_lm\gpt2.gguf'))) $userDir
   Check 'fresh_composition_context' (Test-Path -LiteralPath (Join-Path $userDir 'lua\composition_context.lua')) $userDir
   $hardcodedToolHits = @()
-  foreach ($toolFile in Get-ChildItem -LiteralPath (Join-Path $programDir 'tools') -File | Where-Object { $_.Extension -in @('.ps1','.bat') }) {
+  foreach ($toolFile in Get-ChildItem -LiteralPath $programDir -File | Where-Object { $_.Extension -in @('.ps1','.bat') }) {
     $toolText = Get-Content -LiteralPath $toolFile.FullName -Raw -Encoding UTF8
     if ($toolText -match 'D:\\VibeCoding|C:\\Program Files\\Wenshu') { $hardcodedToolHits += $toolFile.Name }
   }

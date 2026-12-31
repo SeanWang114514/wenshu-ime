@@ -18,6 +18,10 @@
 - 候选预测链保留整句 GPT-2 上下文、水杉神经预测融合、组合内上下文和 9×4 网格约束。
 - Windows 10/11 x64 独立引导安装包，不依赖小狼毫 Weasel 或其他 Rime 前端，不读写小狼毫注册表、配置或用户目录。
 
+### 产物
+
+- `out\WenshuIME-Setup-1.1.8.exe` 202,234,536 B SHA-256 `81391B55EC13BBB181DD4F7C01B5B030EF44686EC03277219E426295C5394FE5`；`out\WenshuIME-1.1.8.zip` 210,854,748 B SHA-256 `AE761B8161213EC0EFDF96E5110F76148921BE6416EAFA3FD468C1C9F0508B24`。GitHub Release `v1.1.8` 发布；详见 `docs/RELEASE-1.1.8.md`。
+
 ## v1.1.7（外观预览，已并入 v1.1.8）
 
 ### 外观
