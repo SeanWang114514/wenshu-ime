@@ -1,13 +1,15 @@
 ﻿# build-release.ps1 — build the complete Wenshu runtime payload, then wrap it with the SayIt wizard.
 param(
-  [string]$Version = '1.1.8',
+  [string]$Version = '1.1.9',
   [switch]$SkipZip,
   [switch]$SkipExe,
-  [switch]$KeepStage
+  [switch]$KeepStage,
+  [string]$PackageRoot
 )
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
-$PackageRoot = Join-Path (Split-Path $Root -Parent) 'wenshu-package'
+if (-not $PackageRoot) { $PackageRoot = Join-Path (Split-Path $Root -Parent) 'wenshu-package' }
+$PackageRoot = (Resolve-Path -LiteralPath $PackageRoot).Path
 $FullBuilder = Join-Path $PackageRoot 'build-package.ps1'
 $BuildRoot = Join-Path $Root 'out-full'
 $FullOut = Join-Path $BuildRoot ('build-' + $Version)
@@ -88,7 +90,7 @@ foreach ($name in @('install.ps1','uninstall.ps1','verify-install.ps1')) {
 
 # 跨机关键资产必须存在且摘要固定；发行包不包含用户学习数据。
 $critical = @(
-  @{ Rel='bin\rime.dll'; Hash='980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b' },
+  @{ Rel='bin\rime.dll'; Hash='d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165' },
   @{ Rel='shared\nova_lm\gpt2.gguf'; Hash='b72e0c8728e05454677373c700aba7860c8595c589d73b39683e3de2671708e3' },
   @{ Rel='shared\nova_lm\charmap.tsv'; Hash='dd2acac0bbf15361653be94d6fe74736f38ed365702b1d7b799167b3366e77a6' },
   @{ Rel='shared\neural\sentence-model.safetensors'; Hash='6582643f0aa6f28d07717d752b20adf09f92ae240c6813bc48e35c016df64dfe' },

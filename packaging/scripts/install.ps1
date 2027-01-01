@@ -21,7 +21,7 @@ $luaRuntime = @(
   @{ Name='lua\nova_context.lua';        Hash='8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804' },
   @{ Name='lua\prediction_filter.lua';   Hash='2ea1e2dee2ccc12eb6f6f3bba48ee5dc6079120af3b203e09e2ccf893d9707b2' }
 )
-$rimeHash = '980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b'
+$rimeHash = 'd3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165'
 . (Join-Path $PSScriptRoot 'uninstall.ps1') -LibraryOnly
 
 # 已被 TSF 宿主加载的 wenshux64.dll 无法直接覆盖：先改名让位，再写入新文件。

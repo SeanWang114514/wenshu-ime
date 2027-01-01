@@ -4,7 +4,7 @@
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-if (-not $Stage) { $Stage = Join-Path $repo 'stage\WenshuIME-1.1.8' }
+if (-not $Stage) { $Stage = Join-Path $repo 'stage\WenshuIME-1.1.9' }
 $Stage = (Resolve-Path -LiteralPath $Stage).Path
 . (Join-Path $repo 'packaging\scripts\install.ps1') -LibraryOnly
 
