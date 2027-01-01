@@ -13,6 +13,8 @@
 *.lua  text
 packaging/assets/neural/MSIME-WINDOWS-LICENSE.txt text eol=lf
 rime-sandbox/lua/*.lua text eol=lf
+rime-sandbox/nova_lm/charmap.tsv text eol=lf
+rime-sandbox/nova_lm/nova_rare.txt text eol=lf
 *.md   text
 *.py   text
 # 二进制
