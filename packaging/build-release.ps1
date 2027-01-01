@@ -98,7 +98,7 @@ $critical = @(
   @{ Rel='user\lua\composition_context.lua'; Hash='a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb' },
   @{ Rel='user\lua\nova_bridge.lua'; Hash='1b3b14d78b0699b1c370c2cf8e121eb84afae6d8d1a3a9e241d7668e6dc5ebc3' },
   @{ Rel='user\lua\nova_context.lua'; Hash='8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804' },
-  @{ Rel='user\lua\prediction_filter.lua'; Hash='2ea1e2dee2ccc12eb6f6f3bba48ee5dc6079120af3b203e09e2ccf893d9707b2' }
+  @{ Rel='user\lua\prediction_filter.lua'; Hash='a5af7600988f5a7b1b6096b8793b24714ce22268936b98823c3c35e539b8fb5b' }
 )
 foreach ($entry in $critical) {
   $p = Join-Path $Stage $entry.Rel
