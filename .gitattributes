@@ -11,6 +11,8 @@
 *.dict.yaml text
 *.txt  text
 *.lua  text
+packaging/assets/neural/MSIME-WINDOWS-LICENSE.txt text eol=lf
+rime-sandbox/lua/*.lua text eol=lf
 *.md   text
 *.py   text
 # 二进制
