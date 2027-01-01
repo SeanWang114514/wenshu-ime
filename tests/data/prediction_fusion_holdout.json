@@ -1,0 +1,14 @@
+{
+  "name":"fusion_holdout",
+  "description":"Contrastive cases fixed before repair, separate from diagnostic tuning cases; small self-authored holdout, not universal accuracy.",
+  "cases":[
+    {"id":"holdout-similar","context_parts":[["leisi","类似"]],"input":"wenti","target":"问题"},
+    {"id":"holdout-solve","context_parts":[["jiejue","解决"]],"input":"wenti","target":"问题"},
+    {"id":"holdout-writing","context_parts":[["sanwen","散文"],["shi","是"],["yi","一"],["zhong","种"]],"input":"wenti","target":"文体"},
+    {"id":"holdout-farming","context_parts":[["dapeng","大棚"],["li","里"]],"input":"zhongzhi","target":"种植"},
+    {"id":"holdout-send","input":"shanchuhefasong","target":"删除和发送"},
+    {"id":"holdout-audit","input":"shenhehetijiao","target":"审核和提交"},
+    {"id":"holdout-send-context","context_parts":[["qing","请"]],"input":"baocunhefasong","target":"保存和发送"},
+    {"id":"holdout-confirm","input":"querenhetijiao","target":"确认和提交"}
+  ]
+}

@@ -424,6 +424,23 @@ def run_worker(args: argparse.Namespace) -> int:
     rows: list[dict[str, Any]] = []
     started = time.perf_counter()
     try:
+        if variant in ("nova", "full"):
+            ready = False
+            deadline = time.time() + 90.0
+            while time.time() < deadline:
+                eng.open()
+                try:
+                    eng.fn("set_option", None, [ctypes.c_uint64, ctypes.c_char_p, ctypes.c_int])(
+                        eng.sid, b"ascii_mode", 0)
+                    eng.type_keys("nihao")
+                    if eng.prop("nova_lm_ready") == "1":
+                        ready = True
+                        break
+                finally:
+                    eng.close()
+                time.sleep(0.25)
+            if not ready:
+                raise RuntimeError("GPT-2 readiness timeout")
         for _ in range(args.warmup):
             eng.open()
             try:
@@ -716,13 +733,15 @@ def run_parent(args: argparse.Namespace) -> int:
     base_profile = temp_root / "base" / "Wenshu"
     print(f"[prepare] copying profile -> {base_profile}", file=sys.stderr, flush=True)
     copy_profile(src_profile, base_profile)
-    overlay_repo_lua(base_profile)
+    if args.lua_source == "repo":
+        overlay_repo_lua(base_profile)
     result: dict[str, Any] = {
         "meta": {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "dll": {"path": str(dll), "sha256": sha256_file(dll), "size": dll.stat().st_size},
             "profile_source": str(src_profile),
             "warmup_sessions": args.warmup,
+            "lua_source": args.lua_source,
             "variants": variants,
             "datasets": {d["name"]: {"path": d["path"], "cases": len(d["cases"])} for d in datasets},
             "overrides": overrides,
@@ -853,6 +872,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", help="output prefix; writes .json and .md")
     p.add_argument("--set", action="append", default=[], metavar="SECTION/KEY=VALUE", help="override config for all variants")
     p.add_argument("--prediction-model", help="override prediction/model (absolute path)")
+    p.add_argument("--lua-source", choices=("repo", "deployed"), default="repo",
+                   help="overlay repo Lua (default) or keep the copied profile Lua")
     p.add_argument("--warmup", type=int, default=0, help="throwaway warmup sessions per worker")
     p.add_argument("--top", type=int, default=12, help="candidates stored per case")
     p.add_argument("--timeout", type=float, default=900.0, help="per-dataset worker timeout seconds")

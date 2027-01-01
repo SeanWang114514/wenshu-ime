@@ -403,7 +403,8 @@ def run_parent(args: argparse.Namespace) -> int:
             key, value = item.split("=", 1)
             overlays[key.strip()] = parse_scalar(value)
         apply_variant(profile, args.variant, overlays)
-        overlay_repo_lua(profile)
+        if args.lua_source == "repo":
+            overlay_repo_lua(profile)
         if args.noop_filter or args.noop_translator:
             apply_noops(profile, args.noop_filter, args.noop_translator)
         if args.lm_debug:
@@ -509,6 +510,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dll", default=str(DEFAULT_DLL))
     p.add_argument("--profile", default=str(DEFAULT_PROFILE))
     p.add_argument("--variant", default="full", choices=sorted(VARIANTS))
+    p.add_argument("--lua-source", choices=("repo", "deployed"), default="repo")
     p.add_argument("--set", action="append", default=[], metavar="SECTION/KEY=VALUE")
     p.add_argument("--sequences", default=DEFAULT_SEQUENCES)
     p.add_argument("--repeat", type=int, default=2)

@@ -37,6 +37,8 @@ local MOCK = {
   scores = nil, context = nil, texts = nil,
   load_calls = 0, score_calls = 0, path = nil,
   load_paths = {}, fail_user = false,
+  score_by_context = nil, contexts = {},
+  score_by_text = nil,
   real = false,
   info = { backend = "mock", max_candidates = 12, max_chars = 64 },
   version = "mock-neural-1",
@@ -62,8 +64,17 @@ package.loadlib = function(path, sym)
         score = function(context, texts)
           MOCK.score_calls = MOCK.score_calls + 1
           MOCK.context, MOCK.texts = context, texts
+          MOCK.contexts[#MOCK.contexts + 1] = context
           if MOCK.score_err then return nil, MOCK.score_err end
           local src, out = MOCK.scores or {}, {}
+          if MOCK.score_by_context and MOCK.score_by_context[context] then
+            src = MOCK.score_by_context[context]
+          end
+          if MOCK.score_by_text and MOCK.score_by_text[context] then
+            local by = MOCK.score_by_text[context]
+            for i = 1, #texts do out[i] = by[texts[i]] or 0 end
+            return out, 1.25
+          end
           if MOCK.exact_scores then return src, 1.25 end
           for i = 1, #texts do out[i] = src[i] or 0 end
           return out, 1.25
@@ -749,6 +760,124 @@ do
      "absolute model failure is surfaced")
   eq(tostring(#MOCK.load_paths), "1", "absolute model does not fall back")
 end
+
+-- 33) 整句缺失时，从精确同音前缀候选补充有界整句组合，半串候选保留。
+do
+  local raw = "zhongzhihefasong"
+  local cs = {
+    cand("中止合发送", 0, "sentence", 0, #raw, "", "zhong zhi he fa song"),
+    cand("种植", 0, "phrase", 0, 8, "", "zhong zhi"),
+    cand("终止", 0, "phrase", 0, 8, "", "zhong zhi"),
+    cand("中止", 0, "phrase", 0, 8, "", "zhong zhi"),
+    cand("中指", 0, "phrase", 0, 8, "", "zhong zhi"),
+    cand("中职", 0, "phrase", 0, 8, "", "zhong zhi"),
+    cand("中置", 0, "phrase", 0, 8, "", "zhong zhi"),
+    cand("中", 0, "phrase", 0, 5, "", "zhong"),
+    cand("终值", 0, "phrase", 0, 8, "", "zhong zi"),
+  }
+  local props = capture_props(raw, "种植和发送")
+  props["prediction/baseline_type"] = "sentence"
+  props["prediction/baseline_preedit"] = "zhong zhi he fa song"
+  props["prediction/pre_native_top"] = "种植和发送"
+  props["nova_context/text"] = "请"
+  MOCK.scores = { 0, 0, 0, 0, 0, 0, 0, 0 }
+  local out, ctx = run_filter(PF, raw, cs, props,
+    { ["prediction/strength"] = 0.65, ["prediction/nova_bonus"] = 0 })
+  eq(texts(out), "种植和发送,中止合发送,终止和发送,中止和发送,中指和发送,中职和发送,"
+    .. "种植,终止,中止,中指,中职,中置,中,终值", "whole-sentence expansion")
+  eq(tostring(#out), "14", "expansion adds at most four sentences")
+  eq(ctx.props["prediction/status"], "ok", "expansion status")
+  eq(tostring(out[3].type), "sentence", "expanded candidate type")
+  eq(tostring(out[3].start), "0", "expanded candidate start")
+  eq(tostring(out[3]._end), tostring(#raw), "expanded candidate end")
+  eq(tostring(out[3].preedit), "zhong zhi he fa song", "expanded candidate preedit")
+  eq(table.concat(MOCK.texts, ","),
+     "种植和发送,中止合发送,终止和发送,中止和发送,中指和发送,中职和发送",
+     "expanded sentences enter the model pool")
+end
+
+-- 34) 组合守卫：模型失败、pins、被拦截文本与非法整句都不补候选。
+do
+  local raw = "zhongzhihefasong"
+  local cs = {
+    cand("中止合发送", 0, "sentence", 0, #raw, "", "zhong zhi he fa song"),
+    cand("终止", 0, "phrase", 0, 8, "", "zhong zhi"),
+  }
+  MOCK.score_err = "boom"
+  local out, ctx = run_filter(PF, raw, cs, nil, { ["prediction/strength"] = 0.65 })
+  MOCK.score_err = nil
+  eq(texts(out), "中止合发送,终止", "model failure returns original prefix")
+  eq(ctx.props["prediction/status"], "count_error", "model failure status")
+  MOCK.scores = { 0, 0 }
+  out = run_filter(PF, raw, cs, { ["nova_pins"] = "1" },
+    { ["prediction/strength"] = 0.65 })
+  eq(texts(out), "中止合发送,终止", "pins skip expansion")
+  out = run_filter(PF, raw, cs,
+    { ["prediction/guard_reverted"] = "1", ["prediction/guard_blocked_text"] = "终止合发送" },
+    { ["prediction/strength"] = 0.65 })
+  eq(texts(out), "中止合发送,终止", "blocked combination not regenerated")
+  local bad = {
+    cand("中止合发送", 0, "sentence", 0, #raw, "", "zhong zhi he fa song"),
+    cand("终止", 0, "phrase", 0, 8, "", "zhong zhi"),
+  }
+  out = run_filter(PF, raw, bad, nil, { ["prediction/strength"] = 0.65 },
+    { range = { 0, 8 } })
+  eq(texts(out), "中止合发送,终止", "non-whole active range does not expand")
+end
+
+-- 35) 上下文增益：模型强烈偏好且该候选确实因上下文变好时，允许纠正基准序。
+do
+  local raw = "wenti"
+  local cs = { full("文体", raw), full("文替", raw), full("问题", raw) }
+  MOCK.score_by_text = {
+    [""] = { ["文体"] = -11.982852458954, ["文替"] = -17.486072063446,
+             ["问题"] = -7.4299636483192 },
+    ["讨论"] = { ["文体"] = -10.843134880066, ["文替"] = -16.546495914459,
+                 ["问题"] = -5.8820807933807 },
+  }
+  local out, ctx = run_filter(PF, raw, cs, { ["nova_context/text"] = "讨论" },
+    { ["prediction/strength"] = 0.65, ["prediction/nova_bonus"] = 0 })
+  eq(texts(out), "问题,文体,文替", "context gain promotes supported candidate")
+  eq(table.concat(MOCK.contexts, "|"), "讨论|", "only winner and challenger rescored")
+  eq(table.concat(MOCK.texts, ","), "问题,文体", "empty-context probe pair")
+  eq(ctx.props["prediction/top"], "问题", "context gain top")
+end
+
+-- 36) 负对照：模型有词义偏置但上下文没有提升该候选时，保留基准首选。
+do
+  local raw = "wenti"
+  local cs = { full("文体", raw), full("文替", raw), full("问题", raw) }
+  MOCK.score_by_text = {
+    [""] = { ["文体"] = -11.982852458954, ["文替"] = -17.486072063446,
+             ["问题"] = -7.4299636483192 },
+    ["这是一种"] = { ["文体"] = -12.709132194519, ["文替"] = -18.884605407715,
+                     ["问题"] = -7.8969602584839 },
+  }
+  local out = run_filter(PF, raw, cs, { ["nova_context/text"] = "这是一种" },
+    { ["prediction/strength"] = 0.65, ["prediction/nova_bonus"] = 0 })
+  eq(texts(out), "文体,问题,文替", "no context gain keeps baseline")
+  eq(table.concat(MOCK.contexts, "|"), "这是一种|", "context gain probe ran once")
+end
+
+-- 37) 无上文或模型首选已是融合首选时不触发额外空上下文打分。
+do
+  local raw = "wenti"
+  local cs = { full("文体", raw), full("问题", raw) }
+  MOCK.score_by_text = {
+    [""] = { ["文体"] = -11.98, ["问题"] = -7.43 },
+    ["讨论"] = { ["文体"] = -10.84, ["问题"] = -5.88 },
+  }
+  local out = run_filter(PF, raw, cs, nil,
+    { ["prediction/strength"] = 0.65, ["prediction/nova_bonus"] = 0 })
+  eq(texts(out), "问题,文体", "no context uses model rank only")
+  eq(tostring(MOCK.score_calls), "1", "no context skips extra probe")
+  MOCK.score_calls = 0
+  MOCK.contexts = {}
+  out = run_filter(PF, raw, cs, { ["nova_context/text"] = "讨论" },
+    { ["prediction/strength"] = 1.0, ["prediction/nova_bonus"] = 0 })
+  eq(texts(out), "问题,文体", "model top wins at full strength")
+  eq(tostring(MOCK.score_calls), "1", "model top already winner skips probe")
+end
 '''
 
 
@@ -772,7 +901,8 @@ def main():
           "capture snapshot, real DLL + model end-to-end, "
           "custom_phrase protection, global 3-page order, guard_only tail streaming, "
           "nova_bridge global_pool config, non-Han skip, Nova fusion, duplicate removal, "
-          "no-context strength, Nova gap guard, sentence rerank, no_candidates safety")
+          "no-context strength, Nova gap guard, sentence rerank, no_candidates safety, "
+          "whole-sentence expansion bounds/guards, context-gain promotion and negative control")
 
 
 if __name__ == "__main__":

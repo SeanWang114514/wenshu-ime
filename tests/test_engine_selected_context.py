@@ -5,6 +5,7 @@ import argparse
 import ctypes
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,6 +17,7 @@ from bench_prediction_holdout import (
     BenchEngine, DEFAULT_DLL, DEFAULT_PROFILE, ROOT, apply_variant, copy_profile,
     overlay_repo_lua, sha256_file,
 )
+from bench_key_latency import wait_for_model
 
 CASES = (
     ("you", "有", "dian", "点"),
@@ -135,6 +137,8 @@ def worker(args):
     engine = CheckedEngine(str(args.dll), str(profile))
     rows = []
     try:
+        if not wait_for_model(engine):
+            raise RuntimeError("GPT-2 readiness timeout")
         for case in CASES:
             for mode in ("committed", "selected"):
                 row = run_case(engine, case, mode)
@@ -177,6 +181,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dll", type=Path, default=DEFAULT_DLL)
     parser.add_argument("--profile")
+    parser.add_argument("--gpt2", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--lua-source", choices=("repo", "deployed"), default="repo")
     args = parser.parse_args()
@@ -189,6 +194,10 @@ def main():
     copy_profile(DEFAULT_PROFILE, profile)
     if args.lua_source == "repo":
         overlay_repo_lua(profile)
+    if args.gpt2:
+        shutil.copy2(args.gpt2, profile / "nova_lm" / "gpt2.gguf")
+    if not (profile / "nova_lm" / "gpt2.gguf").is_file():
+        raise FileNotFoundError("GPT-2 missing from copied profile; supply --gpt2 with a local model")
     apply_variant(profile, "full", {"nova_lm/learn": False, "nova_lm/user_freq": False,
                                      "translator/enable_user_dict": False})
     environment = dict(os.environ, APPDATA=str(root), PYTHONIOENCODING="utf-8")

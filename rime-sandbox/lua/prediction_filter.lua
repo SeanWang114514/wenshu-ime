@@ -1,6 +1,6 @@
 -- prediction_filter.lua — 第二代神经候选rerank：模型 rank + 基准 rank 融合。
 -- 位置：nova_weight(guard_only) 之后、menu_filter 之前。
--- 只改同范围候选的顺序，不改 text/range/quality，不造候选，不上屏。
+-- 同范围候选重排；整句可从精确同音前缀候选补充有界组合假设，不自动上屏。
 --
 -- 配置（rime_ice.custom.yaml patch:）：
 --   prediction/enabled: true
@@ -198,6 +198,10 @@ local function han_count(s)
   return n
 end
 
+local function all_han(s)
+  return s ~= "" and han_count(s) == char_count(s)
+end
+
 local function truncate_bytes(s, max)
   s = s or ""
   if #s <= max then return s end
@@ -306,6 +310,67 @@ local function collect_eligible(prefix, range_start, range_end, blocked, limit)
   return positions, texts, dropped
 end
 
+local function syllables(candidate)
+  local preedit = tostring(field(candidate, "preedit") or "")
+  if preedit == "" or preedit:find("[^a-z '%s]") then return nil end
+  local parts = {}
+  for part in preedit:gmatch("[a-z]+") do parts[#parts + 1] = part end
+  return parts
+end
+
+local function expand_sentences(work, raw, range_start, range_end, blocked, limit)
+  local base = work[1]
+  if not base or field(base, "type") ~= "sentence"
+      or field(base, "start") ~= range_start or field(base, "_end") ~= range_end then
+    return work
+  end
+  local parts = syllables(base)
+  local base_text = tostring(field(base, "text") or "")
+  local chars = utf8_chars(base_text)
+  if not parts or #parts < 3 or #parts ~= #chars or not all_han(base_text)
+      or table.concat(parts) ~= raw:sub(range_start + 1, range_end) then return work end
+  local seen, extra = {}, {}
+  local full_count = 0
+  for _, candidate in ipairs(work) do
+    seen[tostring(field(candidate, "text") or "")] = true
+    if eligible(candidate, range_start, range_end, blocked) then full_count = full_count + 1 end
+  end
+  for _, candidate in ipairs(work) do
+    if #extra >= math.min(4, math.max(0, limit - full_count)) then break end
+    local prefix = syllables(candidate)
+    local text = tostring(field(candidate, "text") or "")
+    if prefix and #prefix >= 2 and #prefix < #parts
+        and field(candidate, "type") == "phrase"
+        and field(candidate, "start") == range_start and all_han(text) and #prefix == char_count(text)
+        and field(candidate, "_end") == range_start + #table.concat(prefix) then
+      local exact = true
+      for index, part in ipairs(prefix) do
+        if part ~= parts[index] then exact = false; break end
+      end
+      if exact then
+        local combined = text .. table.concat(chars, "", #prefix + 1)
+        if not seen[combined] and combined ~= blocked then
+          seen[combined] = true
+          extra[#extra + 1] = shadow(base, "sentence", combined, "")
+        end
+      end
+    end
+  end
+  if #extra == 0 then return work end
+  local expanded, inserted = {}, false
+  for _, candidate in ipairs(work) do
+    if not inserted and field(candidate, "_end") ~= range_end then
+      for _, item in ipairs(extra) do expanded[#expanded + 1] = item end
+      inserted = true
+    end
+    expanded[#expanded + 1] = candidate
+  end
+  if not inserted then
+    for _, item in ipairs(extra) do expanded[#expanded + 1] = item end
+  end
+  return expanded
+end
+
 local function model_scores(m, context, texts)
   local ok, scores = pcall(m.score, context, texts)
   if not ok or type(scores) ~= "table" or #scores ~= #texts then
@@ -391,6 +456,9 @@ local function compute(prefix, ctx, raw, cfg, env)
       return prefix, "no_candidates", fallback_source(), entry_top, nova_text
     end
   end
+  work = expand_sentences(work, raw, range_start, range_end, blocked, cfg.max_candidates)
+  limit = math.min(#work, cfg.max_candidates)
+  positions, texts, dropped = collect_eligible(work, range_start, range_end, blocked, limit)
 
   -- 仅缓存推理结果，翻页时用当前候选对象和当前强度重新融合。
   local key = table.concat({model_path, MODEL_VERSION, context, table.concat(texts, "\0")}, "\0")
@@ -449,6 +517,26 @@ local function compute(prefix, ctx, raw, cfg, env)
     if a.rank ~= b.rank then return a.rank < b.rank end
     return a.base < b.base
   end)
+  local confident = by_score[1]
+  if confident and by_score[2] and use_strength > 0 and has_context then
+    local winner = ranked[1]
+    local margin = confident.score - by_score[2].score
+    if confident.pos ~= winner.pos and margin >= 1.0
+        and han_count(texts[confident.base]) == han_count(texts[winner.base]) then
+      local empty_scores = model_scores(m, "", { texts[confident.base], texts[winner.base] })
+      if empty_scores then
+        local scale = math.max(1, han_count(texts[confident.base]))
+        local gain = confident.score - empty_scores[1] / scale
+        local winner_gain = winner.score - empty_scores[2] / scale
+        if gain >= 0.25 and gain - winner_gain >= 0.05 then
+          for index, item in ipairs(ranked) do
+            if item == confident then table.remove(ranked, index); break end
+          end
+          table.insert(ranked, 1, confident)
+        end
+      end
+    end
+  end
 
   local out = {}
   local slot = {}

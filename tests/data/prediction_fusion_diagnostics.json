@@ -1,0 +1,18 @@
+{
+  "name": "fusion_diagnostics",
+  "description": "User-reported examples and contrast controls fixed before repair; not a general accuracy benchmark.",
+  "cases": [
+    {"id":"report-whole","input":"zhongzhihefasong","target":"终止和发送"},
+    {"id":"report-committed","context_parts":[["you","有"],["leisi","类似"]],"input":"wenti","target":"问题"},
+    {"id":"report-selected","selected_prefix":["youleisi","有类似"],"input":"wenti","target":"问题"},
+    {"id":"report-whole-context","context_parts":[["qing","请"]],"input":"zhongzhihefasong","target":"终止和发送"},
+    {"id":"wenti-bare","input":"wenti","target":"问题"},
+    {"id":"wenti-literature","context_parts":[["zheshi","这是"],["yizhong","一种"]],"input":"wenti","target":"文体"},
+    {"id":"zhongzhi-farming","context_parts":[["nongmin","农民"],["zhengzai","正在"]],"input":"zhongzhi","target":"种植"},
+    {"id":"zhongzhi-stop","context_parts":[["liji","立即"]],"input":"zhongzhi","target":"终止"},
+    {"id":"faxian-issue","context_parts":[["faxian","发现"]],"input":"wenti","target":"问题"},
+    {"id":"discuss-issue","context_parts":[["taolun","讨论"]],"input":"wenti","target":"问题"},
+    {"id":"whole-plain","input":"quxiaohefasong","target":"取消和发送"},
+    {"id":"whole-alternative","input":"baocunhefasong","target":"保存和发送"}
+  ]
+}
