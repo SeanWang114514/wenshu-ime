@@ -1,13 +1,22 @@
 ﻿# build-release.ps1 — build the complete Wenshu runtime payload, then wrap it with the SayIt wizard.
 param(
-  [string]$Version = '1.1.9',
+  [string]$Version = '1.1.10',
   [switch]$SkipZip,
   [switch]$SkipExe,
   [switch]$KeepStage,
-  [string]$PackageRoot
+  [string]$PackageRoot,
+  [string]$NativeRuntime
 )
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
+if (-not $NativeRuntime) { $NativeRuntime = Join-Path $PSScriptRoot 'assets\native-runtime' }
+$nativeLock = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'native-runtime.lock.json') -Raw | ConvertFrom-Json
+foreach ($entry in $nativeLock.files) {
+  $inputFile = Get-Item -LiteralPath (Join-Path $NativeRuntime $entry.name)
+  if ($inputFile.Length -ne $entry.size -or (Get-FileHash -LiteralPath $inputFile.FullName).Hash.ToLowerInvariant() -ne $entry.sha256) {
+    throw ('Native runtime input mismatch: ' + $entry.name)
+  }
+}
 if (-not $PackageRoot) { $PackageRoot = Join-Path (Split-Path $Root -Parent) 'wenshu-package' }
 $PackageRoot = (Resolve-Path -LiteralPath $PackageRoot).Path
 $FullBuilder = Join-Path $PackageRoot 'build-package.ps1'
@@ -43,6 +52,9 @@ $sourceStage = Join-Path $FullOut ('WenshuIME-' + $Version)
 if (-not (Test-Path $sourceStage)) { throw "完整包 stage 未生成: $sourceStage" }
 New-Item -ItemType Directory -Path $Stage -Force | Out-Null
 Get-ChildItem -LiteralPath $sourceStage -Force | Copy-Item -Destination $Stage -Recurse -Force
+foreach ($entry in $nativeLock.files) {
+  Copy-Item -LiteralPath (Join-Path $NativeRuntime $entry.name) -Destination (Join-Path $Stage ('bin\' + $entry.name)) -Force
+}
 
 # 大模型放入只读共享数据目录，避免 Windows 中文用户目录下 C++ ifstream 打开失败。
 $modelLayout = @(
@@ -90,7 +102,7 @@ foreach ($name in @('install.ps1','uninstall.ps1','verify-install.ps1')) {
 
 # 跨机关键资产必须存在且摘要固定；发行包不包含用户学习数据。
 $critical = @(
-  @{ Rel='bin\rime.dll'; Hash='d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165' },
+  @{ Rel='bin\rime.dll'; Hash='66cf04ddb38dd854e13e631f1f1b19b295e7e160e43c469d251e9890f2977c21' },
   @{ Rel='shared\nova_lm\gpt2.gguf'; Hash='b72e0c8728e05454677373c700aba7860c8595c589d73b39683e3de2671708e3' },
   @{ Rel='shared\nova_lm\charmap.tsv'; Hash='dd2acac0bbf15361653be94d6fe74736f38ed365702b1d7b799167b3366e77a6' },
   @{ Rel='shared\neural\sentence-model.safetensors'; Hash='6582643f0aa6f28d07717d752b20adf09f92ae240c6813bc48e35c016df64dfe' },
@@ -98,7 +110,8 @@ $critical = @(
   @{ Rel='user\lua\composition_context.lua'; Hash='a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb' },
   @{ Rel='user\lua\nova_bridge.lua'; Hash='1b3b14d78b0699b1c370c2cf8e121eb84afae6d8d1a3a9e241d7668e6dc5ebc3' },
   @{ Rel='user\lua\nova_context.lua'; Hash='8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804' },
-  @{ Rel='user\lua\prediction_filter.lua'; Hash='a5af7600988f5a7b1b6096b8793b24714ce22268936b98823c3c35e539b8fb5b' }
+  @{ Rel='user\lua\prediction_filter.lua'; Hash='d962d440b2874cf8640e7ccbf589ca561c364922e637b58bec3a9a4286370b60' },
+  @{ Rel='user\lua\prediction_capture.lua'; Hash='5fef32a77f37ae0386931fc6127ad3f93761b88fe2d220cdd59b8851fa3494a3' }
 )
 foreach ($entry in $critical) {
   $p = Join-Path $Stage $entry.Rel
@@ -134,6 +147,7 @@ $info = Get-Content $infoPath -Raw | ConvertFrom-Json
 $info.sourceFileCount = $total
 $info.sourceTotalBytes = (Get-ChildItem $Stage -Recurse -File | Where-Object { $_.Name -notin @('SHA256SUMS.txt','build-info.json') } | Measure-Object Length -Sum).Sum
 $info | Add-Member -NotePropertyName modelLayout -NotePropertyValue 'shared-readonly-program-data' -Force
+$info | Add-Member -NotePropertyName nativeRuntime -NotePropertyValue $nativeLock -Force
 $info | Add-Member -NotePropertyName modelFallback -NotePropertyValue 'relative model lookup falls back to shared data for non-ASCII Windows user paths' -Force
 $info | ConvertTo-Json -Depth 5 | Set-Content -Path $infoPath -Encoding utf8
 Write-Host ("manifest rebuilt: " + $total + " files, " + $sayitCount + " sayit entries")

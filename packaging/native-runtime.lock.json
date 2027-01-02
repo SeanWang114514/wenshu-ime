@@ -1,0 +1,16 @@
+{
+  "hostRepository": "SeanWang114514/weasel-vmenu",
+  "hostCommit": "906f27a0e9a7972db0f65dff941de5c1ffcd5d26",
+  "hostRun": 53235764915,
+  "hostRelease": "wenshu-43",
+  "nativeBaseline": "f0eb53d24b219ceebfa2962ee1af0e68d5441b549d3649b12ab7f3f6179fc667",
+  "nativePatch": "dev/scripts/patch-nova-joint-repick.py",
+  "files": [
+    {"name":"wenshu.dll","size":1058816,"sha256":"6f011b1ff24088e886886b3802470ffb855351ed743e6c35780121849b18a42f"},
+    {"name":"wenshux64.dll","size":1198080,"sha256":"9cc050d64a51f9f6201b71cc7d27c76feedd171ef93db30fee77a2e8723c9470"},
+    {"name":"WenshuServer.exe","size":2774016,"sha256":"d5bf695af76062d109a0517bca13bb9b9448d944afe0fab3de420581e88bf60b"},
+    {"name":"WenshuDeployer.exe","size":681984,"sha256":"96057d22ffdf58dbecb2cac90b5840bd8c356890f61fe08acbda440da5142d12"},
+    {"name":"WenshuSetup.exe","size":277504,"sha256":"25effc70953bd9aa60f8c730ccd4237ede389e329c07a209bb19bfedc2ee152c"},
+    {"name":"rime.dll","size":5412352,"sha256":"66cf04ddb38dd854e13e631f1f1b19b295e7e160e43c469d251e9890f2977c21"}
+  ]
+}

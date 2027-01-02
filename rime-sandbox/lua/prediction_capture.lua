@@ -1,8 +1,9 @@
 -- prediction_capture.lua — 在 C++ nova_lm_filter 之前留一份引擎首候选快照。
--- 位置：nova_context 之后、nova_lm_filter 之前。只写属性，不改候选。
+-- 位置：nova_context 之后、nova_lm_filter 之前，同时准备有界的完整句备选。
 -- nova_lm_filter 是「原地替换 taken[0]」；被替换掉的原首候选有时不在后续候选池里。
 -- prediction_filter 只凭这里的快照补回基准，不从 nova_tree 造词。
 local M = {}
+local prediction_filter = require("prediction_filter")
 
 local KEYS = {
   "prediction/baseline_text", "prediction/baseline_quality", "prediction/baseline_start",
@@ -10,6 +11,7 @@ local KEYS = {
   "prediction/baseline_preedit", "prediction/baseline_key", "prediction/baseline_raw",
   "prediction/baseline_context", "prediction/baseline_caret", "prediction/pre_native_top",
   "prediction/nova_text", "prediction/top", "prediction/source", "prediction/status",
+  "prediction/sentences_prepared", "prediction/sentence_expanded",
 }
 
 local function call(obj, method, ...)
@@ -81,8 +83,16 @@ function M.func(input, env)
   set(ctx, "prediction/source", "rime")
   set(ctx, "prediction/status", "captured")
 
-  yield(first)
+  local prefix = { first }
   ctrl = first
+  while #prefix < 24 do
+    local cand = it(state, ctrl)
+    if not cand then break end
+    prefix[#prefix + 1] = cand
+    ctrl = cand
+  end
+  local prepared = prediction_filter.prepare_sentences(prefix, ctx, raw, env)
+  for _, candidate in ipairs(prepared) do yield(candidate) end
   while true do
     local cand = it(state, ctrl)
     if not cand then break end

@@ -1,5 +1,28 @@
 # Windows Release packaging and asset verification
 
+## 1.1.10 native runtime input (2027-01-02)
+
+Supply `-NativeRuntime <directory>` to `build-release.ps1`. The directory must contain
+the six binaries pinned by `packaging/native-runtime.lock.json`; the builder validates
+size and SHA-256 before building and overlays these binaries over the legacy base
+runtime. Its exact host commit/run and native patch provenance are recorded in
+`build-info.json.nativeRuntime`. It does not read binaries from Program Files.
+
+The host input is `SeanWang114514/weasel-vmenu` release `wenshu-43` at commit
+`906f27a0e9a7972db0f65dff941de5c1ffcd5d26`. Build `rime.dll` with the pinned generator
+`dev/scripts/patch-nova-joint-repick.py` and the existing MSVC/librime/ggml build,
+or use the matching native runtime asset accompanying v1.1.10. The corresponding
+plugin source snapshot is published separately; no model download is needed when
+reusing the local baseline model files.
+
+```powershell
+pwsh -NoProfile -File packaging/build-release.ps1 -Version 1.1.10 -KeepStage -NativeRuntime D:/wenshu-native-topn/runtime-1.1.10
+```
+
+This changes the release payload, not the current installation. Administrator
+installation, live TSF focus/Win-key behavior and real cold sign-in require separate
+acceptance. See `docs/CONTEXT-STARTUP-GENERAL-FIX-20270102.md`.
+
 ## Current release: 1.1.8 (2027-01-01)
 
 The distributable 1.1.8 artifacts are built by `packaging\build-release.ps1` and published as GitHub Release assets (`WenshuIME-Setup-1.1.8.exe`, `WenshuIME-1.1.8.zip`, `SHA256SUMS.txt`):

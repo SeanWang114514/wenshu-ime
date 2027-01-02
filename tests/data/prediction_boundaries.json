@@ -1,0 +1,22 @@
+{
+  "name": "boundary_support",
+  "description": "2027-01-02 reported boundary failure and contrast cases; development support set, not independent general accuracy.",
+  "cases": [
+    {"id":"reported-bare","input":"zhongzhihefasong","target":"终止和发送"},
+    {"id":"reported-context","context_parts":[["qing","请"]],"input":"zhongzhihefasong","target":"终止和发送"},
+    {"id":"cancel-save","context_parts":[["qing","请"]],"input":"quxiaohebaocun","target":"取消和保存"},
+    {"id":"delete-send","context_parts":[["qing","请"]],"input":"shanchuhefasong","target":"删除和发送"},
+    {"id":"review-submit","context_parts":[["qing","请"]],"input":"shenhehetijiao","target":"审核和提交"},
+    {"id":"agree-reject","input":"tongyihejujue","target":"同意和拒绝"},
+    {"id":"legal-word","input":"hefa","target":"合法"},
+    {"id":"cooperation-word","input":"hezuo","target":"合作"},
+    {"id":"how-submit","input":"ruhetijiao","target":"如何提交"},
+    {"id":"legal-expression","input":"hefabiaoda","target":"合法表达"},
+    {"id":"legal-right","input":"hefaquanyi","target":"合法权益"},
+    {"id":"agriculture","context_parts":[["nongmin","农民"],["zhengzai","正在"]],"input":"zhongzhi","target":"种植"},
+    {"id":"selected-boundary","selected_prefix":["qing","请"],"input":"zhongzhihefasong","target":"终止和发送"},
+    {"id":"literature","context_parts":[["zheshi","这是"],["yizhong","一种"]],"input":"wenti","target":"文体"},
+    {"id":"similar-issue","context_parts":[["you","有"],["leisi","类似"]],"input":"wenti","target":"问题"},
+    {"id":"bare-send","input":"fasong","target":"发送"}
+  ]
+}

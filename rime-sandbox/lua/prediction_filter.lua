@@ -318,7 +318,47 @@ local function syllables(candidate)
   return parts
 end
 
-local function expand_sentences(work, raw, range_start, range_end, blocked, limit)
+local function suffix_candidates(env, parts, first)
+  local key = table.concat(parts, " ", first)
+  local cached = env._pf_suffix_cache or {}
+  if cached[key] then return cached[key] end
+  if not Component or not Component.Translator or not Segment or not Set then return {} end
+  env._pf_suffix_translator = env._pf_suffix_translator or
+      Component.Translator(env.engine, env.engine.schema, "translator", "script_translator")
+  local segment = Segment(0, #key)
+  segment.tags = Set { "abc" }
+  local translation = env._pf_suffix_translator:query(key, segment)
+  local result, seen, examined = {}, {}, 0
+  if translation then
+    for candidate in translation:iter() do
+      examined = examined + 1
+      if examined > 24 or #result >= 2 then break end
+      local text = tostring(field(candidate, "text") or "")
+      local reading = syllables(candidate)
+      local count = #parts - first + 1
+      local exact = reading and #reading == count
+      if exact then
+        for index, part in ipairs(reading) do
+          if part ~= parts[first + index - 1] then exact = false; break end
+        end
+      end
+      local typ = field(candidate, "type")
+      if exact and (typ == "phrase" or typ == "sentence")
+          and field(candidate, "start") == 0 and field(candidate, "_end") == #key
+          and char_count(text) == count and all_han(text) and not seen[text] then
+        result[#result + 1] = text
+        seen[text] = true
+      end
+    end
+  end
+  env._pf_suffix_count = (env._pf_suffix_count or 0) + 1
+  if env._pf_suffix_count > 32 then cached = {}; env._pf_suffix_count = 1 end
+  cached[key] = result
+  env._pf_suffix_cache = cached
+  return result
+end
+
+local function expand_sentences(work, raw, range_start, range_end, blocked, limit, env)
   local base = work[1]
   if not base or field(base, "type") ~= "sentence"
       or field(base, "start") ~= range_start or field(base, "_end") ~= range_end then
@@ -352,6 +392,40 @@ local function expand_sentences(work, raw, range_start, range_end, blocked, limi
         if not seen[combined] and combined ~= blocked then
           seen[combined] = true
           extra[#extra + 1] = shadow(base, "sentence", combined, "")
+        end
+      end
+    end
+  end
+  if #parts <= 12 then
+    local budget = math.min(8, math.max(0, limit - full_count))
+    for first = math.max(2, #parts - 2), #parts - 1 do
+      if #extra >= budget then break end
+      local prefixes = { table.concat(chars, "", 1, first - 1) }
+      for _, candidate in ipairs(work) do
+        local reading = syllables(candidate)
+        local text = tostring(field(candidate, "text") or "")
+        if reading and #reading == first - 1 and char_count(text) == #reading
+            and all_han(text) and field(candidate, "type") == "phrase"
+            and field(candidate, "start") == range_start
+            and field(candidate, "_end") == range_start + #table.concat(reading) then
+          local exact = true
+          for index, part in ipairs(reading) do
+            if part ~= parts[index] then exact = false; break end
+          end
+          if exact then prefixes[#prefixes + 1] = text end
+        end
+      end
+      local ok, tails = pcall(suffix_candidates, env, parts, first)
+      if ok then
+        for _, tail in ipairs(tails) do
+          for _, prefix in ipairs(prefixes) do
+            local combined = prefix .. tail
+            if tail ~= table.concat(chars, "", first) and #extra < budget
+                and not seen[combined] and combined ~= blocked then
+              seen[combined] = true
+              extra[#extra + 1] = shadow(base, "sentence", combined, "")
+            end
+          end
         end
       end
     end
@@ -456,7 +530,12 @@ local function compute(prefix, ctx, raw, cfg, env)
       return prefix, "no_candidates", fallback_source(), entry_top, nova_text
     end
   end
-  work = expand_sentences(work, raw, range_start, range_end, blocked, cfg.max_candidates)
+  local sentence_expanded = get(ctx, "prediction/sentence_expanded") == raw
+  if get(ctx, "prediction/sentences_prepared") ~= raw then
+    local expanded = expand_sentences(work, raw, range_start, range_end, blocked, cfg.max_candidates, env)
+    sentence_expanded = expanded ~= work
+    work = expanded
+  end
   limit = math.min(#work, cfg.max_candidates)
   positions, texts, dropped = collect_eligible(work, range_start, range_end, blocked, limit)
 
@@ -492,7 +571,9 @@ local function compute(prefix, ctx, raw, cfg, env)
   for j, item in ipairs(by_score) do item.rank = j end
   local has_context = context ~= ""
   local use_strength = cfg.strength
-  if not has_context and get(ctx, "prediction/captured") == "1" then
+  local full_sentence = field(work[1], "type") == "sentence"
+      and han_count(tostring(field(work[1], "text") or "")) >= 3
+  if not has_context and not full_sentence and get(ctx, "prediction/captured") == "1" then
     use_strength = cfg.no_context_strength
   end
   if use_strength == 0 then
@@ -500,15 +581,24 @@ local function compute(prefix, ctx, raw, cfg, env)
     for i, c in ipairs(work) do plain[i] = c end
     return plain, "ok", "rime", rerank_top, nova_text
   end
+  local sentence_prior, sentence_best = nil, -math.huge
   for _, item in ipairs(ranked) do
-    item.fused = (1 - use_strength) * item.base + use_strength * item.rank
+    if sentence_expanded and full_sentence and field(work[item.pos], "type") == "sentence"
+        and han_count(texts[item.base]) == han_count(texts[1]) then
+      sentence_prior = sentence_prior or item.base
+      item.prior = sentence_prior
+      item.sentence_group = true
+      sentence_best = math.max(sentence_best, item.score)
+    end
+    item.fused = (1 - use_strength) * (item.prior or item.base) + use_strength * item.rank
   end
-  if has_context and nova_text ~= "" and cfg.nova_bonus > 0 then
+  if (has_context or full_sentence) and nova_text ~= "" and cfg.nova_bonus > 0 then
     local nova_item = nil
     for _, item in ipairs(ranked) do
       if texts[item.base] == nova_text then nova_item = item; break end
     end
-    if nova_item and (best_score - nova_item.score) <= cfg.nova_max_gap then
+    if nova_item and (best_score - nova_item.score) <= cfg.nova_max_gap
+        and (not nova_item.sentence_group or nova_item.score >= sentence_best) then
       nova_item.fused = nova_item.fused - cfg.nova_bonus
     end
   end
@@ -556,6 +646,21 @@ local function compute(prefix, ctx, raw, cfg, env)
   local source = (nova_text ~= "" and winner == nova_text) and "nova"
       or (winner ~= rerank_top and "msime" or "rime")
   return out, status, source, winner, nova_text
+end
+
+function M.prepare_sentences(prefix, ctx, raw, env)
+  set(ctx, "prediction/sentences_prepared", "")
+  set(ctx, "prediction/sentence_expanded", "")
+  local cfg = read_cfg(env)
+  if not cfg.enabled or cfg.mode == "off" or cfg.strength == 0
+      or get(ctx, "nova_pins") ~= "" or get(ctx, "nova_sel") ~= "" then return prefix end
+  local start, finish = composition_context.range(ctx, raw)
+  if is_special(raw:sub(start + 1, finish), ctx) then return prefix end
+  local ok, expanded = pcall(expand_sentences, prefix, raw, start, finish, "", cfg.max_candidates, env)
+  if not ok then return prefix end
+  set(ctx, "prediction/sentences_prepared", raw)
+  if expanded ~= prefix then set(ctx, "prediction/sentence_expanded", raw) end
+  return expanded
 end
 
 function M.func(input, env)

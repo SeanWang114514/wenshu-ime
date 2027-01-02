@@ -1,0 +1,11 @@
+{
+  "name": "boundary_fault_injection",
+  "description": "Artificial bad sentence seeds injected only into a temporary prediction-filter copy; not a reproduction of live desktop behavior or an accuracy dataset.",
+  "cases": [
+    {"id":"fault-reported-tail","input":"zhongzhihefasong","fault_sentence":"终止合法送","target":"终止和发送"},
+    {"id":"fault-reported-context","context_parts":[["qing","请"]],"input":"zhongzhihefasong","fault_sentence":"终止合法送","target":"终止和发送"},
+    {"id":"fault-cancel-save","input":"quxiaohebaocun","fault_sentence":"取消合包村","target":"取消和保存"},
+    {"id":"fault-delete-submit","context_parts":[["qing","请"]],"input":"shanchuhetijiao","fault_sentence":"删除合体交","target":"删除和提交"},
+    {"id":"fault-review-send","context_parts":[["qing","请"]],"input":"shenhehefasong","fault_sentence":"审核合法送","target":"审核和发送"}
+  ]
+}

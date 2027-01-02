@@ -19,7 +19,7 @@ from bench_key_latency import wait_for_model, sys_mem
 from test_engine_selected_context import CheckedEngine, select_text, snapshot
 
 
-def run_case(engine, case, variant):
+def run_case(engine, case, variant, render_each_key=False):
     row = dict(case, variant=variant)
     engine.open()
     try:
@@ -36,7 +36,21 @@ def run_case(engine, case, variant):
         raw = case["input"]
         if prefix:
             raw = prefix[0] + raw
-        row["key_times_ms"] = engine.type_keys(raw)
+        if case.get("fault_sentence"):
+            engine.fn("set_property", None, [ctypes.c_uint64, ctypes.c_char_p, ctypes.c_char_p])(
+                engine.sid, b"wenshu_test/sentence", case["fault_sentence"].encode("utf-8"))
+            engine.fn("set_property", None, [ctypes.c_uint64, ctypes.c_char_p, ctypes.c_char_p])(
+                engine.sid, b"wenshu_test/raw", raw.encode("utf-8"))
+        if render_each_key:
+            row["key_times_ms"], row["rendered"] = [], []
+            for letter in raw:
+                row["key_times_ms"].extend(engine.type_keys(letter))
+                candidates = engine.cands_with_comments()
+                row["rendered"].append({"key": letter, "candidates": candidates[:8],
+                                        "tree": engine.prop("nova_tree"),
+                                        "context": engine.prop("nova_context/text")})
+        else:
+            row["key_times_ms"] = engine.type_keys(raw)
         if prefix:
             engine.fn("set_caret_pos", None, [ctypes.c_uint64, ctypes.c_size_t])(
                 engine.sid, len(prefix[0]))
@@ -52,6 +66,8 @@ def run_case(engine, case, variant):
         row["trace_empty"] = engine.prop("prediction/trace_empty")
         row["baseline"] = engine.prop("prediction/baseline_text")
         row["pre_native_tree"] = engine.prop("prediction/pre_native_tree")
+        row["native_pool"] = engine.prop("prediction/native_pool")
+        row["native_scores"] = engine.prop("nova_topn")
         row["decode_paths"] = engine.prop("prediction/decode_paths")
         row["pool"] = engine.prop("prediction/pool")
         texts = [candidate["text"] for candidate in row["candidates"]]
@@ -60,6 +76,10 @@ def run_case(engine, case, variant):
         if not engine.select(0):
             raise AssertionError("final selection failed")
         row["final_commit"] = engine.take_commit()
+        remaining = engine.fn("get_input", ctypes.c_char_p, [ctypes.c_uint64])(engine.sid)
+        row["remaining"] = remaining.decode("utf-8") if remaining else ""
+        if row["remaining"]:
+            raise AssertionError(f"partial selection leaves {row['remaining']!r}")
         expected_commit = (prefix[1] if prefix else "") + texts[0]
         if row["final_commit"] != expected_commit:
             raise AssertionError(f"commit mismatch: {row['final_commit']!r} != {expected_commit!r}")
@@ -70,6 +90,7 @@ def run_case(engine, case, variant):
             raise AssertionError("GPT-2 not ready")
     except Exception as error:
         row["error"] = f"{type(error).__name__}: {error}"
+        row["top1"] = False
     finally:
         engine.close()
     print(f"{case['id']}: rank={row.get('rank')} commit={row.get('final_commit')} "
@@ -86,7 +107,7 @@ def worker(args):
     try:
         if args.variant != "baseline" and not wait_for_model(engine):
             raise RuntimeError("GPT-2 readiness timeout")
-        rows = [run_case(engine, case, args.variant) for case in cases]
+        rows = [run_case(engine, case, args.variant, args.render_each_key) for case in cases]
     finally:
         engine.finish()
     result = {
@@ -113,6 +134,8 @@ def main():
     parser.add_argument("--lua-source", choices=("repo", "deployed"), default="repo")
     parser.add_argument("--assert-top1", action="store_true")
     parser.add_argument("--trace-empty", action="store_true")
+    parser.add_argument("--render-each-key", action="store_true")
+    parser.add_argument("--native-scores", action="store_true")
     args = parser.parse_args()
     args.out = args.out.resolve()
     args.dataset = args.dataset.resolve()
@@ -133,6 +156,8 @@ def main():
             raise FileNotFoundError("GPT-2 missing from copied profile; supply --gpt2 with a local model")
         overrides = {"nova_lm/learn": False, "nova_lm/user_freq": False,
                      "translator/enable_user_dict": False}
+        if args.native_scores:
+            overrides["nova_lm/top_candidates"] = 5
         if args.variant == "baseline":
             overrides.update({"nova_lm/enabled": False, "nova_bridge/enabled": False,
                               "prediction/enabled": False})
@@ -175,9 +200,26 @@ def main():
             path.write_text(source.replace(score_marker, probe), encoding="utf-8")
         capture = profile / "lua" / "prediction_capture.lua"
         source = capture.read_text(encoding="utf-8")
+        if any(case.get("fault_sentence") for case in
+               json.loads(args.dataset.read_text(encoding="utf-8"))["cases"]):
+            marker = '  local text = tostring(first.text or "")'
+            if source.count(marker) != 1:
+                raise ValueError("unexpected pre-native fault injection point")
+            source = source.replace(marker, '''  local fault = call(ctx, "get_property", "wenshu_test/sentence") or ""
+  if fault ~= "" and raw == call(ctx, "get_property", "wenshu_test/raw") then
+    first = ShadowCandidate(first, "sentence", fault, "")
+  end
+''' + marker)
         source = source.replace('  yield(first)\n', '''  set(ctx, "prediction/pre_native_tree", ctx:get_property("nova_tree"))
   yield(first)
 ''')
+        source = source.replace('  for _, candidate in ipairs(prepared) do yield(candidate) end', '''  local pool = {}
+  for _, candidate in ipairs(prepared) do
+    if candidate.type == "sentence" then pool[#pool + 1] = candidate.text end
+  end
+  set(ctx, "prediction/native_pool", table.concat(pool, "\\n"))
+  set(ctx, "prediction/pre_native_tree", ctx:get_property("nova_tree"))
+  for _, candidate in ipairs(prepared) do yield(candidate) end''')
         capture.write_text(source, encoding="utf-8")
         bridge = profile / "lua" / "nova_bridge.lua"
         source = bridge.read_text(encoding="utf-8")
@@ -197,6 +239,10 @@ def main():
             command.append("--assert-top1")
         if args.trace_empty:
             command.append("--trace-empty")
+        if args.render_each_key:
+            command.append("--render-each-key")
+        if args.native_scores:
+            command.append("--native-scores")
         return subprocess.run(command, cwd=ROOT, env=environment, timeout=300, check=False).returncode
 
 

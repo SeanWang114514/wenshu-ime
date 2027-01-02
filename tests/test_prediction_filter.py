@@ -878,6 +878,81 @@ do
   eq(texts(out), "问题,文体", "model top wins at full strength")
   eq(tostring(MOCK.score_calls), "1", "model top already winner skips probe")
 end
+
+-- 38) Internal word-boundary alternatives repair suffixes without a word override.
+do
+  local raw = "zhongzhihefasong"
+  local function translator(results)
+    Component = { Translator = function()
+      return { query = function(_, key)
+        local values = results[key] or {}
+        local index = 0
+        return {iter = function() return function()
+          index = index + 1
+          return values[index]
+        end end}
+      end }
+    end }
+    Segment = function(start, finish) return {start=start, _end=finish} end
+    Set = function(values) return values end
+  end
+  local cs = {
+    cand("终止合法送", 0, "sentence", 0, #raw, "", "zhong zhi he fa song"),
+    cand("中止", 0, "phrase", 0, 8, "", "zhong zhi"),
+  }
+  translator({["he fa song"]={
+    cand("和发送", 0, "sentence", 0, 10, "", "he fa song"),
+    cand("核发送", 0, "sentence", 0, 10, "", "hu fa song"),
+  }})
+  MOCK.score_by_text = {[""]={["终止合法送"]=-50, ["中止合法送"]=-50,
+    ["终止和发送"]=-1, ["中止和发送"]=-40}}
+  local out, ctx = run_filter(PF, raw, cs, capture_props(raw, "终止合法送"),
+    {["prediction/nova_bonus"]=0})
+  eq(out[1].text, "终止和发送", "repair suffix without external left context")
+  eq(out[1].preedit, "zhong zhi he fa song", "retain original preedit")
+  eq(tostring(out[1]._end), tostring(#raw), "complete input coverage")
+  assert(texts(out):find("终止合法送", 1, true), "original sentence retained")
+  assert(not texts(out):find("核发送", 1, true), "wrong reading rejected")
+  assert(#MOCK.texts <= 12, "model pool bounded")
+  translator({["he fa song"]={
+    cand("和发送", 0, "completion", 0, 10, "", "he fa song"),
+    cand("和发送", 0, "sentence", 0, 9, "", "he fa song"),
+    cand("和发送", 0, "sentence", 0, 10, "", "he fa sheng"),
+  }})
+  out = run_filter(PF, raw, cs, nil, {["prediction/strength"]=1})
+  assert(not texts(out):find("和发送", 1, true), "partial and fuzzy suffixes rejected")
+  Component = {Translator=function() error("dictionary unavailable") end}
+  out = run_filter(PF, raw, cs, nil, {["prediction/strength"]=1})
+  assert(#out >= #cs, "dictionary error preserves existing hypotheses")
+  MOCK.score_err = "failure"
+  out = run_filter(PF, raw, cs, nil, {["prediction/strength"]=1})
+  eq(texts(out), texts(cs), "model failure preserves original candidates")
+end
+
+-- 39) Generated sentences have equal arrival priors; a worse native result gets no group bonus.
+do
+  local raw = "zhongzhihefasong"
+  local cs = {
+    cand("中止合法送", 0, "sentence", 0, #raw, "", "zhong zhi he fa song"),
+    cand("终止和发送", 0, "sentence", 0, #raw, "", "zhong zhi he fa song"),
+    cand("中止和发送", 0, "sentence", 0, #raw, "", "zhong zhi he fa song"),
+  }
+  local props = capture_props(raw, "终止合法送")
+  props["prediction/pre_native_top"] = "终止合法送"
+  props["prediction/sentences_prepared"] = raw
+  props["prediction/sentence_expanded"] = raw
+  props["prediction/baseline_type"] = "sentence"
+  MOCK.score_by_text = {[""]={
+    ["终止合法送"]=-28.15, ["中止合法送"]=-29.41,
+    ["终止和发送"]=-28.03, ["中止和发送"]=-27.26,
+  }}
+  local out = run_filter(PF, raw, cs, props)
+  eq(out[1].text, "中止和发送", "late generated whole sentence not penalized by insertion index")
+  assert(texts(out):find("终止合法送", 1, true), "baseline retained after group ranking")
+  props["nova_pins"] = "locked"
+  out = run_filter(PF, raw, cs, props)
+  eq(texts(out), texts(cs), "locked input not subject to group ranking")
+end
 '''
 
 

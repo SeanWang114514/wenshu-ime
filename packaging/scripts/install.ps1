@@ -19,9 +19,10 @@ $luaRuntime = @(
   @{ Name='lua\composition_context.lua'; Hash='a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb' },
   @{ Name='lua\nova_bridge.lua';         Hash='1b3b14d78b0699b1c370c2cf8e121eb84afae6d8d1a3a9e241d7668e6dc5ebc3' },
   @{ Name='lua\nova_context.lua';        Hash='8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804' },
-  @{ Name='lua\prediction_filter.lua';   Hash='a5af7600988f5a7b1b6096b8793b24714ce22268936b98823c3c35e539b8fb5b' }
+  @{ Name='lua\prediction_filter.lua';   Hash='d962d440b2874cf8640e7ccbf589ca561c364922e637b58bec3a9a4286370b60' },
+  @{ Name='lua\prediction_capture.lua';  Hash='5fef32a77f37ae0386931fc6127ad3f93761b88fe2d220cdd59b8851fa3494a3' }
 )
-$rimeHash = 'd3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165'
+$rimeHash = '66cf04ddb38dd854e13e631f1f1b19b295e7e160e43c469d251e9890f2977c21'
 . (Join-Path $PSScriptRoot 'uninstall.ps1') -LibraryOnly
 
 # 已被 TSF 宿主加载的 wenshux64.dll 无法直接覆盖：先改名让位，再写入新文件。
