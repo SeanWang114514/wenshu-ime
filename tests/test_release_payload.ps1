@@ -106,7 +106,11 @@ try {
   try { Assert-WenshuPackage $tamper } catch { $tamperVoiceError = $_.Exception.Message }
   Check 'tamper_voice_rejected' ([bool]($tamperVoiceError -match 'WenshuVoice\.exe')) "$tamperVoiceError"
 } finally {
-  if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue }
+  $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\') + '\'
+  $cleanupTarget = [IO.Path]::GetFullPath($temp)
+  if (-not $cleanupTarget.StartsWith($tempRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'Test cleanup path escaped the temporary directory.' }
+  Assert-WenshuPath $cleanupTarget
+  if (Test-Path -LiteralPath $cleanupTarget) { Remove-Item -LiteralPath $cleanupTarget -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
 $failed = @($results | Where-Object { -not $_.Ok })

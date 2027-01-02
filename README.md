@@ -5,10 +5,10 @@
 
 ## 下载安装
 
-到 [Releases](https://github.com/SeanWang114514/wenshu-ime/releases) 下载最新 **v1.1.8**：
+到 [Releases](https://github.com/SeanWang114514/wenshu-ime/releases) 下载 **v1.1.11**（版本记录见 [发布说明](docs/RELEASE-1.1.11.md)）：
 
-- `WenshuIME-Setup-1.1.8.exe`：推荐的有引导安装包，双击运行并按向导完成。
-- `WenshuIME-1.1.8.zip`：手动安装包，解压后以管理员身份运行 `安装文枢输入法.bat`。
+- `WenshuIME-Setup-1.1.11.exe`：推荐的有引导安装包，以管理员权限按向导完成。
+- `WenshuIME-1.1.11.zip`：手动安装包，解压后以管理员身份运行 `安装文枢输入法.bat`；不是便携版。
 
 完整运行时（WenshuServer、WenshuDeployer、WenshuSetup、`rime.dll`、TSF 组件、方案词库、GPT-2 与神经预测模型、设置与托盘工具）全部在包内，**不依赖小狼毫 Weasel 或其他 Rime 前端**，也不会读写小狼毫的注册表、配置或用户目录。仅支持 Windows 10/11 x64。
 
@@ -43,10 +43,13 @@
 - 常用语、剪贴板、词典直接读写 `%APPDATA%\Wenshu`，改完按「重建部署」生效。
 - 程序目录附带自定位的 `repair-wenshu.ps1`、`WenshuSettings.ps1` 与 `update-rime-userfreq.ps1`，不再绑定固定盘符或机器路径。
 
-### 可选语音（SayIt）
+### 内置文枢语音（SayIt 源码集成）
 
-- 安装向导可选安装内嵌的 SayIt v2.2.7 官方安装包（不联网下载安装器）。
-- 本地语音模型或云端 API、麦克风与识别参数在 SayIt 中自行配置；安装包不内置语音模型。
+- `voice/WenshuVoice.exe` 随包内置，从“文枢设置 → 语音”打开；不另装官方 SayIt、不注册另一套键盘输入法、不自动导入独立 SayIt 数据。
+- 保留听写、本地/在线识别、润色/翻译、热词、快捷键、悬浮球/全屏白名单，以及字幕、会议、文件转写、助手与插件入口；真实设备功能仍待逐项验收。
+- 首次不录音、不绑定听写快捷键、不启用悬浮球、不自动调用收费 API；请主动配置模型/服务及快捷键。安装包不含语音模型，现有键盘 GPT-2 不是语音识别模型。
+- 语音界面需要 Edge WebView2 Runtime（Windows 11 通常自带）；升级/卸载前请保存任务并退出语音后台，安装器不会强杀录音进程。
+- 定制对应源码和 GPL-3.0-only 许可见 [语音源码分支](https://github.com/SeanWang114514/say-it/tree/feat/wenshu-voice)，Release 同时提供完整源码快照和构建说明。
 - 旧版 `VoiceOverlay`、Python/Qwen/llama.cpp 语音实现已停止随包分发，仓库中相关源码仅供历史参考。
 
 ## 仓库结构
@@ -72,7 +75,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\test_release_payload.p
 发布构建需要外部打包输入（打包器、发布数据种子、已编译设置窗与托盘）：
 
 ```powershell
-pwsh -NoProfile -File packaging\build-release.ps1 -Version 1.1.8 -KeepStage
+powershell -NoProfile -File packaging\build-release.ps1 -Version 1.1.11 -KeepStage -NativeRuntime <固定native运行时> -VoicePayload <已构建语音载荷> -TrayExe <托盘程序> -DataRoot <发布数据源> -PackageRoot <完整打包器>
 ```
 
 构建链、外部依赖与哈希校验见 [`packaging/RELEASE-BUILD.md`](packaging/RELEASE-BUILD.md)。公开仓库不包含预编译安装包与大模型文件；请从 Releases 获取并核对哈希。
@@ -89,4 +92,5 @@ pwsh -NoProfile -File packaging\build-release.ps1 -Version 1.1.8 -KeepStage
 - [Rime / Weasel](https://github.com/rime/weasel)（GPL-3.0）与 [librime](https://github.com/rime/librime)
 - [雾凇拼音 rime-ice](https://github.com/iDvel/rime-ice)（方案与词库基础）
 - [Nova 星语](https://github.com/nova-ime)（GPT-2 重排实验，本仓库默认关闭）
+- [SayIt / 说吧!](https://github.com/henjicc/say-it)（内置语音的源码基础，GPL-3.0-only）
 - 所有 `lua/` 滤镜的作者与上游脚本来源见各文件头部注释
