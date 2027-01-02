@@ -1,8 +1,8 @@
 {
   "date": "2027-01-02",
   "removedItems": 18,
-  "removedFiles": 18502,
-  "removedBytes": 2089227278,
+  "removedFiles": 18504,
+  "removedBytes": 2097793313,
   "results": [
     {
       "scope": "D:\\VibeCoding\\微信输入法逆向",
@@ -153,8 +153,8 @@
       "path": "output/archive-build-20270102/Wenshu-research-archive-20270102-v2.zip",
       "reason": "local copy of published release asset",
       "status": "removed",
-      "files": 0,
-      "bytes": 0,
+      "files": 1,
+      "bytes": 8565791,
       "existsAfter": false
     },
     {
@@ -162,8 +162,8 @@
       "path": "output/archive-build-20270102/archive.json",
       "reason": "stale v1 archive metadata",
       "status": "removed",
-      "files": 0,
-      "bytes": 0,
+      "files": 1,
+      "bytes": 244,
       "existsAfter": false
     }
   ]
