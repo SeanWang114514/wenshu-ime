@@ -1,5 +1,7 @@
 Project: 文枢输入法 (wenshu-ime)
 
+2027-01-02 11:06 已发布 GitHub v1.1.10（https://github.com/SeanWang114514/wenshu-ime/releases/tag/v1.1.10），tag063b320、实现ea87471；main和修复分支均已推送。五个发布资产的远端大小/digest与本地全部一致，公开重新下载ZIP SHA-256为91ED7DA8…3D50，再验221项清单全部通过。首次上传网络EOF失败后改为草稿分步上传/校验/公开发布，最终非草稿。本机仍旧版PID2592/D3F39F2B，不含本轮部署；需管理员安装及真实登录/Win键验收。证据为调研目录output/general-fix-20270102/github-release.json、redownload-validation.json；报告docs/RELEASE-1.1.10.md。
+
 2027-01-02 1.1.10 独立引导包已生成：干净构建 ea87471，宿主906f27a/CI53235764915，native66CF04DD。安装/升级/篡改13/13、静态自检36/36、ZIP221项摘要、全新ASCII/中文用户目录共享模型/完整上屏通过。详见 docs/RELEASE-1.1.10.md；本机Program Files写权限阻断，PID2592/rimeD3F39F2B仍旧版，未冒充已部署。GitHub发布需以实际release状态为准。
 
 2027-01-02 本轮通用修复（隔离验证完成，本机部署受权限阻断）：整句尾部召回前移至 native；native 按同一合法完整句协调重选；新增完整句公平融合而非按插入序扣分。181 例 177→178 首选、无原通过项回退，分段 19/19、边界 15/16、人工故障 2/5→4/5（无上文终止/中止仍歧义），39 组预测单测及回退检查通过。标准逐键短测 39.35→43.57ms，不能称为提速。宿主 906f27a / CI53235764915 成功：启动缺失脚本/跨线程恢复/繁忙管道/会话前图标回退修复。Program Files 写入被拒绝，未替换生产进程或 Lua；真实登录及 Win 键视觉待验收。详见 docs/CONTEXT-STARTUP-GENERAL-FIX-20270102.md。以下条目为历史记录，不能当作本轮部署状态。

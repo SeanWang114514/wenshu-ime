@@ -26,3 +26,9 @@
 13/13 隔离文件安装/升级/篡改拒绝；SourceRehearsal 自检 36/36（明确跳过注册表和进程）。ZIP 225 条目、221 个清单文件全部摘要一致，无外部小狼毫二进制和用户词库文件。全新 ASCII/中文用户目录以包内源配置重新部署，`nova_lm_ready=1`、`prediction/status=ok`，可完整选中上屏“有”“终止和发送”，无用户目录模型副本，使用包内共享模型。不是第二台电脑系统安装或实际 TSF 窗口验收。
 
 本机证据：调研目录 `output/general-fix-20270102/package-validation.json`、`package-verify.log`、`zip-validation.json`、`package-fresh/ascii.json`、`package-fresh/unicode.json`、`package-build-final.log`。
+
+## GitHub 发布核验
+
+2027-01-02 11:06（UTC+8）公开发布 [v1.1.10](https://github.com/SeanWang114514/wenshu-ime/releases/tag/v1.1.10)，tag 指向 `063b32030d63b0a0e354615930e55283f2ae97fd`，包含实现提交 `ea87471`。五个资产远端大小及 SHA-256 digest 均与本地一致。重新从公开 Release 下载 ZIP，整体摘要仍为 `91ED7DA8E1D68BFB9C76A34D736F9BD3B3462765E152EA2808CC5E5F00DF3D50`，内部221项清单复验通过。证据 `github-release.json`、`github-uploaded.json`、`redownload-validation.json`；首轮上传网络EOF后按草稿上传/校验/公开发布恢复，最终不是草稿。
+
+181例成绩使用现用配置的隔离副本、关闭学习/用户频次/用户词典，不是带用户个性词库的桌面成绩。全新包测试验证共享模型查找和完整输入提交，未在第二台电脑运行完整181例。最终再次检查生产PID2592、rimeD3F39F2B、filterA5AF7600/capture36402325未变。
