@@ -1,0 +1,26 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.47
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+
+  WeaselIPC.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\x64\WeaselIPC.lib
+  WeaselUI.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\x64\WeaselUI.lib
+  WeaselTSF.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\output\wenshux64.dll
+  RimeWithWeasel.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\x64\RimeWithWeasel.lib
+  WeaselIPCServer.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\x64\WeaselIPCServer.lib
+  WeaselServer.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\output\WenshuServer.exe
+
+  WeaselIPC.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\x64\WeaselIPC.lib
+  TestResponseParser.cpp
+D:\weasel-build\vmenu-cancel-20270102\test\TestResponseParser\TestResponseParser.cpp(11,13): warning C4267: “初始化”: 从“size_t”转换到“DWORD”，可能丢失数据 [D:\weasel-build\vmenu-cancel-20270102\test\TestResponseParser\TestResponseParser.vcxproj]
+D:\weasel-build\vmenu-cancel-20270102\test\TestResponseParser\TestResponseParser.cpp(25,13): warning C4267: “初始化”: 从“size_t”转换到“DWORD”，可能丢失数据 [D:\weasel-build\vmenu-cancel-20270102\test\TestResponseParser\TestResponseParser.vcxproj]
+D:\weasel-build\vmenu-cancel-20270102\test\TestResponseParser\TestResponseParser.cpp(43,13): warning C4267: “初始化”: 从“size_t”转换到“DWORD”，可能丢失数据 [D:\weasel-build\vmenu-cancel-20270102\test\TestResponseParser\TestResponseParser.vcxproj]
+D:\weasel-build\vmenu-cancel-20270102\test\TestResponseParser\TestResponseParser.cpp(65,13): warning C4267: “初始化”: 从“size_t”转换到“DWORD”，可能丢失数据 [D:\weasel-build\vmenu-cancel-20270102\test\TestResponseParser\TestResponseParser.vcxproj]
+    正在创建库 D:\weasel-build\vmenu-cancel-20270102\x64\Release\TestResponseParser.lib 和对象 D:\weasel-build\vmenu-cancel-20270102\x64\Release\TestResponseParser.exp
+  正在生成代码
+  1 of 2026 functions (<0.1%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    2 functions had inline decision re-evaluated but remain unchanged
+  已完成代码的生成
+  TestResponseParser.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\x64\Release\TestResponseParser.exe

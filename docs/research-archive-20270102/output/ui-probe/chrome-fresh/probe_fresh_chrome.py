@@ -41,7 +41,7 @@ def hotkey(vks=(0x11,0x10,0x32)):
     for k in vks: key(k)
     time.sleep(.05)
     for k in reversed(vks): key(k,True)
-statefile=Path(r'C:\Users\SeanWang\AppData\Roaming\Wenshu\wenshu-input-state.txt')
+statefile=Path(r'C:\Users\USER\AppData\Roaming\Wenshu\wenshu-input-state.txt')
 def state(): return statefile.read_text(encoding='utf-8').strip() if statefile.exists() else ''
 p=subprocess.Popen([chrome,'--user-data-dir='+str(prof),'--no-first-run','--no-default-browser-check','--disable-extensions','--disable-sync','--new-window',html])
 print('launched pid',p.pid,flush=True)

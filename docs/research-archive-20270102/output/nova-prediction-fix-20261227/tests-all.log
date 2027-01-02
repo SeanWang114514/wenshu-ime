@@ -1,0 +1,32 @@
+[test_prediction_filter.py]
+PASS prediction filter: successful rerank, nova/msime source, baseline restore, same-range protection, length normalization, pins/special/off/empty passthrough, no-model/nonfinite/count fallback, two-session isolation, guard-revert source safety, capture snapshot, real DLL + model end-to-end, custom_phrase protection, global 3-page order, guard_only tail streaming, nova_bridge global_pool config, non-Han skip, Nova fusion, duplicate removal, no-context strength, Nova gap guard, sentence rerank, no_candidates safety
+[test_nova_badge_prob.py]
+PASS nova_badge: quality-ratio x rank-decay percent/bar, placeholder guard, single guard, 99% clamp, config, badge coexistence, prediction source guard
+[test_fuzzy_filter.py]
+PASS fuzzy_filter: partial-range alignment, hidden/annotated fuzzy candidates, master off
+[test_nova_bridge_words.py]
+PASS nova_bridge words: exact pinyin excludes fuzzy words, ü normalization, comment compat
+[test_nova_bridge_page.py]
+PASS nova_bridge: page-2 clears C++ tree/redecode and keeps top/pins, page-1 with empty tree rebuilds, cold page-2 writes nothing
+[test_iang_typo.py]
+PASS: xiang
+PASS: xaing
+PASS: xinag
+PASS: xiagn
+PASS: liagn
+PASS: qiagn
+[test_nova_weight.py]
+PASS nova_weight: scoring base/margin, single-syllable guard, user-word and freq overrides, freq_cap, idempotent re-entry, de-context 的/得/地 (single+multi), de_window, empty/none edge cases
+[test_nova_context.py]
+PASS nova_context: full sentence + current fragment, comma/quote/decimal, space, thru/raw, budget tail
+[test_nova_paging.py]
+PASS nova paging: 'dazi' pages ['打字', '大字', '搭子', '沓子'] -> ['答', '达', '搭', '哒'] -> ['打字', '大字', '搭子', '沓子'], global_pool=true (shared tree kept across pages)
+[test_predict_filter.py]
+PASS: 21 prediction cases
+[test_engine_sentence_context.py]
+previous_sentence='今天天气很好，我们去公园.'
+context='今天天气很好，我们去公园.我们'
+candidates=['去', '区', '取', '曲', '屈', '娶']
+nova_lm_history_after_apply=''
+PASS engine sentence context: full previous sentence + current fragment, comma preserved, C++ history hook consumed, target selected
+self-test: PASS

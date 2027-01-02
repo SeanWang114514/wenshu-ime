@@ -1,0 +1,188 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.47
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x86'
+
+  stdafx.cpp
+  Configurator.cpp
+  Deserializer.cpp
+  PipeChannel.cpp
+  ResponseParser.cpp
+  Styler.cpp
+  WeaselClientImpl.cpp
+  ActionLoader.cpp
+  Committer.cpp
+  ContextUpdater.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselIPC\WeaselIPC.vcxproj]
+  (编译源文件“/Committer.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselIPC\WeaselIPC.vcxproj]
+  (编译源文件“/WeaselClientImpl.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselIPC\WeaselIPC.vcxproj]
+  (编译源文件“/ResponseParser.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselIPC\WeaselIPC.vcxproj]
+  (编译源文件“/ContextUpdater.cpp”)
+  
+  WeaselIPC.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\Win32\WeaselIPC.lib
+  stdafx.cpp
+  DirectWriteResources.cpp
+  FullScreenLayout.cpp
+  GdiplusBlur.cpp
+  HorizontalLayout.cpp
+  Layout.cpp
+  StandardLayout.cpp
+  VerticalLayout.cpp
+  VHorizontalLayout.cpp
+  WeaselPanel.cpp
+  WeaselUI.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/WeaselPanel.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/Layout.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/VHorizontalLayout.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/HorizontalLayout.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/VerticalLayout.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/StandardLayout.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/WeaselUI.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/FullScreenLayout.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselUI\WeaselUI.vcxproj]
+  (编译源文件“/DirectWriteResources.cpp”)
+  
+  WeaselUI.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\Win32\WeaselUI.lib
+  stdafx.cpp
+  CandidateList.cpp
+  Compartment.cpp
+  Composition.cpp
+  DisplayAttribute.cpp
+  DisplayAttributeInfo.cpp
+  DisplayAttributeProvider.cpp
+  EditSession.cpp
+  EnumDisplayAttributeInfo.cpp
+  Globals.cpp
+  KeyEvent.cpp
+  KeyEventSink.cpp
+  LanguageBar.cpp
+  Register.cpp
+  Server.cpp
+  TextEditSink.cpp
+  ThreadMgrEventSink.cpp
+  WeaselTSF.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/Register.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/Compartment.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/ThreadMgrEventSink.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/DisplayAttributeProvider.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/DisplayAttribute.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/Composition.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/TextEditSink.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/EditSession.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/LanguageBar.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/CandidateList.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/KeyEventSink.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/Server.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselTSF\WeaselTSF.vcxproj]
+  (编译源文件“/WeaselTSF.cpp”)
+  
+  dllmain.cpp
+    正在创建库 D:\weasel-build\vmenu-cancel-20270102\output\wenshu.lib 和对象 D:\weasel-build\vmenu-cancel-20270102\output\wenshu.exp
+  正在生成代码
+  Previous IPDB not found, fall back to full compilation.
+  All 5364 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  已完成代码的生成
+  WeaselTSF.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\output\wenshu.dll
+  stdafx.cpp
+  stdafx.cpp
+  RimeWithWeasel.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (编译源文件“/RimeWithWeasel.cpp”)
+  
+  SecurityAttribute.cpp
+  WeaselServerImpl.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (编译源文件“/WeaselServerImpl.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\RimeWithWeasel\RimeWithWeasel.cpp(216,41): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (编译源文件“/RimeWithWeasel.cpp”)
+  
+D:\weasel-build\vmenu-cancel-20270102\WeaselIPCServer\WeaselServerImpl.cpp(416,20): warning C4101: “ex”: 未引用的局部变量 [D:\weasel-build\vmenu-cancel-20270102\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (编译源文件“/WeaselServerImpl.cpp”)
+  
+  WeaselIPCServer.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\Win32\WeaselIPCServer.lib
+  WeaselUtility.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (编译源文件“/WeaselUtility.cpp”)
+  
+  RimeWithWeasel.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\Win32\RimeWithWeasel.lib
+  stdafx.cpp
+  SystemTraySDK.cpp
+  WeaselServer.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselServer\WeaselServer.vcxproj]
+  (编译源文件“/WeaselServer.cpp”)
+  
+  WeaselServerApp.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselServer\WeaselServer.vcxproj]
+  (编译源文件“/WeaselServerApp.cpp”)
+  
+  WeaselService.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselServer\WeaselServer.vcxproj]
+  (编译源文件“/WeaselService.cpp”)
+  
+  WeaselTrayIcon.cpp
+D:\weasel-build\vmenu-cancel-20270102\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\weasel-build\vmenu-cancel-20270102\WeaselServer\WeaselServer.vcxproj]
+  (编译源文件“/WeaselTrayIcon.cpp”)
+  
+  正在生成代码...
+    正在创建库 D:\weasel-build\vmenu-cancel-20270102\output\Win32\WenshuServer.lib 和对象 D:\weasel-build\vmenu-cancel-20270102\output\Win32\WenshuServer.exp
+  正在生成代码
+  已完成代码的生成
+  WeaselServer.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\output\Win32\WenshuServer.exe
+
+  WeaselIPC.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\msbuild\Release\Win32\WeaselIPC.lib
+  stdafx.cpp
+  TestResponseParser.cpp
+    正在创建库 D:\weasel-build\vmenu-cancel-20270102\Release\TestResponseParser.lib 和对象 D:\weasel-build\vmenu-cancel-20270102\Release\TestResponseParser.exp
+  正在生成代码
+  Previous IPDB not found, fall back to full compilation.
+  All 2022 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  已完成代码的生成
+  TestResponseParser.vcxproj -> D:\weasel-build\vmenu-cancel-20270102\Release\TestResponseParser.exe

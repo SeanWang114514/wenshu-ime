@@ -1,4 +1,4 @@
-TEMP=C:\Users\SeanWang\AppData\Local\Temp\nova-forensics-s2ib2e2_
+TEMP=C:\Users\USER\AppData\Local\Temp\nova-forensics-s2ib2e2_
 LABEL=post-nocontext INPUT=xianggefangan WITH_USERDB=False
 NOVA_LM 11.249000ms pull=0.017900 想个^=90/向各 方案^=92/方按 flags=0a0,0a0 swaps=2 recut=0 tau=50e-3 from=3/4 nodes=47 sentences=12 ents=0/0 ent_ms=0.0014+1.202
 PROPS {'prediction/source': 'rime', 'prediction/status': 'ok', 'prediction/top': '像个方案', 'prediction/nova_text': '想个方案', 'prediction/baseline_text': '像个方案', 'prediction/pre_native_top': '像个方案', 'nova_lm_ready': '1', 'nova_bridge/top': '像个方案', 'nova_context/text': '-', 'prediction/guard_reverted': '', 'prediction/guard_status': 'ok', 'nova_weight/guard_reverted': ''}

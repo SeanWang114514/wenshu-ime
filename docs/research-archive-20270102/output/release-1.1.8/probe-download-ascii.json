@@ -1,7 +1,7 @@
 {
-  "stage": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-dl-187b68a9\\extracted",
+  "stage": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-dl-187b68a9\\extracted",
   "root_kind": "ascii",
-  "profile": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-probe-b79jbxam\\wenshu-user\\user",
+  "profile": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-probe-b79jbxam\\wenshu-user\\user",
   "deploy": {
     "default": true,
     "rime_ice": true,

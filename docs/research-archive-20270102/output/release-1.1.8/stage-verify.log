@@ -1,0 +1,41 @@
+== 文枢输入法安装自检 ==
+PASS: PROGRAM_DIR | path=stage\WenshuIME-1.1.8
+PASS: CORE_BINARIES | dir=stage\WenshuIME-1.1.8\bin missing=
+PASS: USER_DIR | path=stage\WenshuIME-1.1.8\user
+PASS: GPT2_MODEL | path=stage\WenshuIME-1.1.8\shared\nova_lm\gpt2.gguf expected=b72e0c8728e05454677373c700aba7860c8595c589d73b39683e3de2671708e3 actual=b72e0c8728e05454677373c700aba7860c8595c589d73b39683e3de2671708e3
+PASS: MODEL_NOVA_LM_CHARMAP_TSV | path=stage\WenshuIME-1.1.8\shared\nova_lm\charmap.tsv expected=dd2acac0bbf15361653be94d6fe74736f38ed365702b1d7b799167b3366e77a6 actual=dd2acac0bbf15361653be94d6fe74736f38ed365702b1d7b799167b3366e77a6
+PASS: MODEL_NOVA_LM_NOVA_RARE_TXT | path=stage\WenshuIME-1.1.8\shared\nova_lm\nova_rare.txt expected=2e3d327e3a1eb40262af21fe66aaa6f0875b0ddc403ba7f5f1337d346730feb1 actual=2e3d327e3a1eb40262af21fe66aaa6f0875b0ddc403ba7f5f1337d346730feb1
+PASS: MODEL_NOVA_LM_NOVA_LEXICON_TXT | path=stage\WenshuIME-1.1.8\shared\nova_lm\nova_lexicon.txt expected=48d8ed88386b7eb74cf2688a4a75ffbdd5ab0ab9b8478a9231e9ab19ec9200f7 actual=48d8ed88386b7eb74cf2688a4a75ffbdd5ab0ab9b8478a9231e9ab19ec9200f7
+PASS: NEURAL_LUA_WENSHU_NEURAL_DLL | path=stage\WenshuIME-1.1.8\user\lua\wenshu_neural.dll expected=9bd8fabe90e2f3992b2b6a82825df1ffb40e2d0370a0aa5a9a4dd1f92e480959 actual=9bd8fabe90e2f3992b2b6a82825df1ffb40e2d0370a0aa5a9a4dd1f92e480959
+PASS: NEURAL_NEURAL_SENTENCE_MODEL_SAFETENSORS | path=stage\WenshuIME-1.1.8\shared\neural\sentence-model.safetensors expected=6582643f0aa6f28d07717d752b20adf09f92ae240c6813bc48e35c016df64dfe actual=6582643f0aa6f28d07717d752b20adf09f92ae240c6813bc48e35c016df64dfe
+PASS: NEURAL_NEURAL_SENTENCE_MODEL_DESKTOP_SAFETENSORS | path=stage\WenshuIME-1.1.8\shared\neural\sentence-model-desktop.safetensors expected=94f76e88f8a3fca46c8b1e704f189ce32fedd24d1ea281508733ee3cab986b84 actual=94f76e88f8a3fca46c8b1e704f189ce32fedd24d1ea281508733ee3cab986b84
+PASS: NEURAL_NEURAL_MSIME_WINDOWS_LICENSE_TXT | path=stage\WenshuIME-1.1.8\shared\neural\MSIME-WINDOWS-LICENSE.txt expected=8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b actual=8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b
+PASS: COMPILED_SCHEMA_SKIPPED | SourceRehearsal set; compiled schema is produced by WenshuDeployer at install time
+PASS: NOVA_LM_FILTER_SKIPPED | SourceRehearsal set; compiled schema filter check intentionally not evaluated
+PASS: REGISTRY_SKIPPED | SkipRegistry set; HKCU/HKLM/TSF checks intentionally not evaluated
+PASS: PROCESS_SKIPPED | SkipProcess set; live process check intentionally not evaluated
+PASS: UI_EXE_HASH | VMenuSettings.exe expected=0C9FDA940C39DF4B5AE6A43C30846BF055307C31F9CB55E86DF8937F799F757A actual=0C9FDA940C39DF4B5AE6A43C30846BF055307C31F9CB55E86DF8937F799F757A
+PASS: TRAY_EXE_HASH | wenshu-tray.exe expected=708055D70D55F212ABC2B0CD1C819031C131DBA573B86503C44FB15B46AC4F1A actual=708055D70D55F212ABC2B0CD1C819031C131DBA573B86503C44FB15B46AC4F1A
+PASS: BRAND_ICON_HASH | brand.ico expected=563C0375E179BEBB09151BFDE55D89DFAD10D4C058314041B7D94EE489F78992 actual=563C0375E179BEBB09151BFDE55D89DFAD10D4C058314041B7D94EE489F78992
+PASS: ZH_ICON_HASH | zh.ico expected=4F7B518D72B3D62D0CBBE687D49C3F970D1EB891770CDE69437773505759681A actual=4F7B518D72B3D62D0CBBE687D49C3F970D1EB891770CDE69437773505759681A
+PASS: EN_ICON_HASH | en.ico expected=FE645ECB54E4EFDA5AFA3E6243492B33418801B9E991E78317042BA96079F49E actual=FE645ECB54E4EFDA5AFA3E6243492B33418801B9E991E78317042BA96079F49E
+PASS: CAPS_ICON_HASH | caps.ico expected=BBB754D3E1AB2E979EC1DDA2855A9F65C5C38DC400C82E13C237E8D86C85ACB3 actual=BBB754D3E1AB2E979EC1DDA2855A9F65C5C38DC400C82E13C237E8D86C85ACB3
+PASS: SETTINGS_BACKEND_PRESENT | stage\WenshuIME-1.1.8\tools
+PASS: SAYIT_HELPERS | stage\WenshuIME-1.1.8\sayit
+PASS: SAYIT_INSTALLER_IN_PACKAGE | stage\WenshuIME-1.1.8\sayit
+PASS: AUTOSTART_SKIPPED | SkipRegistry set; registry checks intentionally not evaluated
+PASS: DEPLOY_NO_FAILURE_MARKER | path=stage\WenshuIME-1.1.8\user\deploy-failed.txt
+PASS: ICON_ZH_PRESENT | path=stage\WenshuIME-1.1.8\user\zh.ico
+PASS: ICON_EN_PRESENT | path=stage\WenshuIME-1.1.8\user\en.ico
+PASS: ICON_CAPS_PRESENT | path=stage\WenshuIME-1.1.8\user\caps.ico
+PASS: ICON_SCHEMA_MAPPING | path=stage\WenshuIME-1.1.8\user\rime_ice.custom.yaml
+PASS: PREDICT_STRONG_P_001 | path=stage\WenshuIME-1.1.8\user\lua\predict_filter.lua
+PASS: PREDICTION_CONTEXT_MODULE | path=stage\WenshuIME-1.1.8\user\lua\composition_context.lua
+PASS: PREDICT_PHRASE_RULE | path=stage\WenshuIME-1.1.8\user\predict-phrases.txt
+PASS: PREDICT_FILTER_IN_SCHEMA | built schema absent in source rehearsal; source chain verified in stage\WenshuIME-1.1.8\user\rime_ice.custom.yaml
+PASS: UI_WENSHU_CONFIG_KEY | utf16/ascii marker in stage\WenshuIME-1.1.8\tools\VMenuSettings.exe
+PASS: UI_NO_WEASEL_VISIBLE_BRAND | utf16/utf8 marker in stage\WenshuIME-1.1.8\tools\VMenuSettings.exe
+== 文枢输入法自检结果 ==
+ACCEPT_RESULT: PASS 36/36
+SELFCHECK_EXIT=0
+== 结束 ==

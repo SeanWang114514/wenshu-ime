@@ -1,0 +1,13 @@
+2027-01-01T13:09:51.036972+00:00 RUN_START variant=full cases=400 batch_size=40 dataset=D:\VibeCoding\微信输入法逆向\output\nova-public-20270101\dataset\dev.json
+2027-01-01T13:09:51.037842+00:00 MEMORY_START {"physical_used_pct": 82, "physical_available_mb": 2819.0, "commit_available_mb": 997.9, "commit_limit_mb": 24294.0}
+2027-01-01T13:10:23.088643+00:00 BATCH_DONE 0:40 rows=40 rows_total=40 mem_after=1594.6MB
+2027-01-01T13:11:03.726102+00:00 BATCH_DONE 40:80 rows=40 rows_total=80 mem_after=2146.7MB
+2027-01-01T13:11:38.073273+00:00 BATCH_DONE 80:120 rows=40 rows_total=120 mem_after=2188.8MB
+2027-01-01T13:12:12.330422+00:00 BATCH_DONE 120:160 rows=40 rows_total=160 mem_after=2082.6MB
+2027-01-01T13:12:43.371577+00:00 BATCH_DONE 160:200 rows=40 rows_total=200 mem_after=2224.0MB
+2027-01-01T13:13:16.086442+00:00 BATCH_DONE 200:240 rows=40 rows_total=240 mem_after=2215.4MB
+2027-01-01T13:13:49.592961+00:00 BATCH_DONE 240:280 rows=40 rows_total=280 mem_after=2201.9MB
+2027-01-01T13:14:24.933589+00:00 BATCH_DONE 280:320 rows=40 rows_total=320 mem_after=2015.8MB
+2027-01-01T13:15:04.468891+00:00 BATCH_DONE 320:360 rows=40 rows_total=360 mem_after=2063.7MB
+2027-01-01T13:15:42.833917+00:00 BATCH_DONE 360:400 rows=40 rows_total=400 mem_after=2322.3MB
+2027-01-01T13:15:42.858694+00:00 RUN_DONE total=400 summary={"total": 400, "evaluated": 370, "errors": 30, "setup_failures": 30, "complete_correct": 242, "complete_rate_all": 0.605, "complete_rate_evaluated": 0.654054054054054, "visible_hit": 274, "visible_mrr_all": 0.640357142857143, "partial_selection": 40, "missing_target": 96, "corrections": 80, "preedit_mismatch": 0, "neural_status_counts": {"ok": 250, "no_candidates": 40, "corrected": 80}, "model_ready_counts": {"1": 370}, "source_counts": {"rime": 223, "msime": 16, "dictionary": 80, "nova": 51}, "key_ms": {"n": 2506, "mean": 37.50912809253463, "p50": 29.56840000115335, "p95": 88.27279999968596, "p99": 112.35820000001695, "max": 149.78200000041397}, "input_ms": {"n": 370, "mean": 254.26244243221967, "p50": 220.5134000032558, "p95": 526.2531000043964, "p99": 651.2558000031277, "max": 785.4356000025291}}

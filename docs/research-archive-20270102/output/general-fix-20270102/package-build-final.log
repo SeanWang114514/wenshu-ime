@@ -1,0 +1,583 @@
+
+== version =====================================================
+  version = 1.1.10  (来源: param)
+  prog  = C:\Users\USER\AppData\Local\Temp\wenshu-runtime-419a009ff7024086835bd5d012dd3fca
+  config= D:\VibeCoding\wenshu-fix-20270102\rime-sandbox
+  data  = D:\VibeCoding\pack119\profile-data
+  stage = D:\VibeCoding\wenshu-fix-20270102\out-full\build-1.1.10\WenshuIME-1.1.10
+
+== preflight ===================================================
+  必备输入齐全（lua 24 个 / 配置 4 / 数据 7）
+
+== stage =======================================================
+  bin: 5 + rime.dll
+
+== sayit =======================================================
+  sayit: 4 files (安装包不进程序目录)
+  shared: 96 files
+  lua: 64 files (来自数据目录 1)
+  cn_dicts: 12 files (来自数据目录 6)
+  en_dicts: 10 files (来自数据目录 1)
+  opencc: 3 files (来自数据目录 0)
+  nova_lm: 4 files (来自数据目录 2)
+  neural runtime: 4 files
+  user root: 35 files (来自数据目录 2)
+  wenshu-only color schemes: 2 weasel.yaml (weasel stock schemes removed)
+  preview: 2 self-made (weasel stock previews removed)
+  voice-settings.txt sanitized
+  lua path rewrite: 1 files
+  install scripts: 6
+  ! wenshu-tray.exe 不存在，包内将缺少该工具
+  tools: 10 files (brand + zh/en/caps icons)
+  branded tool: VMenuSettings.exe <- D:\VibeCoding\wenshu-fix-20270102\VMenuSettingsRs\target\x86_64-pc-windows-gnu\release\vmenu-settings.exe [0C9FDA940C39]
+  tools\SHA256SUMS.txt: 6 entries
+
+== secret scan =================================================
+  扫描 177 个文本文件，无命中
+
+== inventory ===================================================
+  bin         10.9 MB       6 files
+  shared      13.3 MB      62 files
+  user       209.7 MB     132 files
+  tools        1.1 MB      12 files
+  sayit       37.1 MB       4 files
+  TOTAL      272.2 MB     222 files
+  top 8:
+       110.8 MB  user\nova_lm\gpt2.gguf
+        37.1 MB  sayit\SayIt_2.2.7_x64-setup.exe
+        24.5 MB  user\neural\sentence-model-desktop.safetensors
+        16.5 MB  user\cn_dicts\tencent.dict.yaml
+        15.9 MB  user\cn_dicts\base.dict.yaml
+        12.0 MB  user\predict-bigram.txt
+        11.4 MB  user\cn_dicts\ext.dict.yaml
+         8.0 MB  user\neural\sentence-model.safetensors
+
+== build-info ==================================================
+  build-info.json + SHA256SUMS.txt (222 source-file entries; generated files excluded)
+
+== done (stage only) ===========================================
+  STAGE=D:\VibeCoding\wenshu-fix-20270102\out-full\build-1.1.10\WenshuIME-1.1.10
+manifest rebuilt: 221 files, 4 sayit entries
+zip: D:\VibeCoding\wenshu-fix-20270102\out\WenshuIME-1.1.10.zip
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.4
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Program Files (x86)\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 7
+Parsing [Setup] section, line 8
+Parsing [Setup] section, line 9
+Parsing [Setup] section, line 10
+Parsing [Setup] section, line 11
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 24
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 31
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+Parsing [Languages] section, line 33
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 33
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Icons] section, line 42
+Parsing [Icons] section, line 43
+Parsing [Icons] section, line 44
+Parsing [UninstallDelete] section, line 39
+Parsing [Files] section, line 36
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\build-info.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\install.ps1
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\PurgeLegacyVoice.ps1
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\README.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\SHA256SUMS.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\uninstall.ps1
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\verify-install.bat
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\verify-install.ps1
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\安装文枢输入法.bat
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\rime.dll
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\wenshu.dll
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\WenshuDeployer.exe
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\WenshuServer.exe
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\WenshuSetup.exe
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\wenshux64.dll
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\SayIt-LICENSE.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\SayIt_2.2.7_x64-setup.exe
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\SHA256SUMS.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\配置SayIt.bat
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\配置SayIt.ps1
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\bopomofo.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\bopomofo_express.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\bopomofo_tw.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.base.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.extended.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.stem.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5_char.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5_express.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\default.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\detenele.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\essay.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\key_bindings.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin_fluency.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin_simp.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin_tw.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_quanpin.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\pinyin.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\punctuation.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\stroke.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\stroke.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\symbols.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\terra_pinyin.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\terra_pinyin.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\terra_pinyin_12345.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\weasel.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\zhuyin.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\neural\MSIME-WINDOWS-LICENSE.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\neural\sentence-model-desktop.safetensors
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\neural\sentence-model.safetensors
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\nova_lm\charmap.tsv
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\nova_lm\gpt2.gguf
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\nova_lm\nova_lexicon.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\nova_lm\nova_rare.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\hk2s.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\hk2t.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\HKVariants.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\HKVariantsRev.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\HKVariantsRevPhrases.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\jp2t.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\JPShinjitaiCharacters.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\JPShinjitaiPhrases.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\JPVariants.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\JPVariantsRev.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\s2hk.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\s2t.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\s2tw.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\s2twp.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\STCharacters.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\STPhrases.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\t2hk.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\t2jp.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\t2s.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\t2tw.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TSCharacters.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TSPhrases.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\tw2s.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\tw2sp.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\tw2t.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWPhrases.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWPhrasesRev.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWVariants.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWVariantsRev.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWVariantsRevPhrases.ocd2
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\preview\color_scheme_wenshu_ink.png
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\preview\color_scheme_wenshu_ink_dark.png
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\brand.ico
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\caps.ico
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\en.ico
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\repair-wenshu.ps1
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\SHA256SUMS.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\update-rime-userfreq.ps1
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\VMenuSettings.exe
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\wenshu-tray.exe
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\WenshuSettings.ps1
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\zh.ico
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\修复文枢.bat
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\打开文枢设置.bat
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\candidate-settings.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\caps.ico
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\custom_phrase.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\default.custom.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\default.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_abc.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_flypy.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_jiajia.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_mspy.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_sogou.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_ziguang.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en.ico
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\fuzzy-settings.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\grid-settings.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\melt_eng.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\melt_eng.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\num_phrase.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\predict-bigram.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\predict-phrases.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\radical_pinyin.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\radical_pinyin.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\rime_ice.custom.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\rime_ice.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\rime_ice.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\smart-punct-settings.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\squirrel.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\symbols_caps_v.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\symbols_v.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\t9.schema.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\vmenu-settings.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\weasel.custom.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\weasel.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\zh.ico
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\41448.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\8105.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\base.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\ext.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\favorites.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\kaomoji.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\mydict.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\others.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\sogouw_ext.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\symbols_ext.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\tencent.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\wenxue.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_abc.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_double_pinyin.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_flypy.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_jiajia.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_mspy.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_sogou.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_ziguang.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\en.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\en_ext.dict.yaml
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\autocap_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\calc_translator.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cn_en_spacer.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\composition_context.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\convert_ar_num_to_zh.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\corrector.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\date_translator.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\debuger.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\en_gate.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\en_spacer.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\force_gc.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\fuzzy_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\grid_guard.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\is_in_user_dict.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\long_word_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\lua_menu.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\lunar.db
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\lunar.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\menu_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\menu_processor.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_badge.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_bridge.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_bridge_keys.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_bridge_table.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_common_chars.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_context.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_probe.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_tree_dump.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_weight.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\number_translator.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\num_live_data.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\num_live_proc.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\num_live_trans.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\personal_rank.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\phrase_first.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\pin_cand_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\prediction_capture.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\prediction_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\predict_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\reduce_english_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\search.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\select_character.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\smart_pinyin.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\smart_punct.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\smart_punct_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\symbol_gate.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\t9_preedit.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\unicode.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\uuid.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\u_fallback.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\vmenu_core.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\vmenu_symbols.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\v_filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\wenshu_neural.dll
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\wenshu_pin.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\wenshu_presentation.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\zz_tail.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\drop_words.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\filter.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\hide_words.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\logger.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\metatable.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\processor.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\reduce_freq_words.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\string.lua
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\opencc\emoji.json
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\opencc\emoji.txt
+   Reading version info: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\opencc\others.txt
+Compiling [Code] section
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\build-info.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\install.ps1
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\PurgeLegacyVoice.ps1
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\README.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\SHA256SUMS.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\uninstall.ps1
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\verify-install.bat
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\verify-install.ps1
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\安装文枢输入法.bat
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\rime.dll   (1.16.0.0)
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\wenshu.dll   (0.17.4.0)
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\WenshuDeployer.exe   (0.17.4.0)
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\WenshuServer.exe   (0.17.4.0)
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\WenshuSetup.exe   (0.17.4.0)
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\bin\wenshux64.dll   (0.17.4.0)
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\SayIt-LICENSE.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\SayIt_2.2.7_x64-setup.exe   (2.2.7.0)
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\SHA256SUMS.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\配置SayIt.bat
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\sayit\配置SayIt.ps1
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\bopomofo.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\bopomofo_express.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\bopomofo_tw.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.base.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.extended.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5.stem.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5_char.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\cangjie5_express.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\default.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\detenele.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\essay.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\key_bindings.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin_fluency.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin_simp.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_pinyin_tw.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\luna_quanpin.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\pinyin.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\punctuation.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\stroke.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\stroke.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\symbols.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\terra_pinyin.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\terra_pinyin.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\terra_pinyin_12345.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\weasel.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\zhuyin.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\neural\MSIME-WINDOWS-LICENSE.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\neural\sentence-model-desktop.safetensors
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\neural\sentence-model.safetensors
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\nova_lm\charmap.tsv
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\nova_lm\gpt2.gguf
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\nova_lm\nova_lexicon.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\nova_lm\nova_rare.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\hk2s.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\hk2t.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\HKVariants.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\HKVariantsRev.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\HKVariantsRevPhrases.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\jp2t.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\JPShinjitaiCharacters.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\JPShinjitaiPhrases.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\JPVariants.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\JPVariantsRev.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\s2hk.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\s2t.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\s2tw.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\s2twp.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\STCharacters.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\STPhrases.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\t2hk.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\t2jp.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\t2s.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\t2tw.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TSCharacters.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TSPhrases.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\tw2s.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\tw2sp.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\tw2t.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWPhrases.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWPhrasesRev.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWVariants.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWVariantsRev.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\opencc\TWVariantsRevPhrases.ocd2
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\preview\color_scheme_wenshu_ink.png
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\shared\preview\color_scheme_wenshu_ink_dark.png
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\brand.ico
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\caps.ico
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\en.ico
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\repair-wenshu.ps1
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\SHA256SUMS.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\update-rime-userfreq.ps1
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\VMenuSettings.exe
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\wenshu-tray.exe
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\WenshuSettings.ps1
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\zh.ico
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\修复文枢.bat
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\tools\打开文枢设置.bat
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\candidate-settings.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\caps.ico
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\custom_phrase.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\default.custom.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\default.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_abc.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_flypy.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_jiajia.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_mspy.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_sogou.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\double_pinyin_ziguang.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en.ico
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\fuzzy-settings.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\grid-settings.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\melt_eng.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\melt_eng.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\num_phrase.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\predict-bigram.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\predict-phrases.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\radical_pinyin.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\radical_pinyin.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\rime_ice.custom.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\rime_ice.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\rime_ice.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\smart-punct-settings.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\squirrel.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\symbols_caps_v.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\symbols_v.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\t9.schema.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\vmenu-settings.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\weasel.custom.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\weasel.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\zh.ico
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\41448.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\8105.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\base.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\ext.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\favorites.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\kaomoji.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\mydict.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\others.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\sogouw_ext.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\symbols_ext.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\tencent.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\cn_dicts\wenxue.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_abc.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_double_pinyin.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_flypy.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_jiajia.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_mspy.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_sogou.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\cn_en_ziguang.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\en.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\en_dicts\en_ext.dict.yaml
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\autocap_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\calc_translator.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cn_en_spacer.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\composition_context.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\convert_ar_num_to_zh.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\corrector.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\date_translator.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\debuger.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\en_gate.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\en_spacer.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\force_gc.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\fuzzy_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\grid_guard.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\is_in_user_dict.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\long_word_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\lua_menu.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\lunar.db
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\lunar.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\menu_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\menu_processor.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_badge.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_bridge.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_bridge_keys.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_bridge_table.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_common_chars.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_context.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_probe.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_tree_dump.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\nova_weight.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\number_translator.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\num_live_data.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\num_live_proc.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\num_live_trans.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\personal_rank.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\phrase_first.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\pin_cand_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\prediction_capture.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\prediction_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\predict_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\reduce_english_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\search.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\select_character.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\smart_pinyin.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\smart_punct.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\smart_punct_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\symbol_gate.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\t9_preedit.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\unicode.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\uuid.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\u_fallback.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\vmenu_core.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\vmenu_symbols.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\v_filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\wenshu_neural.dll
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\wenshu_pin.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\wenshu_presentation.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\zz_tail.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\drop_words.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\filter.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\hide_words.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\logger.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\metatable.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\processor.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\reduce_freq_words.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\lua\cold_word_drop\string.lua
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\opencc\emoji.json
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\opencc\emoji.txt
+   Compressing: D:\VibeCoding\wenshu-fix-20270102\packaging\..\stage\WenshuIME-1.1.10\user\opencc\others.txt
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+Warning: The [Setup] section directive "PrivilegesRequired" is set to "admin" but per-user areas (userappdata) are used by the script. Regardless of the version of Windows, if the installation is running in administrative install mode then you should be careful about making any per-user area changes: such changes may not achieve what you are intending. See the "UsedUserAreasWarning" topic in help file for more information.
+
+Successful compile (60.813 sec). Resulting Setup program filename is:
+D:\VibeCoding\wenshu-fix-20270102\out\WenshuIME-Setup-1.1.10.exe
+exe: D:\VibeCoding\wenshu-fix-20270102\out\WenshuIME-Setup-1.1.10.exe
+WenshuIME-1.1.10.zip 201.1 MB sha256=91ED7DA8E1D68BFB9C76A34D736F9BD3B3462765E152EA2808CC5E5F00DF3D50
+WenshuIME-Setup-1.1.10.exe 192.9 MB sha256=4D77DA90DAF29FA6459262A4B285FD1E9BBC3FCB2E162B790169A34C6E6C1144

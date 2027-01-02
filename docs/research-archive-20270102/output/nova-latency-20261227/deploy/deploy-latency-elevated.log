@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261227184249
+用户名: PC-20261128MYCX\SeanWang
+RunAs 用户: PC-20261128MYCX\SeanWang
+配置名称: 
+计算机: PC-20261128MYCX (Microsoft Windows NT 10.0.26300.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\VibeCoding\wenshu-package\deploy-1.1.6\deploy-latency-elevated.ps1
+进程 ID: 20292
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+source rime.dll 980605D9E5676BA7E3DC199D0B50E6AABC8093E0F061026804224F0BDEA9828B
+backup rime.dll 3DD45EBC78EF941DD2CD408C43D6291C514D1792B1E3FBE62102B18800163185
+installed rime.dll 980605D9E5676BA7E3DC199D0B50E6AABC8093E0F061026804224F0BDEA9828B
+start WenshuServer rc=0 pid=24988
+
+   Id ProcessName  StartTime           Path                                    
+   -- -----------  ---------           ----                                    
+24988 WenshuServer 2026/12/27 18:42:49 C:\Program Files\Wenshu\WenshuServer.exe
+DEPLOY_LATENCY_OK
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261227184251
+**********************

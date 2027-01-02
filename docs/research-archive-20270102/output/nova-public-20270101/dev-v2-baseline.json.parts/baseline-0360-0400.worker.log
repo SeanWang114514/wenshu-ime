@@ -1,0 +1,41 @@
+MEMORY_READY {"physical_used_pct": 82, "physical_available_mb": 2796.5, "commit_available_mb": 1108.9, "commit_limit_mb": 24294.0}
+361/400 dev-s91-12-normal correct=True rank=1 error=
+362/400 dev-s91-12-context correct=True rank=1 error=
+363/400 dev-s91-12-typo correct=False rank=None error=
+364/400 dev-s91-12-typo_context correct=False rank=None error=
+365/400 dev-s92-25-normal correct=True rank=1 error=
+366/400 dev-s92-25-context correct=True rank=1 error=
+367/400 dev-s92-25-typo correct=False rank=None error=
+368/400 dev-s92-25-typo_context correct=False rank=None error=
+369/400 dev-s93-19-normal correct=False rank=2 error=
+370/400 dev-s93-19-context correct=False rank=None error=RuntimeError: context text not in candidates: '单县' (top=['单线', '单弦', '单显', '旦夕', '单膝', '但'])
+371/400 dev-s93-19-typo correct=False rank=None error=
+372/400 dev-s93-19-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '单县' (top=['单线', '单弦', '单显', '旦夕', '单膝', '但'])
+373/400 dev-s94-24-normal correct=True rank=1 error=
+374/400 dev-s94-24-context correct=False rank=2 error=
+375/400 dev-s94-24-typo correct=False rank=None error=
+376/400 dev-s94-24-typo_context correct=False rank=None error=
+377/400 dev-s95-17-normal correct=False rank=2 error=
+378/400 dev-s95-17-context correct=False rank=3 error=
+379/400 dev-s95-17-typo correct=False rank=None error=
+380/400 dev-s95-17-typo_context correct=False rank=None error=
+381/400 dev-s96-30-normal correct=True rank=1 error=
+382/400 dev-s96-30-context correct=True rank=1 error=
+383/400 dev-s96-30-typo correct=False rank=None error=
+384/400 dev-s96-30-typo_context correct=False rank=None error=
+385/400 dev-s97-12-normal correct=True rank=1 error=
+386/400 dev-s97-12-context correct=True rank=1 error=
+387/400 dev-s97-12-typo correct=False rank=None error=
+388/400 dev-s97-12-typo_context correct=False rank=None error=
+389/400 dev-s98-24-normal correct=False rank=2 error=
+390/400 dev-s98-24-context correct=False rank=4 error=
+391/400 dev-s98-24-typo correct=False rank=2 error=
+392/400 dev-s98-24-typo_context correct=False rank=4 error=
+393/400 dev-s99-9-normal correct=True rank=1 error=
+394/400 dev-s99-9-context correct=False rank=None error=RuntimeError: context text not in candidates: '长期' (top=['胀气', '瘴气', '涨起', '长齐', '掌旗', '胀起'])
+395/400 dev-s99-9-typo correct=False rank=None error=
+396/400 dev-s99-9-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '长期' (top=['胀气', '瘴气', '涨起', '长齐', '掌旗', '胀起'])
+397/400 dev-s100-13-normal correct=True rank=1 error=
+398/400 dev-s100-13-context correct=True rank=1 error=
+399/400 dev-s100-13-typo correct=False rank=None error=
+400/400 dev-s100-13-typo_context correct=False rank=None error=

@@ -1,0 +1,41 @@
+MEMORY_READY {"physical_used_pct": 87, "physical_available_mb": 2028.2, "commit_available_mb": 371.2, "commit_limit_mb": 24294.0}
+241/400 dev-s61-42-normal correct=True rank=1 error=
+242/400 dev-s61-42-context correct=True rank=1 error=
+243/400 dev-s61-42-typo correct=False rank=None error=
+244/400 dev-s61-42-typo_context correct=False rank=None error=
+245/400 dev-s62-33-normal correct=True rank=1 error=
+246/400 dev-s62-33-context correct=False rank=None error=RuntimeError: context text not in candidates: '澳博' (top=['奥博', '傲', '奥', '熬', '敖', '澳'])
+247/400 dev-s62-33-typo correct=False rank=None error=
+248/400 dev-s62-33-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '澳博' (top=['奥博', '傲', '奥', '熬', '敖', '澳'])
+249/400 dev-s63-17-normal correct=True rank=1 error=
+250/400 dev-s63-17-context correct=False rank=4 error=
+251/400 dev-s63-17-typo correct=False rank=None error=
+252/400 dev-s63-17-typo_context correct=False rank=None error=
+253/400 dev-s64-17-normal correct=True rank=1 error=
+254/400 dev-s64-17-context correct=False rank=None error=RuntimeError: context text not in candidates: '地理' (top=['德里', '德利', '得力', '得利', '地', '得'])
+255/400 dev-s64-17-typo correct=False rank=None error=
+256/400 dev-s64-17-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '地理' (top=['德里', '德利', '得力', '得利', '地', '得'])
+257/400 dev-s65-20-normal correct=True rank=1 error=
+258/400 dev-s65-20-context correct=True rank=1 error=
+259/400 dev-s65-20-typo correct=True rank=1 error=
+260/400 dev-s65-20-typo_context correct=True rank=1 error=
+261/400 dev-s66-47-normal correct=True rank=1 error=
+262/400 dev-s66-47-context correct=True rank=1 error=
+263/400 dev-s66-47-typo correct=False rank=None error=
+264/400 dev-s66-47-typo_context correct=False rank=None error=
+265/400 dev-s67-43-normal correct=True rank=1 error=
+266/400 dev-s67-43-context correct=True rank=1 error=
+267/400 dev-s67-43-typo correct=False rank=None error=
+268/400 dev-s67-43-typo_context correct=False rank=None error=
+269/400 dev-s68-7-normal correct=True rank=1 error=
+270/400 dev-s68-7-context correct=True rank=1 error=
+271/400 dev-s68-7-typo correct=True rank=1 error=
+272/400 dev-s68-7-typo_context correct=True rank=1 error=
+273/400 dev-s69-16-normal correct=False rank=None error=
+274/400 dev-s69-16-context correct=False rank=None error=RuntimeError: context text not in candidates: '饶过' (top=['绕过', '桡骨', '绕', '扰', '饶', '娆'])
+275/400 dev-s69-16-typo correct=False rank=None error=
+276/400 dev-s69-16-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '饶过' (top=['绕过', '桡骨', '绕', '扰', '饶', '娆'])
+277/400 dev-s70-42-normal correct=True rank=1 error=
+278/400 dev-s70-42-context correct=True rank=1 error=
+279/400 dev-s70-42-typo correct=False rank=None error=
+280/400 dev-s70-42-typo_context correct=False rank=None error=

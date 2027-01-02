@@ -1,0 +1,3 @@
+[after] alloc=0MB at_go=73.41% down mean=43.57 med=41.41 p95=79.72 max=108.0 | all keys n=141
+  dazi=147.7ms(max 64.53); jintiantianqihenhao=894.1ms(max 82.38); womenyiqiqugongyuanwanba=1048.5ms(max 108.0)
+  out=D:\VibeCoding\微信输入法逆向\output\general-fix-20270102\latency-after.json

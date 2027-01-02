@@ -1,0 +1,4 @@
+PASS cold: input and complete commit
+gguf_init_from_file: failed to open GGUF file 'C:\Users\USER\AppData\Local\Temp\wenshu-model-fallback-fpw1182y\absent-model.gguf' (No such file or directory)
+PASS missing: input and complete commit
+PASS disabled: input and complete commit

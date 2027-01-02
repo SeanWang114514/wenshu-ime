@@ -1,0 +1,18 @@
+
+== version =====================================================
+  version = 1.1.10  (来源: param)
+  prog  = C:\Users\USER\AppData\Local\Temp\wenshu-runtime-d7feaf8459a04d4b8da6c9b18bc89b76
+  config= D:\VibeCoding\wenshu-fix-20270102\rime-sandbox
+  data  = D:\VibeCoding\wenshu-package\profile-data
+  stage = D:\VibeCoding\wenshu-fix-20270102\out-full\build-1.1.10\WenshuIME-1.1.10
+
+== preflight ===================================================
+  x 缺少 1 项必备输入:
+  x   - data: nova_lm\gpt2.gguf
+preflight 失败：补齐输入后重试，或用 -AllowMissing 强制出包（不推荐）
+At D:\VibeCoding\wenshu-package\build-package.ps1:274 char:29
++ ... wMissing) { throw 'preflight 失败：补齐输入后重试，或用 -AllowMissing 强制出包（不推荐）' } ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (preflight 失败：补齐...ssing 强制出包（不推荐）:String) [], RuntimeException
+    + FullyQualifiedErrorId : preflight 失败：补齐输入后重试，或用 -AllowMissing 强制出包（不推荐）
+ 

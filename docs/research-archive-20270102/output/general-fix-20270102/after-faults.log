@@ -1,0 +1,6 @@
+fault-reported-tail: rank=2 commit=终止合法送 error=
+fault-reported-context: rank=2 commit=终止合法送 error=
+fault-cancel-save: rank=1 commit=取消和保存 error=
+fault-delete-submit: rank=1 commit=删除和提交 error=
+fault-review-send: rank=2 commit=审核合法送 error=
+RESULT: 2/5, errors=0

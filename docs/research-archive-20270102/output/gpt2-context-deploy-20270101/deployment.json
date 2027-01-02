@@ -1,8 +1,8 @@
 {
   "timestamp": "2027-01-01T00:34:11.0170220+08:00",
-  "backup": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\backup\\composition-context-20270101-003410",
+  "backup": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\backup\\composition-context-20270101-003410",
   "source": "D:\\VibeCoding\\wenshu-ime\\rime-sandbox\\lua",
-  "destination": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\lua",
+  "destination": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\lua",
   "before": [
     {
       "name": "composition_context.lua",
@@ -27,19 +27,19 @@
   ],
   "guards_before": [
     {
-      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\rime_ice.custom.yaml",
+      "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\rime_ice.custom.yaml",
       "Hash": "406F0EA1EE3E3FF7FAA105C1CC55922BD13944DA47A3141673BA22825993D981"
     },
     {
-      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\build\\rime_ice.schema.yaml",
+      "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\build\\rime_ice.schema.yaml",
       "Hash": "39B70877C7FA1C68A3258B2B38E0E5A64A55B57F2219F30EE4C03E31CC7FE1DD"
     },
     {
-      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\nova_lm\\gpt2.gguf",
+      "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\nova_lm\\gpt2.gguf",
       "Hash": "B72E0C8728E05454677373C700ABA7860C8595C589D73B39683E3DE2671708E3"
     },
     {
-      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\nova_lm\\charmap.tsv",
+      "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\nova_lm\\charmap.tsv",
       "Hash": "DD2ACAC0BBF15361653BE94D6FE74736F38ED365702B1D7B799167B3366E77A6"
     },
     {
@@ -73,19 +73,19 @@
   ],
   "guards_after": [
     {
-      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\rime_ice.custom.yaml",
+      "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\rime_ice.custom.yaml",
       "Hash": "406F0EA1EE3E3FF7FAA105C1CC55922BD13944DA47A3141673BA22825993D981"
     },
     {
-      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\build\\rime_ice.schema.yaml",
+      "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\build\\rime_ice.schema.yaml",
       "Hash": "39B70877C7FA1C68A3258B2B38E0E5A64A55B57F2219F30EE4C03E31CC7FE1DD"
     },
     {
-      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\nova_lm\\gpt2.gguf",
+      "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\nova_lm\\gpt2.gguf",
       "Hash": "B72E0C8728E05454677373C700ABA7860C8595C589D73B39683E3DE2671708E3"
     },
     {
-      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\nova_lm\\charmap.tsv",
+      "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\nova_lm\\charmap.tsv",
       "Hash": "DD2ACAC0BBF15361653BE94D6FE74736F38ED365702B1D7B799167B3366E77A6"
     },
     {

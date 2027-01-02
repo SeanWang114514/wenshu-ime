@@ -1,4 +1,4 @@
-TEMP=C:\Users\SeanWang\AppData\Local\Temp\nova-forensics-cmxiy3cj
+TEMP=C:\Users\USER\AppData\Local\Temp\nova-forensics-cmxiy3cj
 LABEL=post-context-wo INPUT=xianggefangan WITH_USERDB=False
 CONTEXT [{'pinyin': 'wo', 'want': '我', 'index': 0, 'commit': '我'}]
 NOVA_LM 11.455500ms pull=0.018900 想个^=97/向各 方案^=97/方按 flags=0a0,0a0 swaps=2 recut=0 tau=50e-3 from=3/4 nodes=75 sentences=12 ents=0/0 ent_ms=0.0014+0.9587

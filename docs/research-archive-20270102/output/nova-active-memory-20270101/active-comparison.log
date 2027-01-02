@@ -1,0 +1,122 @@
+{
+  "before": {
+    "file": "D:\\VibeCoding\\微信输入法逆向\\output\\nova-active-memory-20270101\\active-before-600s.jsonl",
+    "dll_sha256": "7a8f596b33ffee676c47ad4dfdced202813cac3967bfcdb396096e6ab94d6c82",
+    "elapsed_s": 602.0393073000014,
+    "cases": 1750,
+    "rounds": 175,
+    "key_ms": {
+      "n": 14700,
+      "mean": 39.05559863945579,
+      "p50": 28.2,
+      "p95": 101.6,
+      "p99": 115.3,
+      "max": 235.0
+    },
+    "complete": true,
+    "trace_sha256": "f1493a34296466f85fdb6c9888e58106105fef5cbd95b540dd1eeaeedab59e84",
+    "min_system_commit_mib": 1682.4,
+    "handles": [
+      150,
+      152
+    ],
+    "private_mb": {
+      "n": 175,
+      "median": 173.4,
+      "min": 158.9,
+      "max": 177.0,
+      "first": 158.9,
+      "last": 175.7,
+      "slope_mib_per_minute": 1.3131972190410963
+    },
+    "private_mb_latter_half": {
+      "n": 92,
+      "median": 174.9,
+      "min": 168.1,
+      "max": 177.0,
+      "first": 173.7,
+      "last": 175.7,
+      "slope_mib_per_minute": 0.2225082042873203
+    },
+    "ws_mb": {
+      "n": 175,
+      "median": 232.6,
+      "min": 216.2,
+      "max": 237.4,
+      "first": 216.2,
+      "last": 235.0,
+      "slope_mib_per_minute": 1.389223263796149
+    },
+    "ws_mb_latter_half": {
+      "n": 92,
+      "median": 234.8,
+      "min": 227.8,
+      "max": 237.4,
+      "first": 233.3,
+      "last": 235.0,
+      "slope_mib_per_minute": 0.23788727269987822
+    }
+  },
+  "after": {
+    "file": "D:\\VibeCoding\\微信输入法逆向\\output\\nova-active-memory-20270101\\active-after-600s.jsonl",
+    "dll_sha256": "d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165",
+    "elapsed_s": 602.5134180000023,
+    "cases": 1810,
+    "rounds": 181,
+    "key_ms": {
+      "n": 15204,
+      "mean": 37.769692186266774,
+      "p50": 26.9,
+      "p95": 99.4,
+      "p99": 109.5,
+      "max": 261.4
+    },
+    "complete": true,
+    "trace_sha256": "89f39602dc31366bcd9a5706206d126a70257b77ff77c7484cc1ab4344255bd8",
+    "min_system_commit_mib": 1440.9,
+    "handles": [
+      150,
+      152
+    ],
+    "private_mb": {
+      "n": 181,
+      "median": 113.5,
+      "min": 96.8,
+      "max": 116.3,
+      "first": 96.8,
+      "last": 114.5,
+      "slope_mib_per_minute": 0.8719489844460424
+    },
+    "private_mb_latter_half": {
+      "n": 89,
+      "median": 114.4,
+      "min": 110.2,
+      "max": 116.3,
+      "first": 115.4,
+      "last": 114.5,
+      "slope_mib_per_minute": 0.009941493084893008
+    },
+    "ws_mb": {
+      "n": 181,
+      "median": 233.7,
+      "min": 217.4,
+      "max": 237.3,
+      "first": 217.4,
+      "last": 233.7,
+      "slope_mib_per_minute": 0.5202935141856004
+    },
+    "ws_mb_latter_half": {
+      "n": 89,
+      "median": 234.1,
+      "min": 230.8,
+      "max": 236.1,
+      "first": 235.1,
+      "last": 233.7,
+      "slope_mib_per_minute": 0.008113974599355865
+    }
+  },
+  "matching_prefix": {
+    "compared_cases": 1750,
+    "differences": []
+  }
+}

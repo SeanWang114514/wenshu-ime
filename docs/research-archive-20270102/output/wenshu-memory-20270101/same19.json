@@ -1,7 +1,7 @@
 {
   "generated_at": "2027-01-01T13:58:42.872607+00:00",
   "lua_source": "deployed",
-  "profile": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-selection-regression-x33u7x48\\Wenshu",
+  "profile": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-selection-regression-x33u7x48\\Wenshu",
   "dll": "D:\\wenshu-native-topn\\src\\librime\\build\\bin\\rime.dll",
   "dll_sha256": "7a8f596b33ffee676c47ad4dfdced202813cac3967bfcdb396096e6ab94d6c82",
   "lua_hashes": {

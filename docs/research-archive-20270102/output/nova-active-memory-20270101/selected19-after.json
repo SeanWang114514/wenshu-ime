@@ -1,7 +1,7 @@
 {
   "generated_at": "2027-01-01T14:53:10.281557+00:00",
   "lua_source": "deployed",
-  "profile": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-kv-selected-yg8ql_id\\Wenshu",
+  "profile": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-kv-selected-yg8ql_id\\Wenshu",
   "dll": "D:\\VibeCoding\\微信输入法逆向\\output\\nova-active-memory-20270101\\after\\rime.dll",
   "dll_sha256": "d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165",
   "lua_hashes": {

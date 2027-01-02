@@ -1,0 +1,7 @@
+2027-01-01T14:49:16.340532+00:00 RUN_START variant=full cases=147 batch_size=40 dataset=D:\VibeCoding\微信输入法逆向\output\nova-active-memory-20270101\legacy147.json
+2027-01-01T14:49:16.341329+00:00 MEMORY_START {"physical_used_pct": 72, "physical_available_mb": 4485.9, "commit_available_mb": 2473.8, "commit_limit_mb": 24294.0}
+2027-01-01T14:50:01.317625+00:00 BATCH_DONE 0:40 rows=40 rows_total=40 mem_after=2288.9MB
+2027-01-01T14:50:50.296643+00:00 BATCH_DONE 40:80 rows=40 rows_total=80 mem_after=2891.3MB
+2027-01-01T14:51:28.107701+00:00 BATCH_DONE 80:120 rows=40 rows_total=120 mem_after=2873.4MB
+2027-01-01T14:51:53.684235+00:00 BATCH_DONE 120:147 rows=27 rows_total=147 mem_after=2855.2MB
+2027-01-01T14:51:53.716339+00:00 RUN_DONE total=147 summary={"total": 147, "evaluated": 147, "errors": 0, "setup_failures": 0, "complete_correct": 137, "complete_rate_all": 0.9319727891156463, "complete_rate_evaluated": 0.9319727891156463, "visible_hit": 146, "visible_mrr_all": 0.9625850340136054, "partial_selection": 0, "missing_target": 1, "corrections": 0, "preedit_mismatch": 0, "neural_status_counts": {"ok": 147}, "model_ready_counts": {"1": 147}, "source_counts": {"rime": 113, "nova": 22, "msime": 12}, "key_ms": {"n": 1007, "mean": 30.93716693147758, "p50": 23.38249999593245, "p95": 77.61960000061663, "p99": 100.75929999584332, "max": 147.48490000056336}, "input_ms": {"n": 147, "mean": 212.13598707496809, "p50": 155.28009999979986, "p95": 667.2821000029217, "p99": 796.2453000000096, "max": 1220.5527999976766}}

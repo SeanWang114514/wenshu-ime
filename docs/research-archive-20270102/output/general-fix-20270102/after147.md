@@ -3,7 +3,7 @@
 - 生成时间：2027-01-02T02:20:18.061029+00:00
 - rime.dll：`C:\Program Files\Wenshu\rime.dll`
 - rime.dll SHA-256：`d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165`
-- profile 来源：`C:\Users\SeanWang\AppData\Roaming\Wenshu`（只读复制到临时目录）
+- profile 来源：`C:\Users\USER\AppData\Roaming\Wenshu`（只读复制到临时目录）
 - warmup sessions：0
 - 说明：每个 case 新 session；每个 variant 独立临时 profile/worker；临时 profile 叠加仓库当前 Lua，不修改生产 Lua。
 

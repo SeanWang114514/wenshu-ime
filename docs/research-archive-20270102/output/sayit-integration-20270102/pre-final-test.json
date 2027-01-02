@@ -22,52 +22,52 @@
                    {
                        "Name":  "fresh_gpt2_in_shared_data",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\data\\nova_lm\\gpt2.gguf"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\data\\nova_lm\\gpt2.gguf"
                    },
                    {
                        "Name":  "fresh_charmap_in_shared_data",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\data\\nova_lm\\charmap.tsv"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\data\\nova_lm\\charmap.tsv"
                    },
                    {
                        "Name":  "fresh_neural_in_shared_data",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\data"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\data"
                    },
                    {
                        "Name":  "fresh_user_has_no_duplicate_model",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu"
                    },
                    {
                        "Name":  "fresh_composition_context",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu"
                    },
                    {
                        "Name":  "fresh_voice_exe",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\voice"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\voice"
                    },
                    {
                        "Name":  "fresh_voice_sidecars",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\voice"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\voice"
                    },
                    {
                        "Name":  "fresh_voice_ocr",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\voice"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\voice"
                    },
                    {
                        "Name":  "fresh_voice_license",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\voice"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu\\voice"
                    },
                    {
                        "Name":  "fresh_no_legacy_sayit",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\ProgramFiles\\Wenshu"
                    },
                    {
                        "Name":  "stage_no_sayit_installer",
@@ -92,17 +92,17 @@
                    {
                        "Name":  "upgrade_preserves_user_dict",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu\\cn_dicts\\mydict.dict.yaml"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu\\cn_dicts\\mydict.dict.yaml"
                    },
                    {
                        "Name":  "upgrade_preserves_custom_yaml",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu\\rime_ice.custom.yaml"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu\\rime_ice.custom.yaml"
                    },
                    {
                        "Name":  "upgrade_preserves_user_yaml",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu\\user.yaml"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-18aceb0b7a764d24bf037b36ebdc28f9\\AppData\\Wenshu\\user.yaml"
                    },
                    {
                        "Name":  "tamper_gpt2_rejected",

@@ -1,0 +1,6 @@
+PASS nova paging: 'dazi' pages ['打字', '大字', '搭子', '沓子'] -> ['答', '达', '搭', '哒'] -> ['打字', '大字', '搭子', '沓子'], global_pool=true (shared tree kept across pages)
+previous_sentence='今天天气很好，我们去公园.'
+context='今天天气很好，我们去公园.我们'
+candidates=['去', '区', '取', '曲', '屈', '娶']
+nova_lm_history_after_apply=''
+PASS engine sentence context: full previous sentence + current fragment, comma preserved, C++ history hook consumed, target selected

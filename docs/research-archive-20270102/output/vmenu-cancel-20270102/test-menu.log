@@ -1,0 +1,9 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.47
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+TestMenuCancellation.cpp
+active menu description cleared despite rejected asynchronous edit: PASS
+ordinary literal Clipboard text not cleared synchronously: PASS
+TestMenuCancellation: PASS (isolated DLL, no Activate/IPC connection)

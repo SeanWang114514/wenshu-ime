@@ -1,0 +1,42 @@
+stage C:\Users\USER\AppData\Local\Temp\wenshu-release-dl-187b68a9\extracted
+shared C:\Users\USER\AppData\Local\Temp\wenshu-release-probe-b79jbxam\shared
+user C:\Users\USER\AppData\Local\Temp\wenshu-release-probe-b79jbxam\wenshu-user\user
+{
+  "stage": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-dl-187b68a9\\extracted",
+  "root_kind": "ascii",
+  "profile": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-probe-b79jbxam\\wenshu-user\\user",
+  "deploy": {
+    "default": true,
+    "rime_ice": true,
+    "melt_eng": true
+  },
+  "default_schema": "rime_ice",
+  "select_rime_ice": true,
+  "selected_schema": "rime_ice",
+  "initial": {
+    "nova_context/text": "-",
+    "nova_lm_ready": "1",
+    "nova_lm": "5.827700ms pull=0.009400 有=70/又 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/1 nodes=4 sentences=12 ents=0/0 ent_ms=0+0.0003",
+    "prediction/status": "ok",
+    "prediction/source": "rime"
+  },
+  "waited": 1,
+  "properties": {
+    "nova_context/text": "-",
+    "nova_lm_ready": "1",
+    "nova_lm": "5.827700ms pull=0.009400 有=70/又 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/1 nodes=4 sentences=12 ents=0/0 ent_ms=0+0.0003",
+    "prediction/status": "ok",
+    "prediction/source": "rime",
+    "prediction/top": "有"
+  },
+  "candidates": [
+    "有",
+    "又",
+    "由",
+    "友",
+    "游",
+    "优",
+    "右",
+    "油"
+  ]
+}

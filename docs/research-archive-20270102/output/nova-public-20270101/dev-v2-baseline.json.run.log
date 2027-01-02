@@ -1,0 +1,16 @@
+2027-01-01T13:05:22.675788+00:00 RUN_START variant=baseline cases=400 batch_size=40 dataset=D:\VibeCoding\微信输入法逆向\output\nova-public-20270101\dataset\dev.json
+2027-01-01T13:05:22.677263+00:00 MEMORY_START {"physical_used_pct": 85, "physical_available_mb": 2272.8, "commit_available_mb": 552.2, "commit_limit_mb": 24294.0}
+2027-01-01T13:05:23.279365+00:00 RUN_INCOMPLETE Worker failed 2 for batch 0:40; incomplete batch must not be scored. log=D:\VibeCoding\微信输入法逆向\output\nova-public-20270101\dev-v2-baseline.json.parts\baseline-0000-0040.worker.log tail='usage: bench_ud_pinyin.py [-h] --dataset DATASET --out OUT [--dll DLL]\n                          --gpt2 GPT2\n                          [--variant {baseline,full,full-no-correction}]\n                          --frozen-profile FROZEN_PROFILE [--profile PROFILE]\n                          [--prepare-profile] [--part-out PART_OUT]\n                          [--batch-start BATCH_START] [--batch-end BATCH_END]\n                          [--batch-size BATCH_SIZE]\n                          [--memory-wait MEMORY_WAIT] [--timeout TIMEOUT]\nbench_ud_pinyin.py: error: the following arguments are required: --out\n'
+2027-01-01T13:05:32.511293+00:00 RUN_START variant=baseline cases=400 batch_size=40 dataset=D:\VibeCoding\微信输入法逆向\output\nova-public-20270101\dataset\dev.json
+2027-01-01T13:05:32.511790+00:00 MEMORY_START {"physical_used_pct": 85, "physical_available_mb": 2324.3, "commit_available_mb": 786.3, "commit_limit_mb": 24294.0}
+2027-01-01T13:05:54.656651+00:00 BATCH_DONE 0:40 rows=40 rows_total=40 mem_after=612.5MB
+2027-01-01T13:06:22.812785+00:00 BATCH_DONE 40:80 rows=40 rows_total=80 mem_after=943.0MB
+2027-01-01T13:06:47.939403+00:00 BATCH_DONE 80:120 rows=40 rows_total=120 mem_after=737.6MB
+2027-01-01T13:07:12.425443+00:00 BATCH_DONE 120:160 rows=40 rows_total=160 mem_after=909.4MB
+2027-01-01T13:07:35.274475+00:00 BATCH_DONE 160:200 rows=40 rows_total=200 mem_after=723.4MB
+2027-01-01T13:07:59.677456+00:00 BATCH_DONE 200:240 rows=40 rows_total=240 mem_after=372.8MB
+2027-01-01T13:08:24.187418+00:00 BATCH_DONE 240:280 rows=40 rows_total=280 mem_after=518.5MB
+2027-01-01T13:08:50.788435+00:00 BATCH_DONE 280:320 rows=40 rows_total=320 mem_after=285.2MB
+2027-01-01T13:09:17.169504+00:00 BATCH_DONE 320:360 rows=40 rows_total=360 mem_after=1125.5MB
+2027-01-01T13:09:43.748500+00:00 BATCH_DONE 360:400 rows=40 rows_total=400 mem_after=964.7MB
+2027-01-01T13:09:43.784191+00:00 RUN_DONE total=400 summary={"total": 400, "evaluated": 362, "errors": 38, "setup_failures": 38, "complete_correct": 156, "complete_rate_all": 0.39, "complete_rate_evaluated": 0.430939226519337, "visible_hit": 201, "visible_mrr_all": 0.43483333333333335, "partial_selection": 40, "missing_target": 161, "corrections": 0, "preedit_mismatch": 0, "neural_status_counts": {"off": 362}, "model_ready_counts": {"": 362}, "source_counts": {"off": 362}, "key_ms": {"n": 2468, "mean": 22.000487763371442, "p50": 12.15579999552574, "p95": 68.21250000211876, "p99": 91.48560000176076, "max": 150.2760000003036}, "input_ms": {"n": 362, "mean": 150.22483453001325, "p50": 125.79330000153277, "p95": 327.5315999999293, "p99": 511.21209999837447, "max": 877.3880000007921}}

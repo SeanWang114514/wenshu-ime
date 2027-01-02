@@ -1,5 +1,5 @@
 from PIL import Image
-im = Image.open(r"C:\Users\SeanWang\.dsh\attachments\v1\objects\98\9846dccfbffcb6af32115d4b1175bc253c72d85f0bfaed3b320bc28b3030c30a").convert("L")
+im = Image.open(r"C:\Users\USER\.dsh\attachments\v1\objects\98\9846dccfbffcb6af32115d4b1175bc253c72d85f0bfaed3b320bc28b3030c30a").convert("L")
 w,h = im.size
 print("size", w, h)
 crop = im.crop((165, 158, 1160, 205))

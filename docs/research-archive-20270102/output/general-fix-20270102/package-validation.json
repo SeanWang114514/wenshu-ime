@@ -12,27 +12,27 @@
                    {
                        "Name":  "fresh_gpt2_in_shared_data",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\ProgramFiles\\Wenshu\\data\\nova_lm\\gpt2.gguf"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\ProgramFiles\\Wenshu\\data\\nova_lm\\gpt2.gguf"
                    },
                    {
                        "Name":  "fresh_charmap_in_shared_data",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\ProgramFiles\\Wenshu\\data\\nova_lm\\charmap.tsv"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\ProgramFiles\\Wenshu\\data\\nova_lm\\charmap.tsv"
                    },
                    {
                        "Name":  "fresh_neural_in_shared_data",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\ProgramFiles\\Wenshu\\data"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\ProgramFiles\\Wenshu\\data"
                    },
                    {
                        "Name":  "fresh_user_has_no_duplicate_model",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu"
                    },
                    {
                        "Name":  "fresh_composition_context",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu"
                    },
                    {
                        "Name":  "tools_no_machine_paths",
@@ -47,17 +47,17 @@
                    {
                        "Name":  "upgrade_preserves_user_dict",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu\\cn_dicts\\mydict.dict.yaml"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu\\cn_dicts\\mydict.dict.yaml"
                    },
                    {
                        "Name":  "upgrade_preserves_custom_yaml",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu\\rime_ice.custom.yaml"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu\\rime_ice.custom.yaml"
                    },
                    {
                        "Name":  "upgrade_preserves_user_yaml",
                        "Ok":  true,
-                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu\\user.yaml"
+                       "Detail":  "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\\AppData\\Wenshu\\user.yaml"
                    },
                    {
                        "Name":  "tamper_gpt2_rejected",

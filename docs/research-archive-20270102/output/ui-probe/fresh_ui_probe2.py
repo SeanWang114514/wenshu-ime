@@ -40,7 +40,7 @@ def hotkey_ctrl_shift_2():
     for k in (0x32,0x10,0x11): key(k,True)
 def shift():
     key(0x10); time.sleep(.04); key(0x10,True)
-statefile=Path(r'C:\Users\SeanWang\AppData\Roaming\Wenshu\wenshu-input-state.txt')
+statefile=Path(r'C:\Users\USER\AppData\Roaming\Wenshu\wenshu-input-state.txt')
 def state(): return statefile.read_text(encoding='utf-8').strip() if statefile.exists() else ''
 root=tk.Tk(); root.title('wenshu fresh ui probe'); root.geometry('680x380+520+420'); root.attributes('-topmost',True)
 txt=tk.Text(root,font=('Consolas',13)); txt.pack(fill='both',expand=True)

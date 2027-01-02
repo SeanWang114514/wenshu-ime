@@ -1,0 +1,9 @@
+holdout-similar: rank=1 commit=问题 error=
+holdout-solve: rank=1 commit=问题 error=
+holdout-writing: rank=1 commit=文体 error=
+holdout-farming: rank=1 commit=种植 error=
+holdout-send: rank=1 commit=删除和发送 error=
+holdout-audit: rank=1 commit=审核和提交 error=
+holdout-send-context: rank=1 commit=保存和发送 error=
+holdout-confirm: rank=1 commit=确认和提交 error=
+RESULT: 8/8, errors=0

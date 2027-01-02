@@ -1,0 +1,21 @@
+--- test_nova_context.py ---
+PASS nova_context: full sentence + current fragment, comma/quote/decimal, space, thru/raw, budget tail
+--- test_prediction_filter.py ---
+PASS prediction filter: successful rerank, nova/msime source, baseline restore, same-range protection, length normalization, pins/special/off/empty passthrough, no-model/nonfinite/count fallback, two-session isolation, guard-revert source safety, capture snapshot, real DLL + model end-to-end, custom_phrase protection, global 3-page order, guard_only tail streaming, nova_bridge global_pool config, non-Han skip, Nova fusion, duplicate removal, no-context strength, Nova gap guard, sentence rerank, no_candidates safety
+--- test_nova_bridge_page.py ---
+PASS nova_bridge: page-2 clears C++ tree/redecode and keeps top/pins, page-1 with empty tree rebuilds, cold page-2 writes nothing
+--- test_nova_bridge_words.py ---
+PASS nova_bridge words: exact pinyin excludes fuzzy words, ü normalization, comment compat
+--- test_nova_badge_prob.py ---
+PASS nova_badge: quality-ratio x rank-decay percent/bar, placeholder guard, single guard, 99% clamp, config, badge coexistence, prediction source guard
+--- test_nova_weight.py ---
+PASS nova_weight: scoring base/margin, single-syllable guard, user-word and freq overrides, freq_cap, idempotent re-entry, de-context 的/得/地 (single+multi), de_window, empty/none edge cases
+--- test_predict_filter.py ---
+PASS: 21 prediction cases
+--- test_fuzzy_filter.py ---
+PASS fuzzy_filter: partial-range alignment, hidden/annotated fuzzy candidates, master off
+--- test_num_live_digit.py ---
+PASS num_live_proc: direct digit commit, no residual composition, ghost hits, ascii passthrough, echo/favorite space dispatch
+PASS nova_bridge: numeric ghosts pass through favorites and never synthesize raw-input candidates
+PASS num_live_trans: complete display metadata, mixed favourites, repeated prefix, old-client fallback
+self-test: PASS

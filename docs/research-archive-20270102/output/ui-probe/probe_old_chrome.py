@@ -38,7 +38,7 @@ def hotkey():
     for k in (0x11,0x10,0x32): key(k)
     time.sleep(.05)
     for k in (0x32,0x10,0x11): key(k,True)
-statefile=Path(r'C:\Users\SeanWang\AppData\Roaming\Wenshu\wenshu-input-state.txt')
+statefile=Path(r'C:\Users\USER\AppData\Roaming\Wenshu\wenshu-input-state.txt')
 def state(): return statefile.read_text(encoding='utf-8').strip() if statefile.exists() else ''
 ws=windows(); ch=[x for x in ws if x['pid']==5980 and x['title'] and x['rect'][2]-x['rect'][0]>500]
 print('chrome windows',[(x['hwnd'],x['rect'],len(x['title'])) for x in ch],flush=True)

@@ -1,0 +1,27 @@
+{
+  "Date": "2027-01-02T13:34:01.1631049+08:00",
+  "Status": "deployed",
+  "Backup": "D:\\VibeCoding\\微信输入法逆向\\backup\\vmenu-host-20270102-133227",
+  "Files": [
+    {
+      "Name": "WenshuServer.exe",
+      "Hash": "19E818CEC6F730BB73F3B76AE09A23E15F678D8150DFCAC9F041C39EEDC1F95A"
+    },
+    {
+      "Name": "wenshu.dll",
+      "Hash": "F1CE0CD17486BC01BFB048A6A6026A59EA8B0CD06551C7FF7FB6D5472A4024D9"
+    },
+    {
+      "Name": "wenshux64.dll",
+      "Hash": "528614FACD4905F3C2CB210B7577C89AEA3CE50183D51C86E09EF9A15643FAF5"
+    }
+  ],
+  "ProtectedUnchanged": true,
+  "OldPids": [
+    2592
+  ],
+  "Error": null,
+  "RollbackErrors": [],
+  "NewPid": 2100,
+  "NewStart": "2027-01-02T13:34:01.4730894+08:00"
+}

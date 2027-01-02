@@ -1,7 +1,7 @@
 {
-  "stage": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-zip-check-4ea10c1e",
+  "stage": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-zip-check-4ea10c1e",
   "root_kind": "ascii",
-  "profile": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-probe-stfqjsbq\\wenshu-user\\user",
+  "profile": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-release-probe-stfqjsbq\\wenshu-user\\user",
   "deploy": {
     "default": true,
     "rime_ice": true,

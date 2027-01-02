@@ -1,2 +1,2 @@
-prepared C:\Users\SeanWang\AppData\Local\Temp\rime-engine-probe
+prepared C:\Users\USER\AppData\Local\Temp\rime-engine-probe
 PASS: 无上文 ge -> 个 ; 上文 一 + ge -> 个

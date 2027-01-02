@@ -53,7 +53,7 @@ Pump 250
 $bmp = New-Object Drawing.Bitmap ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width), ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Height)
 $gfx = [Drawing.Graphics]::FromImage($bmp)
 $gfx.CopyFromScreen(0,0,0,0,$bmp.Size)
-$bmp.Save("C:\Users\SeanWang\AppData\Local\Temp\ime-e2e-candidates.png",[Drawing.Imaging.ImageFormat]::Png)
+$bmp.Save("C:\Users\USER\AppData\Local\Temp\ime-e2e-candidates.png",[Drawing.Imaging.ImageFormat]::Png)
 $gfx.Dispose(); $bmp.Dispose()
 Tap ([byte]$VK.space)
 Pump 900

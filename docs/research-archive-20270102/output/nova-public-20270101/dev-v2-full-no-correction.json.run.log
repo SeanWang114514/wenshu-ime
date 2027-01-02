@@ -1,0 +1,11 @@
+2027-01-01T13:21:51.014270+00:00 RUN_START variant=full-no-correction cases=400 batch_size=40 dataset=D:\VibeCoding\微信输入法逆向\output\nova-public-20270101\dataset\dev.json
+2027-01-01T13:21:51.015332+00:00 MEMORY_START {"physical_used_pct": 80, "physical_available_mb": 3126.1, "commit_available_mb": 1159.8, "commit_limit_mb": 24294.0}
+2027-01-01T13:22:22.611745+00:00 BATCH_DONE 0:40 rows=40 rows_total=40 mem_after=852.6MB
+2027-01-01T13:23:03.084737+00:00 BATCH_DONE 40:80 rows=40 rows_total=80 mem_after=1021.2MB
+2027-01-01T13:23:36.418321+00:00 BATCH_DONE 80:120 rows=40 rows_total=120 mem_after=1314.9MB
+2027-01-01T13:24:09.816452+00:00 BATCH_DONE 120:160 rows=40 rows_total=160 mem_after=1320.4MB
+2027-01-01T13:24:40.301605+00:00 BATCH_DONE 160:200 rows=40 rows_total=200 mem_after=1244.3MB
+2027-01-01T13:25:12.289831+00:00 BATCH_DONE 200:240 rows=40 rows_total=240 mem_after=1313.4MB
+2027-01-01T13:25:45.410068+00:00 BATCH_DONE 240:280 rows=40 rows_total=280 mem_after=1331.2MB
+2027-01-01T13:26:19.284712+00:00 BATCH_DONE 280:320 rows=40 rows_total=320 mem_after=1320.5MB
+2027-01-01T13:26:58.110805+00:00 BATCH_DONE 320:360 rows=40 rows_total=360 mem_after=748.8MB

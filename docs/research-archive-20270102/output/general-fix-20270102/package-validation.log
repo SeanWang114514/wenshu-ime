@@ -1,0 +1,15 @@
+PASS: package_assert | D:\VibeCoding\wenshu-fix-20270102\stage\WenshuIME-1.1.10
+PASS: fresh_gpt2_in_shared_data | C:\Users\USER\AppData\Local\Temp\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\ProgramFiles\Wenshu\data\nova_lm\gpt2.gguf
+PASS: fresh_charmap_in_shared_data | C:\Users\USER\AppData\Local\Temp\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\ProgramFiles\Wenshu\data\nova_lm\charmap.tsv
+PASS: fresh_neural_in_shared_data | C:\Users\USER\AppData\Local\Temp\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\ProgramFiles\Wenshu\data
+PASS: fresh_user_has_no_duplicate_model | C:\Users\USER\AppData\Local\Temp\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\AppData\Wenshu
+PASS: fresh_composition_context | C:\Users\USER\AppData\Local\Temp\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\AppData\Wenshu
+PASS: tools_no_machine_paths | hits=
+PASS: fresh_default_schema_order | first=rime_ice
+保留自定义配置，新版默认值可在 defaults 中对照：rime_ice.custom.yaml
+PASS: upgrade_preserves_user_dict | C:\Users\USER\AppData\Local\Temp\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\AppData\Wenshu\cn_dicts\mydict.dict.yaml
+PASS: upgrade_preserves_custom_yaml | C:\Users\USER\AppData\Local\Temp\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\AppData\Wenshu\rime_ice.custom.yaml
+PASS: upgrade_preserves_user_yaml | C:\Users\USER\AppData\Local\Temp\wenshu-release-test-779ee816ff604854bc0b8d1257caaf69\AppData\Wenshu\user.yaml
+PASS: tamper_gpt2_rejected | 语言模型运行时 SHA-256 校验失败：nova_lm\gpt2.gguf
+PASS: tamper_lua_rejected | 预测 Lua 模块 SHA-256 校验失败：lua\composition_context.lua
+RESULT: 13/13

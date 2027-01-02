@@ -1,0 +1,9 @@
+report-committed: rank=1 commit=本机输入法 error=
+report-selected: rank=1 commit=部署本机输入法 error=
+report-bare: rank=None commit=本季输入法 error=
+local-machine: rank=2 commit=本级 error=
+season-control: rank=1 commit=本季节目 error=
+episode-control: rank=None commit=本季剧情 error=
+grade-control: rank=None commit=本季权限 error=
+input-method-control: rank=1 commit=输入法 error=
+RESULT: 4/8, errors=0

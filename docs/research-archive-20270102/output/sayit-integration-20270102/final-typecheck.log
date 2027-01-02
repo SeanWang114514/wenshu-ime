@@ -1,0 +1,4 @@
+
+> say-it@2.2.12 typecheck
+> tsc --noEmit
+

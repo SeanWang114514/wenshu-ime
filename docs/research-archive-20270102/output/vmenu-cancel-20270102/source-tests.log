@@ -1,0 +1,13 @@
+test_busy_pipe_has_deadline (startup_source_test.StartupSourceTests.test_busy_pipe_has_deadline) ... ok
+test_pre_session_icons_use_packaged_files (startup_source_test.StartupSourceTests.test_pre_session_icons_use_packaged_files) ... ok
+test_reconnect_stays_on_tsf_thread (startup_source_test.StartupSourceTests.test_reconnect_stays_on_tsf_thread) ... ok
+test_candidate_fill_and_border_stay_inside_panel (vmenu_source_test.VMenuSourceTests.test_candidate_fill_and_border_stay_inside_panel) ... ok
+test_exact_finalize_does_not_keep_menu_description (vmenu_source_test.VMenuSourceTests.test_exact_finalize_does_not_keep_menu_description) ... ok
+test_explicit_content_commit_resets_menu_state (vmenu_source_test.VMenuSourceTests.test_explicit_content_commit_resets_menu_state) ... ok
+test_server_marks_function_state_not_label_text (vmenu_source_test.VMenuSourceTests.test_server_marks_function_state_not_label_text) ... ok
+test_termination_clears_menu_with_existing_write_cookie (vmenu_source_test.VMenuSourceTests.test_termination_clears_menu_with_existing_write_cookie) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.007s
+
+OK

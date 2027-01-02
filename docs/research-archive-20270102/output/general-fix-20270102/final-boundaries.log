@@ -1,0 +1,17 @@
+reported-bare: rank=2 commit=中止和发送 error=
+reported-context: rank=1 commit=终止和发送 error=
+cancel-save: rank=1 commit=取消和保存 error=
+delete-send: rank=1 commit=删除和发送 error=
+review-submit: rank=1 commit=审核和提交 error=
+agree-reject: rank=1 commit=同意和拒绝 error=
+legal-word: rank=1 commit=合法 error=
+cooperation-word: rank=1 commit=合作 error=
+how-submit: rank=1 commit=如何提交 error=
+legal-expression: rank=1 commit=合法表达 error=
+legal-right: rank=1 commit=合法权益 error=
+agriculture: rank=1 commit=种植 error=
+selected-boundary: rank=1 commit=请终止和发送 error=
+literature: rank=1 commit=文体 error=
+similar-issue: rank=1 commit=问题 error=
+bare-send: rank=1 commit=发送 error=
+RESULT: 15/16, errors=0

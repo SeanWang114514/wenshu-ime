@@ -1,0 +1,13 @@
+report-whole: rank=None commit=种植和发送 error=
+report-committed: rank=1 commit=问题 error=
+report-selected: rank=1 commit=有类似问题 error=
+report-whole-context: rank=None commit=种植和发送 error=
+wenti-bare: rank=1 commit=问题 error=
+wenti-literature: rank=1 commit=文体 error=
+zhongzhi-farming: rank=4 commit=中止 error=
+zhongzhi-stop: rank=5 commit=中止 error=
+faxian-issue: rank=1 commit=问题 error=
+discuss-issue: rank=3 commit=文体 error=
+whole-plain: rank=1 commit=取消和发送 error=
+whole-alternative: rank=1 commit=保存和发送 error=
+RESULT: 7/12, errors=0

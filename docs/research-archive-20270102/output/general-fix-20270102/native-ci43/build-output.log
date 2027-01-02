@@ -1,0 +1,1458 @@
+===== 工具集选择 =====
+VS=C:\Program Files\Microsoft Visual Studio\18\Enterprise
+  工具集 14.29.30133  ATL=False  -> v142
+  工具集 14.44.35207  ATL=False  -> v144
+  工具集 14.52.37025  ATL=True  -> v145
+v142 没有 ATL，改用 14.52.37025 对应的 v145
+已把 14 个工程文件里的 v142 改为 v145
+ATL include=C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\include lib=C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x64
+ATL lib 目录内容：
+  afxnmcd.lib
+  afxnmcdd.lib
+  atls.lib
+  mfc140.lib
+  mfc140d.lib
+  mfc140u.lib
+  mfc140ud.lib
+  MFCM140.lib
+  MFCM140d.lib
+  MFCM140U.lib
+  MFCM140Ud.lib
+  mfcs140.lib
+  mfcs140d.lib
+  mfcs140u.lib
+  mfcs140ud.lib
+  nafxcw.lib
+  nafxcwd.lib
+  uafxcw.lib
+  uafxcwd.lib
+===== 工具链探测 =====
+VS: C:\Program Files\Microsoft Visual Studio\18\Enterprise
+装了 ATL 的 VS: C:\Program Files\Microsoft Visual Studio\18\Enterprise
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\include\atlbase.h
+SDK Include 版本:
+10.0.26100.0
+cmake: cmake version 4.5.0
+ATL 工具集根目录: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025
+已注入 INCLUDE=C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\include
+已注入 LIB=C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x64
+--- MSVC 工具集目录 ---
+  14.29.30133  ATL=False
+  14.44.35207  ATL=False
+  14.52.37025  ATL=True
+--- 工程里的 PlatformToolset 设置 ---
+  base-test.vcxproj:31  <PlatformToolset>v142</PlatformToolset>
+  base-test.vcxproj:37  <PlatformToolset>v142</PlatformToolset>
+  base-test.vcxproj:44  <PlatformToolset>v142</PlatformToolset>
+  base-test.vcxproj:50  <PlatformToolset>v142</PlatformToolset>
+  io-test.vcxproj:31  <PlatformToolset>v142</PlatformToolset>
+  io-test.vcxproj:37  <PlatformToolset>v142</PlatformToolset>
+  io-test.vcxproj:44  <PlatformToolset>v142</PlatformToolset>
+  io-test.vcxproj:50  <PlatformToolset>v142</PlatformToolset>
+  libmarisa.vcxproj:81  <PlatformToolset>v142</PlatformToolset>
+  libmarisa.vcxproj:87  <PlatformToolset>v142</PlatformToolset>
+  libmarisa.vcxproj:94  <PlatformToolset>v142</PlatformToolset>
+  libmarisa.vcxproj:100  <PlatformToolset>v142</PlatformToolset>
+msbuild 路径: C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Current\Bin\MSBuild.exe
+已修正 cmake_minimum_required 的文件数: 29
+  扫描 D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib
+  扫描 D:\a\weasel-vmenu\weasel-vmenu\lib64
+  扫描 D:\a\weasel-vmenu\weasel-vmenu\lib
+已生成 0 个 -vc143- 别名的 Boost 库
+vc143 库共 27 个
+libboost_atomic-vc143-mt-s-1_84.lib
+libboost_atomic-vc143-mt-s-x32-1_84.lib
+libboost_atomic-vc143-mt-s-x64-1_84.lib
+libboost_chrono-vc143-mt-s-1_84.lib
+libboost_chrono-vc143-mt-s-x32-1_84.lib
+libboost_chrono-vc143-mt-s-x64-1_84.lib
+libboost_date_time-vc143-mt-s-1_84.lib
+libboost_date_time-vc143-mt-s-x32-1_84.lib
+libboost_date_time-vc143-mt-s-x64-1_84.lib
+libboost_filesystem-vc143-mt-s-1_84.lib
+PRODUCT_VERSION=0.17.4.19.906f27a
+WEASEL_VERSION=0.17.4
+WEASEL_BUILD=19
+WEASEL_ROOT=D:\a\weasel-vmenu\weasel-vmenu
+WEASEL_BUNDLED_RECIPES=
+
+BOOST_ROOT=D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0
+
+        1 file(s) copied.
+        1 file(s) copied.
+        1 file(s) copied.
+[1;32mDownloading package:[0m [1mbopomofo[0m [1;35m[0m
+Cloning into 'plum/package/rime/bopomofo'...
+[1;32mInstalling:[0m [0;36mbopomofo.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mbopomofo_express.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mbopomofo_tw.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mdetenele.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mzhuyin.yaml[0m
+[1;32mDownloading package:[0m [1mcangjie[0m [1;35m[0m
+Cloning into 'plum/package/rime/cangjie'...
+[1;32mInstalling:[0m [0;36mcangjie5.base.dict.yaml[0m
+[1;32mInstalling:[0m [0;36mcangjie5.dict.yaml[0m
+[1;32mInstalling:[0m [0;36mcangjie5.extended.dict.yaml[0m
+[1;32mInstalling:[0m [0;36mcangjie5.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mcangjie5.stem.dict.yaml[0m
+[1;32mInstalling:[0m [0;36mcangjie5_char.dict.yaml[0m
+[1;32mInstalling:[0m [0;36mcangjie5_express.schema.yaml[0m
+[1;32mDownloading package:[0m [1messay[0m [1;35m[0m
+Cloning into 'plum/package/rime/essay'...
+[1;32mInstalling:[0m [0;36messay.txt[0m
+[1;32mDownloading package:[0m [1mluna-pinyin[0m [1;35m[0m
+Cloning into 'plum/package/rime/luna-pinyin'...
+[1;32mInstalling:[0m [0;36mluna_pinyin.dict.yaml[0m
+[1;32mInstalling:[0m [0;36mluna_pinyin.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mluna_pinyin_fluency.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mluna_pinyin_simp.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mluna_pinyin_tw.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mluna_quanpin.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mpinyin.yaml[0m
+[1;32mDownloading package:[0m [1mprelude[0m [1;35m[0m
+Cloning into 'plum/package/rime/prelude'...
+[1;32mInstalling:[0m [0;36mdefault.yaml[0m
+[1;32mInstalling:[0m [0;36mkey_bindings.yaml[0m
+[1;32mInstalling:[0m [0;36mpunctuation.yaml[0m
+[1;32mInstalling:[0m [0;36msymbols.yaml[0m
+[1;32mDownloading package:[0m [1mstroke[0m [1;35m[0m
+Cloning into 'plum/package/rime/stroke'...
+[1;32mInstalling:[0m [0;36mstroke.dict.yaml[0m
+[1;32mInstalling:[0m [0;36mstroke.schema.yaml[0m
+[1;32mDownloading package:[0m [1mterra-pinyin[0m [1;35m[0m
+Cloning into 'plum/package/rime/terra-pinyin'...
+[1;32mInstalling:[0m [0;36mterra_pinyin.dict.yaml[0m
+[1;32mInstalling:[0m [0;36mterra_pinyin.schema.yaml[0m
+[1;32mInstalling:[0m [0;36mterra_pinyin_12345.schema.yaml[0m
+[0;33mUpdated ~ 29 files from 7 packages in[0m 'output/data'
+        1 file(s) copied.
+PATH=C:\Program Files\PowerShell\7;C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Current\Bin;C:\Program Files\MongoDB\Server\7.0\bin;C:\vcpkg;C:\tools\zstd;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\hostedtoolcache\windows\Ruby\3.3.14\x64\bin;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+
+RIME_ROOT=D:\a\weasel-vmenu\weasel-vmenu\librime
+
+BOOST_ROOT=D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0
+
+building glog.
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Error at CMakeLists.txt:2 (project):
+  Generator
+
+    Visual Studio 16 2019
+
+  could not find any instance of Visual Studio.
+
+
+
+-- Configuring incomplete, errors occurred!
+
+error building la rime.
+
+error building weasel...
+Microsoft (R) Windows Script Host Version 10.0
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+BOOST_ROOT=D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0
+PLATFORM_TOOLSET=v145
+VERSION_MAJOR=0
+VERSION_MINOR=17
+VERSION_PATCH=4
+PRODUCT_VERSION=0.17.4.19.906f27a
+FILE_VERSION=0.17.4.19
+Generated weasel.props
+Could Not Find D:\a\weasel-vmenu\weasel-vmenu\msbuild*.log
+MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
+Build started 1/2/2027 2:29:11 AM.
+
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" on node 1 (Build target(s)).
+ValidateSolutionConfiguration:
+  Building solution configuration "Release|x64".
+ValidateProjects:
+  The project "TestWeaselIPC" is not selected for building in solution configuration "Release|x64".
+  The project "TestResponseParser" is not selected for building in solution configuration "Release|x64".
+  The project "WeaselSetup" is not selected for building in solution configuration "Release|x64".
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (2) on node 1 (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (2) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj" (3) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\WeaselIPC.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\WeaselIPC.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 Configurator.cpp Deserializer.cpp PipeChannel.cpp ResponseParser.cpp Styler.cpp WeaselClientImpl.cpp ActionLoader.cpp Committer.cpp ContextUpdater.cpp
+  Configurator.cpp
+  Deserializer.cpp
+  PipeChannel.cpp
+  ResponseParser.cpp
+  Styler.cpp
+  WeaselClientImpl.cpp
+  ActionLoader.cpp
+  Committer.cpp
+  ContextUpdater.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/WeaselClientImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/ResponseParser.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/Committer.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(92,29): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/PipeChannel.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(109,40): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/PipeChannel.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(114,46): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/PipeChannel.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(126,60): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/PipeChannel.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(126,49): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/PipeChannel.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/ContextUpdater.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselClientImpl.cpp(86,75): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/WeaselClientImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselClientImpl.cpp(95,30): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/WeaselClientImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselClientImpl.cpp(150,12): warning C4244: 'initializing': conversion from 'LRESULT' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/WeaselClientImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselClientImpl.cpp(173,19): warning C4244: 'initializing': conversion from 'LRESULT' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/WeaselClientImpl.cpp')
+  
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\Lib.exe /OUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC.lib" /NOLOGO /MACHINE:X64 /LTCG "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\Configurator.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\Deserializer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\PipeChannel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\ResponseParser.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\Styler.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\WeaselClientImpl.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\ActionLoader.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\Committer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\ContextUpdater.obj"
+  WeaselIPC.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC.lib
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC\WeaselIPC.tlog\WeaselIPC.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (2) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj" (4) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselUI.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselUI.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 DirectWriteResources.cpp FullScreenLayout.cpp GdiplusBlur.cpp HorizontalLayout.cpp Layout.cpp StandardLayout.cpp VerticalLayout.cpp VHorizontalLayout.cpp WeaselPanel.cpp WeaselUI.cpp
+  DirectWriteResources.cpp
+  FullScreenLayout.cpp
+  GdiplusBlur.cpp
+  HorizontalLayout.cpp
+  Layout.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/HorizontalLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/DirectWriteResources.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/FullScreenLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/Layout.cpp')
+  
+  StandardLayout.cpp
+  VerticalLayout.cpp
+  VHorizontalLayout.cpp
+  WeaselPanel.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/StandardLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/VerticalLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/VHorizontalLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/WeaselPanel.cpp')
+  
+  WeaselUI.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/WeaselUI.cpp')
+  
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\Lib.exe /OUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI.lib" /NOLOGO /MACHINE:X64 /LTCG "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\DirectWriteResources.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\FullScreenLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\GdiplusBlur.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\HorizontalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\Layout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\StandardLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\VerticalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\VHorizontalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselPanel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselUI.obj"
+  WeaselUI.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI.lib
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI\WeaselUI.tlog\WeaselUI.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj" (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\WeaselTSF.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\WeaselTSF.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\WeaselTSF.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELTSF_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\wenshux64.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELTSF_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\wenshux64.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 CandidateList.cpp Compartment.cpp Composition.cpp DisplayAttribute.cpp DisplayAttributeInfo.cpp DisplayAttributeProvider.cpp EditSession.cpp EnumDisplayAttributeInfo.cpp Globals.cpp KeyEvent.cpp KeyEventSink.cpp LanguageBar.cpp Register.cpp Server.cpp TextEditSink.cpp ThreadMgrEventSink.cpp WeaselTSF.cpp
+  CandidateList.cpp
+  Compartment.cpp
+  Composition.cpp
+  DisplayAttribute.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Composition.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/DisplayAttribute.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/CandidateList.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Compartment.cpp')
+  
+  DisplayAttributeInfo.cpp
+  DisplayAttributeProvider.cpp
+  EditSession.cpp
+  EnumDisplayAttributeInfo.cpp
+  Globals.cpp
+  KeyEvent.cpp
+  KeyEventSink.cpp
+  LanguageBar.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/DisplayAttributeProvider.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/EditSession.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/KeyEventSink.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/LanguageBar.cpp')
+  
+  Register.cpp
+  Server.cpp
+  TextEditSink.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Register.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\Register.cpp(35,17): warning C4312: 'type cast': conversion from 'DWORD' to 'HKL' of greater size [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Register.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\Register.cpp(66,31): warning C4267: 'initializing': conversion from 'size_t' to 'ULONG', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Register.cpp')
+  
+  ThreadMgrEventSink.cpp
+D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\Register.cpp(232,56): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Register.cpp')
+  
+  WeaselTSF.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Server.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/TextEditSink.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/ThreadMgrEventSink.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/WeaselTSF.cpp')
+  
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELTSF_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 dllmain.cpp
+  dllmain.cpp
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D WIN64 /D _UNICODE /D UNICODE /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x0409" /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\WeaselTSF.res" WeaselTSF.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\output\wenshux64.dll" /INCREMENTAL:NO /NOLOGO /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib" /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x64" Usp10.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /DEF:"WeaselTSF.def" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\wenshux64.pdb" /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\wenshux64.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\wenshux64.lib" /MACHINE:X64 /DLL "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\WeaselTSF.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\CandidateList.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\Compartment.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\Composition.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\DisplayAttribute.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\DisplayAttributeInfo.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\DisplayAttributeProvider.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\dllmain.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\EditSession.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\EnumDisplayAttributeInfo.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\Globals.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\KeyEvent.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\KeyEventSink.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\LanguageBar.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\Register.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\Server.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\TextEditSink.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\ThreadMgrEventSink.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\WeaselTSF.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC.lib"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI.lib"
+     Creating library D:\a\weasel-vmenu\weasel-vmenu\output\wenshux64.lib and object D:\a\weasel-vmenu\weasel-vmenu\output\wenshux64.exp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 5342 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  WeaselTSF.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\wenshux64.dll
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\WeaselTSF.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselTSF\WeaselTSF.tlog\WeaselTSF.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj" (5) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\WeaselIME.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\WeaselIME.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\WeaselIME.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELIME_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\weaselx64.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELIME_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 dllmain.cpp
+  dllmain.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file 'dllmain.cpp')
+  
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELIME_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\weaselx64.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 ime.cpp KeyEvent.cpp WeaselIME.cpp
+  ime.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file '/ime.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\ime.cpp(86,14): warning C4244: 'initializing': conversion from 'LRESULT' to 'HRESULT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file '/ime.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\ime.cpp(101,16): warning C4244: 'initializing': conversion from 'LRESULT' to 'HRESULT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file '/ime.cpp')
+  
+  KeyEvent.cpp
+  WeaselIME.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file '/WeaselIME.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.cpp(471,39): warning C4267: '=': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file '/WeaselIME.cpp')
+  
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x0409" /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\WeaselIME.res" WeaselIME.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\output\weaselx64.ime" /INCREMENTAL:NO /NOLOGO /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib" /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x64" imm32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /DEF:"weasel.def" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\weaselx64.pdb" /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\weaselx64.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\weaselx64.lib" /MACHINE:X64 /DLL "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\WeaselIME.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\dllmain.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\ime.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\KeyEvent.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\WeaselIME.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC.lib"
+     Creating library D:\a\weasel-vmenu\weasel-vmenu\output\weaselx64.lib and object D:\a\weasel-vmenu\weasel-vmenu\output\weaselx64.exp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 2449 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  WeaselIME.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\weaselx64.ime
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\WeaselIME.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIME\WeaselIME.tlog\WeaselIME.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (6) on node 1 (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (6) is building "D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj" (7) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 RimeWithWeasel.cpp WeaselUtility.cpp
+  RimeWithWeasel.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (compiling source file '/RimeWithWeasel.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.cpp(216,41): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (compiling source file '/RimeWithWeasel.cpp')
+  
+  WeaselUtility.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (compiling source file '/WeaselUtility.cpp')
+  
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\Lib.exe /OUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel.lib" /NOLOGO /MACHINE:X64 /LTCG "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\WeaselUtility.obj"
+  RimeWithWeasel.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel.lib
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel\RimeWithWeasel.tlog\RimeWithWeasel.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (6) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj" (8) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\WeaselIPCServer.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\WeaselIPCServer.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\WeaselIPCServer.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\WeaselIPCServer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\WeaselIPCServer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 SecurityAttribute.cpp WeaselServerImpl.cpp
+  SecurityAttribute.cpp
+  WeaselServerImpl.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(117,36): warning C4244: 'argument': conversion from 'LPARAM' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(120,36): warning C4244: 'argument': conversion from 'LPARAM' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(155,10): warning C4311: 'type cast': pointer truncation from 'HWND' to 'int' [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(155,10): warning C4302: 'type cast': truncation from 'HWND' to 'int' [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(416,20): warning C4101: 'ex': unreferenced local variable [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(400,3): warning C4244: '=': conversion from 'LRESULT' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+      D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(400,3):
+      the template instantiation context (the oldest one first) is
+          D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(176,5):
+          see reference to function template instantiation or specialization 'void weasel::ServerImpl::HandlePipeMessage<weasel::PipeServer::Respond>(weasel::PipeMessage,_Resp)' being compiled
+          with
+          [
+              _Resp=weasel::PipeServer::Respond
+          ]
+  
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\Lib.exe /OUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer.lib" /NOLOGO /MACHINE:X64 /LTCG "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\SecurityAttribute.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\WeaselServerImpl.obj"
+  WeaselIPCServer.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer.lib
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\WeaselIPCServer.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer\WeaselIPCServer.tlog\WeaselIPCServer.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj" (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServer.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServer.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServer.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /D WIN32 /D _WINDOWS /D STRICT /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WenshuServer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /D WIN32 /D _WINDOWS /D STRICT /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WenshuServer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 SystemTraySDK.cpp WeaselServer.cpp WeaselServerApp.cpp WeaselService.cpp WeaselTrayIcon.cpp
+  SystemTraySDK.cpp
+D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\SystemTraySDK.cpp(865,31): warning C4244: 'argument': conversion from 'WPARAM' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/SystemTraySDK.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\SystemTraySDK.cpp(869,39): warning C4244: 'argument': conversion from 'WPARAM' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/SystemTraySDK.cpp')
+  
+  WeaselServer.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/WeaselServer.cpp')
+  
+  WeaselServerApp.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/WeaselServerApp.cpp')
+  
+  WeaselService.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/WeaselService.cpp')
+  
+  WeaselTrayIcon.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/WeaselTrayIcon.cpp')
+  
+  Generating Code...
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x0409" /I"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\\" /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServer.res" WeaselServer.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\\output\WenshuServer.exe" /NOLOGO /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\lib64" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\librime\build\lib\Release" /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x64" imm32.lib usp10.lib rime.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\WenshuServer.pdb" /SUBSYSTEM:WINDOWS /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\WenshuServer.lib" /MACHINE:X64 "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServer.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\SystemTraySDK.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServerApp.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselService.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselTrayIcon.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselUI.lib"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\RimeWithWeasel.lib"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPCServer.lib"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC.lib"
+  WeaselUI.lib(WeaselUI.obj) : MSIL .netmodule or module compiled with /GL found; restarting link with /LTCG; add /LTCG to the link command line to improve linker performance
+     Creating library D:\a\weasel-vmenu\weasel-vmenu\output\WenshuServer.lib and object D:\a\weasel-vmenu\weasel-vmenu\output\WenshuServer.exp
+  Generating code
+  Finished generating code
+  WeaselServer.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\WenshuServer.exe
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServer.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselServer\WeaselServer.tlog\WeaselServer.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj" (9) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /Od /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WenshuDeployer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /Od /Oi /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WenshuDeployer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\vc145.pdb" /external:W3 /Gd /TP /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 ..\RimeWithWeasel\WeaselUtility.cpp Configurator.cpp DictManagementDialog.cpp SwitcherSettingsDialog.cpp UIStyleSettings.cpp UIStyleSettingsDialog.cpp WeaselDeployer.cpp
+  WeaselUtility.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/RimeWithWeasel/WeaselUtility.cpp')
+  
+  Configurator.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/Configurator.cpp')
+  
+  DictManagementDialog.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/DictManagementDialog.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\DictManagementDialog.cpp(15,22): warning C4090: 'initializing': different '__unaligned' qualifiers [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/DictManagementDialog.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\DictManagementDialog.cpp(19,44): warning C4267: 'argument': conversion from 'size_t' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/DictManagementDialog.cpp')
+  
+  SwitcherSettingsDialog.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/SwitcherSettingsDialog.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(36,30): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/SwitcherSettingsDialog.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(37,34): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/SwitcherSettingsDialog.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(38,36): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/SwitcherSettingsDialog.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(50,28): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/SwitcherSettingsDialog.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(51,32): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/SwitcherSettingsDialog.cpp')
+  
+  UIStyleSettings.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/UIStyleSettings.cpp')
+  
+  UIStyleSettingsDialog.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/UIStyleSettingsDialog.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\UIStyleSettingsDialog.cpp(24,22): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/UIStyleSettingsDialog.cpp')
+  
+  WeaselDeployer.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/WeaselDeployer.cpp')
+  
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x0409" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.res" WeaselDeployer.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x64\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\output\WenshuDeployer.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\lib64" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\librime\build\lib\Release" /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x64" rime.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\WenshuDeployer.pdb" /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WenshuDeployer.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\WenshuDeployer.lib" /MACHINE:X64 "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselUtility.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\Configurator.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\DictManagementDialog.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\SwitcherSettingsDialog.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\UIStyleSettings.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\UIStyleSettingsDialog.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselIPC.lib"
+     Creating library D:\a\weasel-vmenu\weasel-vmenu\output\WenshuDeployer.lib and object D:\a\weasel-vmenu\weasel-vmenu\output\WenshuDeployer.exp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 2663 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  WeaselDeployer.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\WenshuDeployer.exe
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\x64\WeaselDeployer\WeaselDeployer.tlog\WeaselDeployer.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj" (default targets).
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target(s)).
+
+Build succeeded.
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (default target) (2) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj" (default target) (3) ->
+(ClCompile target) -> 
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(92,29): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(109,40): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(114,46): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(126,60): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\PipeChannel.cpp(126,49): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselClientImpl.cpp(86,75): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselClientImpl.cpp(95,30): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselClientImpl.cpp(150,12): warning C4244: 'initializing': conversion from 'LRESULT' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselClientImpl.cpp(173,19): warning C4244: 'initializing': conversion from 'LRESULT' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (default target) (2) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj" (default target) (4) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (default target) (2) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\Register.cpp(35,17): warning C4312: 'type cast': conversion from 'DWORD' to 'HKL' of greater size [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\Register.cpp(66,31): warning C4267: 'initializing': conversion from 'size_t' to 'ULONG', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\Register.cpp(232,56): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj" (default target) (5) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj" (default target) (5) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\ime.cpp(86,14): warning C4244: 'initializing': conversion from 'LRESULT' to 'HRESULT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\ime.cpp(101,16): warning C4244: 'initializing': conversion from 'LRESULT' to 'HRESULT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.cpp(471,39): warning C4267: '=': conversion from 'size_t' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (default target) (6) ->
+"D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj" (default target) (7) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.cpp(216,41): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (default target) (6) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj" (default target) (8) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(117,36): warning C4244: 'argument': conversion from 'LPARAM' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(120,36): warning C4244: 'argument': conversion from 'LPARAM' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(155,10): warning C4311: 'type cast': pointer truncation from 'HWND' to 'int' [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(155,10): warning C4302: 'type cast': truncation from 'HWND' to 'int' [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(416,20): warning C4101: 'ex': unreferenced local variable [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(400,3): warning C4244: '=': conversion from 'LRESULT' to 'DWORD', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (default target) (6) ->
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\SystemTraySDK.cpp(865,31): warning C4244: 'argument': conversion from 'WPARAM' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\SystemTraySDK.cpp(869,39): warning C4244: 'argument': conversion from 'WPARAM' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj" (default target) (9) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\DictManagementDialog.cpp(15,22): warning C4090: 'initializing': different '__unaligned' qualifiers [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\DictManagementDialog.cpp(19,44): warning C4267: 'argument': conversion from 'size_t' to 'UINT', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(36,30): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(37,34): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(38,36): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(50,28): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\SwitcherSettingsDialog.cpp(51,32): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\UIStyleSettingsDialog.cpp(24,22): warning C4267: '=': conversion from 'size_t' to 'int', possible loss of data [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+
+    75 Warning(s)
+    0 Error(s)
+
+FileLogger wrote to: D:\a\weasel-vmenu\weasel-vmenu\msbuild2.log
+
+Time Elapsed 00:01:19.61
+MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
+Build started 1/2/2027 2:30:31 AM.
+
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" on node 1 (Build target(s)).
+ValidateSolutionConfiguration:
+  Building solution configuration "Release|Win32".
+ValidateProjects:
+  The project "TestWeaselIPC" is not selected for building in solution configuration "Release|Win32".
+  The project "TestResponseParser" is not selected for building in solution configuration "Release|Win32".
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (2) on node 1 (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (2) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj" (3) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselIPC.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselIPC.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselIPC.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 Configurator.cpp Deserializer.cpp PipeChannel.cpp ResponseParser.cpp Styler.cpp WeaselClientImpl.cpp ActionLoader.cpp Committer.cpp ContextUpdater.cpp
+  Configurator.cpp
+  Deserializer.cpp
+  PipeChannel.cpp
+  ResponseParser.cpp
+  Styler.cpp
+  WeaselClientImpl.cpp
+  ActionLoader.cpp
+  Committer.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/ResponseParser.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/WeaselClientImpl.cpp')
+  
+  ContextUpdater.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/Committer.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  (compiling source file '/ContextUpdater.cpp')
+  
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\Lib.exe /OUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC.lib" /NOLOGO /MACHINE:X86 /LTCG "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\Configurator.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\Deserializer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\PipeChannel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\ResponseParser.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\Styler.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselClientImpl.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\ActionLoader.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\Committer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\ContextUpdater.obj"
+  WeaselIPC.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC.lib
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselIPC.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselIPC.tlog\WeaselIPC.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (2) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj" (4) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 DirectWriteResources.cpp FullScreenLayout.cpp GdiplusBlur.cpp HorizontalLayout.cpp Layout.cpp StandardLayout.cpp VerticalLayout.cpp VHorizontalLayout.cpp WeaselPanel.cpp WeaselUI.cpp
+  DirectWriteResources.cpp
+  FullScreenLayout.cpp
+  GdiplusBlur.cpp
+  HorizontalLayout.cpp
+  Layout.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/FullScreenLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/HorizontalLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/DirectWriteResources.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/Layout.cpp')
+  
+  StandardLayout.cpp
+  VerticalLayout.cpp
+  VHorizontalLayout.cpp
+  WeaselPanel.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/StandardLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/VerticalLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/VHorizontalLayout.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/WeaselPanel.cpp')
+  
+  WeaselUI.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  (compiling source file '/WeaselUI.cpp')
+  
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\Lib.exe /OUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI.lib" /NOLOGO /MACHINE:X86 /LTCG "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\DirectWriteResources.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\FullScreenLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\GdiplusBlur.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\HorizontalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\Layout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\StandardLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\VerticalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\VHorizontalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselPanel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.obj"
+  WeaselUI.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI.lib
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.tlog\WeaselUI.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj" (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\WeaselTSF.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\WeaselTSF.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\WeaselTSF.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELTSF_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\wenshu.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELTSF_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\wenshu.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 CandidateList.cpp Compartment.cpp Composition.cpp DisplayAttribute.cpp DisplayAttributeInfo.cpp DisplayAttributeProvider.cpp EditSession.cpp EnumDisplayAttributeInfo.cpp Globals.cpp KeyEvent.cpp KeyEventSink.cpp LanguageBar.cpp Register.cpp Server.cpp TextEditSink.cpp ThreadMgrEventSink.cpp WeaselTSF.cpp
+  CandidateList.cpp
+  Compartment.cpp
+  Composition.cpp
+  DisplayAttribute.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Compartment.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Composition.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/DisplayAttribute.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/CandidateList.cpp')
+  
+  DisplayAttributeInfo.cpp
+  DisplayAttributeProvider.cpp
+  EditSession.cpp
+  EnumDisplayAttributeInfo.cpp
+  Globals.cpp
+  KeyEvent.cpp
+  KeyEventSink.cpp
+  LanguageBar.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/DisplayAttributeProvider.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/EditSession.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/LanguageBar.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/KeyEventSink.cpp')
+  
+  Register.cpp
+  Server.cpp
+  TextEditSink.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Register.cpp')
+  
+  ThreadMgrEventSink.cpp
+  WeaselTSF.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/Server.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/TextEditSink.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/ThreadMgrEventSink.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  (compiling source file '/WeaselTSF.cpp')
+  
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /MP /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELTSF_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 dllmain.cpp
+  dllmain.cpp
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D _UNICODE /D UNICODE /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x0409" /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\WeaselTSF.res" WeaselTSF.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\output\wenshu.dll" /INCREMENTAL:NO /NOLOGO /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib" /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x86" Usp10.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /DEF:"WeaselTSF.def" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\wenshu.pdb" /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\wenshu.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\wenshu.lib" /MACHINE:X86 /SAFESEH /DLL "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\WeaselTSF.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\CandidateList.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\Compartment.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\Composition.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\DisplayAttribute.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\DisplayAttributeInfo.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\DisplayAttributeProvider.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\dllmain.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\EditSession.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\EnumDisplayAttributeInfo.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\Globals.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\KeyEvent.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\KeyEventSink.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\LanguageBar.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\Register.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\Server.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\TextEditSink.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\ThreadMgrEventSink.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\WeaselTSF.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC.lib"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI.lib"
+     Creating library D:\a\weasel-vmenu\weasel-vmenu\output\wenshu.lib and object D:\a\weasel-vmenu\weasel-vmenu\output\wenshu.exp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 5322 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  WeaselTSF.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\wenshu.dll
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\WeaselTSF.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselTSF\WeaselTSF.tlog\WeaselTSF.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj" (5) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\WeaselIME.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\WeaselIME.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\WeaselIME.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELIME_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\weasel.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELIME_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 dllmain.cpp
+  dllmain.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file 'dllmain.cpp')
+  
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _USRDLL /D WEASELIME_EXPORTS /D _WINDLL /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\weasel.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 ime.cpp KeyEvent.cpp WeaselIME.cpp
+  ime.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file '/ime.cpp')
+  
+  KeyEvent.cpp
+  WeaselIME.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  (compiling source file '/WeaselIME.cpp')
+  
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x0409" /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\WeaselIME.res" WeaselIME.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\output\weasel.ime" /INCREMENTAL:NO /NOLOGO /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib" /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x86" imm32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /DEF:"weasel.def" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\weasel.pdb" /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\weasel.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\weasel.lib" /MACHINE:X86 /SAFESEH /DLL "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\WeaselIME.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\dllmain.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\ime.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\KeyEvent.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\WeaselIME.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC.lib"
+     Creating library D:\a\weasel-vmenu\weasel-vmenu\output\weasel.lib and object D:\a\weasel-vmenu\weasel-vmenu\output\weasel.exp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 2446 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  WeaselIME.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\weasel.ime
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\WeaselIME.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIME\WeaselIME.tlog\WeaselIME.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (6) on node 1 (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (6) is building "D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj" (7) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 RimeWithWeasel.cpp WeaselUtility.cpp
+  RimeWithWeasel.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (compiling source file '/RimeWithWeasel.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.cpp(216,41): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (compiling source file '/RimeWithWeasel.cpp')
+  
+  WeaselUtility.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  (compiling source file '/WeaselUtility.cpp')
+  
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\Lib.exe /OUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel.lib" /NOLOGO /MACHINE:X86 /LTCG "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\WeaselUtility.obj"
+  RimeWithWeasel.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel.lib
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.tlog\RimeWithWeasel.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (6) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj" (8) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselIPCServer.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselIPCServer.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselIPCServer.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselIPCServer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _LIB /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselIPCServer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 SecurityAttribute.cpp WeaselServerImpl.cpp
+  SecurityAttribute.cpp
+  WeaselServerImpl.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+  
+D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(416,20): warning C4101: 'ex': unreferenced local variable [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  (compiling source file '/WeaselServerImpl.cpp')
+  
+Lib:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\Lib.exe /OUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer.lib" /NOLOGO /MACHINE:X86 /LTCG "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\SecurityAttribute.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselServerImpl.obj"
+  WeaselIPCServer.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer.lib
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselIPCServer.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselIPCServer.tlog\WeaselIPCServer.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj" (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServer.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServer.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServer.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oy- /D WIN32 /D _WINDOWS /D STRICT /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WenshuServer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /O2 /Oy- /D WIN32 /D _WINDOWS /D STRICT /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WenshuServer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 SystemTraySDK.cpp WeaselServer.cpp WeaselServerApp.cpp WeaselService.cpp WeaselTrayIcon.cpp
+  SystemTraySDK.cpp
+  WeaselServer.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/WeaselServer.cpp')
+  
+  WeaselServerApp.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/WeaselServerApp.cpp')
+  
+  WeaselService.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/WeaselService.cpp')
+  
+  WeaselTrayIcon.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  (compiling source file '/WeaselTrayIcon.cpp')
+  
+  Generating Code...
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x0409" /I"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\\" /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServer.res" WeaselServer.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\\output\Win32\WenshuServer.exe" /NOLOGO /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\librime\build\lib\Release" /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x86" imm32.lib usp10.lib rime.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuServer.pdb" /SUBSYSTEM:WINDOWS /LARGEADDRESSAWARE /LTCG /LTCGOUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WenshuServer.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuServer.lib" /MACHINE:X86 /SAFESEH "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServer.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\SystemTraySDK.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServerApp.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselService.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselTrayIcon.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\RimeWithWeasel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\RimeWithWeasel\WeaselUtility.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\DirectWriteResources.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\FullScreenLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\GdiplusBlur.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\HorizontalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\Layout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\StandardLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\VerticalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\VHorizontalLayout.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselPanel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselUI\WeaselUI.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\SecurityAttribute.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPCServer\WeaselServerImpl.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\Configurator.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\Deserializer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\PipeChannel.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\ResponseParser.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\Styler.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\WeaselClientImpl.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\ActionLoader.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\Committer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC\ContextUpdater.obj"
+     Creating library D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuServer.lib and object D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuServer.exp
+  Generating code
+  Finished generating code
+  WeaselServer.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuServer.exe
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServer.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselServer\WeaselServer.tlog\WeaselServer.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj" (9) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselDeployer.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /Od /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WenshuDeployer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /I"D:\a\weasel-vmenu\weasel-vmenu\\librime\include" /Zi /nologo /W3 /WX- /diagnostics:column /Od /Oi /Oy- /GL /D WIN32 /D NDEBUG /D _WINDOWS /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /Gy /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WenshuDeployer.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /Zc:threadSafeInit- /utf-8 ..\RimeWithWeasel\WeaselUtility.cpp Configurator.cpp DictManagementDialog.cpp SwitcherSettingsDialog.cpp UIStyleSettings.cpp UIStyleSettingsDialog.cpp WeaselDeployer.cpp
+  WeaselUtility.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/RimeWithWeasel/WeaselUtility.cpp')
+  
+  Configurator.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/Configurator.cpp')
+  
+  DictManagementDialog.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/DictManagementDialog.cpp')
+  
+  SwitcherSettingsDialog.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/SwitcherSettingsDialog.cpp')
+  
+  UIStyleSettings.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/UIStyleSettings.cpp')
+  
+  UIStyleSettingsDialog.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/UIStyleSettingsDialog.cpp')
+  
+  WeaselDeployer.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  (compiling source file '/WeaselDeployer.cpp')
+  
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x0409" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselDeployer.res" WeaselDeployer.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuDeployer.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0\stage\lib" /LIBPATH:"D:\a\weasel-vmenu\weasel-vmenu\\librime\build\lib\Release" /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x86" rime.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuDeployer.pdb" /SUBSYSTEM:WINDOWS /LARGEADDRESSAWARE /OPT:REF /OPT:ICF /LTCG:incremental /LTCGOUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WenshuDeployer.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuDeployer.lib" /MACHINE:X86 /SAFESEH "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselDeployer.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselUtility.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\Configurator.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\DictManagementDialog.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\SwitcherSettingsDialog.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\UIStyleSettings.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\UIStyleSettingsDialog.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselDeployer.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselIPC.lib"
+     Creating library D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuDeployer.lib and object D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuDeployer.exp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 2662 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  WeaselDeployer.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\Win32\WenshuDeployer.exe
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselDeployer.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselDeployer\WeaselDeployer.tlog\WeaselDeployer.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj" (default targets).
+Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (1) is building "D:\a\weasel-vmenu\weasel-vmenu\WeaselSetup\WeaselSetup.vcxproj" (10) on node 1 (default targets).
+PrepareForBuild:
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\".
+  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+  Creating directory "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WeaselSetup.tlog\".
+InitializeBuildStatus:
+  Creating "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WeaselSetup.tlog\unsuccessfulbuild" because "AlwaysCreate" was specified.
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WeaselSetup.tlog\unsuccessfulbuild".
+ClCompile:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /nologo /W3 /WX- /diagnostics:column /O2 /Oy- /GL /D WIN32 /D _WINDOWS /D STRICT /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yc"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WenshuSetup.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /utf-8 stdafx.cpp
+  stdafx.cpp
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\CL.exe /c /I"D:\a\weasel-vmenu\weasel-vmenu\include" /I"D:\a\weasel-vmenu\weasel-vmenu\deps\boost_1_84_0" /nologo /W3 /WX- /diagnostics:column /O2 /Oy- /GL /D WIN32 /D _WINDOWS /D STRICT /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /Gm- /EHsc /MT /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /std:c++17 /Yu"stdafx.h" /Fp"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WenshuSetup.pch" /Fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\\" /Fd"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\vc145.pdb" /external:W3 /Gd /TP /analyze- /FC /errorReport:queue /utf-8 imesetup.cpp InstallOptionsDlg.cpp WeaselSetup.cpp
+  imesetup.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselSetup\WeaselSetup.vcxproj]
+  (compiling source file '/imesetup.cpp')
+  
+  InstallOptionsDlg.cpp
+  WeaselSetup.cpp
+D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselSetup\WeaselSetup.vcxproj]
+  (compiling source file '/WeaselSetup.cpp')
+  
+ResourceCompile:
+  C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\rc.exe /D NDEBUG /D _UNICODE /D UNICODE /D VERSION_MAJOR=0 /D VERSION_MINOR=17 /D VERSION_PATCH=4 /D PRODUCT_VERSION=0.17.4.19.906f27a /D FILE_VERSION=0.17.4.19 /l"0x7804" /I"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\\" /I"D:\a\weasel-vmenu\weasel-vmenu\\include\wtl" /nologo /fo"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WeaselSetup.res" WeaselSetup.rc 
+Link:
+  C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX86\x86\link.exe /ERRORREPORT:QUEUE /OUT:"D:\a\weasel-vmenu\weasel-vmenu\output\WenshuSetup.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\atlmfc\lib\x86" Imm32.lib Kernel32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib atls.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /manifestinput:"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\Include\Manifest\PerMonitorHighDPIAware.manifest" /DEBUG:FULL /PDB:"D:\a\weasel-vmenu\weasel-vmenu\output\WenshuSetup.pdb" /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF /LTCG /LTCGOUT:"D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WenshuSetup.iobj" /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\a\weasel-vmenu\weasel-vmenu\output\WenshuSetup.lib" /MACHINE:X86 /SAFESEH "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WeaselSetup.res"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\imesetup.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\InstallOptionsDlg.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\stdafx.obj"
+  "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WeaselSetup.obj"
+  Generating code
+  Finished generating code
+  WeaselSetup.vcxproj -> D:\a\weasel-vmenu\weasel-vmenu\output\WenshuSetup.exe
+FinalizeBuildStatus:
+  Deleting file "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WeaselSetup.tlog\unsuccessfulbuild".
+  Touching "D:\a\weasel-vmenu\weasel-vmenu\msbuild\Release\Win32\WeaselSetup\WeaselSetup.tlog\WeaselSetup.lastbuildstate".
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\WeaselSetup\WeaselSetup.vcxproj" (default targets).
+Done Building Project "D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target(s)).
+
+Build succeeded.
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (default target) (2) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj" (default target) (3) ->
+(ClCompile target) -> 
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPC\WeaselIPC.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (default target) (2) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj" (default target) (4) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselUI\WeaselUI.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj" (default target) (2) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselTSF\WeaselTSF.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj" (default target) (5) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj" (default target) (5) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIME\WeaselIME.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (default target) (6) ->
+"D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj" (default target) (7) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.cpp(216,41): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\RimeWithWeasel\RimeWithWeasel.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (default target) (6) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj" (default target) (8) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselServerImpl.cpp(416,20): warning C4101: 'ex': unreferenced local variable [D:\a\weasel-vmenu\weasel-vmenu\WeaselIPCServer\WeaselIPCServer.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj" (default target) (6) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselServer\WeaselServer.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj" (default target) (9) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselDeployer\WeaselDeployer.vcxproj]
+
+
+"D:\a\weasel-vmenu\weasel-vmenu\weasel.sln" (Build target) (1) ->
+"D:\a\weasel-vmenu\weasel-vmenu\WeaselSetup\WeaselSetup.vcxproj" (default target) (10) ->
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselSetup\WeaselSetup.vcxproj]
+  D:\a\weasel-vmenu\weasel-vmenu\include\WeaselUtility.h(279,22): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\weasel-vmenu\weasel-vmenu\WeaselSetup\WeaselSetup.vcxproj]
+
+    47 Warning(s)
+    0 Error(s)
+
+FileLogger wrote to: D:\a\weasel-vmenu\weasel-vmenu\msbuild1.log
+
+Time Elapsed 00:01:11.67

@@ -1,0 +1,69 @@
+[prepare] copying profile -> C:\Users\USER\AppData\Local\Temp\wenshu_holdout_5792oi6q\base\Wenshu
+[variant] baseline-off: copying profile
+[run] baseline-off/context_contrasts (19 cases)
+[baseline-off] ctx-dian-01: top1=True rank=1 latency=38.53450000133307 source=off error=
+[baseline-off] ctx-dian-02: top1=True rank=1 latency=29.767699999865727 source=off error=
+[baseline-off] ctx-dian-03: top1=True rank=1 latency=30.807799999820418 source=off error=
+[baseline-off] ctx-dian-04: top1=True rank=1 latency=29.429800000798423 source=off error=
+[baseline-off] ctx-dian-05: top1=True rank=1 latency=29.35819999947853 source=off error=
+[baseline-off] ctx-dian-06: top1=False rank=4 latency=28.746399999363348 source=off error=
+[baseline-off] ctx-dian-07: top1=True rank=1 latency=91.69950000068638 source=off error=
+[baseline-off] ctx-dian-08: top1=False rank=5 latency=75.6755999991583 source=off error=
+[baseline-off] ctx-de-01: top1=False rank=2 latency=57.28060000001278 source=off error=
+[baseline-off] ctx-de-02: top1=False rank=2 latency=41.529199999786215 source=off error=
+[baseline-off] ctx-de-03: top1=True rank=1 latency=83.39010000054259 source=off error=
+[baseline-off] ctx-ge-01: top1=True rank=1 latency=49.55780000091181 source=off error=
+[baseline-off] ctx-ge-02: top1=True rank=1 latency=43.91580000083195 source=off error=
+[baseline-off] ctx-ji-01: top1=True rank=1 latency=112.23470000004454 source=off error=
+[baseline-off] ctx-ji-02: top1=True rank=1 latency=87.9917000002024 source=off error=
+[baseline-off] ctx-hui-01: top1=True rank=1 latency=68.48580000041693 source=off error=
+[baseline-off] ctx-hui-02: top1=False rank=None latency=None source=None error=RuntimeError: context commit failed: context text not in candidates: '��' (top=['��', '��', '��', '��', '��', '��'])
+[baseline-off] ctx-shi-01: top1=True rank=1 latency=178.70890000085637 source=off error=
+[baseline-off] ctx-shi-02: top1=True rank=1 latency=228.7125000002561 source=off error=
+[variant] nova: copying profile
+[run] nova/context_contrasts (19 cases)
+[nova] ctx-dian-01: top1=True rank=1 latency=56.520500000260654 source=rime error=
+[nova] ctx-dian-02: top1=True rank=1 latency=62.03959999947983 source=rime error=
+[nova] ctx-dian-03: top1=False rank=None latency=None source=None error=RuntimeError: context commit failed: context text not in candidates: '��' (top=['��', '��', '��', '��', '��', '��'])
+[nova] ctx-dian-04: top1=True rank=1 latency=58.402999999088934 source=rime error=
+[nova] ctx-dian-05: top1=True rank=1 latency=60.70319999889762 source=rime error=
+[nova] ctx-dian-06: top1=True rank=1 latency=56.764799999655224 source=nova error=
+[nova] ctx-dian-07: top1=True rank=1 latency=58.51000000075146 source=rime error=
+[nova] ctx-dian-08: top1=False rank=5 latency=60.86139999933948 source=nova error=
+[nova] ctx-de-01: top1=False rank=2 latency=46.99599999912607 source=rime error=
+[nova] ctx-de-02: top1=False rank=2 latency=37.93910000058531 source=rime error=
+[nova] ctx-de-03: top1=True rank=1 latency=44.19980000056967 source=rime error=
+[nova] ctx-ge-01: top1=True rank=1 latency=50.92259999946691 source=rime error=
+[nova] ctx-ge-02: top1=True rank=1 latency=37.433199999213684 source=rime error=
+[nova] ctx-ji-01: top1=False rank=None latency=None source=None error=RuntimeError: context commit failed: context text not in candidates: '��' (top=['��', '��', '��', '��', '��', '��'])
+[nova] ctx-ji-02: top1=True rank=1 latency=49.2565000004106 source=rime error=
+[nova] ctx-hui-01: top1=True rank=1 latency=48.696099998778664 source=rime error=
+[nova] ctx-hui-02: top1=False rank=None latency=None source=None error=RuntimeError: context commit failed: context text not in candidates: '��' (top=['��', '��', '��', '��', '��', '��'])
+[nova] ctx-shi-01: top1=True rank=1 latency=102.46310000002268 source=rime error=
+[nova] ctx-shi-02: top1=True rank=1 latency=104.69360000024608 source=rime error=
+[variant] full: copying profile
+[run] full/context_contrasts (19 cases)
+[full] ctx-dian-01: top1=True rank=1 latency=72.85550000051444 source=rime error=
+[full] ctx-dian-02: top1=True rank=1 latency=74.02120000006107 source=rime error=
+[full] ctx-dian-03: top1=True rank=1 latency=66.94959999913408 source=rime error=
+[full] ctx-dian-04: top1=True rank=1 latency=61.80509999830974 source=rime error=
+[full] ctx-dian-05: top1=True rank=1 latency=62.48299999970186 source=rime error=
+[full] ctx-dian-06: top1=True rank=1 latency=66.24530000044615 source=nova error=
+[full] ctx-dian-07: top1=True rank=1 latency=65.95129999914207 source=rime error=
+[full] ctx-dian-08: top1=False rank=4 latency=64.54240000130085 source=nova error=
+[full] ctx-de-01: top1=False rank=2 latency=37.92500000054133 source=rime error=
+[full] ctx-de-02: top1=False rank=2 latency=36.46160000062082 source=rime error=
+[full] ctx-de-03: top1=True rank=1 latency=36.79000000011001 source=rime error=
+[full] ctx-ge-01: top1=True rank=1 latency=49.566899999263114 source=rime error=
+[full] ctx-ge-02: top1=True rank=1 latency=58.22439999974449 source=rime error=
+[full] ctx-ji-01: top1=True rank=1 latency=58.67209999996703 source=rime error=
+[full] ctx-ji-02: top1=True rank=1 latency=54.88030000014987 source=rime error=
+[full] ctx-hui-01: top1=True rank=1 latency=54.94220000036876 source=rime error=
+[full] ctx-hui-02: top1=False rank=None latency=None source=None error=RuntimeError: context commit failed: context text not in candidates: '��' (top=['��', '��', '��', '��', '��', '��'])
+[full] ctx-shi-01: top1=True rank=1 latency=122.08490000011807 source=rime error=
+[full] ctx-shi-02: top1=True rank=1 latency=113.6514999998326 source=rime error=
+[done] D:\VibeCoding\微信输入法逆向\output\gpt2-context-20261231\before.json
+[done] D:\VibeCoding\微信输入法逆向\output\gpt2-context-20261231\before.md
+baseline-off: n=19 ok=18 top1=77.8% mrr=0.8583333333333333 mean_ms=72.5 sources={'off': 18}
+nova: n=19 ok=16 top1=81.2% mrr=0.8875 mean_ms=58.5 sources={'nova': 2, 'rime': 14}
+full: n=19 ok=18 top1=83.3% mrr=0.9027777777777778 mean_ms=64.3 sources={'nova': 2, 'rime': 16}

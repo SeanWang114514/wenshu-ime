@@ -1,4 +1,4 @@
-p=r'C:\Users\SeanWang\AppData\Roaming\Wenshu\build\rime_ice.schema.yaml'
+p=r'C:\Users\USER\AppData\Roaming\Wenshu\build\rime_ice.schema.yaml'
 b=open(p,'rb').read()
 lines=b.split(b'\n')
 lone=[(i+1,repr(l[:60])) for i,l in enumerate(lines) if l.strip() and not l.endswith(b'\r')]

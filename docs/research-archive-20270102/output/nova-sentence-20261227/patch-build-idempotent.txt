@@ -1,4 +1,4 @@
-patched: C:\Users\SeanWang\AppData\Local\Temp\wenshu_patch_verify_74fa1afe4837499a9ab4383a139cd905\build\rime_ice.schema.yaml
+patched: C:\Users\USER\AppData\Local\Temp\wenshu_patch_verify_74fa1afe4837499a9ab4383a139cd905\build\rime_ice.schema.yaml
 line ending: CRLF
   rime_ice.custom -> 1798344546
   melt_eng.enable_completion -> false

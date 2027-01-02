@@ -44,7 +44,7 @@ def winrows():
         except Exception as e: pass
         return True
     u.EnumWindows(visit,0); return rows
-statefile=Path(r'C:\Users\SeanWang\AppData\Roaming\Wenshu\wenshu-input-state.txt')
+statefile=Path(r'C:\Users\USER\AppData\Roaming\Wenshu\wenshu-input-state.txt')
 def state(): return statefile.read_text(encoding='utf-8').strip() if statefile.exists() else ''
 before=state(); print('state before',before,flush=True)
 if before.endswith('ascii'): print('already ascii, will toggle twice for capture')

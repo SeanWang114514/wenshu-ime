@@ -1,6 +1,6 @@
 import pathlib, sys
 needles = {"utf8": "原始输入".encode("utf-8"), "utf16": "原始输入".encode("utf-16-le")}
-roots = [pathlib.Path(r"C:\Program Files\Wenshu"), pathlib.Path(r"C:\Users\SeanWang\AppData\Roaming\Wenshu")]
+roots = [pathlib.Path(r"C:\Program Files\Wenshu"), pathlib.Path(r"C:\Users\USER\AppData\Roaming\Wenshu")]
 for root in roots:
     for p in root.rglob("*"):
         if not p.is_file(): continue

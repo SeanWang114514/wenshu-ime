@@ -53,7 +53,7 @@
 | `output\` | 原始截图与事件日志（`ui-probe\`、`u-fallback\` 等） |
 | `backup\`、`_acl_recovery\`、`_rs_probe\`、`%SystemDrive%`、`$tmp` | 排查残留与备份，非交付物 |
 
-相关外部路径（只读参考）：`D:\VibeCoding\wenshu-ime`、`D:\VibeCoding\nova-rime-build`、`C:\Users\SeanWang\AppData\Roaming\Wenshu\`、`C:\Program Files\Wenshu\`。
+相关外部路径（只读参考）：`D:\VibeCoding\wenshu-ime`、`D:\VibeCoding\nova-rime-build`、`C:\Users\USER\AppData\Roaming\Wenshu\`、`C:\Program Files\Wenshu\`。
 
 ## 六、环境与工具
 

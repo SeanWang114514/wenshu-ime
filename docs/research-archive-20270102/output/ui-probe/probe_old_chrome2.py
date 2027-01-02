@@ -38,7 +38,7 @@ def hotkey(vks=(0x11,0x10,0x32)):
     for k in vks: key(k)
     time.sleep(.05)
     for k in reversed(vks): key(k,True)
-statefile=Path(r'C:\Users\SeanWang\AppData\Roaming\Wenshu\wenshu-input-state.txt')
+statefile=Path(r'C:\Users\USER\AppData\Roaming\Wenshu\wenshu-input-state.txt')
 def state(): return statefile.read_text(encoding='utf-8').strip() if statefile.exists() else ''
 ws=windows(); ch=[x for x in ws if x['pid']==5980 and x['title'] and x['rect'][2]-x['rect'][0]>500]
 hwnd=ch[0]['hwnd']; u.ShowWindow(hwnd,9); time.sleep(.2); u.SetForegroundWindow(hwnd); time.sleep(.6)

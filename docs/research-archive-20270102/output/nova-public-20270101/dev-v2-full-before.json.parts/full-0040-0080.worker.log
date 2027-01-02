@@ -1,0 +1,41 @@
+MEMORY_READY {"physical_used_pct": 80, "physical_available_mb": 3068.4, "commit_available_mb": 1363.6, "commit_limit_mb": 24294.0}
+41/400 dev-s11-11-normal correct=False rank=8 error=
+42/400 dev-s11-11-context correct=True rank=1 error=
+43/400 dev-s11-11-typo correct=False rank=8 error=
+44/400 dev-s11-11-typo_context correct=False rank=7 error=
+45/400 dev-s12-14-normal correct=True rank=1 error=
+46/400 dev-s12-14-context correct=True rank=1 error=
+47/400 dev-s12-14-typo correct=True rank=1 error=
+48/400 dev-s12-14-typo_context correct=True rank=1 error=
+49/400 dev-s13-34-normal correct=True rank=1 error=
+50/400 dev-s13-34-context correct=False rank=None error=RuntimeError: context text not in candidates: '声演' (top=['盛宴', '声言', '生厌', '盛颜', '圣言', '生衍'])
+51/400 dev-s13-34-typo correct=True rank=1 error=
+52/400 dev-s13-34-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '声演' (top=['盛宴', '声言', '生厌', '盛颜', '圣言', '生衍'])
+53/400 dev-s14-28-normal correct=True rank=1 error=
+54/400 dev-s14-28-context correct=True rank=1 error=
+55/400 dev-s14-28-typo correct=True rank=1 error=
+56/400 dev-s14-28-typo_context correct=True rank=1 error=
+57/400 dev-s15-23-normal correct=True rank=1 error=
+58/400 dev-s15-23-context correct=True rank=1 error=
+59/400 dev-s15-23-typo correct=True rank=1 error=
+60/400 dev-s15-23-typo_context correct=True rank=1 error=
+61/400 dev-s16-20-normal correct=True rank=1 error=
+62/400 dev-s16-20-context correct=True rank=1 error=
+63/400 dev-s16-20-typo correct=True rank=1 error=
+64/400 dev-s16-20-typo_context correct=True rank=1 error=
+65/400 dev-s17-22-normal correct=True rank=1 error=
+66/400 dev-s17-22-context correct=False rank=2 error=
+67/400 dev-s17-22-typo correct=False rank=2 error=
+68/400 dev-s17-22-typo_context correct=False rank=3 error=
+69/400 dev-s18-13-normal correct=True rank=1 error=
+70/400 dev-s18-13-context correct=True rank=1 error=
+71/400 dev-s18-13-typo correct=False rank=None error=
+72/400 dev-s18-13-typo_context correct=False rank=None error=
+73/400 dev-s19-26-normal correct=True rank=1 error=
+74/400 dev-s19-26-context correct=False rank=None error=RuntimeError: context text not in candidates: '及' (top=['技', '系', '基', '记', '几', '机'])
+75/400 dev-s19-26-typo correct=True rank=1 error=
+76/400 dev-s19-26-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '及' (top=['技', '系', '基', '记', '几', '机'])
+77/400 dev-s20-32-normal correct=True rank=1 error=
+78/400 dev-s20-32-context correct=True rank=1 error=
+79/400 dev-s20-32-typo correct=False rank=2 error=
+80/400 dev-s20-32-typo_context correct=False rank=3 error=

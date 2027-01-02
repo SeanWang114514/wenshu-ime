@@ -1,0 +1,20 @@
+== test_prediction_filter ==
+PASS prediction filter: successful rerank, nova/msime source, baseline restore, same-range protection, length normalization, pins/special/off/empty passthrough, no-model/nonfinite/count fallback, two-session isolation, guard-revert source safety, capture snapshot, real DLL + model end-to-end, custom_phrase protection, global 3-page order, guard_only tail streaming, nova_bridge global_pool config, non-Han skip, Nova fusion, duplicate removal, no-context strength, Nova gap guard, sentence rerank, no_candidates safety, whole-sentence expansion bounds/guards, context-gain promotion and negative control
+== test_predict_filter ==
+PASS: 21 prediction cases
+== test_nova_weight ==
+PASS nova_weight: scoring base/margin, single-syllable guard, user-word and freq overrides, freq_cap, idempotent re-entry, de-context 的/得/地 (single+multi), de_window, empty/none edge cases
+== test_nova_context ==
+PASS nova_context: full sentence + current fragment, comma/quote/decimal, space, thru/raw, budget tail
+== test_nova_bridge_words ==
+PASS nova_bridge words: exact pinyin excludes fuzzy words, ü normalization, comment compat
+== test_nova_bridge_page ==
+PASS nova_bridge: page-2 clears C++ tree/redecode and keeps top/pins, page-1 with empty tree rebuilds, cold page-2 writes nothing
+== test_nova_paging ==
+PASS nova paging: 'dazi' pages ['打字', '大字', '搭子', '沓子'] -> ['答', '达', '搭', '哒'] -> ['打字', '大字', '搭子', '沓子'], global_pool=true (shared tree kept across pages)
+== test_num_live_digit ==
+PASS num_live_proc: direct digit commit, no residual composition, ghost hits, ascii passthrough, echo/favorite space dispatch
+PASS nova_bridge: numeric ghosts pass through favorites and never synthesize raw-input candidates
+PASS num_live_trans: complete display metadata, mixed favourites, repeated prefix, old-client fallback
+== test_num_live_commit ==
+PASS: digits commit verbatim, space/enter never append a favourite remainder

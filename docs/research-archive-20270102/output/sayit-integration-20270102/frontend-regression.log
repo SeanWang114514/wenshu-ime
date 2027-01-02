@@ -1,0 +1,17 @@
+
+ RUN  v4.1.11 D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice
+
+(node:25504) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25236) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25784) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18376) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  4 passed (4)
+      Tests  25 passed (25)
+   Start at  13:24:22
+   Duration  2.87s (transform 2.03s, setup 731ms, import 2.66s, tests 983ms, environment 3.97s)
+

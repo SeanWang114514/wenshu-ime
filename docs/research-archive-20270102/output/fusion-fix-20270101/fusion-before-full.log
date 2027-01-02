@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\VibeCoding\wenshu-ime\tests\test_engine_candidate_fusion.py", line 156, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\VibeCoding\wenshu-ime\tests\test_engine_candidate_fusion.py", line 115, in main
+    return worker(args)
+  File "D:\VibeCoding\wenshu-ime\tests\test_engine_candidate_fusion.py", line 84, in worker
+    raise RuntimeError("GPT-2 readiness timeout")
+RuntimeError: GPT-2 readiness timeout

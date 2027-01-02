@@ -247,7 +247,7 @@
 ## 2027-01-01 后续更新：组合内上下文补丁已部署；用户中止桌面验收
 
 - 用户确认「继续」后，使用 `dev/deploy_composition_context.ps1` 于 00:34 同步四个运行时 Lua：`composition_context.lua`、`nova_context.lua`、`nova_bridge.lua`、`prediction_filter.lua`。部署前源码摘要与最终通过的 `selection-final-v2.json` 一致，部署后四文件 SHA-256 全部一致；方案 custom、编译 schema、GPT-2、码表与 `rime.dll` 共 5 项摘要前后不变。
-- 备份：`C:\Users\SeanWang\AppData\Roaming\Wenshu\backup\composition-context-20270101-003410\`；`manifest.json` 记录旧版三文件摘要及新增模块原本不存在。重启后的唯一 `WenshuServer.exe` PID 26704、启动时间 00:34:11，路径 `C:\Program Files\Wenshu\WenshuServer.exe`；旧 PID 6220 已退出。
+- 备份：`C:\Users\USER\AppData\Roaming\Wenshu\backup\composition-context-20270101-003410\`；`manifest.json` 记录旧版三文件摘要及新增模块原本不存在。重启后的唯一 `WenshuServer.exe` PID 26704、启动时间 00:34:11，路径 `C:\Program Files\Wenshu\WenshuServer.exe`；旧 PID 6220 已退出。
 - 已实测：以部署目录为源、**不叠加仓库 Lua** 的隔离副本再次运行分段测试，19/19 检查通过，包括「有点」「停电」「等级」及「电池还有电」。证据：`output\gpt2-context-deploy-20270101\deployment.json`、`deployed-engine.json`、`deployed-engine.log`。
 - 实机观察与中止：独立 Notepad 中逐键 `y/o/u` 能显示中文候选，`you` 首选「有」；后续输入中出现人工干预，工具先提示 user input detected，随后明确报告用户按物理 Escape 停止 Computer Use。已立即停止所有桌面输入，**未完成「有点/停电」完整真实上屏验收，不将 API 通过视为 TSF 通过**。
 - 本轮未改注册表、方案或直接编辑真实用户词库，未重新下载模型，未提交/推送。GUI 试输入可能产生正常的会话状态变化；没有清理用户文件、标签页或私有内容。
@@ -271,7 +271,7 @@
 
 - 截图观察：前文「我想把手机的验证码和」、输入 `jianteiban`、首候选「剪忒半」，带 Nova/nova 标记。若目标为「剪贴板」（暂定，未获用户明确确认），正确拼音应为 `jiantieban`，存在 `tie -> tei` 换位；需分别验证误拼纠错和生僻候选保护，不能归结为单纯 GPT-2 权重问题。
 - 只读实测：生产 DLL 仍为 `980605D9E5676BA7E3DC199D0B50E6AABC8093E0F061026804224F0BDEA9828B`；生产 prediction_filter 为 `2C40BBA322125C4167F40730EB29544362066E1FB6CBD071BFD35F5BA71BD1AE`，与仓库不同。因此不能把本次截图归因于上轮未部署的 Top-N 通道。来源标记本身不能证明模型已就绪或前文已进入模型。
-- 计划与证据：`docs/Nova生僻候选与误拼纠错-计划-20270101.md:1`；截图 `C:/Users/SeanWang/AppData/Local/Temp/codex-clipboard-66669006-a526-4082-8a09-e4c433a2b856.png`；源码 `D:/VibeCoding/wenshu-ime/rime-sandbox/lua/nova_bridge.lua:286`、`:327`、`:922`。先固定正确/误拼、上下文/无上下文/已选前缀对照，再按生成/改写/融合责任做最小通用修复，不加单词白名单、不默认上线 raw Top-N。
+- 计划与证据：`docs/Nova生僻候选与误拼纠错-计划-20270101.md:1`；截图 `C:/Users/USER/AppData/Local/Temp/codex-clipboard-66669006-a526-4082-8a09-e4c433a2b856.png`；源码 `D:/VibeCoding/wenshu-ime/rime-sandbox/lua/nova_bridge.lua:286`、`:327`、`:922`。先固定正确/误拼、上下文/无上下文/已选前缀对照，再按生成/改写/融合责任做最小通用修复，不加单词白名单、不默认上线 raw Top-N。
 - 本次尚未新跑实验或修改运行时代码；已保存计划和任务文件，等待用户确认复杂实现。未部署、未重启、未改注册表/方案/用户词库、未提交/推送。
 
 ## 2027-01-01 后续：jianteiban 生僻组合已复现并通用修复（隔离验证，未部署）

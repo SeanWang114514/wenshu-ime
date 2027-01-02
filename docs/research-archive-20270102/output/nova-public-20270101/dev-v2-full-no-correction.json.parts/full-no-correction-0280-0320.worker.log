@@ -1,0 +1,41 @@
+MEMORY_READY {"physical_used_pct": 82, "physical_available_mb": 2796.5, "commit_available_mb": 1085.4, "commit_limit_mb": 24294.0}
+281/400 dev-s71-19-normal correct=True rank=1 error=
+282/400 dev-s71-19-context correct=True rank=1 error=
+283/400 dev-s71-19-typo correct=False rank=None error=
+284/400 dev-s71-19-typo_context correct=False rank=None error=
+285/400 dev-s72-22-normal correct=True rank=1 error=
+286/400 dev-s72-22-context correct=True rank=1 error=
+287/400 dev-s72-22-typo correct=False rank=None error=
+288/400 dev-s72-22-typo_context correct=False rank=None error=
+289/400 dev-s73-39-normal correct=False rank=2 error=
+290/400 dev-s73-39-context correct=True rank=1 error=
+291/400 dev-s73-39-typo correct=False rank=None error=
+292/400 dev-s73-39-typo_context correct=False rank=None error=
+293/400 dev-s74-44-normal correct=True rank=1 error=
+294/400 dev-s74-44-context correct=True rank=1 error=
+295/400 dev-s74-44-typo correct=False rank=None error=
+296/400 dev-s74-44-typo_context correct=False rank=None error=
+297/400 dev-s75-29-normal correct=True rank=1 error=
+298/400 dev-s75-29-context correct=True rank=1 error=
+299/400 dev-s75-29-typo correct=False rank=None error=
+300/400 dev-s75-29-typo_context correct=False rank=None error=
+301/400 dev-s76-15-normal correct=True rank=1 error=
+302/400 dev-s76-15-context correct=True rank=1 error=
+303/400 dev-s76-15-typo correct=False rank=None error=
+304/400 dev-s76-15-typo_context correct=False rank=None error=
+305/400 dev-s77-17-normal correct=False rank=2 error=
+306/400 dev-s77-17-context correct=False rank=2 error=
+307/400 dev-s77-17-typo correct=False rank=None error=
+308/400 dev-s77-17-typo_context correct=False rank=None error=
+309/400 dev-s78-33-normal correct=True rank=1 error=
+310/400 dev-s78-33-context correct=False rank=None error=RuntimeError: context text not in candidates: '掠夺' (top=['讹夺', '阿多', '额度', '恶毒', '饿肚', '阿堵'])
+311/400 dev-s78-33-typo correct=False rank=None error=
+312/400 dev-s78-33-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '掠夺' (top=['讹夺', '阿多', '额度', '恶毒', '饿肚', '阿堵'])
+313/400 dev-s79-10-normal correct=True rank=1 error=
+314/400 dev-s79-10-context correct=True rank=1 error=
+315/400 dev-s79-10-typo correct=False rank=None error=
+316/400 dev-s79-10-typo_context correct=False rank=None error=
+317/400 dev-s80-13-normal correct=False rank=2 error=
+318/400 dev-s80-13-context correct=False rank=None error=RuntimeError: context text not in candidates: '松科' (top=['送客', '宋柯', '送', '松', '宋', '耸'])
+319/400 dev-s80-13-typo correct=False rank=None error=
+320/400 dev-s80-13-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '松科' (top=['送客', '宋柯', '送', '松', '宋', '耸'])

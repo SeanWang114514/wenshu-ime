@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$src = "C:\Users\SeanWang\AppData\Local\Temp\wenshu_verify"
+$src = "C:\Users\USER\AppData\Local\Temp\wenshu_verify"
 New-Item -ItemType Directory -Force -Path $src | Out-Null
 $exe = "D:\VibeCoding\wenshu-ime\VMenuSettingsRs\target\release\vmenu-settings.exe"
 $p = Start-Process -FilePath $exe -ArgumentList @('--rime', $src, '--mutex', 'WenshuVerifyMutex1234') -PassThru

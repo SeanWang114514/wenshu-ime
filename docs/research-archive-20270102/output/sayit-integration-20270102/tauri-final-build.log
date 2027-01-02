@@ -1,0 +1,578 @@
+        Info Looking up installed tauri packages to check mismatched versions...
+     Running beforeBuildCommand `npm run ui:build`
+
+> say-it@2.2.12 ui:build
+> vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 2348 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/features/dictation/hotkeys.ts is dynamically imported by D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/store/useDictPrefs.ts but also statically imported by D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/components/onboarding/AssistantStep.tsx, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/components/onboarding/TriggerStep.tsx, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/features/dictation/ShortcutRecorder.tsx, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/features/dictation/controller.ts, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/features/subtitles/hotkeys.ts, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/store/useSubtitleStore.ts, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/views/DictationProfilesPanel.tsx, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/views/assistant/AssistantPage.tsx, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/views/dictation/DictationSections.tsx, D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/views/simple/SimplePages.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/views/AboutView.tsx is dynamically imported by D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/App.tsx but also statically imported by D:/VibeCoding/say-it-fullscreen/.worktrees/feat-wenshu-voice/ui/src/views/simple/SimpleSettings.tsx, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/floating-orb-menu.html                  1.09 kB │ gzip:   0.45 kB
+dist/indicator.html                          1.15 kB │ gzip:   0.46 kB
+dist/context-debug.html                      1.23 kB │ gzip:   0.49 kB
+dist/assistant.html                          1.32 kB │ gzip:   0.49 kB
+dist/floating-orb.html                       1.56 kB │ gzip:   0.55 kB
+dist/index.html                              1.74 kB │ gzip:   0.55 kB
+dist/assets/icon-D6Bi4FuK.svg                4.26 kB │ gzip:   1.81 kB
+dist/assets/localRules.worker--cDMwR9_.js   10.05 kB
+dist/assets/floatingOrbMenu-SssDnpj4.css     2.91 kB │ gzip:   0.97 kB
+dist/assets/OnboardingWizard-B4MWnPCJ.css    4.94 kB │ gzip:   1.43 kB
+dist/assets/assistant-BjxE0Of6.css           5.00 kB │ gzip:   1.33 kB
+dist/assets/floatingOrb-DU6ZaeJk.css         5.69 kB │ gzip:   1.45 kB
+dist/assets/indicator-Ce08iUTP.css           7.82 kB │ gzip:   2.09 kB
+dist/assets/main-_ymv9mNM.css               23.78 kB │ gzip:   4.00 kB
+dist/assets/index-cURYvFT5.css              96.69 kB │ gzip:  16.58 kB
+dist/assets/ime-DdGNPIMb.js                  0.11 kB │ gzip:   0.12 kB
+dist/assets/x-CPzts9uH.js                    0.33 kB │ gzip:   0.26 kB
+dist/assets/corner-down-left-DOtW4cFz.js     0.37 kB │ gzip:   0.28 kB
+dist/assets/mic-B2HQmDnh.js                  0.41 kB │ gzip:   0.31 kB
+dist/assets/useEntryTheme-BFce0z6p.js        0.51 kB │ gzip:   0.34 kB
+dist/assets/useEntryLocale-iUBnJ1nR.js       0.53 kB │ gzip:   0.37 kB
+dist/assets/platform-Cmb5VrFN.js             0.63 kB │ gzip:   0.43 kB
+dist/assets/refresh-cw-DKnOaQsq.js           0.86 kB │ gzip:   0.44 kB
+dist/assets/OrbWaveform-D47TAz8h.js          1.43 kB │ gzip:   0.78 kB
+dist/assets/index-BUiw9Ne4.js                1.46 kB │ gzip:   0.67 kB
+dist/assets/Switch-qvlLlASb.js               1.94 kB │ gzip:   1.00 kB
+dist/assets/interaction-qEqDq_ul.js          2.00 kB │ gzip:   0.80 kB
+dist/assets/useCuePlayback-DXpkZ9hU.js       2.47 kB │ gzip:   1.21 kB
+dist/assets/floatingOrbMenu-CD6-bzm3.js      4.60 kB │ gzip:   1.61 kB
+dist/assets/floatingOrb-cpRMUNdl.js          5.40 kB │ gzip:   2.35 kB
+dist/assets/index-CDJYR-w8.js                7.68 kB │ gzip:   2.93 kB
+dist/assets/assistant-DI1wD-9X.js            8.74 kB │ gzip:   3.46 kB
+dist/assets/indicator-C0QbUjqB.js           10.81 kB │ gzip:   3.90 kB
+dist/assets/contextDebug-C4zcqHDd.js        12.17 kB │ gzip:   3.22 kB
+dist/assets/ModelBenchPanel-BQUH6mAR.js     12.99 kB │ gzip:   4.03 kB
+dist/assets/window-Ex9Zutkq.js              13.79 kB │ gzip:   3.52 kB
+dist/assets/AppUpdateDialog-Dk0OqoDv.js     16.73 kB │ gzip:   3.96 kB
+dist/assets/modelRegistry-Bh5AYXYy.js       18.70 kB │ gzip:   6.91 kB
+dist/assets/DeveloperPage-BccvSjgM.js       30.01 kB │ gzip:   7.99 kB
+dist/assets/vendor-dnd-AixjJQCy.js          50.12 kB │ gzip:  16.60 kB
+dist/assets/OnboardingWizard-CFoYdU6F.js    79.02 kB │ gzip:  17.96 kB
+dist/assets/vendor-ai-icons-CKbZ3_Kh.js    135.53 kB │ gzip:  28.50 kB
+dist/assets/vendor-markdown-BCchSwpg.js    157.26 kB │ gzip:  47.66 kB
+dist/assets/vendor-react-CQeFXaZh.js       193.84 kB │ gzip:  60.55 kB
+dist/assets/useTauriEvent-BCrb9A-_.js      792.54 kB │ gzip: 212.14 kB
+dist/assets/main-BMeCcQrd.js               948.46 kB │ gzip: 256.25 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.53s
+warning: ocr-rs@2.3.2: Using checksum-pinned bundled MNN archive: D:\VibeCoding\say-it-fullscreen\.worktrees\feat-wenshu-voice\src-tauri\vendor\ocr-rs\vendor\mnn-dev-windows-x86_64.zip
+warning: ocr-rs@2.3.2: Extracting prebuilt MNN to: D:\VibeCoding\say-it-fullscreen\src-tauri\target\release\build\ocr-rs/35d227d0c32d5335\out\prebuilt\mnn-dev-windows-x86_64
+warning: ocr-rs@2.3.2: Using bundled checksum-pinned static MNN from: D:\VibeCoding\say-it-fullscreen\src-tauri\target\release\build\ocr-rs/35d227d0c32d5335\out\prebuilt\mnn-dev-windows-x86_64
+   Compiling say-it v2.2.12 (D:\VibeCoding\say-it-fullscreen\.worktrees\feat-wenshu-voice\src-tauri)
+warning: unused import: `ContextBounds`
+  --> src\active_app_context\mod.rs:52:5
+   |
+52 |     ContextBounds, TargetInjectionCheck, BUILTIN_SENSITIVE_APPS,
+   |     ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `HashSet`
+ --> src\ime\hotword_extractor.rs:3:33
+  |
+3 | use std::collections::{HashMap, HashSet};
+  |                                 ^^^^^^^
+
+warning: unused import: `engine::general_purpose::STANDARD`
+  --> src\prelude.rs:18:25
+   |
+18 | pub(crate) use base64::{engine::general_purpose::STANDARD, Engine as _};
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Direction` and `Key`
+  --> src\prelude.rs:21:24
+   |
+21 | pub(crate) use enigo::{Direction, Enigo, Key, Keyboard, Settings as EnigoSettings};
+   |                        ^^^^^^^^^         ^^^
+
+warning: variable does not need to be mutable
+    --> src\application\assistant.rs:1375:9
+     |
+1375 |     let mut truncated = captured.truncated;
+     |         ----^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> src\application\assistant.rs:1380:9
+     |
+1380 |     let mut method = captured
+     |         ----^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\asr_input.rs:288:18
+    |
+288 |                 .fetch_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+    |                  ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+288 -                 .fetch_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+288 +                 .try_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\obs_overlay.rs:495:10
+    |
+495 |         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+    |          ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+495 -         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+495 +         .try_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\obs_overlay.rs:590:10
+    |
+590 |         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+    |          ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+590 -         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+590 +         .try_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\active_app_context\mod.rs:325:10
+    |
+325 |         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+    |          ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+325 -         .fetch_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+325 +         .try_update(Ordering::AcqRel, Ordering::Acquire, |current| {
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\asr_input\spool.rs:176:14
+    |
+176 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+    |              ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+176 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+176 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+  --> src\asr_input.rs:73:14
+   |
+73 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+   |              ^^^^^^^^^^^^
+   |
+help: replace the use of the deprecated method
+   |
+73 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+73 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+   |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\asr_input.rs:182:14
+    |
+182 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |              ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+182 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+182 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\asr_input.rs:193:14
+    |
+193 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+    |              ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+193 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+193 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |used| {
+    |
+
+warning: unused import: `Engine`
+  --> src\prelude.rs:18:60
+   |
+18 | pub(crate) use base64::{engine::general_purpose::STANDARD, Engine as _};
+   |                                                            ^^^^^^
+
+warning: unused variable: `model`
+  --> src\commands\asr\mod.rs:71:13
+   |
+71 |         let model = model_override
+   |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_model`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `radius`
+   --> src\desktop\floating_orb.rs:319:5
+    |
+319 |     radius: f64,
+    |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_radius`
+
+warning: function `truncate_selection_text` is never used
+  --> src\active_app_context\mod.rs:56:15
+   |
+56 | pub(crate) fn truncate_selection_text(value: &str) -> (String, bool) {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variant `Accessibility` is never constructed
+   --> src\active_app_context\model.rs:282:5
+    |
+281 | pub(crate) enum ContextSource {
+    |                 ------------- variant in this enum
+282 |     Accessibility,
+    |     ^^^^^^^^^^^^^
+    |
+    = note: `ContextSource` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `prior_turns` is never read
+    --> src\application\assistant.rs:1226:5
+     |
+1223 | struct RegenerationContext {
+     |        ------------------- field in this struct
+...
+1226 |     prior_turns: Vec<crate::application::smart_text::PromptConversationTurn>,
+     |     ^^^^^^^^^^^
+     |
+     = note: `RegenerationContext` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `request` is never read
+    --> src\application\assistant.rs:1231:5
+     |
+1230 | struct AssistantConversation {
+     |        --------------------- field in this struct
+1231 |     request: AssistantRequest,
+     |     ^^^^^^^
+     |
+     = note: `AssistantConversation` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `conversation_turns` is never used
+    --> src\application\assistant.rs:1261:4
+     |
+1261 | fn conversation_turns(
+     |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `remember_conversation_turn` is never used
+    --> src\application\assistant.rs:1278:4
+     |
+1278 | fn remember_conversation_turn(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `as_str` is never used
+  --> src\application\execution_mode.rs:33:19
+   |
+32 | impl ExecutionMode {
+   | ------------------ method in this implementation
+33 |     pub(crate) fn as_str(self) -> &'static str {
+   |                   ^^^^^^
+
+warning: variants `ValueChanged`, `FocusChanged`, `ReturnPressed`, and `Clicked` are never constructed
+  --> src\application\final_draft.rs:26:5
+   |
+25 | enum ObserverEventKind {
+   |      ----------------- variants in this enum
+26 |     ValueChanged,
+   |     ^^^^^^^^^^^^
+27 |     FocusChanged,
+   |     ^^^^^^^^^^^^
+28 |     ReturnPressed,
+   |     ^^^^^^^^^^^^^
+29 |     Clicked,
+   |     ^^^^^^^
+   |
+   = note: `ObserverEventKind` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variant `Unsupported` is never constructed
+   --> src\application\final_draft.rs:135:5
+    |
+131 | enum PlatformObserver {
+    |      ---------------- variant in this enum
+...
+135 |     Unsupported,
+    |     ^^^^^^^^^^^
+
+warning: field `memory_mb` is never read
+  --> src\application\model_residency.rs:85:16
+   |
+81 | pub(crate) struct ResourceSnapshot {
+   |                   ---------------- field in this struct
+...
+85 |     pub(crate) memory_mb: u64,
+   |                ^^^^^^^^^
+   |
+   = note: `ResourceSnapshot` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `f32_to_i16` is never used
+   --> src\audio_prep.rs:570:8
+    |
+570 | pub fn f32_to_i16(samples: &[f32]) -> Vec<i16> {
+    |        ^^^^^^^^^^
+
+warning: function `reopen_suppression_is_active` is never used
+   --> src\desktop\floating_orb.rs:705:4
+    |
+705 | fn reopen_suppression_is_active(deadline_ms: u64, current_ms: u64) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `should_suppress_reopen_event` is never used
+   --> src\desktop\floating_orb.rs:709:4
+    |
+709 | fn should_suppress_reopen_event(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `should_suppress_main_reopen` is never used
+   --> src\desktop\floating_orb.rs:729:15
+    |
+729 | pub(crate) fn should_suppress_main_reopen(app: &tauri::AppHandle) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `locale_from_language_tag` is never used
+   --> src\i18n.rs:118:15
+    |
+118 | pub(crate) fn locale_from_language_tag(tag: &str) -> Locale {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `COMPLETION_DEBOUNCE` is never used
+  --> src\ime\ai_completion.rs:15:18
+   |
+15 | pub(crate) const COMPLETION_DEBOUNCE: Duration = Duration::from_millis(300);
+   |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `COMPLETION_MAX_TOKENS` is never used
+  --> src\ime\ai_completion.rs:17:18
+   |
+17 | pub(crate) const COMPLETION_MAX_TOKENS: usize = 20;
+   |                  ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `COMPLETION_TIMEOUT` is never used
+  --> src\ime\ai_completion.rs:19:18
+   |
+19 | pub(crate) const COMPLETION_TIMEOUT: Duration = Duration::from_millis(500);
+   |                  ^^^^^^^^^^^^^^^^^^
+
+warning: constant `MIN_CONTEXT_CHARS` is never used
+  --> src\ime\ai_completion.rs:21:18
+   |
+21 | pub(crate) const MIN_CONTEXT_CHARS: usize = 3;
+   |                  ^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_GHOST_CHARS` is never used
+  --> src\ime\ai_completion.rs:23:7
+   |
+23 | const MAX_GHOST_CHARS: usize = 20;
+   |       ^^^^^^^^^^^^^^^
+
+warning: function `completion_stop_sequences` is never used
+  --> src\ime\ai_completion.rs:25:4
+   |
+25 | fn completion_stop_sequences() -> Vec<String> {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ends_with_sentence_terminator` is never used
+  --> src\ime\ai_completion.rs:36:4
+   |
+36 | fn ends_with_sentence_terminator(text: &str) -> bool {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `should_trigger_completion` is never used
+  --> src\ime\ai_completion.rs:43:15
+   |
+43 | pub(crate) fn should_trigger_completion(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `build_completion_prompt` is never used
+  --> src\ime\ai_completion.rs:75:15
+   |
+75 | pub(crate) fn build_completion_prompt(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `sanitize_completion` is never used
+  --> src\ime\ai_completion.rs:97:15
+   |
+97 | pub(crate) fn sanitize_completion(raw: &str, recent_committed: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `strip_overlapping_prefix` is never used
+   --> src\ime\ai_completion.rs:141:4
+    |
+141 | fn strip_overlapping_prefix<'a>(prev: &str, completion: &'a str) -> &'a str {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `is_current` and `schedule` are never used
+   --> src\ime\ai_completion.rs:183:19
+    |
+164 | impl ImeAiCompleter {
+    | ------------------- methods in this implementation
+...
+183 |     pub(crate) fn is_current(&self, session_id: u64, gen: u64) -> bool {
+    |                   ^^^^^^^^^^
+...
+199 |     pub(crate) fn schedule<F>(
+    |                   ^^^^^^^^
+
+warning: function `decode_frame` is never used
+   --> src\ime\protocol.rs:277:15
+    |
+277 | pub(crate) fn decode_frame<T: for<'de> Deserialize<'de>>(frame: &[u8]) -> Result<T, String> {
+    |               ^^^^^^^^^^^^
+
+warning: fields `app_name`, `window_title`, and `is_code_editor` are never read
+  --> src\ime\screen_context.rs:69:16
+   |
+66 | pub(crate) struct CachedScreenContext {
+   |                   ------------------- fields in this struct
+...
+69 |     pub(crate) app_name: String,
+   |                ^^^^^^^^
+70 |     pub(crate) window_title: Option<String>,
+   |                ^^^^^^^^^^^^
+71 |     pub(crate) summary: String,
+72 |     pub(crate) is_code_editor: bool,
+   |                ^^^^^^^^^^^^^^
+   |
+   = note: `CachedScreenContext` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: methods `push_voice_composition` and `cancel_voice_composition` are never used
+   --> src\ime\session.rs:156:8
+    |
+149 | pub(crate) trait ImeCommitBridge: Send + Sync {
+    |                  --------------- methods in this trait
+...
+156 |     fn push_voice_composition(&self, session_id: u64, text: &str, cursor: i32) -> Result<(), String>;
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+157 |     fn commit_voice_text(&self, session_id: u64, text: &str) -> Result<(), String>;
+158 |     fn cancel_voice_composition(&self, session_id: u64) -> Result<(), String>;
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `apply_ai_completion` is never used
+   --> src\ime\session.rs:865:19
+    |
+725 | impl SessionManager {
+    | ------------------- method in this implementation
+...
+865 |     pub(crate) fn apply_ai_completion(
+    |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: method `kill_immediately` is never used
+   --> src\providers\acp\client.rs:444:12
+    |
+ 59 | impl AcpConnection {
+    | ------------------ method in this implementation
+...
+444 |     pub fn kill_immediately(&self) {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: function `quote_posix_single` is never used
+   --> src\providers\acp\presets.rs:495:4
+    |
+495 | fn quote_posix_single(raw: &str) -> Result<String, String> {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `build_posix_login_command` is never used
+   --> src\providers\acp\presets.rs:500:4
+    |
+500 | fn build_posix_login_command(path_value: Option<&str>, bin: &str, args: &[&str]) -> Result<String, String> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `as_str` is never used
+  --> src\providers\acp\protocol.rs:37:12
+   |
+27 | impl AcpPermissionMode {
+   | ---------------------- method in this implementation
+...
+37 |     pub fn as_str(self) -> &'static str {
+   |            ^^^^^^
+
+warning: field `stop_reason` is never read
+   --> src\providers\acp\protocol.rs:153:9
+    |
+150 | pub struct AcpPromptResult {
+    |            --------------- field in this struct
+...
+153 |     pub stop_reason: String,
+    |         ^^^^^^^^^^^
+    |
+    = note: `AcpPromptResult` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `name` is never read
+   --> src\providers\acp\protocol.rs:201:9
+    |
+199 | pub struct PermissionOptionInfo {
+    |            -------------------- field in this struct
+200 |     pub option_id: String,
+201 |     pub name: String,
+    |         ^^^^
+    |
+    = note: `PermissionOptionInfo` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `refresh_status` is never used
+   --> src\providers\apple_speech.rs:175:8
+    |
+175 | pub fn refresh_status() -> AppleSpeechStatus {
+    |        ^^^^^^^^^^^^^^
+
+warning: function `prepare` is never used
+   --> src\providers\apple_speech.rs:215:14
+    |
+215 | pub async fn prepare() -> Result<AppleSpeechStatus, String> {
+    |              ^^^^^^^
+
+warning: method `recognize` is never used
+   --> src\providers\local_asr\mod.rs:248:12
+    |
+211 | impl OfflineEngine {
+    | ------------------ method in this implementation
+...
+248 |     pub fn recognize(
+    |            ^^^^^^^^^
+
+warning: variant `ImeCompletion` is never constructed
+   --> src\providers\local_llm.rs:767:5
+    |
+764 | pub(crate) enum TaskPriority {
+    |                 ------------ variant in this enum
+...
+767 |     ImeCompletion = 3,
+    |     ^^^^^^^^^^^^^
+    |
+    = note: `TaskPriority` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `complete_ime_text` is never used
+    --> src\providers\local_llm.rs:1293:21
+     |
+1293 | pub(crate) async fn complete_ime_text(
+     |                     ^^^^^^^^^^^^^^^^^
+
+warning: function `supports_vocabulary` is never used
+   --> src\providers\registry.rs:134:8
+    |
+134 | pub fn supports_vocabulary(model: &str) -> bool {
+    |        ^^^^^^^^^^^^^^^^^^^
+
+failed to build app: failed to build app
+       Error failed to build app: failed to build app

@@ -1,0 +1,62 @@
+[prepare] copying profile -> C:\Users\USER\AppData\Local\Temp\wenshu_holdout_5b49fl53\base\Wenshu
+[variant] full: copying profile
+[run] full/daily (18 cases)
+[full] daily-01: top1=True rank=1 latency=188.70349999997416 source=rime error=
+[full] daily-02: top1=True rank=1 latency=195.3710999998748 source=rime error=
+[full] daily-03: top1=True rank=1 latency=629.6350999998594 source=rime error=
+[full] daily-04: top1=True rank=1 latency=181.31579999999303 source=rime error=
+[full] daily-05: top1=True rank=1 latency=201.57930000004853 source=rime error=
+[full] daily-06: top1=True rank=1 latency=191.5019000000484 source=rime error=
+[full] daily-07: top1=True rank=1 latency=156.05520000008255 source=rime error=
+[full] daily-08: top1=True rank=1 latency=110.18269999999575 source=nova error=
+[full] daily-09: top1=True rank=1 latency=238.5225000000446 source=rime error=
+[full] daily-10: top1=True rank=1 latency=162.91640000008556 source=rime error=
+[full] daily-11: top1=True rank=1 latency=164.61359999993874 source=nova error=
+[full] daily-12: top1=True rank=1 latency=144.64769999995042 source=rime error=
+[full] daily-13: top1=True rank=1 latency=86.63339999998243 source=rime error=
+[full] daily-14: top1=True rank=1 latency=199.13910000013857 source=rime error=
+[full] daily-15: top1=True rank=1 latency=219.62570000005144 source=rime error=
+[full] daily-16: top1=True rank=1 latency=240.5977000000803 source=rime error=
+[full] daily-17: top1=True rank=1 latency=149.8177000000851 source=rime error=
+[full] daily-18: top1=True rank=1 latency=166.75549999990835 source=rime error=
+[run] full/literary (18 cases)
+[full] lit-01: top1=True rank=1 latency=124.14279999984501 source=rime error=
+[full] lit-02: top1=True rank=1 latency=260.4853999998795 source=nova error=
+[full] lit-03: top1=True rank=1 latency=149.02059999985795 source=rime error=
+[full] lit-04: top1=True rank=1 latency=176.16019999991295 source=rime error=
+[full] lit-05: top1=True rank=1 latency=201.8278000000464 source=rime error=
+[full] lit-06: top1=True rank=1 latency=149.46550000013303 source=rime error=
+[full] lit-07: top1=True rank=1 latency=161.5335999999843 source=rime error=
+[full] lit-08: top1=True rank=1 latency=257.6120000001083 source=rime error=
+[full] lit-09: top1=True rank=1 latency=106.72380000005433 source=nova error=
+[full] lit-10: top1=True rank=1 latency=191.72770000000128 source=rime error=
+[full] lit-11: top1=True rank=1 latency=130.76679999994667 source=nova error=
+[full] lit-12: top1=True rank=1 latency=146.01629999992838 source=nova error=
+[full] lit-13: top1=True rank=1 latency=81.78429999998116 source=rime error=
+[full] lit-14: top1=True rank=1 latency=188.28129999997145 source=rime error=
+[full] lit-15: top1=False rank=None latency=183.5183999999117 source=msime error=
+[full] lit-16: top1=True rank=1 latency=168.81239999997888 source=nova error=
+[full] lit-17: top1=True rank=1 latency=180.60960000002524 source=rime error=
+[full] lit-18: top1=True rank=1 latency=108.03359999999884 source=nova error=
+[run] full/tech (18 cases)
+[full] tech-01: top1=True rank=1 latency=175.73349999997845 source=msime error=
+[full] tech-02: top1=True rank=1 latency=205.66980000012336 source=rime error=
+[full] tech-03: top1=True rank=1 latency=212.90429999999105 source=msime error=
+[full] tech-04: top1=True rank=1 latency=82.95070000008309 source=rime error=
+[full] tech-05: top1=True rank=1 latency=171.2790000001405 source=rime error=
+[full] tech-06: top1=True rank=1 latency=176.00609999999506 source=rime error=
+[full] tech-07: top1=True rank=1 latency=120.74080000002141 source=rime error=
+[full] tech-08: top1=True rank=1 latency=134.32459999989987 source=nova error=
+[full] tech-09: top1=True rank=1 latency=121.91719999987072 source=rime error=
+[full] tech-10: top1=True rank=1 latency=121.63490000011734 source=rime error=
+[full] tech-11: top1=True rank=1 latency=163.34740000002057 source=msime error=
+[full] tech-12: top1=True rank=1 latency=154.43099999993137 source=rime error=
+[full] tech-13: top1=True rank=1 latency=218.0015999999796 source=rime error=
+[full] tech-14: top1=True rank=1 latency=113.34670000019287 source=rime error=
+[full] tech-15: top1=True rank=1 latency=219.77629999992132 source=rime error=
+[full] tech-16: top1=True rank=1 latency=159.2369000002236 source=msime error=
+[full] tech-17: top1=True rank=1 latency=117.8248999999596 source=rime error=
+[full] tech-18: top1=True rank=1 latency=258.0192000000352 source=msime error=
+[done] D:\VibeCoding\wenshu-fix-20270102\output\general-fix-20270102\after-holdout.json
+[done] D:\VibeCoding\wenshu-fix-20270102\output\general-fix-20270102\after-holdout.md
+full: n=54 ok=54 top1=98.1% mrr=0.9814814814814815 mean_ms=176.3 sources={'msime': 6, 'nova': 9, 'rime': 39}

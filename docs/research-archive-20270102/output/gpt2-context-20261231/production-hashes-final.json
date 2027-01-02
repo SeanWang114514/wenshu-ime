@@ -4,23 +4,23 @@
     "Hash": "980605D9E5676BA7E3DC199D0B50E6AABC8093E0F061026804224F0BDEA9828B"
   },
   {
-    "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\nova_lm\\gpt2.gguf",
+    "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\nova_lm\\gpt2.gguf",
     "Hash": "B72E0C8728E05454677373C700ABA7860C8595C589D73B39683E3DE2671708E3"
   },
   {
-    "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\nova_lm\\charmap.tsv",
+    "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\nova_lm\\charmap.tsv",
     "Hash": "DD2ACAC0BBF15361653BE94D6FE74736F38ED365702B1D7B799167B3366E77A6"
   },
   {
-    "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\lua\\nova_bridge.lua",
+    "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\lua\\nova_bridge.lua",
     "Hash": "B8C281C09B6C3947B507B1B7A1EE71E275EE55FBFE081C4A15555060EF7BA2B4"
   },
   {
-    "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\lua\\nova_context.lua",
+    "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\lua\\nova_context.lua",
     "Hash": "5359DEB89383BA580AAEB93D20EE51CF03B92B1D182E51065E53DDE70990D9D1"
   },
   {
-    "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\lua\\prediction_filter.lua",
+    "Path": "C:\\Users\\USER\\AppData\\Roaming\\Wenshu\\lua\\prediction_filter.lua",
     "Hash": "10C30214922D75B9726F3692AB64EBD8C0F1C88D1B2A67EBDC3E3BDD680D34EE"
   }
 ]

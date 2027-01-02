@@ -1,0 +1,41 @@
+MEMORY_READY {"physical_used_pct": 85, "physical_available_mb": 2280.7, "commit_available_mb": 719.8, "commit_limit_mb": 24294.0}
+121/400 dev-s31-30-normal correct=False rank=3 error=
+122/400 dev-s31-30-context correct=True rank=1 error=
+123/400 dev-s31-30-typo correct=False rank=None error=
+124/400 dev-s31-30-typo_context correct=False rank=None error=
+125/400 dev-s32-68-normal correct=True rank=1 error=
+126/400 dev-s32-68-context correct=True rank=1 error=
+127/400 dev-s32-68-typo correct=True rank=1 error=
+128/400 dev-s32-68-typo_context correct=True rank=1 error=
+129/400 dev-s33-8-normal correct=True rank=1 error=
+130/400 dev-s33-8-context correct=True rank=1 error=
+131/400 dev-s33-8-typo correct=False rank=None error=
+132/400 dev-s33-8-typo_context correct=False rank=None error=
+133/400 dev-s34-22-normal correct=False rank=2 error=
+134/400 dev-s34-22-context correct=False rank=2 error=
+135/400 dev-s34-22-typo correct=False rank=None error=
+136/400 dev-s34-22-typo_context correct=False rank=None error=
+137/400 dev-s35-37-normal correct=False rank=None error=
+138/400 dev-s35-37-context correct=False rank=None error=RuntimeError: context text not in candidates: '辟' (top=['皮', '批', '屁', '疲', '匹', '劈'])
+139/400 dev-s35-37-typo correct=False rank=None error=
+140/400 dev-s35-37-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '辟' (top=['皮', '批', '屁', '疲', '匹', '劈'])
+141/400 dev-s36-6-normal correct=True rank=1 error=
+142/400 dev-s36-6-context correct=True rank=1 error=
+143/400 dev-s36-6-typo correct=False rank=None error=
+144/400 dev-s36-6-typo_context correct=False rank=None error=
+145/400 dev-s37-28-normal correct=False rank=None error=
+146/400 dev-s37-28-context correct=False rank=None error=
+147/400 dev-s37-28-typo correct=False rank=None error=
+148/400 dev-s37-28-typo_context correct=False rank=None error=
+149/400 dev-s38-12-normal correct=True rank=1 error=
+150/400 dev-s38-12-context correct=True rank=1 error=
+151/400 dev-s38-12-typo correct=False rank=None error=
+152/400 dev-s38-12-typo_context correct=False rank=None error=
+153/400 dev-s39-23-normal correct=True rank=1 error=
+154/400 dev-s39-23-context correct=True rank=1 error=
+155/400 dev-s39-23-typo correct=True rank=1 error=
+156/400 dev-s39-23-typo_context correct=True rank=1 error=
+157/400 dev-s40-24-normal correct=True rank=1 error=
+158/400 dev-s40-24-context correct=True rank=1 error=
+159/400 dev-s40-24-typo correct=False rank=None error=
+160/400 dev-s40-24-typo_context correct=False rank=None error=

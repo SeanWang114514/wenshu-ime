@@ -1,7 +1,7 @@
 {
   "generated_at": "2027-01-01T10:11:36.679180+00:00",
   "lua_source": "repo",
-  "profile": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-selection-regression-l8oc342z\\Wenshu",
+  "profile": "C:\\Users\\USER\\AppData\\Local\\Temp\\wenshu-selection-regression-l8oc342z\\Wenshu",
   "dll": "D:\\wenshu-native-topn\\src\\librime\\dist\\lib\\rime.dll",
   "dll_sha256": "f44126234685034ceee34cd6b4c6e13b3f3c79d5290540af5d6c6eb24694462e",
   "lua_hashes": {

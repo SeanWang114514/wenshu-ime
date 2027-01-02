@@ -1,0 +1,70 @@
+warning: constant `WENSHU_STATUS_ARG` is never used
+ --> src-tauri/src/wenshu_integration.rs:4:18
+  |
+4 | pub(crate) const WENSHU_STATUS_ARG: &str = "--wenshu-status";
+  |                  ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `WENSHU_OPEN_ARG` is never used
+ --> src-tauri/src/wenshu_integration.rs:5:18
+  |
+5 | pub(crate) const WENSHU_OPEN_ARG: &str = "--wenshu-open";
+  |                  ^^^^^^^^^^^^^^^
+
+warning: constant `WENSHU_QUIT_ARG` is never used
+ --> src-tauri/src/wenshu_integration.rs:6:18
+  |
+6 | pub(crate) const WENSHU_QUIT_ARG: &str = "--wenshu-quit";
+  |                  ^^^^^^^^^^^^^^^
+
+warning: constant `WENSHU_BACKGROUND_ARG` is never used
+ --> src-tauri/src/wenshu_integration.rs:7:18
+  |
+7 | pub(crate) const WENSHU_BACKGROUND_ARG: &str = "--wenshu-background";
+  |                  ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `is_integrated` is never used
+ --> src-tauri/src/wenshu_integration.rs:9:21
+  |
+9 | pub(crate) const fn is_integrated() -> bool {
+  |                     ^^^^^^^^^^^^^
+
+warning: function `has_arg` is never used
+  --> src-tauri/src/wenshu_integration.rs:13:15
+   |
+13 | pub(crate) fn has_arg(arg: &str) -> bool {
+   |               ^^^^^^^
+
+warning: function `handle_cli_subcommand_if_present` is never used
+  --> src-tauri/src/wenshu_integration.rs:17:15
+   |
+17 | pub(crate) fn handle_cli_subcommand_if_present() -> Option<i32> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `default_root` is never used
+  --> src-tauri/src/wenshu_integration.rs:39:4
+   |
+39 | fn default_root() -> Option<PathBuf> {
+   |    ^^^^^^^^^^^^
+
+warning: function `state_root` is never used
+  --> src-tauri/src/wenshu_integration.rs:43:4
+   |
+43 | fn state_root() -> Option<PathBuf> {
+   |    ^^^^^^^^^^
+
+warning: function `process_running` is never used
+   --> src-tauri/src/wenshu_integration.rs:101:4
+    |
+101 | fn process_running() -> bool {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `print_status` is never used
+   --> src-tauri/src/wenshu_integration.rs:133:4
+    |
+133 | fn print_status() {
+    |    ^^^^^^^^^^^^
+
+warning: 11 warnings emitted
+

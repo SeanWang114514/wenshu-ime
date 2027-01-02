@@ -1,0 +1,41 @@
+MEMORY_READY {"physical_used_pct": 84, "physical_available_mb": 2525.9, "commit_available_mb": 783.2, "commit_limit_mb": 24294.0}
+81/400 dev-s21-23-normal correct=True rank=1 error=
+82/400 dev-s21-23-context correct=True rank=1 error=
+83/400 dev-s21-23-typo correct=False rank=None error=
+84/400 dev-s21-23-typo_context correct=False rank=None error=
+85/400 dev-s22-47-normal correct=True rank=1 error=
+86/400 dev-s22-47-context correct=True rank=1 error=
+87/400 dev-s22-47-typo correct=True rank=1 error=
+88/400 dev-s22-47-typo_context correct=True rank=1 error=
+89/400 dev-s23-15-normal correct=True rank=1 error=
+90/400 dev-s23-15-context correct=True rank=1 error=
+91/400 dev-s23-15-typo correct=True rank=1 error=
+92/400 dev-s23-15-typo_context correct=True rank=1 error=
+93/400 dev-s24-7-normal correct=True rank=1 error=
+94/400 dev-s24-7-context correct=True rank=1 error=
+95/400 dev-s24-7-typo correct=True rank=1 error=
+96/400 dev-s24-7-typo_context correct=True rank=1 error=
+97/400 dev-s25-18-normal correct=False rank=None error=
+98/400 dev-s25-18-context correct=False rank=None error=
+99/400 dev-s25-18-typo correct=False rank=None error=
+100/400 dev-s25-18-typo_context correct=False rank=None error=
+101/400 dev-s26-39-normal correct=False rank=2 error=
+102/400 dev-s26-39-context correct=False rank=2 error=
+103/400 dev-s26-39-typo correct=False rank=None error=
+104/400 dev-s26-39-typo_context correct=False rank=None error=
+105/400 dev-s27-27-normal correct=True rank=1 error=
+106/400 dev-s27-27-context correct=True rank=1 error=
+107/400 dev-s27-27-typo correct=False rank=None error=
+108/400 dev-s27-27-typo_context correct=False rank=None error=
+109/400 dev-s28-15-normal correct=False rank=2 error=
+110/400 dev-s28-15-context correct=False rank=None error=RuntimeError: context text not in candidates: '即' (top=['级', '记', '几', '及', '集', '机'])
+111/400 dev-s28-15-typo correct=False rank=None error=
+112/400 dev-s28-15-typo_context correct=False rank=None error=RuntimeError: context text not in candidates: '即' (top=['级', '记', '几', '及', '集', '机'])
+113/400 dev-s29-28-normal correct=True rank=1 error=
+114/400 dev-s29-28-context correct=True rank=1 error=
+115/400 dev-s29-28-typo correct=False rank=None error=
+116/400 dev-s29-28-typo_context correct=False rank=None error=
+117/400 dev-s30-30-normal correct=False rank=None error=
+118/400 dev-s30-30-context correct=True rank=1 error=
+119/400 dev-s30-30-typo correct=False rank=None error=
+120/400 dev-s30-30-typo_context correct=False rank=None error=

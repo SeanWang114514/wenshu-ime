@@ -1,0 +1,170 @@
+{
+  "date": "2027-01-02",
+  "removedItems": 18,
+  "removedFiles": 18502,
+  "removedBytes": 2089227278,
+  "results": [
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/nova-public-20270101/profile-before",
+      "reason": "private experiment profile copy",
+      "status": "removed",
+      "files": 150,
+      "bytes": 183151283,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/nova-public-20270101/profile-after",
+      "reason": "private experiment profile copy",
+      "status": "removed",
+      "files": 150,
+      "bytes": 183151533,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/nova-active-memory-20270101/profile",
+      "reason": "private experiment profile copy",
+      "status": "removed",
+      "files": 148,
+      "bytes": 186579539,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/ui-probe/chrome-fresh/profile",
+      "reason": "browser profile copy",
+      "status": "removed",
+      "files": 330,
+      "bytes": 54629527,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/archive-build-20270102/public-redownload-v2.zip",
+      "reason": "temporary redownload copy",
+      "status": "removed",
+      "files": 1,
+      "bytes": 8565791,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/archive-build-20270102/Wenshu-research-archive-20270102.zip",
+      "reason": "superseded archive v1",
+      "status": "removed",
+      "files": 1,
+      "bytes": 4621516,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/sayit-integration-20270102/isolated-appdata",
+      "reason": "empty temp dir",
+      "status": "removed",
+      "files": 0,
+      "bytes": 0,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/sayit-integration-20270102/isolated-final-appdata",
+      "reason": "empty temp dir",
+      "status": "removed",
+      "files": 0,
+      "bytes": 0,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\wenshu-voice-integration-20270102",
+      "path": "stage",
+      "reason": "ignored rebuildable package stage",
+      "status": "removed",
+      "files": 262,
+      "bytes": 441336910,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\wenshu-voice-integration-20270102",
+      "path": "out-full",
+      "reason": "ignored rebuildable build dir",
+      "status": "removed",
+      "files": 224,
+      "bytes": 285429370,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\wenshu-voice-integration-20270102",
+      "path": "VMenuSettingsRs/target",
+      "reason": "ignored Rust build cache",
+      "status": "removed",
+      "files": 280,
+      "bytes": 265874712,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\say-it-fullscreen\\.worktrees\\feat-wenshu-voice",
+      "path": "node_modules",
+      "reason": "ignored frontend dependency install",
+      "status": "removed",
+      "files": 16104,
+      "bytes": 198185250,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\say-it-fullscreen\\.worktrees\\feat-wenshu-voice",
+      "path": "src-tauri/target",
+      "reason": "ignored Rust build cache",
+      "status": "removed",
+      "files": 33,
+      "bytes": 144031185,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\say-it-fullscreen\\.worktrees\\feat-wenshu-voice",
+      "path": "src-tauri/binaries",
+      "reason": "ignored built sidecar binaries",
+      "status": "removed",
+      "files": 2,
+      "bytes": 48124416,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\say-it-fullscreen\\.worktrees\\feat-wenshu-voice",
+      "path": "ui/dist",
+      "reason": "ignored frontend build output",
+      "status": "removed",
+      "files": 64,
+      "bytes": 3227606,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/archive-build-20270102/research-archive",
+      "reason": "staging copy of published archive",
+      "status": "removed",
+      "files": 753,
+      "bytes": 82318640,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/archive-build-20270102/Wenshu-research-archive-20270102-v2.zip",
+      "reason": "local copy of published release asset",
+      "status": "removed",
+      "files": 0,
+      "bytes": 0,
+      "existsAfter": false
+    },
+    {
+      "scope": "D:\\VibeCoding\\微信输入法逆向",
+      "path": "output/archive-build-20270102/archive.json",
+      "reason": "stale v1 archive metadata",
+      "status": "removed",
+      "files": 0,
+      "bytes": 0,
+      "existsAfter": false
+    }
+  ]
+}
