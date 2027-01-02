@@ -20,6 +20,7 @@
 -- 绝不把 librime quality 与 logprob 相加。
 local M = {}
 local composition_context = require("composition_context")
+local pinyin_correction = require("pinyin_correction")
 
 local MODEL_LIMIT = 12
 local MAX_TEXT_CHARS = 64
@@ -87,6 +88,7 @@ local function read_cfg(env)
     no_context_strength = no_context_strength,
     nova_bonus = nova_bonus,
     nova_max_gap = nova_max_gap,
+    transpose_correction = cfg(c, "get_bool", "transpose_correction", true),
   }
 end
 
@@ -694,6 +696,18 @@ function M.func(input, env)
     nova_text = ""
     env._pf_cache = nil
   end
+  local correction = ""
+  set(ctx, "prediction/correction", "")
+  if ok and cfg.enabled and cfg.mode ~= "off" and cfg.strength > 0 and cfg.transpose_correction then
+    local correction_ok, corrected, spelling = pcall(pinyin_correction.apply, out, ctx, raw, env, nova_text)
+    if correction_ok then
+      out, correction = corrected, spelling
+      if correction ~= "" then
+        source, status, top, nova_text = "dictionary", "corrected", out[1].text, ""
+      end
+    end
+  end
+  set(ctx, "prediction/correction", correction)
   -- 必须在 yield 之前发布：下游 badge 会在拿到候选时立即读这些属性。
   set(ctx, "prediction/source", source)
   set(ctx, "prediction/status", status)
