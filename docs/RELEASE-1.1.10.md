@@ -13,3 +13,16 @@
 本机自动部署遭遇 Program Files 写权限拒绝，旧安装仍在运行。安装新版需管理员权限；新 TSF 需新开应用/下一次登录加载，勿强杀正在使用的应用。用户中止桌面自动化后未恢复 GUI，按 Win 键及真实冷启动仍待实机验证。
 
 完整根因、方法、证据与限制见 [通用修复报告](CONTEXT-STARTUP-GENERAL-FIX-20270102.md)。安装包摘要与发布验证将随产物归档。
+
+## 发布产物与验证
+
+干净构建 `ea87471`，`gitDirtyFiles=0`、`missing=[]`、`unwiredFilters=[]`；宿主 commit/run 和六项摘要记录在 `build-info.json.nativeRuntime`。Inno Setup 生成版本 1.1.10.0，存在继承的“管理员安装涉及 per-user 区域”编译警告，未将其隐去；不同管理员账号安装的行为尚未验收。
+
+- `WenshuIME-Setup-1.1.10.exe`：202,247,236 字节，SHA-256 `4D77DA90DAF29FA6459262A4B285FD1E9BBC3FCB2E162B790169A34C6E6C1144`。
+- `WenshuIME-1.1.10.zip`：210,869,511 字节，SHA-256 `91ED7DA8E1D68BFB9C76A34D736F9BD3B3462765E152EA2808CC5E5F00DF3D50`。
+- `Wenshu-native-runtime-1.1.10.zip`：六个已钉住 native 二进制，SHA-256 `992931EE744F09FB65A7003CD59710BEDCB5C9E7FB19FFC376397495456F1CAA`。
+- `Wenshu-native-source-1.1.10.zip`：本次对应插件源码/头文件/CMake/来源说明，SHA-256 `01EE786BF80B81926A3CA2AF2BB752504990C2D8CEB2042A5932F45337F2B218`。
+
+13/13 隔离文件安装/升级/篡改拒绝；SourceRehearsal 自检 36/36（明确跳过注册表和进程）。ZIP 225 条目、221 个清单文件全部摘要一致，无外部小狼毫二进制和用户词库文件。全新 ASCII/中文用户目录以包内源配置重新部署，`nova_lm_ready=1`、`prediction/status=ok`，可完整选中上屏“有”“终止和发送”，无用户目录模型副本，使用包内共享模型。不是第二台电脑系统安装或实际 TSF 窗口验收。
+
+本机证据：调研目录 `output/general-fix-20270102/package-validation.json`、`package-verify.log`、`zip-validation.json`、`package-fresh/ascii.json`、`package-fresh/unicode.json`、`package-build-final.log`。
