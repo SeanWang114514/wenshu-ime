@@ -1,0 +1,14 @@
+ M src-tauri/src/desktop/floating_orb.rs
+ M src-tauri/src/desktop/mouse_gesture.rs
+ M src-tauri/src/desktop/mouse_gesture/scheduling_tests.rs
+ M src-tauri/src/persistence.rs
+ M src-tauri/src/state.rs
+ M ui/src/i18n/locales/en/dictation.ts
+ M ui/src/i18n/locales/zh-Hant/dictation.ts
+ M ui/src/i18n/locales/zh/dictation.ts
+ M ui/src/lib/tauri.ts
+ M ui/src/store/useMouseGestureStore.test.ts
+ M ui/src/store/useMouseGestureStore.ts
+ M ui/src/views/dictation/DictationSections.tsx
+?? src-tauri/src/desktop/mouse_gesture/fullscreen.rs
+?? ui/src/views/dictation/DictationSections.test.tsx

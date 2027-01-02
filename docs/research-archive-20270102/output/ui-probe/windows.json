@@ -1,0 +1,548 @@
+[
+  {
+    "hwnd": 2820230,
+    "pid": 10580,
+    "cls": "ThumbnailDeviceHelperWnd",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "hwnd": 2427268,
+    "pid": 10580,
+    "cls": "ThumbnailDeviceHelperWnd",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "hwnd": 131920,
+    "pid": 10580,
+    "cls": "ThumbnailDeviceHelperWnd",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "hwnd": 591804,
+    "pid": 10580,
+    "cls": "ThumbnailDeviceHelperWnd",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "hwnd": 3015350,
+    "pid": 15408,
+    "cls": "Tauri Window",
+    "title": "fly-island",
+    "visible": true,
+    "rect": [
+      455,
+      -33,
+      2105,
+      657
+    ]
+  },
+  {
+    "hwnd": 3015824,
+    "pid": 24604,
+    "cls": "ATL:00007FF6F8A03DD0",
+    "title": "",
+    "visible": false,
+    "rect": [
+      660,
+      1144,
+      708,
+      1192
+    ]
+  },
+  {
+    "hwnd": 65932,
+    "pid": 10580,
+    "cls": "Shell_TrayWnd",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      1368,
+      2560,
+      1440
+    ]
+  },
+  {
+    "hwnd": 66276,
+    "pid": 10580,
+    "cls": "ATL:00007FFD6113A050",
+    "title": "",
+    "visible": false,
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "hwnd": 6163512,
+    "pid": 5980,
+    "cls": "Chrome_WidgetWin_1",
+    "title": "使用记录 - F-AI Hub - Google Chrome",
+    "visible": true,
+    "rect": [
+      -11,
+      -11,
+      2571,
+      1379
+    ]
+  },
+  {
+    "hwnd": 985104,
+    "pid": 18108,
+    "cls": "Qt51519QWindowIcon",
+    "title": "网易UU远程",
+    "visible": true,
+    "rect": [
+      590,
+      174,
+      1970,
+      1194
+    ]
+  },
+  {
+    "hwnd": 526320,
+    "pid": 1932,
+    "cls": "Chrome_WidgetWin_1",
+    "title": "仅保留上方的 UI 界面 — DeepSeek Harness",
+    "visible": true,
+    "rect": [
+      -11,
+      -11,
+      2571,
+      1379
+    ]
+  },
+  {
+    "hwnd": 66790,
+    "pid": 15576,
+    "cls": "WailsWebviewWindow",
+    "title": "magpie",
+    "visible": true,
+    "rect": [
+      -11,
+      -11,
+      2571,
+      1379
+    ]
+  },
+  {
+    "hwnd": 395866,
+    "pid": 12860,
+    "cls": "Qt51514QWindowIcon",
+    "title": "微信",
+    "visible": true,
+    "rect": [
+      609,
+      239,
+      1951,
+      1212
+    ]
+  },
+  {
+    "hwnd": 525638,
+    "pid": 2792,
+    "cls": "WenshuBrandStatusTray",
+    "title": "",
+    "visible": false,
+    "rect": [
+      0,
+      0,
+      204,
+      59
+    ]
+  },
+  {
+    "hwnd": 788136,
+    "pid": 24604,
+    "cls": "TrayIconClass",
+    "title": "",
+    "visible": false,
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "hwnd": 2885666,
+    "pid": 24604,
+    "cls": "WenshuIPCWindow_1.0",
+    "title": "WenshuIPCWindow_1.0",
+    "visible": false,
+    "rect": [
+      76,
+      76,
+      1996,
+      1073
+    ]
+  },
+  {
+    "hwnd": 2494060,
+    "pid": 24604,
+    "cls": "GDI+ Hook Window Class",
+    "title": "GDI+ Window (WenshuServer.exe)",
+    "visible": false,
+    "rect": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "hwnd": 655458,
+    "pid": 15408,
+    "cls": "com.flyisland.app-sic",
+    "title": "com.flyisland.app-siw",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      22,
+      22
+    ]
+  },
+  {
+    "hwnd": 2360438,
+    "pid": 15408,
+    "cls": "Tao Thread Event Target",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      22,
+      22
+    ]
+  },
+  {
+    "hwnd": 460972,
+    "pid": 23496,
+    "cls": "com.henjicc.sayit-sic",
+    "title": "com.henjicc.sayit-siw",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      22,
+      22
+    ]
+  },
+  {
+    "hwnd": 788864,
+    "pid": 23496,
+    "cls": "Tao Thread Event Target",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      22,
+      22
+    ]
+  },
+  {
+    "hwnd": 67698,
+    "pid": 8036,
+    "cls": "NarratorHelperWindow",
+    "title": "",
+    "visible": true,
+    "rect": [
+      -48000,
+      -48000,
+      -47976,
+      -47976
+    ]
+  },
+  {
+    "hwnd": 66928,
+    "pid": 16652,
+    "cls": "Windows.UI.Core.CoreWindow",
+    "title": "Windows 输入体验",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      2560,
+      1440
+    ]
+  },
+  {
+    "hwnd": 66610,
+    "pid": 9456,
+    "cls": "ATL:00007FFD78B9E0C0",
+    "title": "",
+    "visible": false,
+    "rect": [
+      266,
+      266,
+      2186,
+      1263
+    ]
+  },
+  {
+    "hwnd": 66602,
+    "pid": 9456,
+    "cls": "ATL:00007FFD78B9E0C0",
+    "title": "",
+    "visible": false,
+    "rect": [
+      228,
+      228,
+      2148,
+      1225
+    ]
+  },
+  {
+    "hwnd": 66594,
+    "pid": 9456,
+    "cls": "ATL:00007FFD78B9E0C0",
+    "title": "",
+    "visible": false,
+    "rect": [
+      190,
+      190,
+      2110,
+      1187
+    ]
+  },
+  {
+    "hwnd": 66558,
+    "pid": 9456,
+    "cls": "ATL:00007FFD78B9E0C0",
+    "title": "",
+    "visible": false,
+    "rect": [
+      152,
+      152,
+      2072,
+      1149
+    ]
+  },
+  {
+    "hwnd": 66474,
+    "pid": 13852,
+    "cls": "ATL:00007FF7C50EBF30",
+    "title": "",
+    "visible": false,
+    "rect": [
+      108,
+      36,
+      540,
+      180
+    ]
+  },
+  {
+    "hwnd": 132002,
+    "pid": 13852,
+    "cls": "ATL:00007FF7C50EB250",
+    "title": "",
+    "visible": false,
+    "rect": [
+      108,
+      144,
+      540,
+      720
+    ]
+  },
+  {
+    "hwnd": 197376,
+    "pid": 2996,
+    "cls": "ATL:00007FF744E10A00",
+    "title": "",
+    "visible": false,
+    "rect": [
+      108,
+      36,
+      540,
+      180
+    ]
+  },
+  {
+    "hwnd": 66086,
+    "pid": 10160,
+    "cls": "Tao Thread Event Target",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      22,
+      22
+    ]
+  },
+  {
+    "hwnd": 66064,
+    "pid": 10580,
+    "cls": "DummyDWMListenerWindow",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "hwnd": 66058,
+    "pid": 10580,
+    "cls": "EdgeUiInputTopWndClass",
+    "title": "",
+    "visible": true,
+    "rect": [
+      23,
+      0,
+      2560,
+      4
+    ]
+  },
+  {
+    "hwnd": 66030,
+    "pid": 10580,
+    "cls": "DummyDWMListenerWindow",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "hwnd": 66028,
+    "pid": 10580,
+    "cls": "DummyDWMListenerWindow",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "hwnd": 66026,
+    "pid": 10580,
+    "cls": "DummyDWMListenerWindow",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "hwnd": 66024,
+    "pid": 10580,
+    "cls": "DummyDWMListenerWindow",
+    "title": "",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "hwnd": 330412,
+    "pid": 11916,
+    "cls": "SDL_app",
+    "title": "好友列表",
+    "visible": true,
+    "rect": [
+      -32000,
+      -32000,
+      -31763,
+      -31961
+    ]
+  },
+  {
+    "hwnd": 67414,
+    "pid": 13864,
+    "cls": "RainmeterMeterWindow",
+    "title": "C:\\Users\\SeanWang\\Documents\\Rainmeter\\Skins\\Welfare\\Visualizer\\Visualizer.ini",
+    "visible": true,
+    "rect": [
+      849,
+      179,
+      1385,
+      239
+    ]
+  },
+  {
+    "hwnd": 67404,
+    "pid": 13864,
+    "cls": "RainmeterMeterWindow",
+    "title": "C:\\Users\\SeanWang\\Documents\\Rainmeter\\Skins\\Welfare\\Clock\\Clock.ini",
+    "visible": true,
+    "rect": [
+      1005,
+      0,
+      1521,
+      294
+    ]
+  },
+  {
+    "hwnd": 65974,
+    "pid": 10580,
+    "cls": "Progman",
+    "title": "Program Manager",
+    "visible": true,
+    "rect": [
+      0,
+      0,
+      2560,
+      1440
+    ]
+  },
+  {
+    "hwnd": 394568,
+    "pid": 2792,
+    "cls": "IME",
+    "title": "Default IME",
+    "visible": false,
+    "rect": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

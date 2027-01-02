@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2027-01-02T13:33:01.4934220+08:00",
+  "baselineArchive": "D:\\VibeCoding\\wenshu-fix-20270102\\out\\WenshuIME-1.1.10.zip",
+  "baselineSha256": "91ed7da8e1d68bfb9c76a34d736f9bd3b3462765e152ea2808cc5e5f00df3d50",
+  "note": "Old stage model was missing; comparison uses the complete published 1.1.10 ZIP, not the incomplete stage.",
+  "files": [
+    {
+      "path": "bin/rime.dll",
+      "unchanged": true,
+      "sha256": "66cf04ddb38dd854e13e631f1f1b19b295e7e160e43c469d251e9890f2977c21"
+    },
+    {
+      "path": "bin/WenshuServer.exe",
+      "unchanged": true,
+      "sha256": "d5bf695af76062d109a0517bca13bb9b9448d944afe0fab3de420581e88bf60b"
+    },
+    {
+      "path": "bin/wenshu.dll",
+      "unchanged": true,
+      "sha256": "6f011b1ff24088e886886b3802470ffb855351ed743e6c35780121849b18a42f"
+    },
+    {
+      "path": "bin/wenshux64.dll",
+      "unchanged": true,
+      "sha256": "9cc050d64a51f9f6201b71cc7d27c76feedd171ef93db30fee77a2e8723c9470"
+    },
+    {
+      "path": "user/lua/prediction_filter.lua",
+      "unchanged": true,
+      "sha256": "d962d440b2874cf8640e7ccbf589ca561c364922e637b58bec3a9a4286370b60"
+    },
+    {
+      "path": "user/lua/prediction_capture.lua",
+      "unchanged": true,
+      "sha256": "5fef32a77f37ae0386931fc6127ad3f93761b88fe2d220cdd59b8851fa3494a3"
+    },
+    {
+      "path": "user/lua/nova_bridge.lua",
+      "unchanged": true,
+      "sha256": "1b3b14d78b0699b1c370c2cf8e121eb84afae6d8d1a3a9e241d7668e6dc5ebc3"
+    },
+    {
+      "path": "user/lua/composition_context.lua",
+      "unchanged": true,
+      "sha256": "a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb"
+    },
+    {
+      "path": "shared/nova_lm/gpt2.gguf",
+      "unchanged": true,
+      "sha256": "b72e0c8728e05454677373c700aba7860c8595c589d73b39683e3de2671708e3"
+    },
+    {
+      "path": "shared/nova_lm/charmap.tsv",
+      "unchanged": true,
+      "sha256": "dd2acac0bbf15361653be94d6fe74736f38ed365702b1d7b799167b3366e77a6"
+    }
+  ],
+  "allUnchanged": true
+}

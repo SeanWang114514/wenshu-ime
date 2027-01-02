@@ -1,0 +1,3645 @@
+{
+  "name": "legacy147",
+  "source_files": [
+    "prediction_holdout_v2_dev.json",
+    "prediction_holdout_v2_test.json",
+    "prediction_holdout_sentence_regression.json",
+    "prediction_fusion_diagnostics.json",
+    "prediction_fusion_holdout.json"
+  ],
+  "cases": [
+    {
+      "id": "v2-003",
+      "context": "海内存知己天涯若",
+      "context_parts": [
+        [
+          "hainei",
+          "海内"
+        ],
+        [
+          "cun",
+          "存"
+        ],
+        [
+          "zhiji",
+          "知己"
+        ],
+        [
+          "tianya",
+          "天涯"
+        ],
+        [
+          "ruo",
+          "若"
+        ]
+      ],
+      "input": "bilin",
+      "target": "比邻",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-006",
+      "context": "无可奈何花落去似曾相识燕",
+      "context_parts": [
+        [
+          "wukenaihe",
+          "无可奈何"
+        ],
+        [
+          "hualuoqu",
+          "花落去"
+        ],
+        [
+          "sicengxiangshi",
+          "似曾相识"
+        ],
+        [
+          "yan",
+          "燕"
+        ]
+      ],
+      "input": "guilai",
+      "target": "归来",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-007",
+      "context": "大漠孤烟直长河",
+      "context_parts": [
+        [
+          "damo",
+          "大漠"
+        ],
+        [
+          "guyan",
+          "孤烟"
+        ],
+        [
+          "zhi",
+          "直"
+        ],
+        [
+          "changhe",
+          "长河"
+        ]
+      ],
+      "input": "luori",
+      "target": "落日",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-010",
+      "context": "落霞与孤鹜齐飞秋水共长天",
+      "context_parts": [
+        [
+          "luoxia",
+          "落霞"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "guwu",
+          "孤鹜"
+        ],
+        [
+          "qifei",
+          "齐飞"
+        ],
+        [
+          "qiushui",
+          "秋水"
+        ],
+        [
+          "gong",
+          "共"
+        ],
+        [
+          "changtian",
+          "长天"
+        ]
+      ],
+      "input": "yise",
+      "target": "一色",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-014",
+      "context": "周末我们全家去",
+      "context_parts": [
+        [
+          "zhoumo",
+          "周末"
+        ],
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "quanjia",
+          "全家"
+        ],
+        [
+          "qu",
+          "去"
+        ]
+      ],
+      "input": "gongyuan",
+      "target": "公园",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-016",
+      "context": "他每天晚上坚持",
+      "context_parts": [
+        [
+          "ta",
+          "他"
+        ],
+        [
+          "meitian",
+          "每天"
+        ],
+        [
+          "wanshang",
+          "晚上"
+        ],
+        [
+          "jianchi",
+          "坚持"
+        ]
+      ],
+      "input": "paobu",
+      "target": "跑步",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-024",
+      "context": "路上注意",
+      "context_parts": [
+        [
+          "lushang",
+          "路上"
+        ],
+        [
+          "zhuyi",
+          "注意"
+        ]
+      ],
+      "input": "anquan",
+      "target": "安全",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-029",
+      "context": "别担心一切都会好",
+      "context_parts": [
+        [
+          "bie",
+          "别"
+        ],
+        [
+          "danxin",
+          "担心"
+        ],
+        [
+          "yiqie",
+          "一切"
+        ],
+        [
+          "dou",
+          "都"
+        ],
+        [
+          "huihao",
+          "会好"
+        ]
+      ],
+      "input": "qilai",
+      "target": "起来",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-031",
+      "context": "周末有空一起",
+      "context_parts": [
+        [
+          "zhoumo",
+          "周末"
+        ],
+        [
+          "youkong",
+          "有空"
+        ],
+        [
+          "yiqi",
+          "一起"
+        ]
+      ],
+      "input": "guangjie",
+      "target": "逛街",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-032",
+      "context": "这家店的咖啡味道",
+      "context_parts": [
+        [
+          "zhejia",
+          "这家"
+        ],
+        [
+          "dian",
+          "店"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "kafei",
+          "咖啡"
+        ],
+        [
+          "weidao",
+          "味道"
+        ]
+      ],
+      "input": "henhao",
+      "target": "很好",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-035",
+      "context": "弟弟正在房间里写",
+      "context_parts": [
+        [
+          "didi",
+          "弟弟"
+        ],
+        [
+          "zhengzai",
+          "正在"
+        ],
+        [
+          "fangjian",
+          "房间"
+        ],
+        [
+          "li",
+          "里"
+        ],
+        [
+          "xie",
+          "写"
+        ]
+      ],
+      "input": "zuoye",
+      "target": "作业",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-038",
+      "context": "我们打算下个月去",
+      "context_parts": [
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "dasuan",
+          "打算"
+        ],
+        [
+          "xiageyue",
+          "下个月"
+        ],
+        [
+          "qu",
+          "去"
+        ]
+      ],
+      "input": "lvyou",
+      "target": "旅游",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-041",
+      "context": "他昨天晚上睡得很",
+      "context_parts": [
+        [
+          "ta",
+          "他"
+        ],
+        [
+          "zuotian",
+          "昨天"
+        ],
+        [
+          "wanshang",
+          "晚上"
+        ],
+        [
+          "shui",
+          "睡"
+        ],
+        [
+          "de",
+          "得"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "wan",
+      "target": "晚",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-043",
+      "context": "请把桌子上的书收",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "ba",
+          "把"
+        ],
+        [
+          "zhuozi",
+          "桌子"
+        ],
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shu",
+          "书"
+        ],
+        [
+          "shou",
+          "收"
+        ]
+      ],
+      "input": "qilai",
+      "target": "起来",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-052",
+      "context": "这段代码的运行",
+      "context_parts": [
+        [
+          "zheduan",
+          "这段"
+        ],
+        [
+          "daima",
+          "代码"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "yunxing",
+          "运行"
+        ]
+      ],
+      "input": "xingneng",
+      "target": "性能",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-057",
+      "context": "我们需要进一步",
+      "context_parts": [
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "xuyao",
+          "需要"
+        ],
+        [
+          "jinyibu",
+          "进一步"
+        ]
+      ],
+      "input": "taolun",
+      "target": "讨论",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-061",
+      "context": "接口返回的错误",
+      "context_parts": [
+        [
+          "jiekou",
+          "接口"
+        ],
+        [
+          "fanhui",
+          "返回"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "cuowu",
+          "错误"
+        ]
+      ],
+      "input": "xinxi",
+      "target": "信息",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-062",
+      "context": "请确认线上的",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "queren",
+          "确认"
+        ],
+        [
+          "xianshang",
+          "线上"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "input": "shuju",
+      "target": "数据",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-063",
+      "context": "我们正在优化系统",
+      "context_parts": [
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "zhengzai",
+          "正在"
+        ],
+        [
+          "youhua",
+          "优化"
+        ],
+        [
+          "xitong",
+          "系统"
+        ]
+      ],
+      "input": "xingneng",
+      "target": "性能",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-064",
+      "context": "请把日志文件",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "ba",
+          "把"
+        ],
+        [
+          "rizhi",
+          "日志"
+        ],
+        [
+          "wenjian",
+          "文件"
+        ]
+      ],
+      "input": "baocun",
+      "target": "保存",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-067",
+      "context": "请在提交代码之前先",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "tijiao",
+          "提交"
+        ],
+        [
+          "daima",
+          "代码"
+        ],
+        [
+          "zhiqian",
+          "之前"
+        ],
+        [
+          "xian",
+          "先"
+        ]
+      ],
+      "input": "ceshi",
+      "target": "测试",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-068",
+      "context": "防火墙拦截了异常",
+      "context_parts": [
+        [
+          "fanghuoqiang",
+          "防火墙"
+        ],
+        [
+          "lanjie",
+          "拦截"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "yichang",
+          "异常"
+        ]
+      ],
+      "input": "qingqiu",
+      "target": "请求",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-075",
+      "context": "麻烦你帮我看",
+      "context_parts": [
+        [
+          "mafan",
+          "麻烦"
+        ],
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "bang",
+          "帮"
+        ],
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "kan",
+          "看"
+        ]
+      ],
+      "input": "yixia",
+      "target": "一下",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-085",
+      "context": "我们最好提前做",
+      "context_parts": [
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "zuihao",
+          "最好"
+        ],
+        [
+          "tiqian",
+          "提前"
+        ],
+        [
+          "zuo",
+          "做"
+        ]
+      ],
+      "input": "zhunbei",
+      "target": "准备",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-086",
+      "context": "他一上午都在",
+      "context_parts": [
+        [
+          "ta",
+          "他"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "shangwu",
+          "上午"
+        ],
+        [
+          "dou",
+          "都"
+        ],
+        [
+          "zai",
+          "在"
+        ]
+      ],
+      "input": "mang",
+      "target": "忙",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-087",
+      "context": "你们两个人都别",
+      "context_parts": [
+        [
+          "nimen",
+          "你们"
+        ],
+        [
+          "liangge",
+          "两个"
+        ],
+        [
+          "ren",
+          "人"
+        ],
+        [
+          "dou",
+          "都"
+        ],
+        [
+          "bie",
+          "别"
+        ]
+      ],
+      "input": "zou",
+      "target": "走",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-089",
+      "context": "你要是不去我也不",
+      "context_parts": [
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "yaoshi",
+          "要是"
+        ],
+        [
+          "bu",
+          "不"
+        ],
+        [
+          "qu",
+          "去"
+        ],
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "bu",
+          "不"
+        ]
+      ],
+      "input": "qu",
+      "target": "去",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-090",
+      "context": "这次考试的题目很",
+      "context_parts": [
+        [
+          "zheci",
+          "这次"
+        ],
+        [
+          "kaoshi",
+          "考试"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "timu",
+          "题目"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "nan",
+      "target": "难",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-096",
+      "context": "",
+      "context_parts": [],
+      "input": "xuexi",
+      "target": "学习",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-097",
+      "context": "",
+      "context_parts": [],
+      "input": "shenghuo",
+      "target": "生活",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-099",
+      "context": "",
+      "context_parts": [],
+      "input": "diannao",
+      "target": "电脑",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-105",
+      "context": "",
+      "context_parts": [],
+      "input": "zhongguo",
+      "target": "中国",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-109",
+      "context": "今天心情很",
+      "context_parts": [
+        [
+          "jintian",
+          "今天"
+        ],
+        [
+          "xinqing",
+          "心情"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "hao",
+      "target": "好",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-116",
+      "context": "他正在吃米",
+      "context_parts": [
+        [
+          "ta",
+          "他"
+        ],
+        [
+          "zhengzai",
+          "正在"
+        ],
+        [
+          "chi",
+          "吃"
+        ],
+        [
+          "mi",
+          "米"
+        ]
+      ],
+      "input": "fan",
+      "target": "饭",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-117",
+      "context": "她笑得很",
+      "context_parts": [
+        [
+          "ta",
+          "她"
+        ],
+        [
+          "xiao",
+          "笑"
+        ],
+        [
+          "de",
+          "得"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "tian",
+      "target": "甜",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-119",
+      "context": "你走路慢一",
+      "context_parts": [
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "zoulu",
+          "走路"
+        ],
+        [
+          "man",
+          "慢"
+        ],
+        [
+          "yi",
+          "一"
+        ]
+      ],
+      "input": "dian",
+      "target": "点",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-001",
+      "context": "举头望明月低头思",
+      "context_parts": [
+        [
+          "jutou",
+          "举头"
+        ],
+        [
+          "wang",
+          "望"
+        ],
+        [
+          "mingyue",
+          "明月"
+        ],
+        [
+          "ditou",
+          "低头"
+        ],
+        [
+          "si",
+          "思"
+        ]
+      ],
+      "input": "guxiang",
+      "target": "故乡",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-002",
+      "context": "春眠不觉晓处处闻",
+      "context_parts": [
+        [
+          "chunmian",
+          "春眠"
+        ],
+        [
+          "bujue",
+          "不觉"
+        ],
+        [
+          "xiao",
+          "晓"
+        ],
+        [
+          "chuchu",
+          "处处"
+        ],
+        [
+          "wen",
+          "闻"
+        ]
+      ],
+      "input": "tiniao",
+      "target": "啼鸟",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-004",
+      "context": "人生自古谁无死留取丹心照",
+      "context_parts": [
+        [
+          "rensheng",
+          "人生"
+        ],
+        [
+          "zigu",
+          "自古"
+        ],
+        [
+          "shei",
+          "谁"
+        ],
+        [
+          "wu",
+          "无"
+        ],
+        [
+          "si",
+          "死"
+        ],
+        [
+          "liuqu",
+          "留取"
+        ],
+        [
+          "danxin",
+          "丹心"
+        ],
+        [
+          "zhao",
+          "照"
+        ]
+      ],
+      "input": "hanqing",
+      "target": "汗青",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-005",
+      "context": "但愿人长久千里共",
+      "context_parts": [
+        [
+          "danyuan",
+          "但愿"
+        ],
+        [
+          "ren",
+          "人"
+        ],
+        [
+          "changjiu",
+          "长久"
+        ],
+        [
+          "qianli",
+          "千里"
+        ],
+        [
+          "gong",
+          "共"
+        ]
+      ],
+      "input": "chanjuan",
+      "target": "婵娟",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-008",
+      "context": "接天莲叶无穷碧映日",
+      "context_parts": [
+        [
+          "jietian",
+          "接天"
+        ],
+        [
+          "lianye",
+          "莲叶"
+        ],
+        [
+          "wuqiongbi",
+          "无穷碧"
+        ],
+        [
+          "yingri",
+          "映日"
+        ]
+      ],
+      "input": "hehua",
+      "target": "荷花",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-009",
+      "context": "会当凌绝顶一览",
+      "context_parts": [
+        [
+          "huidang",
+          "会当"
+        ],
+        [
+          "lingjueding",
+          "凌绝顶"
+        ],
+        [
+          "yilan",
+          "一览"
+        ]
+      ],
+      "input": "zhongshan",
+      "target": "众山",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-011",
+      "context": "大江东去浪淘尽千古风流",
+      "context_parts": [
+        [
+          "dajiangdongqu",
+          "大江东去"
+        ],
+        [
+          "langtaojin",
+          "浪淘尽"
+        ],
+        [
+          "qiangu",
+          "千古"
+        ],
+        [
+          "fengliu",
+          "风流"
+        ]
+      ],
+      "input": "renwu",
+      "target": "人物",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-012",
+      "context": "遥知兄弟登高处遍插茱萸少",
+      "context_parts": [
+        [
+          "yaozhi",
+          "遥知"
+        ],
+        [
+          "xiongdi",
+          "兄弟"
+        ],
+        [
+          "denggaochu",
+          "登高处"
+        ],
+        [
+          "bianchazhuyu",
+          "遍插茱萸"
+        ],
+        [
+          "shao",
+          "少"
+        ]
+      ],
+      "input": "yiren",
+      "target": "一人",
+      "tags": [
+        "poetry"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-013",
+      "context": "今天早上我喝了",
+      "context_parts": [
+        [
+          "jintian",
+          "今天"
+        ],
+        [
+          "zaoshang",
+          "早上"
+        ],
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "hele",
+          "喝了"
+        ]
+      ],
+      "input": "doujiang",
+      "target": "豆浆",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-015",
+      "context": "外面下雨了记得带",
+      "context_parts": [
+        [
+          "waimian",
+          "外面"
+        ],
+        [
+          "xiayule",
+          "下雨了"
+        ],
+        [
+          "jide",
+          "记得"
+        ],
+        [
+          "dai",
+          "带"
+        ]
+      ],
+      "input": "yusan",
+      "target": "雨伞",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-017",
+      "context": "妈妈在厨房做",
+      "context_parts": [
+        [
+          "mama",
+          "妈妈"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "chufang",
+          "厨房"
+        ],
+        [
+          "zuo",
+          "做"
+        ]
+      ],
+      "input": "wanfan",
+      "target": "晚饭",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-018",
+      "context": "我刚刚收到你的",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "ganggang",
+          "刚刚"
+        ],
+        [
+          "shoudao",
+          "收到"
+        ],
+        [
+          "nide",
+          "你的"
+        ]
+      ],
+      "input": "youjian",
+      "target": "邮件",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-019",
+      "context": "明天上午九点开始",
+      "context_parts": [
+        [
+          "mingtian",
+          "明天"
+        ],
+        [
+          "shangwu",
+          "上午"
+        ],
+        [
+          "jiudian",
+          "九点"
+        ],
+        [
+          "kaishi",
+          "开始"
+        ]
+      ],
+      "input": "huiyi",
+      "target": "会议",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-020",
+      "context": "请帮我把窗户",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "bang",
+          "帮"
+        ],
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "ba",
+          "把"
+        ],
+        [
+          "chuanghu",
+          "窗户"
+        ]
+      ],
+      "input": "guanhao",
+      "target": "关好",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-021",
+      "context": "这家超市的水果很",
+      "context_parts": [
+        [
+          "zhejia",
+          "这家"
+        ],
+        [
+          "chaoshi",
+          "超市"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shuiguo",
+          "水果"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "xinxian",
+      "target": "新鲜",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-022",
+      "context": "他说话的声音很",
+      "context_parts": [
+        [
+          "ta",
+          "他"
+        ],
+        [
+          "shuohua",
+          "说话"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shengyin",
+          "声音"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "haoting",
+      "target": "好听",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-023",
+      "context": "时间不早了早点",
+      "context_parts": [
+        [
+          "shijian",
+          "时间"
+        ],
+        [
+          "buzaole",
+          "不早了"
+        ],
+        [
+          "zaodian",
+          "早点"
+        ]
+      ],
+      "input": "xiuxi",
+      "target": "休息",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-025",
+      "context": "麻烦你稍等",
+      "context_parts": [
+        [
+          "mafan",
+          "麻烦"
+        ],
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "shaodeng",
+          "稍等"
+        ]
+      ],
+      "input": "yixia",
+      "target": "一下",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-026",
+      "context": "这个价格确实有点",
+      "context_parts": [
+        [
+          "zhege",
+          "这个"
+        ],
+        [
+          "jiage",
+          "价格"
+        ],
+        [
+          "queshi",
+          "确实"
+        ],
+        [
+          "youdian",
+          "有点"
+        ]
+      ],
+      "input": "gui",
+      "target": "贵",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-027",
+      "context": "我马上就到",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "mashang",
+          "马上"
+        ],
+        [
+          "jiu",
+          "就"
+        ],
+        [
+          "dao",
+          "到"
+        ]
+      ],
+      "input": "menkou",
+      "target": "门口",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-028",
+      "context": "记得按时吃",
+      "context_parts": [
+        [
+          "jide",
+          "记得"
+        ],
+        [
+          "anshi",
+          "按时"
+        ],
+        [
+          "chi",
+          "吃"
+        ]
+      ],
+      "input": "yao",
+      "target": "药",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-030",
+      "context": "你能帮我拿一下",
+      "context_parts": [
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "neng",
+          "能"
+        ],
+        [
+          "bang",
+          "帮"
+        ],
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "na",
+          "拿"
+        ],
+        [
+          "yixia",
+          "一下"
+        ]
+      ],
+      "input": "kuaidi",
+      "target": "快递",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-033",
+      "context": "我想买一件新",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "xiang",
+          "想"
+        ],
+        [
+          "mai",
+          "买"
+        ],
+        [
+          "yijian",
+          "一件"
+        ],
+        [
+          "xin",
+          "新"
+        ]
+      ],
+      "input": "yifu",
+      "target": "衣服",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-034",
+      "context": "天气预报说明天会",
+      "context_parts": [
+        [
+          "tianqiyubao",
+          "天气预报"
+        ],
+        [
+          "shuomingtian",
+          "说明天"
+        ],
+        [
+          "hui",
+          "会"
+        ]
+      ],
+      "input": "jiangwen",
+      "target": "降温",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-036",
+      "context": "爸爸每天开车去",
+      "context_parts": [
+        [
+          "baba",
+          "爸爸"
+        ],
+        [
+          "meitian",
+          "每天"
+        ],
+        [
+          "kaiche",
+          "开车"
+        ],
+        [
+          "qu",
+          "去"
+        ]
+      ],
+      "input": "shangban",
+      "target": "上班",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-037",
+      "context": "奶奶在阳台上种",
+      "context_parts": [
+        [
+          "nainai",
+          "奶奶"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "yangtai",
+          "阳台"
+        ],
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "zhong",
+          "种"
+        ]
+      ],
+      "input": "huacao",
+      "target": "花草",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-039",
+      "context": "这道菜的味道有点",
+      "context_parts": [
+        [
+          "zhedao",
+          "这道"
+        ],
+        [
+          "cai",
+          "菜"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "weidao",
+          "味道"
+        ],
+        [
+          "youdian",
+          "有点"
+        ]
+      ],
+      "input": "xian",
+      "target": "咸",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-040",
+      "context": "你别忘了出门前关",
+      "context_parts": [
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "biewangle",
+          "别忘了"
+        ],
+        [
+          "chumen",
+          "出门"
+        ],
+        [
+          "qian",
+          "前"
+        ],
+        [
+          "guan",
+          "关"
+        ]
+      ],
+      "input": "deng",
+      "target": "灯",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-042",
+      "context": "我已经把作业写",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "yijing",
+          "已经"
+        ],
+        [
+          "ba",
+          "把"
+        ],
+        [
+          "zuoye",
+          "作业"
+        ],
+        [
+          "xie",
+          "写"
+        ]
+      ],
+      "input": "wanle",
+      "target": "完了",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-044",
+      "context": "这件衣服穿起来很",
+      "context_parts": [
+        [
+          "zhei",
+          "这"
+        ],
+        [
+          "jian",
+          "件"
+        ],
+        [
+          "yifu",
+          "衣服"
+        ],
+        [
+          "chuan",
+          "穿"
+        ],
+        [
+          "qilai",
+          "起来"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "shufu",
+      "target": "舒服",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-045",
+      "context": "前面路口右转就是",
+      "context_parts": [
+        [
+          "qianmian",
+          "前面"
+        ],
+        [
+          "lukou",
+          "路口"
+        ],
+        [
+          "youzhuan",
+          "右转"
+        ],
+        [
+          "jiushi",
+          "就是"
+        ]
+      ],
+      "input": "yinhang",
+      "target": "银行",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-046",
+      "context": "我们约在地铁站",
+      "context_parts": [
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "yue",
+          "约"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "ditiezhan",
+          "地铁站"
+        ]
+      ],
+      "input": "jianmian",
+      "target": "见面",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-047",
+      "context": "今天的天气真",
+      "context_parts": [
+        [
+          "jintian",
+          "今天"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "tianqi",
+          "天气"
+        ],
+        [
+          "zhen",
+          "真"
+        ]
+      ],
+      "input": "bucuo",
+      "target": "不错",
+      "tags": [
+        "daily"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-048",
+      "context": "请汇报这个项目的",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "huibao",
+          "汇报"
+        ],
+        [
+          "zhege",
+          "这个"
+        ],
+        [
+          "xiangmu",
+          "项目"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "input": "jindu",
+      "target": "进度",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-049",
+      "context": "请先备份重要",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "xian",
+          "先"
+        ],
+        [
+          "beifen",
+          "备份"
+        ],
+        [
+          "zhongyao",
+          "重要"
+        ]
+      ],
+      "input": "shuju",
+      "target": "数据",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-050",
+      "context": "这个接口返回的",
+      "context_parts": [
+        [
+          "zhege",
+          "这个"
+        ],
+        [
+          "jiekou",
+          "接口"
+        ],
+        [
+          "fanhui",
+          "返回"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "input": "jieguo",
+      "target": "结果",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-051",
+      "context": "服务器上的",
+      "context_parts": [
+        [
+          "fuwuqi",
+          "服务器"
+        ],
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "input": "rizhi",
+      "target": "日志",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-053",
+      "context": "数据库连接出现",
+      "context_parts": [
+        [
+          "shujuku",
+          "数据库"
+        ],
+        [
+          "lianjie",
+          "连接"
+        ],
+        [
+          "chuxian",
+          "出现"
+        ]
+      ],
+      "input": "yichang",
+      "target": "异常",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-054",
+      "context": "请检查配置文件是否",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "jiancha",
+          "检查"
+        ],
+        [
+          "peizhi",
+          "配置"
+        ],
+        [
+          "wenjian",
+          "文件"
+        ],
+        [
+          "shifou",
+          "是否"
+        ]
+      ],
+      "input": "zhengque",
+      "target": "正确",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-055",
+      "context": "今天下午的会议改到",
+      "context_parts": [
+        [
+          "jintian",
+          "今天"
+        ],
+        [
+          "xiawu",
+          "下午"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "huiyi",
+          "会议"
+        ],
+        [
+          "gaidao",
+          "改到"
+        ]
+      ],
+      "input": "sandian",
+      "target": "三点",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-056",
+      "context": "请把测试结果",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "ba",
+          "把"
+        ],
+        [
+          "ceshi",
+          "测试"
+        ],
+        [
+          "jieguo",
+          "结果"
+        ]
+      ],
+      "input": "fasong",
+      "target": "发送",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-058",
+      "context": "这个版本修复了",
+      "context_parts": [
+        [
+          "zhege",
+          "这个"
+        ],
+        [
+          "banben",
+          "版本"
+        ],
+        [
+          "xiufu",
+          "修复"
+        ],
+        [
+          "le",
+          "了"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-059",
+      "context": "请及时更新到最新",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "jishi",
+          "及时"
+        ],
+        [
+          "gengxin",
+          "更新"
+        ],
+        [
+          "dao",
+          "到"
+        ],
+        [
+          "zuixin",
+          "最新"
+        ]
+      ],
+      "input": "banben",
+      "target": "版本",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-060",
+      "context": "客户希望我们尽快",
+      "context_parts": [
+        [
+          "kehu",
+          "客户"
+        ],
+        [
+          "xiwang",
+          "希望"
+        ],
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "jinkuai",
+          "尽快"
+        ]
+      ],
+      "input": "huifu",
+      "target": "回复",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-065",
+      "context": "这个问题会影响用户",
+      "context_parts": [
+        [
+          "zhege",
+          "这个"
+        ],
+        [
+          "wenti",
+          "问题"
+        ],
+        [
+          "hui",
+          "会"
+        ],
+        [
+          "yingxiang",
+          "影响"
+        ],
+        [
+          "yonghu",
+          "用户"
+        ]
+      ],
+      "input": "tiyan",
+      "target": "体验",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-066",
+      "context": "新版本增加了很多",
+      "context_parts": [
+        [
+          "xinbanben",
+          "新版本"
+        ],
+        [
+          "zengjia",
+          "增加"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "henduo",
+          "很多"
+        ]
+      ],
+      "input": "gongneng",
+      "target": "功能",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-069",
+      "context": "这个服务部署在云",
+      "context_parts": [
+        [
+          "zhege",
+          "这个"
+        ],
+        [
+          "fuwu",
+          "服务"
+        ],
+        [
+          "bushu",
+          "部署"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "yun",
+          "云"
+        ]
+      ],
+      "input": "fuwuqi",
+      "target": "服务器",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-070",
+      "context": "请将文件上传到",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "jiang",
+          "将"
+        ],
+        [
+          "wenjian",
+          "文件"
+        ],
+        [
+          "shangchuan",
+          "上传"
+        ],
+        [
+          "dao",
+          "到"
+        ]
+      ],
+      "input": "wangpan",
+      "target": "网盘",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-071",
+      "context": "这段代码需要重构一下",
+      "context_parts": [
+        [
+          "zheduan",
+          "这段"
+        ],
+        [
+          "daima",
+          "代码"
+        ],
+        [
+          "xuyao",
+          "需要"
+        ],
+        [
+          "chonggou",
+          "重构"
+        ],
+        [
+          "yixia",
+          "一下"
+        ]
+      ],
+      "input": "jiegou",
+      "target": "结构",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-072",
+      "context": "我们需要评估安全",
+      "context_parts": [
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "xuyao",
+          "需要"
+        ],
+        [
+          "pinggu",
+          "评估"
+        ],
+        [
+          "anquan",
+          "安全"
+        ]
+      ],
+      "input": "fengxian",
+      "target": "风险",
+      "tags": [
+        "tech"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-073",
+      "context": "我觉得这个方案很",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "juede",
+          "觉得"
+        ],
+        [
+          "zhege",
+          "这个"
+        ],
+        [
+          "fangan",
+          "方案"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "bucuo",
+      "target": "不错",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-074",
+      "context": "你说得很有",
+      "context_parts": [
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "shuo",
+          "说"
+        ],
+        [
+          "de",
+          "得"
+        ],
+        [
+          "hen",
+          "很"
+        ],
+        [
+          "you",
+          "有"
+        ]
+      ],
+      "input": "daoli",
+      "target": "道理",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-076",
+      "context": "我们今晚一起去",
+      "context_parts": [
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "jinwan",
+          "今晚"
+        ],
+        [
+          "yiqi",
+          "一起"
+        ],
+        [
+          "qu",
+          "去"
+        ]
+      ],
+      "input": "chifan",
+      "target": "吃饭",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-077",
+      "context": "你能不能再说",
+      "context_parts": [
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "nengbuneng",
+          "能不能"
+        ],
+        [
+          "zai",
+          "再"
+        ],
+        [
+          "shuo",
+          "说"
+        ]
+      ],
+      "input": "yibian",
+      "target": "一遍",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-078",
+      "context": "这件事没你想的那么",
+      "context_parts": [
+        [
+          "zhejianshi",
+          "这件事"
+        ],
+        [
+          "mei",
+          "没"
+        ],
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "xiang",
+          "想"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "name",
+          "那么"
+        ]
+      ],
+      "input": "jiandan",
+      "target": "简单",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-079",
+      "context": "他说的话很有",
+      "context_parts": [
+        [
+          "ta",
+          "他"
+        ],
+        [
+          "shuo",
+          "说"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "hua",
+          "话"
+        ],
+        [
+          "hen",
+          "很"
+        ],
+        [
+          "you",
+          "有"
+        ]
+      ],
+      "input": "yisi",
+      "target": "意思",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-080",
+      "context": "大家都同意这个",
+      "context_parts": [
+        [
+          "dajia",
+          "大家"
+        ],
+        [
+          "dou",
+          "都"
+        ],
+        [
+          "tongyi",
+          "同意"
+        ],
+        [
+          "zhege",
+          "这个"
+        ]
+      ],
+      "input": "xiangfa",
+      "target": "想法",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-081",
+      "context": "你怎么现在才",
+      "context_parts": [
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "zenme",
+          "怎么"
+        ],
+        [
+          "xianzai",
+          "现在"
+        ],
+        [
+          "cai",
+          "才"
+        ]
+      ],
+      "input": "huilai",
+      "target": "回来",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-082",
+      "context": "我早就告诉过",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "zaojiu",
+          "早就"
+        ],
+        [
+          "gaosu",
+          "告诉"
+        ],
+        [
+          "guo",
+          "过"
+        ]
+      ],
+      "input": "ni",
+      "target": "你",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-083",
+      "context": "这件事就这么",
+      "context_parts": [
+        [
+          "zhei",
+          "这"
+        ],
+        [
+          "jian",
+          "件"
+        ],
+        [
+          "shi",
+          "事"
+        ],
+        [
+          "jiu",
+          "就"
+        ],
+        [
+          "zheme",
+          "这么"
+        ]
+      ],
+      "input": "dingle",
+      "target": "定了",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-084",
+      "context": "你先别着急慢慢",
+      "context_parts": [
+        [
+          "ni",
+          "你"
+        ],
+        [
+          "xian",
+          "先"
+        ],
+        [
+          "bie",
+          "别"
+        ],
+        [
+          "zhaoji",
+          "着急"
+        ],
+        [
+          "manman",
+          "慢慢"
+        ]
+      ],
+      "input": "shuo",
+      "target": "说",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-088",
+      "context": "我真的不知道该怎么",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "zhende",
+          "真的"
+        ],
+        [
+          "buzhidao",
+          "不知道"
+        ],
+        [
+          "gai",
+          "该"
+        ],
+        [
+          "zenme",
+          "怎么"
+        ]
+      ],
+      "input": "ban",
+      "target": "办",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-091",
+      "context": "他平时对人很",
+      "context_parts": [
+        [
+          "ta",
+          "他"
+        ],
+        [
+          "pingshi",
+          "平时"
+        ],
+        [
+          "dui",
+          "对"
+        ],
+        [
+          "ren",
+          "人"
+        ],
+        [
+          "hen",
+          "很"
+        ]
+      ],
+      "input": "reqing",
+      "target": "热情",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-092",
+      "context": "我们应该互相",
+      "context_parts": [
+        [
+          "women",
+          "我们"
+        ],
+        [
+          "yinggai",
+          "应该"
+        ],
+        [
+          "huxiang",
+          "互相"
+        ]
+      ],
+      "input": "bangzhu",
+      "target": "帮助",
+      "tags": [
+        "spoken"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-093",
+      "context": "",
+      "context_parts": [],
+      "input": "nihao",
+      "target": "你好",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-094",
+      "context": "",
+      "context_parts": [],
+      "input": "xiexie",
+      "target": "谢谢",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-095",
+      "context": "",
+      "context_parts": [],
+      "input": "gongzuo",
+      "target": "工作",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-098",
+      "context": "",
+      "context_parts": [],
+      "input": "pengyou",
+      "target": "朋友",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-100",
+      "context": "",
+      "context_parts": [],
+      "input": "shouji",
+      "target": "手机",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-101",
+      "context": "",
+      "context_parts": [],
+      "input": "chengshi",
+      "target": "城市",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-102",
+      "context": "",
+      "context_parts": [],
+      "input": "shijie",
+      "target": "世界",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-103",
+      "context": "",
+      "context_parts": [],
+      "input": "tianqi",
+      "target": "天气",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-104",
+      "context": "",
+      "context_parts": [],
+      "input": "shijian",
+      "target": "时间",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-106",
+      "context": "",
+      "context_parts": [],
+      "input": "jintian",
+      "target": "今天",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-107",
+      "context": "",
+      "context_parts": [],
+      "input": "mingtian",
+      "target": "明天",
+      "tags": [
+        "nocontext"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-108",
+      "context": "他跑得非常",
+      "context_parts": [
+        [
+          "ta",
+          "他"
+        ],
+        [
+          "pao",
+          "跑"
+        ],
+        [
+          "de",
+          "得"
+        ],
+        [
+          "feichang",
+          "非常"
+        ]
+      ],
+      "input": "kuai",
+      "target": "快",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-110",
+      "context": "这个价格太",
+      "context_parts": [
+        [
+          "zhege",
+          "这个"
+        ],
+        [
+          "jiage",
+          "价格"
+        ],
+        [
+          "tai",
+          "太"
+        ]
+      ],
+      "input": "gui",
+      "target": "贵",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-111",
+      "context": "外面正在下",
+      "context_parts": [
+        [
+          "waimian",
+          "外面"
+        ],
+        [
+          "zhengzai",
+          "正在"
+        ],
+        [
+          "xia",
+          "下"
+        ]
+      ],
+      "input": "yu",
+      "target": "雨",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-112",
+      "context": "教室里非常安",
+      "context_parts": [
+        [
+          "jiaoshi",
+          "教室"
+        ],
+        [
+          "li",
+          "里"
+        ],
+        [
+          "feichang",
+          "非常"
+        ],
+        [
+          "an",
+          "安"
+        ]
+      ],
+      "input": "jing",
+      "target": "静",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-113",
+      "context": "这道题很简",
+      "context_parts": [
+        [
+          "zhedao",
+          "这道"
+        ],
+        [
+          "ti",
+          "题"
+        ],
+        [
+          "hen",
+          "很"
+        ],
+        [
+          "jian",
+          "简"
+        ]
+      ],
+      "input": "dan",
+      "target": "单",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-114",
+      "context": "请把门关",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ],
+        [
+          "ba",
+          "把"
+        ],
+        [
+          "men",
+          "门"
+        ],
+        [
+          "guan",
+          "关"
+        ]
+      ],
+      "input": "shang",
+      "target": "上",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-115",
+      "context": "我明天去北",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ],
+        [
+          "mingtian",
+          "明天"
+        ],
+        [
+          "qu",
+          "去"
+        ],
+        [
+          "bei",
+          "北"
+        ]
+      ],
+      "input": "jing",
+      "target": "京",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "v2-118",
+      "context": "这杯茶有点",
+      "context_parts": [
+        [
+          "zhei",
+          "这"
+        ],
+        [
+          "bei",
+          "杯"
+        ],
+        [
+          "cha",
+          "茶"
+        ],
+        [
+          "you",
+          "有"
+        ],
+        [
+          "dian",
+          "点"
+        ]
+      ],
+      "input": "liang",
+      "target": "凉",
+      "tags": [
+        "single"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "sr-01",
+      "context": "",
+      "context_parts": [],
+      "input": "jintiantianqihenhao",
+      "target": "今天天气很好",
+      "tags": [
+        "sentence",
+        "no_context"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "sr-02",
+      "context": "",
+      "context_parts": [],
+      "input": "womenyiqiqugongyuanwan",
+      "target": "我们一起去公园玩",
+      "tags": [
+        "sentence",
+        "no_context"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "sr-03",
+      "context": "",
+      "context_parts": [],
+      "input": "mingtianwomenyiqichifan",
+      "target": "明天我们一起吃饭",
+      "tags": [
+        "sentence",
+        "no_context"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "sr-04",
+      "context": "",
+      "context_parts": [],
+      "input": "zheshiyigehenhaodejihui",
+      "target": "这是一个很好的机会",
+      "tags": [
+        "sentence",
+        "no_context"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "sr-05",
+      "context": "",
+      "context_parts": [],
+      "input": "woxiangqubeijinglvyou",
+      "target": "我想去北京旅游",
+      "tags": [
+        "sentence",
+        "no_context"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "sr-06",
+      "context": "",
+      "context_parts": [],
+      "input": "xianzaiqushangban",
+      "target": "现在去上班",
+      "tags": [
+        "sentence",
+        "no_context"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "sr-07",
+      "context": "我",
+      "context_parts": [
+        [
+          "wo",
+          "我"
+        ]
+      ],
+      "input": "xianggefangan",
+      "target": "想个方案",
+      "tags": [
+        "sentence",
+        "context",
+        "nova"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "sr-08",
+      "context": "这",
+      "context_parts": [
+        [
+          "zhe",
+          "这"
+        ]
+      ],
+      "input": "xianggefangan",
+      "target": "像个方案",
+      "tags": [
+        "sentence",
+        "context",
+        "baseline"
+      ],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "report-whole",
+      "context": "",
+      "context_parts": [],
+      "input": "zhongzhihefasong",
+      "target": "终止和发送",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "report-committed",
+      "context": "有类似",
+      "context_parts": [
+        [
+          "you",
+          "有"
+        ],
+        [
+          "leisi",
+          "类似"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "report-selected",
+      "context": "",
+      "context_parts": [],
+      "input": "wenti",
+      "target": "问题",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "report-whole-context",
+      "context": "请",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "zhongzhihefasong",
+      "target": "终止和发送",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "wenti-bare",
+      "context": "",
+      "context_parts": [],
+      "input": "wenti",
+      "target": "问题",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "wenti-literature",
+      "context": "这是一种",
+      "context_parts": [
+        [
+          "zheshi",
+          "这是"
+        ],
+        [
+          "yizhong",
+          "一种"
+        ]
+      ],
+      "input": "wenti",
+      "target": "文体",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "zhongzhi-farming",
+      "context": "农民正在",
+      "context_parts": [
+        [
+          "nongmin",
+          "农民"
+        ],
+        [
+          "zhengzai",
+          "正在"
+        ]
+      ],
+      "input": "zhongzhi",
+      "target": "种植",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "zhongzhi-stop",
+      "context": "立即",
+      "context_parts": [
+        [
+          "liji",
+          "立即"
+        ]
+      ],
+      "input": "zhongzhi",
+      "target": "终止",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "faxian-issue",
+      "context": "发现",
+      "context_parts": [
+        [
+          "faxian",
+          "发现"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "discuss-issue",
+      "context": "讨论",
+      "context_parts": [
+        [
+          "taolun",
+          "讨论"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "whole-plain",
+      "context": "",
+      "context_parts": [],
+      "input": "quxiaohefasong",
+      "target": "取消和发送",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "whole-alternative",
+      "context": "",
+      "context_parts": [],
+      "input": "baocunhefasong",
+      "target": "保存和发送",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "holdout-similar",
+      "context": "类似",
+      "context_parts": [
+        [
+          "leisi",
+          "类似"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "holdout-solve",
+      "context": "解决",
+      "context_parts": [
+        [
+          "jiejue",
+          "解决"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "holdout-writing",
+      "context": "散文是一种",
+      "context_parts": [
+        [
+          "sanwen",
+          "散文"
+        ],
+        [
+          "shi",
+          "是"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "zhong",
+          "种"
+        ]
+      ],
+      "input": "wenti",
+      "target": "文体",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "holdout-farming",
+      "context": "大棚里",
+      "context_parts": [
+        [
+          "dapeng",
+          "大棚"
+        ],
+        [
+          "li",
+          "里"
+        ]
+      ],
+      "input": "zhongzhi",
+      "target": "种植",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "holdout-send",
+      "context": "",
+      "context_parts": [],
+      "input": "shanchuhefasong",
+      "target": "删除和发送",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "holdout-audit",
+      "context": "",
+      "context_parts": [],
+      "input": "shenhehetijiao",
+      "target": "审核和提交",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "holdout-send-context",
+      "context": "请",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "baocunhefasong",
+      "target": "保存和发送",
+      "tags": [],
+      "stratum": "legacy147"
+    },
+    {
+      "id": "holdout-confirm",
+      "context": "",
+      "context_parts": [],
+      "input": "querenhetijiao",
+      "target": "确认和提交",
+      "tags": [],
+      "stratum": "legacy147"
+    }
+  ]
+}

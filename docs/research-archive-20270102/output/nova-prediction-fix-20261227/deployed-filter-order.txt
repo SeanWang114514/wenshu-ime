@@ -1,0 +1,11 @@
+- "lua_filter@*fuzzy_filter"
+- "lua_filter@*nova_bridge"
+- "lua_filter@*nova_context"
+- "lua_filter@*prediction_capture"
+- "nova_lm_filter"
+- "lua_filter@*nova_weight"
+- "lua_filter@*prediction_filter"
+- "lua_filter@*nova_badge"
+nova_bridge:
+nova_context:
+nova_weight:

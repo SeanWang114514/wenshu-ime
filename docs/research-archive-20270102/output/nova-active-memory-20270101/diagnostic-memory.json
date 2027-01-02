@@ -1,0 +1,401 @@
+{
+  "generated_at": "2027-01-01T14:06:22.874941+00:00",
+  "dll": "D:\\VibeCoding\\微信输入法逆向\\output\\nova-active-memory-20270101\\before\\diagnostic.dll",
+  "dll_sha256": "3f114981b6622e70ee3f2518fb3d9fe4a7ea20896c33e5db421fb9f46d3947a2",
+  "model_ready": true,
+  "memory": {
+    "before_engine": {
+      "ws_mb": 24.9,
+      "private_mb": 15.9,
+      "peak_ws_mb": 24.9
+    },
+    "after_engine_init": {
+      "ws_mb": 26.7,
+      "private_mb": 17.2,
+      "peak_ws_mb": 26.7
+    },
+    "after_model_ready": {
+      "ws_mb": 179.8,
+      "private_mb": 136.4,
+      "peak_ws_mb": 182.1
+    },
+    "after_nihao": {
+      "ws_mb": 182.8,
+      "private_mb": 140.4,
+      "peak_ws_mb": 183.7
+    },
+    "after_zaijian": {
+      "ws_mb": 185.2,
+      "private_mb": 141.3,
+      "peak_ws_mb": 185.4
+    },
+    "after_keyi": {
+      "ws_mb": 185.7,
+      "private_mb": 142.9,
+      "peak_ws_mb": 186.3
+    },
+    "after_xiexie": {
+      "ws_mb": 184.7,
+      "private_mb": 141.4,
+      "peak_ws_mb": 186.7
+    },
+    "after_jintiantianqihenhao": {
+      "ws_mb": 203.4,
+      "private_mb": 149.9,
+      "peak_ws_mb": 203.6
+    },
+    "after_womenyiqiqugongyuanwanba": {
+      "ws_mb": 206.1,
+      "private_mb": 150.7,
+      "peak_ws_mb": 206.3
+    },
+    "after_dian": {
+      "ws_mb": 200.1,
+      "private_mb": 148.8,
+      "peak_ws_mb": 207.0
+    },
+    "after_ge": {
+      "ws_mb": 201.9,
+      "private_mb": 151.3,
+      "peak_ws_mb": 207.0
+    },
+    "after_shi": {
+      "ws_mb": 204.4,
+      "private_mb": 151.9,
+      "peak_ws_mb": 207.0
+    },
+    "after_jiantieban": {
+      "ws_mb": 205.3,
+      "private_mb": 152.8,
+      "peak_ws_mb": 207.0
+    },
+    "after_idle_1s": {
+      "ws_mb": 205.3,
+      "private_mb": 152.8,
+      "peak_ws_mb": 207.0
+    }
+  },
+  "queries": [
+    {
+      "input": "nihao",
+      "candidates": [
+        "你好",
+        "拟好",
+        "你",
+        "尼",
+        "泥",
+        "逆",
+        "拟",
+        "腻"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.344000ms pull=0.009100 你好=99/你号 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=17 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t5\tnihk\t你好\u001f0",
+        "nova_tree_input": "nihao",
+        "prediction/source": "fallback",
+        "prediction/status": "no_model",
+        "prediction/top": "你好",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "你好",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1031456 metadata=1672544 hidden=104448 nodes=17 layers=12 dim=768 vocab=21128",
+      "input_ms": 94.31,
+      "key_mean_ms": 18.81,
+      "key_max_ms": 41.95
+    },
+    {
+      "input": "zaijian",
+      "candidates": [
+        "再见",
+        "在建",
+        "再建",
+        "再减",
+        "在肩",
+        "载见",
+        "在即",
+        "载机"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.404500ms pull=0.009300 再见=80/再坚 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=15 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t7\tzljm\t再见\u001f0",
+        "nova_tree_input": "zaijian",
+        "prediction/source": "fallback",
+        "prediction/status": "no_model",
+        "prediction/top": "再见",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "再见",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "7"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1031456 metadata=1672544 hidden=92160 nodes=15 layers=12 dim=768 vocab=21128",
+      "input_ms": 146.22,
+      "key_mean_ms": 20.86,
+      "key_max_ms": 63.95
+    },
+    {
+      "input": "keyi",
+      "candidates": [
+        "可以",
+        "刻意",
+        "可疑",
+        "科一",
+        "可依",
+        "课椅",
+        "可意",
+        "可"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "11.344400ms pull=0.009500 可以^=99/可一 flags=0a0 swaps=1 recut=0 tau=50e-3 from=2/2 nodes=26 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t4\tkeyi\t可以\u001f",
+        "nova_tree_input": "keyi",
+        "prediction/source": "fallback",
+        "prediction/status": "no_model",
+        "prediction/top": "可以",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "可以",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1031712 metadata=1672544 hidden=159744 nodes=26 layers=12 dim=768 vocab=21128",
+      "input_ms": 102.92,
+      "key_mean_ms": 25.64,
+      "key_max_ms": 46.34
+    },
+    {
+      "input": "xiexie",
+      "candidates": [
+        "谢谢",
+        "写写",
+        "写些",
+        "斜斜",
+        "歇歇",
+        "泄泻",
+        "歇息",
+        "血洗"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.575400ms pull=0.010200 谢谢^=98/些些 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/2 nodes=19 sentences=13 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t6\txxxx\t谢谢\u001f",
+        "nova_tree_input": "xiexie",
+        "prediction/source": "fallback",
+        "prediction/status": "no_model",
+        "prediction/top": "谢谢",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "谢谢",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "6"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1125248 metadata=1672544 hidden=116736 nodes=19 layers=12 dim=768 vocab=21128",
+      "input_ms": 153.67,
+      "key_mean_ms": 25.58,
+      "key_max_ms": 57.1
+    },
+    {
+      "input": "jintiantianqihenhao",
+      "candidates": [
+        "今天天气很好",
+        "今天天气",
+        "今天",
+        "金田",
+        "今题",
+        "浸提",
+        "近体",
+        "惊天"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.313500ms pull=0.020700 今天=100 天气=99/天启 很好=99/狠好 flags=0a2,0a2,0a0 swaps=0 recut=0 tau=50e-3 from=5/6 nodes=108 sentences=12 ents=0/0 ent_ms=0.0008+0.0319",
+        "nova_tree": "0a2\t0\t7\tjntm\t今天\u001f0\n0a2\t7\t13\ttmqi\t天气\u001f0\n0a0\t13\t19\thfhk\t很好\u001f0",
+        "nova_tree_input": "jintiantianqihenhao",
+        "prediction/source": "fallback",
+        "prediction/status": "no_model",
+        "prediction/top": "今天天气很好",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "今天天气很好",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "19"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1125248 metadata=1672544 hidden=709632 nodes=108 layers=12 dim=768 vocab=21128",
+      "input_ms": 625.0,
+      "key_mean_ms": 32.88,
+      "key_max_ms": 65.53
+    },
+    {
+      "input": "womenyiqiqugongyuanwanba",
+      "candidates": [
+        "我们一起去公园玩把",
+        "我们一起去",
+        "我们一起",
+        "我们一",
+        "我们",
+        "我",
+        "握",
+        "窝"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "11.768900ms pull=0.010100 我们=100 一起去=100 公园=99/贡院 玩吧=99/玩把 flags=0a1,0a1,0a1,0a1 swaps=0 recut=0 tau=50e-3 from=9/9 nodes=128 sentences=12 ents=0/0 ent_ms=0.0019+0.0417",
+        "nova_tree": "0a1\t0\t5\twomf\t我们\u001f0\n0a1\t5\t11\tyiqiqu\t一起去\u001f0\n0a1\t11\t19\tgsyr\t公园\u001f0\n0a1\t19\t24\twjba\t玩吧\u001f0",
+        "nova_tree_input": "womenyiqiqugongyuanwanba",
+        "prediction/source": "fallback",
+        "prediction/status": "no_model",
+        "prediction/top": "我们一起去公园玩把",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "我们一起去公园玩把",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "24"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1125248 metadata=1672544 hidden=866304 nodes=128 layers=12 dim=768 vocab=21128",
+      "input_ms": 707.05,
+      "key_mean_ms": 29.45,
+      "key_max_ms": 62.1
+    },
+    {
+      "input": "dian",
+      "candidates": [
+        "电",
+        "·",
+        "丶",
+        "店",
+        "殿",
+        "典",
+        "颠",
+        "垫"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.544700ms pull=0.013900 电^=57/点 flags=0a0 swaps=1 recut=0 tau=50e-3 from=0/1 nodes=5 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t4\tdm\t电\u001f",
+        "nova_tree_input": "dian",
+        "prediction/source": "nova",
+        "prediction/status": "no_model",
+        "prediction/top": "电",
+        "prediction/nova_text": "电",
+        "prediction/pre_native_top": "点",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1125248 metadata=1672544 hidden=30720 nodes=5 layers=12 dim=768 vocab=21128",
+      "input_ms": 75.01,
+      "key_mean_ms": 18.71,
+      "key_max_ms": 43.28
+    },
+    {
+      "input": "ge",
+      "candidates": [
+        "哥",
+        "各",
+        "格",
+        "歌",
+        "革",
+        "隔",
+        "阁",
+        "葛"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "14.482400ms pull=0.009900 哥^=35/个 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/1 nodes=13 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t2\tge\t哥\u001f",
+        "nova_tree_input": "ge",
+        "prediction/source": "nova",
+        "prediction/status": "no_model",
+        "prediction/top": "哥",
+        "prediction/nova_text": "哥",
+        "prediction/pre_native_top": "个",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "2"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1125248 metadata=1672544 hidden=79872 nodes=13 layers=12 dim=768 vocab=21128",
+      "input_ms": 63.99,
+      "key_mean_ms": 31.91,
+      "key_max_ms": 44.93
+    },
+    {
+      "input": "shi",
+      "candidates": [
+        "是",
+        "时",
+        "事",
+        "实",
+        "十",
+        "师",
+        "使",
+        "屎"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.103200ms pull=0.009500 是=32/什 flags=0a1 swaps=0 recut=0 tau=50e-3 from=1/1 nodes=13 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t3\tui\t是\u001f0",
+        "nova_tree_input": "shi",
+        "prediction/source": "fallback",
+        "prediction/status": "no_model",
+        "prediction/top": "是",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "是",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "3"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1125248 metadata=1672544 hidden=79872 nodes=13 layers=12 dim=768 vocab=21128",
+      "input_ms": 125.91,
+      "key_mean_ms": 41.91,
+      "key_max_ms": 59.07
+    },
+    {
+      "input": "jiantieban",
+      "candidates": [
+        "剪贴板",
+        "剪贴",
+        "柬帖",
+        "简帖",
+        "简体",
+        "健体",
+        "舰体",
+        "坚蹄"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.428100ms pull=0.018800 剪贴板=98/剪铁板 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/3 nodes=32 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t10\tjmtxbj\t剪贴板\u001f0",
+        "nova_tree_input": "jiantieban",
+        "prediction/source": "fallback",
+        "prediction/status": "no_model",
+        "prediction/top": "剪贴板",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "剪贴板",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "native_memory": "mapped=116198144 kv=75497472 graph=1125248 metadata=1672544 hidden=196608 nodes=32 layers=12 dim=768 vocab=21128",
+      "input_ms": 286.57,
+      "key_mean_ms": 28.64,
+      "key_max_ms": 61.7
+    }
+  ],
+  "reload": null
+}

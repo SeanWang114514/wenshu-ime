@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-01T12:39:48.341194+00:00",
+  "commit": "7b61ed473f963e911788efdf1f478154bc1053e4",
+  "source": "https://github.com/UniversalDependencies/UD_Chinese-GSDSimp",
+  "license": "CC BY-SA 4.0; see source LICENSE.txt and README.md",
+  "files": {
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Chinese-GSDSimp/7b61ed473f963e911788efdf1f478154bc1053e4/README.md",
+      "bytes": 3105,
+      "sha256": "02287bdf80282151d8ca7ef3c3f7a3c3b98609f7266f145e3e3dd0a05693abd3"
+    },
+    "LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Chinese-GSDSimp/7b61ed473f963e911788efdf1f478154bc1053e4/LICENSE.txt",
+      "bytes": 202,
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    "zh_gsdsimp-ud-dev.conllu": {
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Chinese-GSDSimp/7b61ed473f963e911788efdf1f478154bc1053e4/zh_gsdsimp-ud-dev.conllu",
+      "bytes": 1195377,
+      "sha256": "d03f1eeb93b16071bfbbe6c76b971554be87c9a2307b3f3a820dd7c07f73fb63"
+    },
+    "zh_gsdsimp-ud-test.conllu": {
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Chinese-GSDSimp/7b61ed473f963e911788efdf1f478154bc1053e4/zh_gsdsimp-ud-test.conllu",
+      "bytes": 1136613,
+      "sha256": "3af8046a6f32477b4d5cf3dd06bbf38682a380fe77aade3f68de97e51ab94900"
+    }
+  },
+  "selection": {
+    "dev_limit": 100,
+    "test_limit": 200,
+    "target": "last eligible 2-6 Han token per sentence, source order",
+    "context": "contiguous left tokens, punctuation/non-Han/invalid boundary, max24 chars/8 tokens",
+    "typo": "one deterministic middle-first unequal adjacent swap; synthetic, not gold user typo",
+    "filtering": "format only, no engine-dependent exclusions"
+  },
+  "datasets": {
+    "dev": {
+      "sha256": "475a28c7d41b2a60d9878c7db4861043af8a2023f2a865368e4025ff5e16ca58",
+      "stats": {
+        "sentences": 500,
+        "token_excluded_non_han": 2242,
+        "token_excluded_target_length": 4541,
+        "selected": 100,
+        "token_excluded_non_pinyin_translit": 343,
+        "selected_empty_context": 8,
+        "eligible_sentence_after_cap": 400
+      },
+      "cases": 400
+    },
+    "test": {
+      "sha256": "a5164d24b8668eaa70134f24d5ca88a4d9589db6e7f35818244c0267db297506",
+      "stats": {
+        "sentences": 500,
+        "token_excluded_non_han": 2193,
+        "token_excluded_target_length": 4346,
+        "selected": 200,
+        "token_excluded_non_pinyin_translit": 287,
+        "selected_empty_context": 16,
+        "eligible_sentence_after_cap": 300
+      },
+      "cases": 800
+    }
+  },
+  "script_sha256": "5469d186c965cb826157e2de3ab07ea443c44d62b09b5aadf138d3e7b8cc45fc"
+}

@@ -1,0 +1,20 @@
+{
+  "compared_at": "2026-12-27 18:44:11",
+  "old": {
+    "cases": 127,
+    "file": "after_bridge_fix_full.json",
+    "dll_sha256": "3dd45ebc78ef941dd2cd408c43d6291c514d1792b1e3fbe62102b18800163185"
+  },
+  "new": {
+    "cases": 127,
+    "file": "final64_full_t4.json",
+    "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b"
+  },
+  "compared_fields": [
+    "rank",
+    "prediction_source",
+    "candidate_text_order"
+  ],
+  "mismatches": 0,
+  "details": []
+}

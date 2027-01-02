@@ -1,0 +1,14 @@
+[
+  {
+    "Path": "C:\\Program Files\\Wenshu\\WenshuServer.exe",
+    "Hash": "E1DF70CC8107A97DDA793EC5B6CBF528A0762F7737E14751E4EA52EFB82E9BF5"
+  },
+  {
+    "Path": "C:\\Program Files\\Wenshu\\wenshu.dll",
+    "Hash": "7FFF63856FC1A794FE3DFF364348E808CCED59B5B779BAAB533CC50BDFCE1514"
+  },
+  {
+    "Path": "C:\\Program Files\\Wenshu\\wenshux64.dll",
+    "Hash": "450F97A7229D83C454910B8794B8A2B372E90FB87C2A1CC25CA5E59452D232DA"
+  }
+]

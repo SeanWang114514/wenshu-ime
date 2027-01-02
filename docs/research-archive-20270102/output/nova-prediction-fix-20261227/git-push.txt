@@ -1,0 +1,4 @@
+commit=549e113ea6b369d46c035f97ca7752c9b5fc0406
+branch=main
+remote=https://github.com/SeanWang114514/wenshu-ime.git
+pushed=2026-12-27

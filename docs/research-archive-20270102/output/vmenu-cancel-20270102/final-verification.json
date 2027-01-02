@@ -1,0 +1,115 @@
+{
+  "Date": "2027-01-02T13:47:37.2022037+08:00",
+  "Status": "deployed-and-live-checked",
+  "ServerPid": 2100,
+  "ServerPath": "C:\\Program Files\\Wenshu\\WenshuServer.exe",
+  "NotepadPid": 25556,
+  "NotepadStart": "2027-01-02T13:34:44.8044206+08:00",
+  "NotepadModules": [
+    {
+      "ModuleName": "wenshux64.dll",
+      "FileName": "C:\\Program Files\\Wenshu\\wenshux64.dll"
+    }
+  ],
+  "Files": [
+    {
+      "Name": "WenshuServer.exe",
+      "InstalledHash": "19E818CEC6F730BB73F3B76AE09A23E15F678D8150DFCAC9F041C39EEDC1F95A",
+      "BackupHash": "E1DF70CC8107A97DDA793EC5B6CBF528A0762F7737E14751E4EA52EFB82E9BF5",
+      "Matches": true
+    },
+    {
+      "Name": "wenshu.dll",
+      "InstalledHash": "F1CE0CD17486BC01BFB048A6A6026A59EA8B0CD06551C7FF7FB6D5472A4024D9",
+      "BackupHash": "7FFF63856FC1A794FE3DFF364348E808CCED59B5B779BAAB533CC50BDFCE1514",
+      "Matches": true
+    },
+    {
+      "Name": "wenshux64.dll",
+      "InstalledHash": "528614FACD4905F3C2CB210B7577C89AEA3CE50183D51C86E09EF9A15643FAF5",
+      "BackupHash": "450F97A7229D83C454910B8794B8A2B372E90FB87C2A1CC25CA5E59452D232DA",
+      "Matches": true
+    }
+  ],
+  "Protected": [
+    {
+      "Path": "C:\\Program Files\\Wenshu\\rime.dll",
+      "Matches": true,
+      "Hash": "D3F39F2B6FA2C6AD491F238D89121529553EB525EC6160B64531DC581970B165"
+    },
+    {
+      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\weasel.custom.yaml",
+      "Matches": true,
+      "Hash": "1A2004F59435B620D687D27D9FFD4F088A2249195C7115526BDADC104B1713D8"
+    },
+    {
+      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\build\\weasel.yaml",
+      "Matches": true,
+      "Hash": "7089AC5B3C19D640EB9B45B093611B19838117392C48E26D55AE2DA8CC365E90"
+    },
+    {
+      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\rime_ice.custom.yaml",
+      "Matches": true,
+      "Hash": "406F0EA1EE3E3FF7FAA105C1CC55922BD13944DA47A3141673BA22825993D981"
+    },
+    {
+      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\lua\\prediction_filter.lua",
+      "Matches": true,
+      "Hash": "A5AF7600988F5A7B1B6096B8793B24714CE22268936B98823C3C35E539B8FB5B"
+    }
+  ],
+  "LiveChecks": [
+    {
+      "case": "剪贴板说明-同输入框点击空白",
+      "result": "pass",
+      "observed": "候选窗和说明消失；记事本恢复无标题，状态栏显示0个字符"
+    },
+    {
+      "case": "功能菜单-点击空白",
+      "result": "pass",
+      "observed": "说明与候选消失；0个字符"
+    },
+    {
+      "case": "常用语说明-点击空白",
+      "result": "pass",
+      "observed": "说明消失，未提交常用语条目；0个字符"
+    },
+    {
+      "case": "剪贴板条目-鼠标选择",
+      "result": "pass",
+      "observed": "选中首条后文档仅有rr，状态栏2个字符，候选关闭"
+    },
+    {
+      "case": "已提交内容-点击空白",
+      "result": "pass",
+      "observed": "rr仍保留，状态栏仍为2个字符"
+    },
+    {
+      "case": "剪贴板条目-Enter选择",
+      "result": "pass",
+      "observed": "仅追加真实条目rr，文档为rrrr，4个字符"
+    },
+    {
+      "case": "剪贴板说明-切换查找框焦点",
+      "result": "pass",
+      "observed": "候选关闭，正文仍为rrrr（4个字符），未留下剪贴板说明"
+    },
+    {
+      "case": "普通拼音候选-空格提交",
+      "result": "pass",
+      "observed": "逐键输入ni，空格后正文为你，状态栏1个字符，候选关闭"
+    },
+    {
+      "case": "已提交中文-点击空白",
+      "result": "pass",
+      "observed": "你仍保留，状态栏仍为1个字符"
+    },
+    {
+      "case": "实际候选窗边框",
+      "result": "pass-visual",
+      "observed": "记事本剪贴板两列三行候选可见，黑色高亮未越出白色圆角外框；截图已保留"
+    }
+  ],
+  "Backup": "D:\\VibeCoding\\微信输入法逆向\\backup\\vmenu-host-20270102-133227",
+  "ExistingApplicationsNotRestarted": true
+}

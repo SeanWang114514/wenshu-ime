@@ -1,0 +1,17 @@
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+
+Scanning the drive for archives:
+1 file, 210971727 bytes (202 MiB)
+
+Testing archive: D:\VibeCoding\wenshu-ime\out\WenshuIME-1.1.6.zip
+--
+Path = D:\VibeCoding\wenshu-ime\out\WenshuIME-1.1.6.zip
+Type = zip
+Physical Size = 210971727
+
+Everything is Ok
+
+Files: 258
+Size:       285619965
+Compressed: 210971727

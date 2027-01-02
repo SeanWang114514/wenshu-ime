@@ -1,0 +1,40 @@
+{
+  "stage": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-zip-check-4ea10c1e",
+  "root_kind": "unicode",
+  "profile": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-probe-cm8tf1pa\\文枢用户 目录\\user",
+  "deploy": {
+    "default": true,
+    "rime_ice": true,
+    "melt_eng": true
+  },
+  "default_schema": "rime_ice",
+  "select_rime_ice": true,
+  "selected_schema": "rime_ice",
+  "initial": {
+    "nova_context/text": "-",
+    "nova_lm_ready": "1",
+    "nova_lm": "7.790000ms pull=0.016500 有=70/又 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/1 nodes=3 sentences=12 ents=0/0 ent_ms=0+0",
+    "prediction/status": "ok",
+    "prediction/source": "rime"
+  },
+  "waited": 1,
+  "properties": {
+    "nova_context/text": "-",
+    "nova_lm_ready": "1",
+    "nova_lm": "7.790000ms pull=0.016500 有=70/又 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/1 nodes=3 sentences=12 ents=0/0 ent_ms=0+0",
+    "prediction/status": "ok",
+    "prediction/source": "rime",
+    "prediction/top": "有"
+  },
+  "candidates": [
+    "有",
+    "又",
+    "由",
+    "友",
+    "游",
+    "优",
+    "右",
+    "油"
+  ]
+}
+

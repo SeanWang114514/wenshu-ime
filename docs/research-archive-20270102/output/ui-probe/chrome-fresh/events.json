@@ -1,0 +1,1009 @@
+{
+  "launcher_pid": 26560,
+  "window": null,
+  "rows": [
+    {
+      "name": "before",
+      "t": 0.0,
+      "state": "rime_ice:text",
+      "fg": 1444226,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            1037,
+            260,
+            1085,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 1444226,
+          "pid": 26560,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "Wenshu fresh Chrome probe - Google Chrome",
+          "visible": true,
+          "rect": [
+            15,
+            15,
+            1272,
+            1353
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-80ms",
+      "t": 0.266,
+      "state": "rime_ice:ascii",
+      "fg": 1444226,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            78,
+            326,
+            126,
+            374
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 1444226,
+          "pid": 26560,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "Wenshu fresh Chrome probe - Google Chrome",
+          "visible": true,
+          "rect": [
+            15,
+            15,
+            1272,
+            1353
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-280ms",
+      "t": 0.563,
+      "state": "rime_ice:ascii",
+      "fg": 1444226,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            78,
+            326,
+            126,
+            374
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 1444226,
+          "pid": 26560,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "Wenshu fresh Chrome probe - Google Chrome",
+          "visible": true,
+          "rect": [
+            15,
+            15,
+            1272,
+            1353
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-630ms",
+      "t": 1.031,
+      "state": "rime_ice:ascii",
+      "fg": 1444226,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            78,
+            326,
+            126,
+            374
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 1444226,
+          "pid": 26560,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "Wenshu fresh Chrome probe - Google Chrome",
+          "visible": true,
+          "rect": [
+            15,
+            15,
+            1272,
+            1353
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1130ms",
+      "t": 1.641,
+      "state": "rime_ice:ascii",
+      "fg": 1444226,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            78,
+            326,
+            126,
+            374
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 1444226,
+          "pid": 26560,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "Wenshu fresh Chrome probe - Google Chrome",
+          "visible": true,
+          "rect": [
+            15,
+            15,
+            1272,
+            1353
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1530ms",
+      "t": 2.156,
+      "state": "rime_ice:ascii",
+      "fg": 1444226,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            78,
+            326,
+            126,
+            374
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 1444226,
+          "pid": 26560,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "Wenshu fresh Chrome probe - Google Chrome",
+          "visible": true,
+          "rect": [
+            15,
+            15,
+            1272,
+            1353
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "restored",
+      "t": 2.719,
+      "state": "rime_ice:text",
+      "fg": 1444226,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            78,
+            326,
+            126,
+            374
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 1444226,
+          "pid": 26560,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "Wenshu fresh Chrome probe - Google Chrome",
+          "visible": true,
+          "rect": [
+            15,
+            15,
+            1272,
+            1353
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "name": "before.png",
+      "t": 0.125,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-80ms.png",
+      "t": 0.359,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-280ms.png",
+      "t": 0.672,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-630ms.png",
+      "t": 1.141,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1130ms.png",
+      "t": 1.766,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1530ms.png",
+      "t": 2.297,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "restored.png",
+      "t": 2.813,
+      "state": "rime_ice:text"
+    }
+  ]
+}

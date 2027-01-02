@@ -1,0 +1,189 @@
+{
+  "host_hwnd": 6554472,
+  "rows": [
+    {
+      "name": "before",
+      "t": 0.203,
+      "state": "rime_ice:text",
+      "fg": 6554472,
+      "windows": [
+        {
+          "hwnd": 6554472,
+          "pid": 1920,
+          "cls": "TkTopLevel",
+          "title": "wenshu fresh ui probe",
+          "visible": true,
+          "rect": [
+            520,
+            420,
+            1222,
+            856
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-80ms",
+      "t": 0.438,
+      "state": "rime_ice:text",
+      "fg": 6554472,
+      "windows": [
+        {
+          "hwnd": 6554472,
+          "pid": 1920,
+          "cls": "TkTopLevel",
+          "title": "wenshu fresh ui probe",
+          "visible": true,
+          "rect": [
+            520,
+            420,
+            1222,
+            856
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-280ms",
+      "t": 0.735,
+      "state": "rime_ice:text",
+      "fg": 6554472,
+      "windows": [
+        {
+          "hwnd": 6554472,
+          "pid": 1920,
+          "cls": "TkTopLevel",
+          "title": "wenshu fresh ui probe",
+          "visible": true,
+          "rect": [
+            520,
+            420,
+            1222,
+            856
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-630ms",
+      "t": 1.188,
+      "state": "rime_ice:text",
+      "fg": 6554472,
+      "windows": [
+        {
+          "hwnd": 6554472,
+          "pid": 1920,
+          "cls": "TkTopLevel",
+          "title": "wenshu fresh ui probe",
+          "visible": true,
+          "rect": [
+            520,
+            420,
+            1222,
+            856
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1130ms",
+      "t": 1.828,
+      "state": "rime_ice:text",
+      "fg": 6554472,
+      "windows": [
+        {
+          "hwnd": 6554472,
+          "pid": 1920,
+          "cls": "TkTopLevel",
+          "title": "wenshu fresh ui probe",
+          "visible": true,
+          "rect": [
+            520,
+            420,
+            1222,
+            856
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1530ms",
+      "t": 2.328,
+      "state": "rime_ice:text",
+      "fg": 6554472,
+      "windows": [
+        {
+          "hwnd": 6554472,
+          "pid": 1920,
+          "cls": "TkTopLevel",
+          "title": "wenshu fresh ui probe",
+          "visible": true,
+          "rect": [
+            520,
+            420,
+            1222,
+            856
+          ]
+        }
+      ]
+    },
+    {
+      "name": "restored",
+      "t": 2.828,
+      "state": "rime_ice:text",
+      "fg": 6554472,
+      "windows": [
+        {
+          "hwnd": 6554472,
+          "pid": 1920,
+          "cls": "TkTopLevel",
+          "title": "wenshu fresh ui probe",
+          "visible": true,
+          "rect": [
+            520,
+            420,
+            1222,
+            856
+          ]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "name": "before.png",
+      "t": 0.313,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-80ms.png",
+      "t": 0.531,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-280ms.png",
+      "t": 0.844,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-630ms.png",
+      "t": 1.328,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-1130ms.png",
+      "t": 1.922,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-1530ms.png",
+      "t": 2.438,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "restored.png",
+      "t": 2.938,
+      "state": "rime_ice:text"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{"cases": [
+  {"id": "hui_kaihui", "context": [["kaihui", null]], "input": "hui"},
+  {"id": "hui_buhui", "context": [["buhui", null]], "input": "hui"},
+  {"id": "hui_jihui", "context": [["jihui", null]], "input": "hui"},
+  {"id": "hui_huiyi", "context": [["huiyi", null]], "input": "hui"},
+  {"id": "hui_shehui", "context": [["shehui", null]], "input": "hui"},
+  {"id": "hui_xuehui", "context": [["xuehui", null]], "input": "hui"},
+
+  {"id": "ge_yige", "context": [["yige", null]], "input": "ge"},
+  {"id": "ge_zhege", "context": [["zhege", null]], "input": "ge"},
+  {"id": "ge_geren", "context": [["geren", null]], "input": "ge"},
+  {"id": "ge_gege", "context": [["gege", null]], "input": "ge"},
+  {"id": "ge_nage", "context": [["nage", null]], "input": "ge"},
+
+  {"id": "ji_banji", "context": [["banji", null]], "input": "ji"},
+  {"id": "ji_gaoji", "context": [["gaoji", null]], "input": "ji"},
+  {"id": "ji_shengji", "context": [["shengji", null]], "input": "ji"},
+  {"id": "ji_shouji", "context": [["shouji", null]], "input": "ji"},
+  {"id": "ji_ziji", "context": [["ziji", null]], "input": "ji"},
+  {"id": "ji_jiqi", "context": [["jiqi", null]], "input": "ji"},
+
+  {"id": "yiyi_henyiyi", "context": [["henyiyi", null]], "input": "yiyi"},
+  {"id": "yiyi_haowu", "context": [["haowuyiyi", null]], "input": "yiyi"},
+  {"id": "yiyi_zhongyao", "context": [["zhongyaoyiyi", null]], "input": "yiyi"},
+  {"id": "yiyi_you", "context": [["youyiyi", null]], "input": "yiyi"},
+  {"id": "yiyi_yiyiyuan", "context": [["yiyiyuan", null]], "input": "yiyi"},
+  {"id": "yiyi_leyiyi", "context": [["deleyiyi", null]], "input": "yiyi"},
+
+  {"id": "yiyang_dou", "context": [["douyiyang", null]], "input": "yiyang"},
+  {"id": "yiyang_bu", "context": [["buyiyang", null]], "input": "yiyang"},
+  {"id": "yiyang_qianxi", "context": [["yiyangqianxi", null]], "input": "yiyang"},
+  {"id": "yiyang_zheyang", "context": [["zheyang", null]], "input": "yiyang"},
+
+  {"id": "shishi_shishishang", "context": [["shishishang", null]], "input": "shishi"},
+  {"id": "shishi_zunzhong", "context": [["zunzhongshishi", null]], "input": "shishi"},
+  {"id": "shishi_chengren", "context": [["chengrenshishi", null]], "input": "shishi"},
+  {"id": "shishi_ruci", "context": [["shishiruci", null]], "input": "shishi"},
+  {"id": "shishi_jiushi", "context": [["shishijiushi", null]], "input": "shishi"},
+  {"id": "shishi_jieshou", "context": [["jieshoushishi", null]], "input": "shishi"},
+
+  {"id": "jieshi_biele", "context": [["biejieshile", null]], "input": "jieshi"},
+  {"id": "jieshi_qingchu", "context": [["jieshiqingchu", null]], "input": "jieshi"},
+  {"id": "jieshi_jiushi", "context": [["jieshijiushi", null]], "input": "jieshi"},
+  {"id": "jieshi_meiyou", "context": [["meiyoujieshi", null]], "input": "jieshi"},
+  {"id": "jieshi_woziji", "context": [["wozijijieshi", null]], "input": "jieshi"},
+
+  {"id": "de_haode", "context": [["haode", null]], "input": "de"},
+  {"id": "de_zhende", "context": [["zhende", null]], "input": "de"},
+  {"id": "de_mude", "context": [["mude", null]], "input": "de"},
+  {"id": "de_juede", "context": [["juede", null]], "input": "de"}
+]}

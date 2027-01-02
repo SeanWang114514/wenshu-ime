@@ -1,0 +1,5 @@
+{"cases": [
+  {"id": "jieshi_none", "context": [], "input": "jieshi"},
+  {"id": "jieshi_ctx_tingwo", "context": [["tingwojieshi", null]], "input": "jieshi"},
+  {"id": "jieshi_ctx_zhege", "context": [["zhegejieshi", null]], "input": "jieshi"}
+]}

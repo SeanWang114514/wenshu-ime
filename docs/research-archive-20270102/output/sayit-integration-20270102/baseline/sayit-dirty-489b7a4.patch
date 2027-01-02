@@ -1,0 +1,732 @@
+diff --git a/src-tauri/src/desktop/floating_orb.rs b/src-tauri/src/desktop/floating_orb.rs
+index fb79612..0584da1 100644
+--- a/src-tauri/src/desktop/floating_orb.rs
++++ b/src-tauri/src/desktop/floating_orb.rs
+@@ -2517,6 +2517,10 @@ async fn handle_mouse_gesture(
+     trigger: MouseGestureTrigger,
+ ) -> Result<(), String> {
+     crate::desktop::native_test::end();
++    // 全屏保护或刚进入全屏时，丢弃已排队的旧手势。
++    if crate::desktop::mouse_gesture::gestures_suppressed_by_fullscreen(&app) {
++        return Ok(());
++    }
+     let is_armed = app
+         .state::<RuntimeState>()
+         .floating_orb_runtime
+diff --git a/src-tauri/src/desktop/mouse_gesture.rs b/src-tauri/src/desktop/mouse_gesture.rs
+index cb04e0f..db4c936 100644
+--- a/src-tauri/src/desktop/mouse_gesture.rs
++++ b/src-tauri/src/desktop/mouse_gesture.rs
+@@ -8,6 +8,8 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+ use std::sync::mpsc::{channel, Receiver, Sender};
+ use std::sync::OnceLock;
+ 
++mod fullscreen;
++
+ const SAMPLE_WINDOW: Duration = Duration::from_millis(650);
+ const STOP_DWELL: Duration = Duration::from_millis(140);
+ const COOLDOWN: Duration = Duration::from_millis(1500);
+@@ -26,6 +28,7 @@ pub(crate) struct MouseGestureSnapshot {
+     pub(crate) rapid_click_enabled: bool,
+     pub(crate) rapid_click_count: u8,
+     pub(crate) rapid_click_input_only: bool,
++    pub(crate) fullscreen_allowlist: Vec<String>,
+     pub(crate) available: bool,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub(crate) error: Option<String>,
+@@ -338,6 +341,7 @@ static BUTTON_DOWN: AtomicBool = AtomicBool::new(false);
+ static MONITOR_STARTED_AT: OnceLock<Instant> = OnceLock::new();
+ static LAST_SAMPLE_US: AtomicU64 = AtomicU64::new(0);
+ static RESET_GENERATION: AtomicU64 = AtomicU64::new(0);
++static FULLSCREEN_DIRTY: AtomicBool = AtomicBool::new(false);
+ 
+ pub(crate) fn reset_detection() {
+     RESET_GENERATION.fetch_add(1, Ordering::AcqRel);
+@@ -351,6 +355,26 @@ fn notify_monitor_changed() {
+     }
+ }
+ 
++#[cfg(windows)]
++fn mark_fullscreen_dirty() {
++    // 窗口事件可能成批到达，只保留一次待处理通知，由识别线程合并后重新枚举。
++    if !FULLSCREEN_DIRTY.swap(true, Ordering::AcqRel) {
++        if let Some(sender) = EVENT_SENDER.get() {
++            let _ = sender.send(MonitorEvent::Changed);
++        }
++    }
++}
++
++pub(crate) fn gestures_suppressed_by_fullscreen(app: &tauri::AppHandle) -> bool {
++    let allowlist = app
++        .state::<RuntimeState>()
++        .mouse_gesture
++        .lock()
++        .map(|settings| settings.fullscreen_allowlist.clone())
++        .unwrap_or_default();
++    fullscreen::blocks_gestures(&allowlist)
++}
++
+ fn apply_monitor_health(app: &tauri::AppHandle, health: Result<(), String>) {
+     app.state::<RuntimeState>()
+         .mouse_gesture_runtime
+@@ -479,6 +503,7 @@ fn run_recognizer(app: tauri::AppHandle, receiver: Receiver<MonitorEvent>) {
+     let mut rapid_clicks = RapidClickRecognizer::default();
+     let mut reset_generation = RESET_GENERATION.load(Ordering::Acquire);
+     let mut next_health_check = Instant::now() + MONITOR_HEALTH_INTERVAL;
++    let mut fullscreen_suppressed = false;
+     let mut settings = app
+         .state::<RuntimeState>()
+         .mouse_gesture
+@@ -501,6 +526,7 @@ fn run_recognizer(app: tauri::AppHandle, receiver: Receiver<MonitorEvent>) {
+             rapid_clicks.reset_all();
+             reset_generation = requested_reset;
+         }
++        let mut refresh_fullscreen = FULLSCREEN_DIRTY.swap(false, Ordering::AcqRel);
+         if SETTINGS_DIRTY.swap(false, Ordering::AcqRel) {
+             settings = app
+                 .state::<RuntimeState>()
+@@ -509,12 +535,27 @@ fn run_recognizer(app: tauri::AppHandle, receiver: Receiver<MonitorEvent>) {
+                 .map(|settings| settings.clone())
+                 .unwrap_or_default();
+             SHAKE_ENABLED.store(settings.enabled, Ordering::Release);
++            refresh_fullscreen = true;
+         }
+         if !settings.monitoring_enabled() || !MONITOR_STARTED.load(Ordering::Acquire) {
+             recognizer.reset_all();
+             rapid_clicks.reset_all();
+             continue;
+         }
++        if Instant::now() >= next_health_check {
++            next_health_check = Instant::now() + MONITOR_HEALTH_INTERVAL;
++            apply_monitor_health(&app, platform::ensure_enabled());
++            refresh_fullscreen = true;
++        }
++        if refresh_fullscreen {
++            // 进入/退出全屏只改变运行期门控，不改动用户保存的手势开关。
++            fullscreen_suppressed = fullscreen::blocks_gestures(&settings.fullscreen_allowlist);
++        }
++        if fullscreen_suppressed {
++            recognizer.reset_all();
++            rapid_clicks.reset_all();
++            continue;
++        }
+         if settings.enabled {
+             if let Some(sample) = sample {
+                 recognizer.push(sample);
+@@ -522,10 +563,6 @@ fn run_recognizer(app: tauri::AppHandle, receiver: Receiver<MonitorEvent>) {
+         } else {
+             recognizer.reset_all();
+         }
+-        if Instant::now() >= next_health_check {
+-            next_health_check = Instant::now() + MONITOR_HEALTH_INTERVAL;
+-            apply_monitor_health(&app, platform::ensure_enabled());
+-        }
+         if let Some(trigger) = sample.and_then(|sample| {
+             settings
+                 .rapid_click_enabled
+@@ -587,6 +624,7 @@ pub(crate) fn snapshot(state: &RuntimeState) -> Result<MouseGestureSnapshot, Str
+         rapid_click_enabled: settings.rapid_click_enabled,
+         rapid_click_count: settings.rapid_click_count,
+         rapid_click_input_only: settings.rapid_click_input_only,
++        fullscreen_allowlist: settings.fullscreen_allowlist,
+         available: state
+             .mouse_gesture_runtime
+             .listening
+@@ -674,7 +712,28 @@ pub(crate) fn set_mouse_gesture_settings(
+     rapid_click_enabled: bool,
+     rapid_click_count: u8,
+     rapid_click_input_only: bool,
++    fullscreen_allowlist: Option<Vec<String>>,
+ ) -> Result<MouseGestureSnapshot, String> {
++    let state = app.state::<RuntimeState>();
++    let previous = state
++        .mouse_gesture
++        .lock()
++        .map_err(|_| "鼠标手势配置锁失败".to_string())?
++        .clone();
++    let fullscreen_allowlist = match fullscreen_allowlist {
++        Some(entries) => {
++            let mut normalized = Vec::with_capacity(entries.len());
++            for entry in &entries {
++                let parsed = crate::state::normalize_gesture_exe(entry)
++                    .ok_or_else(|| format!("全屏白名单条目无效：{}", entry.trim()))?;
++                if !normalized.contains(&parsed) {
++                    normalized.push(parsed);
++                }
++            }
++            normalized
++        }
++        None => previous.fullscreen_allowlist.clone(),
++    };
+     let next = MouseGestureSettings {
+         enabled,
+         mode,
+@@ -682,15 +741,10 @@ pub(crate) fn set_mouse_gesture_settings(
+         rapid_click_enabled,
+         rapid_click_count,
+         rapid_click_input_only,
++        fullscreen_allowlist,
+     }
+     .normalized();
+     set_monitor_enabled(&app, next.monitoring_enabled())?;
+-    let state = app.state::<RuntimeState>();
+-    let previous = state
+-        .mouse_gesture
+-        .lock()
+-        .map_err(|_| "鼠标手势配置锁失败".to_string())?
+-        .clone();
+     {
+         let mut settings = state
+             .mouse_gesture
+@@ -996,6 +1050,8 @@ mod platform {
+             });
+             let thread_id = GetCurrentThreadId();
+             let _ = ready_tx.send(Ok(thread_id));
++            // 窗口事件钩子跟随本线程的消息循环派发，线程退出时随守卫自动卸载。
++            let _fullscreen_hooks = super::fullscreen::EventHooks::install();
+             let mut message = MSG::default();
+             while GetMessageW(&mut message, None, 0, 0).as_bool() {
+                 let _ = TranslateMessage(&message);
+diff --git a/src-tauri/src/desktop/mouse_gesture/scheduling_tests.rs b/src-tauri/src/desktop/mouse_gesture/scheduling_tests.rs
+index f93d2a8..01a9610 100644
+--- a/src-tauri/src/desktop/mouse_gesture/scheduling_tests.rs
++++ b/src-tauri/src/desktop/mouse_gesture/scheduling_tests.rs
+@@ -113,6 +113,61 @@ fn health_deadline_precedes_later_dwell_and_timeout_returns_without_a_pointer()
+         .is_none());
+ }
+ 
++#[test]
++fn fullscreen_suppression_resets_pending_shake_and_rapid_clicks() {
++    let start = Instant::now();
++    let mut recognizer = GestureRecognizer::default();
++    for (index, x) in [0.0, 90.0, 10.0, 100.0, 20.0, 110.0]
++        .into_iter()
++        .enumerate()
++    {
++        recognizer.push(motion(x, start + Duration::from_millis(index as u64 * 70)));
++    }
++    let mut rapid_clicks = RapidClickRecognizer::default();
++    let click = |recognizer: &mut RapidClickRecognizer, at: Instant| {
++        recognizer.push(
++            PointerSample {
++                x: 100.0,
++                y: 80.0,
++                at,
++                button_down: true,
++                left_pressed: true,
++                left_released: false,
++                native_click_count: 0,
++                cursor_is_ibeam: false,
++            },
++            3,
++        );
++        recognizer.push(
++            PointerSample {
++                x: 100.0,
++                y: 80.0,
++                at: at + Duration::from_millis(40),
++                button_down: false,
++                left_pressed: false,
++                left_released: true,
++                native_click_count: 0,
++                cursor_is_ibeam: false,
++            },
++            3,
++        )
++    };
++    assert!(click(&mut rapid_clicks, start).is_none());
++    assert!(click(&mut rapid_clicks, start + Duration::from_millis(160)).is_none());
++
++    // 进入全屏时按识别循环的做法清空未完成手势，退出后必须重新起手。
++    recognizer.reset_all();
++    rapid_clicks.reset_all();
++    assert_eq!(
++        recognizer.tick(start + Duration::from_millis(500), 50),
++        None
++    );
++    assert!(
++        click(&mut rapid_clicks, start + Duration::from_millis(320)).is_none()
++    );
++    assert!(rapid_clicks.clicks.len() < 3);
++}
++
+ #[cfg(windows)]
+ #[test]
+ #[ignore = "独立鼠标识别线程空闲等待测量；不安装监听或发送鼠标事件"]
+diff --git a/src-tauri/src/persistence.rs b/src-tauri/src/persistence.rs
+index 4288f79..3ea3fe1 100644
+--- a/src-tauri/src/persistence.rs
++++ b/src-tauri/src/persistence.rs
+@@ -979,6 +979,7 @@ mod tests {
+         assert!(!data.mouse_gesture.rapid_click_enabled);
+         assert_eq!(data.mouse_gesture.rapid_click_count, 4);
+         assert!(data.mouse_gesture.rapid_click_input_only);
++        assert!(data.mouse_gesture.fullscreen_allowlist.is_empty());
+     }
+ 
+     #[test]
+@@ -1005,6 +1006,38 @@ mod tests {
+         assert!(!disabled.rapid_click_input_only);
+     }
+ 
++    #[test]
++    fn mouse_gesture_fullscreen_allowlist_normalizes_and_persists() {
++        let settings: MouseGestureSettings = serde_json::from_value(serde_json::json!({
++            "fullscreenAllowlist": [
++                " Player.EXE ",
++                "\"C:/Apps/Player.EXE\"",
++                "player.exe",
++                "*.exe",
++                "app",
++                "sub/app.exe"
++            ]
++        }))
++        .unwrap();
++        let settings = settings.normalized();
++        assert_eq!(
++            settings.fullscreen_allowlist,
++            vec!["player.exe".to_string(), "c:\\apps\\player.exe".to_string()]
++        );
++
++        let encoded = serde_json::to_value(&settings).unwrap();
++        assert_eq!(
++            encoded["fullscreenAllowlist"],
++            serde_json::json!(["player.exe", "c:\\apps\\player.exe"])
++        );
++
++        let legacy: MouseGestureSettings = serde_json::from_value(serde_json::json!({
++            "enabled": true
++        }))
++        .unwrap();
++        assert!(legacy.fullscreen_allowlist.is_empty());
++    }
++
+     #[test]
+     fn old_three_click_default_migrates_once_but_new_explicit_three_is_preserved() {
+         let mut legacy: PersistedData = serde_json::from_value(serde_json::json!({
+diff --git a/src-tauri/src/state.rs b/src-tauri/src/state.rs
+index 5b15a70..96d61dc 100644
+--- a/src-tauri/src/state.rs
++++ b/src-tauri/src/state.rs
+@@ -219,6 +219,8 @@ pub(crate) struct MouseGestureSettings {
+     pub(crate) rapid_click_count: u8,
+     #[serde(default = "default_mouse_rapid_click_input_only")]
+     pub(crate) rapid_click_input_only: bool,
++    #[serde(default)]
++    pub(crate) fullscreen_allowlist: Vec<String>,
+ }
+ 
+ fn default_mouse_gesture_sensitivity() -> u8 {
+@@ -242,8 +244,71 @@ impl Default for MouseGestureSettings {
+             rapid_click_enabled: false,
+             rapid_click_count: DEFAULT_MOUSE_RAPID_CLICK_COUNT,
+             rapid_click_input_only: true,
++            fullscreen_allowlist: Vec::new(),
++        }
++    }
++}
++
++fn valid_gesture_exe_segment(segment: &str) -> bool {
++    !segment.is_empty()
++        && segment != "."
++        && segment != ".."
++        && !segment.chars().any(|ch| {
++            ch.is_control() || matches!(ch, '\\' | '/' | ':' | '*' | '?' | '"' | '<' | '>' | '|')
++        })
++}
++
++/// 规范化全屏白名单条目：仅接受 .exe 文件名或完整路径（盘符/UNC），统一小写与反斜杠。
++pub(crate) fn normalize_gesture_exe(raw: &str) -> Option<String> {
++    let trimmed = raw.trim();
++    let unquoted = trimmed
++        .strip_prefix('"')
++        .and_then(|value| value.strip_suffix('"'))
++        .unwrap_or(trimmed)
++        .trim();
++    let entry = unquoted.replace('/', "\\").to_lowercase();
++    if !entry.ends_with(".exe") {
++        return None;
++    }
++    let segments: Vec<&str> = if let Some(rest) = entry.strip_prefix("\\\\") {
++        let parts: Vec<&str> = rest.split('\\').collect();
++        // UNC 至少需要 服务器\共享\文件名.exe
++        if parts.len() < 3 {
++            return None;
++        }
++        parts
++    } else if entry.len() > 3
++        && entry.as_bytes()[0].is_ascii_lowercase()
++        && entry.as_bytes()[1] == b':'
++        && entry.as_bytes()[2] == b'\\'
++    {
++        entry[3..].split('\\').collect()
++    } else if !entry.contains(['\\', ':']) {
++        vec![entry.as_str()]
++    } else {
++        return None;
++    };
++    if segments.is_empty()
++        || !segments
++            .iter()
++            .all(|segment| valid_gesture_exe_segment(segment))
++    {
++        return None;
++    }
++    let name = segments.last()?;
++    (name.len() > 4).then_some(entry)
++}
++
++pub(crate) fn normalize_fullscreen_allowlist(entries: &[String]) -> Vec<String> {
++    let mut normalized = Vec::new();
++    for entry in entries {
++        if let Some(entry) = normalize_gesture_exe(entry) {
++            if !normalized.contains(&entry) {
++                normalized.push(entry);
++            }
+         }
+     }
++    normalized
+ }
+ 
+ impl MouseGestureSettings {
+@@ -256,6 +321,7 @@ impl MouseGestureSettings {
+         self.rapid_click_count = self
+             .rapid_click_count
+             .clamp(MIN_MOUSE_RAPID_CLICK_COUNT, MAX_MOUSE_RAPID_CLICK_COUNT);
++        self.fullscreen_allowlist = normalize_fullscreen_allowlist(&self.fullscreen_allowlist);
+         self
+     }
+ }
+diff --git a/ui/src/i18n/locales/en/dictation.ts b/ui/src/i18n/locales/en/dictation.ts
+index 02d3e78..fc413fb 100644
+--- a/ui/src/i18n/locales/en/dictation.ts
++++ b/ui/src/i18n/locales/en/dictation.ts
+@@ -705,4 +705,8 @@ export const enDictation: Record<keyof typeof zhDictation, string> = {
+   "dictation.sections.afterTrigger": "After Trigger",
+   "dictation.sections.afterTriggerConfirm": "Show orb, click to start",
+   "dictation.sections.afterTriggerDirect": "Start or stop immediately",
++  "dictation.sections.fullscreen": "Fullscreen allowlist",
++  "dictation.sections.fullscreenManage": "Manage ({count})",
++  "dictation.sections.fullscreenHint": "Shake and rapid-click gestures pause automatically in fullscreen except in listed apps. Filenames or full paths must match exactly, ignoring case.",
++  "dictation.sections.fullscreenExe": "Enter an .exe filename or full path",
+ };
+diff --git a/ui/src/i18n/locales/zh-Hant/dictation.ts b/ui/src/i18n/locales/zh-Hant/dictation.ts
+index 9a235f5..90c66ad 100644
+--- a/ui/src/i18n/locales/zh-Hant/dictation.ts
++++ b/ui/src/i18n/locales/zh-Hant/dictation.ts
+@@ -705,4 +705,8 @@ export const zhHantDictation: Record<keyof typeof zhDictation, string> = {
+   "dictation.sections.afterTrigger": "喚出後",
+   "dictation.sections.afterTriggerConfirm": "顯示懸浮球，點擊後開始",
+   "dictation.sections.afterTriggerDirect": "直接開始或停止",
++  "dictation.sections.fullscreen": "全螢幕白名單",
++  "dictation.sections.fullscreenManage": "管理（{count}）",
++  "dictation.sections.fullscreenHint": "全螢幕時自動暫停晃動和連點手勢，名單內的應用程式仍可使用。檔名或完整路徑須完全相符，不區分大小寫。",
++  "dictation.sections.fullscreenExe": "輸入 .exe 檔名或完整路徑",
+ };
+diff --git a/ui/src/i18n/locales/zh/dictation.ts b/ui/src/i18n/locales/zh/dictation.ts
+index 646d63a..7ea22b2 100644
+--- a/ui/src/i18n/locales/zh/dictation.ts
++++ b/ui/src/i18n/locales/zh/dictation.ts
+@@ -703,4 +703,8 @@ export const zhDictation = {
+   "dictation.sections.afterTrigger": "唤出后",
+   "dictation.sections.afterTriggerConfirm": "显示悬浮球，点击后开始",
+   "dictation.sections.afterTriggerDirect": "直接开始或停止",
++  "dictation.sections.fullscreen": "全屏白名单",
++  "dictation.sections.fullscreenManage": "管理（{count}）",
++  "dictation.sections.fullscreenHint": "全屏时自动暂停晃动和连击手势，名单内的应用仍可使用。文件名或完整路径须完全匹配，不区分大小写。",
++  "dictation.sections.fullscreenExe": "输入 .exe 文件名或完整路径",
+ } as const;
+diff --git a/ui/src/lib/tauri.ts b/ui/src/lib/tauri.ts
+index b0da18b..2fde2a8 100644
+--- a/ui/src/lib/tauri.ts
++++ b/ui/src/lib/tauri.ts
+@@ -307,6 +307,7 @@ export interface MouseGestureSnapshot {
+   rapidClickEnabled: boolean;
+   rapidClickCount: number;
+   rapidClickInputOnly: boolean;
++  fullscreenAllowlist: string[];
+   available: boolean;
+   error?: string | null;
+ }
+diff --git a/ui/src/store/useMouseGestureStore.test.ts b/ui/src/store/useMouseGestureStore.test.ts
+index ac3eb58..b022fdd 100644
+--- a/ui/src/store/useMouseGestureStore.test.ts
++++ b/ui/src/store/useMouseGestureStore.test.ts
+@@ -16,6 +16,7 @@ const defaults = {
+   rapidClickEnabled: false,
+   rapidClickCount: 4,
+   rapidClickInputOnly: true,
++  fullscreenAllowlist: [],
+   available: false,
+   error: null,
+ };
+@@ -31,6 +32,7 @@ describe("mouse gesture store", () => {
+       enabled: true,
+       mode: "direct",
+       sensitivity: 75,
++      fullscreenAllowlist: [" Player.EXE ", "player.exe"],
+       rapidClickEnabled: true,
+       rapidClickCount: 4,
+       rapidClickInputOnly: false,
+@@ -41,6 +43,7 @@ describe("mouse gesture store", () => {
+       enabled: true,
+       mode: "direct",
+       sensitivity: 75,
++      fullscreenAllowlist: ["player.exe"],
+       rapidClickEnabled: true,
+       rapidClickCount: 4,
+       rapidClickInputOnly: false,
+@@ -49,6 +52,7 @@ describe("mouse gesture store", () => {
+ 
+   it("clamps sensitivity and atomically saves the full setting", async () => {
+     cmd.mockResolvedValue({
++      fullscreenAllowlist: [],
+       enabled: true,
+       mode: "confirm",
+       sensitivity: 100,
+@@ -66,6 +70,7 @@ describe("mouse gesture store", () => {
+       rapidClickInputOnly: false,
+     });
+     expect(cmd).toHaveBeenCalledWith("set_mouse_gesture_settings", {
++      fullscreenAllowlist: [],
+       enabled: true,
+       mode: "confirm",
+       sensitivity: 100,
+@@ -75,6 +80,23 @@ describe("mouse gesture store", () => {
+     });
+   });
+ 
++  it("keeps distinct paths and filenames across gesture updates", async () => {
++    cmd.mockImplementation(async (_, payload) => ({ ...defaults, ...payload }));
++    await useMouseGestureStore.getState().update({
++      fullscreenAllowlist: ['"C:/Apps/Player.EXE"', "c:\\apps\\player.exe", " PLAYER.exe ", "*.exe", "app", "sub/app.exe"],
++    });
++    const expected = ["c:\\apps\\player.exe", "player.exe"];
++    expect(cmd.mock.calls[0][1].fullscreenAllowlist).toEqual(expected);
++    await useMouseGestureStore.getState().update({ sensitivity: 45 });
++    expect(cmd.mock.calls[1][1].fullscreenAllowlist).toEqual(expected);
++  });
++
++  it("rolls back a failed allowlist edit and reports it on the list", async () => {
++    cmd.mockRejectedValueOnce("save failed");
++    await expect(useMouseGestureStore.getState().update({ fullscreenAllowlist: ["app.exe"] })).rejects.toBe("save failed");
++    expect(useMouseGestureStore.getState()).toMatchObject({ settings: defaults, errorTarget: "fullscreen", busy: false });
++  });
++
+   it("attributes failure to rapidClick when enabling rapid click fails from both-off state", async () => {
+     cmd.mockRejectedValueOnce("permission denied");
+     await expect(useMouseGestureStore.getState().update({ rapidClickEnabled: true })).rejects.toBe("permission denied");
+diff --git a/ui/src/store/useMouseGestureStore.ts b/ui/src/store/useMouseGestureStore.ts
+index 5771cc2..b86b529 100644
+--- a/ui/src/store/useMouseGestureStore.ts
++++ b/ui/src/store/useMouseGestureStore.ts
+@@ -1,7 +1,7 @@
+ import { create } from "zustand";
+ import { CMD, cmd, type MouseGestureMode, type MouseGestureSnapshot } from "@/lib/tauri";
+ 
+-export type MouseGestureErrorTarget = "shake" | "rapidClick";
++export type MouseGestureErrorTarget = "shake" | "rapidClick" | "fullscreen";
+ 
+ interface MouseGestureState {
+   settings: MouseGestureSnapshot;
+@@ -13,7 +13,7 @@ interface MouseGestureState {
+     patch: Partial<
+       Pick<
+         MouseGestureSnapshot,
+-        "enabled" | "mode" | "sensitivity" | "rapidClickEnabled" | "rapidClickCount" | "rapidClickInputOnly"
++        "enabled" | "mode" | "sensitivity" | "rapidClickEnabled" | "rapidClickCount" | "rapidClickInputOnly" | "fullscreenAllowlist"
+       >
+     >,
+   ) => Promise<void>;
+@@ -21,6 +21,19 @@ interface MouseGestureState {
+ 
+ let updateRevision = 0;
+ 
++export function normalizeGestureExe(raw: string): string {
++  const entry = raw.trim().replace(/^"(.*)"$/, "$1").replaceAll("/", "\\").toLowerCase();
++  return /^(?:(?:[a-z]:\\|\\\\[^\\]+\\[^\\]+\\)(?:[^\\:*?"<>|]+\\)*)?[^\\:*?"<>|]+\.exe$/.test(entry) ? entry : "";
++}
++
++function normalizeAllowlist(entries: string[] = []) {
++  return [...new Set(entries.map(normalizeGestureExe).filter(Boolean))];
++}
++
++function normalizeSnapshot(settings: MouseGestureSnapshot) {
++  return { ...settings, fullscreenAllowlist: normalizeAllowlist(settings.fullscreenAllowlist) };
++}
++
+ function targetForSnapshot(settings: MouseGestureSnapshot): MouseGestureErrorTarget {
+   return !settings.enabled && settings.rapidClickEnabled ? "rapidClick" : "shake";
+ }
+@@ -33,13 +46,14 @@ export const useMouseGestureStore = create<MouseGestureState>((set, get) => ({
+     rapidClickEnabled: false,
+     rapidClickCount: 4,
+     rapidClickInputOnly: true,
++    fullscreenAllowlist: [],
+     available: false,
+     error: null,
+   },
+   busy: false,
+   error: "",
+   errorTarget: "shake",
+-  hydrate: (settings) => set({ settings, error: settings.error || "", errorTarget: targetForSnapshot(settings) }),
++  hydrate: (settings) => set({ settings: normalizeSnapshot(settings), error: settings.error || "", errorTarget: targetForSnapshot(settings) }),
+   update: async (patch) => {
+     const revision = ++updateRevision;
+     const previous = get().settings;
+@@ -47,9 +61,9 @@ export const useMouseGestureStore = create<MouseGestureState>((set, get) => ({
+       patch.rapidClickEnabled !== undefined
+       || patch.rapidClickCount !== undefined
+       || patch.rapidClickInputOnly !== undefined;
+-    const target: MouseGestureErrorTarget = isRapidClickPatch && patch.enabled === undefined
+-      ? "rapidClick"
+-      : "shake";
++    const target: MouseGestureErrorTarget = patch.fullscreenAllowlist !== undefined
++      ? "fullscreen"
++      : isRapidClickPatch && patch.enabled === undefined ? "rapidClick" : "shake";
+     const next = {
+       enabled: patch.enabled ?? previous.enabled,
+       mode: patch.mode ?? previous.mode,
+@@ -57,11 +71,12 @@ export const useMouseGestureStore = create<MouseGestureState>((set, get) => ({
+       rapidClickEnabled: patch.rapidClickEnabled ?? previous.rapidClickEnabled,
+       rapidClickCount: Math.max(3, Math.min(10, Math.round(patch.rapidClickCount ?? previous.rapidClickCount))),
+       rapidClickInputOnly: patch.rapidClickInputOnly ?? previous.rapidClickInputOnly,
++      fullscreenAllowlist: normalizeAllowlist(patch.fullscreenAllowlist ?? previous.fullscreenAllowlist),
+     };
+     set({ busy: true, error: "", errorTarget: target, settings: { ...previous, ...next } });
+     try {
+       const settings = await cmd<MouseGestureSnapshot>(CMD.setMouseGestureSettings, next);
+-      if (revision === updateRevision) set({ settings, error: settings.error || "", errorTarget: target });
++      if (revision === updateRevision) set({ settings: normalizeSnapshot(settings), error: settings.error || "", errorTarget: target });
+     } catch (error) {
+       if (revision === updateRevision) set({ settings: previous, error: String(error), errorTarget: target });
+       throw error;
+diff --git a/ui/src/views/dictation/DictationSections.tsx b/ui/src/views/dictation/DictationSections.tsx
+index 39565f3..b470b50 100644
+--- a/ui/src/views/dictation/DictationSections.tsx
++++ b/ui/src/views/dictation/DictationSections.tsx
+@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
+ import { Group, Reveal, Row, ROW_CONTROL_W, SliderRow, SubRows } from "@/components/ui/Group";
+ import { IconButton } from "@/components/ui/IconButton";
+ import { Modal } from "@/components/ui/Modal";
+-import { Select } from "@/components/ui/Input";
++import { Input, Select } from "@/components/ui/Input";
+ import { Switch } from "@/components/ui/Switch";
+ 
+ import { Tabs } from "@/components/ui/Tabs";
+@@ -28,12 +28,14 @@ import {
+   type ShortcutTriggerMode,
+ } from "@/features/dictation/hotkeys";
+ import { ShortcutRecorder } from "@/features/dictation/ShortcutRecorder";
++import { RunningAppPicker } from "@/features/dictation/RunningAppPicker";
++import { isImeComposing } from "@/lib/ime";
+ import { isMacOS, isWindows } from "@/lib/platform";
+ import { useCustomizationStore } from "@/store/useCustomizationStore";
+ import { useDictationStore } from "@/store/useDictationStore";
+ import { useDictPrefs } from "@/store/useDictPrefs";
+ import { useFloatingOrbStore } from "@/store/useFloatingOrbStore";
+-import { useMouseGestureStore } from "@/store/useMouseGestureStore";
++import { normalizeGestureExe, useMouseGestureStore } from "@/store/useMouseGestureStore";
+ import { useProviderStore } from "@/store/useProviderStore";
+ import { useUiStore } from "@/store/useUiStore";
+ import {
+@@ -556,7 +558,7 @@ export function GestureSection({ page = false }: { page?: boolean }) {
+   const t = useT();
+   const mouseGesture = useMouseGestureStore((state) => state.settings);
+   const mouseGestureError = useMouseGestureStore((state) => state.error);
+-  const errorOnRapidClick = useMouseGestureStore((state) => state.errorTarget === "rapidClick");
++  const errorTarget = useMouseGestureStore((state) => state.errorTarget);
+   const updateMouseGesture = useMouseGestureStore((state) => state.update);
+   const gestureErrorMessage = mouseGestureError && (
+     <span role="alert" className="text-[var(--color-err)]">
+@@ -570,7 +572,7 @@ export function GestureSection({ page = false }: { page?: boolean }) {
+       <Row
+         label={t("dictation.sections.shakeMouse")}
+         hint={t("dictation.sections.shakeMouseHint")}
+-        message={!errorOnRapidClick ? gestureErrorMessage : undefined}
++        message={errorTarget === "shake" ? gestureErrorMessage : undefined}
+       >
+         <Switch
+           checked={mouseGesture.enabled}
+@@ -593,7 +595,7 @@ export function GestureSection({ page = false }: { page?: boolean }) {
+           />
+         </SubRows>
+       </Reveal>
+-      <RapidClickRow message={errorOnRapidClick ? gestureErrorMessage : undefined} />
++      <RapidClickRow message={errorTarget === "rapidClick" ? gestureErrorMessage : undefined} />
+       <Reveal open={mouseGesture.enabled || mouseGesture.rapidClickEnabled}>
+         <SubRows>
+           <Row label={t("dictation.sections.afterTrigger")}>
+@@ -607,8 +609,72 @@ export function GestureSection({ page = false }: { page?: boolean }) {
+               <option value="direct">{t("dictation.sections.afterTriggerDirect")}</option>
+             </Select>
+           </Row>
++          {isWindows && <FullscreenAllowlistRow message={errorTarget === "fullscreen" && gestureErrorMessage} />}
+         </SubRows>
+       </Reveal>
+     </Group>
+   );
+ }
++
++function FullscreenAllowlistRow({ message }: { message: React.ReactNode }) {
++  const t = useT();
++  const apps = useMouseGestureStore((state) => state.settings.fullscreenAllowlist);
++  const busy = useMouseGestureStore((state) => state.busy);
++  const update = useMouseGestureStore((state) => state.update);
++  const [open, setOpen] = useState(false);
++  const [draft, setDraft] = useState("");
++  const entry = normalizeGestureExe(draft);
++  const title = t("dictation.sections.fullscreen");
++  const hint = t("dictation.sections.fullscreenHint");
++  const close = () => {
++    setOpen(false);
++    setDraft("");
++  };
++  const save = (fullscreenAllowlist: string[]) => update({ fullscreenAllowlist }).catch(() => undefined);
++
++  return (
++    <Row label={title} hint={hint} message={!open && message}>
++      <Button variant="text" onClick={() => setOpen(true)}>
++        {t("dictation.sections.fullscreenManage", { count: apps.length })}
++      </Button>
++      <Modal open={open} onClose={close} title={title} className="max-w-lg"
++        footer={<Button size="sm" variant="primary" onClick={close}>{t("dictation.common.done")}</Button>}
++      >
++        <div className="flex flex-col gap-3">
++          <p className="text-xs text-[var(--color-fg-muted)]">{hint}</p>
++          <RunningAppPicker value="" disabled={busy} label={t("dictation.autoIntent.pickerLabel")}
++            onSelect={({ processName }) => setDraft(processName)}
++          />
++          <form className="flex items-center gap-2" onSubmit={(event) => {
++            event.preventDefault();
++            if (!entry || busy || apps.includes(entry)) return;
++            void update({ fullscreenAllowlist: [...apps, entry] }).then(() => setDraft(""), () => undefined);
++          }}>
++            <Input size="sm" className="min-w-0 flex-1" value={draft} disabled={busy}
++              aria-label={t("dictation.sections.fullscreenExe")} placeholder={t("dictation.sections.fullscreenExe")}
++              onChange={(event) => setDraft(event.target.value)}
++              onKeyDown={(event) => {
++                if (event.key === "Enter" && isImeComposing(event)) event.preventDefault();
++              }}
++            />
++            <Button type="submit" size="sm" variant="ghost" disabled={busy || !entry || apps.includes(entry)}>
++              {t("dictation.common.add")}
++            </Button>
++          </form>
++          {message}
++          <ul aria-label={title}>
++            {apps.map((app) => (
++              <li key={app} className="flex items-center justify-between gap-2 py-1 text-[13px]">
++                <span className="min-w-0 select-text break-all">{app}</span>
++                <IconButton label={t("dictation.autoIntent.removeBlockedAria", { app })} disabled={busy}
++                  onClick={() => void save(apps.filter((item) => item !== app))}>
++                  <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden />
++                </IconButton>
++              </li>
++            ))}
++          </ul>
++        </div>
++      </Modal>
++    </Row>
++  );
++}

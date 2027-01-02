@@ -1,0 +1,62 @@
+{
+  "host_hwnd": 3606568,
+  "rows": [
+    {
+      "name": "before",
+      "t": 0.203,
+      "state": "rime_ice:text",
+      "windows": []
+    },
+    {
+      "name": "after-ctrl-shift-2-250ms",
+      "t": 0.687,
+      "state": "rime_ice:text",
+      "windows": []
+    },
+    {
+      "name": "after-650ms",
+      "t": 1.343,
+      "state": "rime_ice:text",
+      "windows": []
+    },
+    {
+      "name": "after-1450ms",
+      "t": 2.312,
+      "state": "rime_ice:text",
+      "windows": []
+    },
+    {
+      "name": "restored",
+      "t": 3.125,
+      "state": "rime_ice:text",
+      "windows": []
+    }
+  ],
+  "shots": [
+    {
+      "name": "before.png",
+      "t": 0.39,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-ctrl-shift-2-250ms.png",
+      "t": 0.843,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-650ms.png",
+      "t": 1.515,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-1450ms.png",
+      "t": 2.718,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "restored.png",
+      "t": 3.609,
+      "state": "rime_ice:text"
+    }
+  ]
+}

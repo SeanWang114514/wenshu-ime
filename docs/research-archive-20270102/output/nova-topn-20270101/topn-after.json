@@ -1,0 +1,809 @@
+{
+  "variant": "full",
+  "lua_source": "repo",
+  "dll_sha256": "f44126234685034ceee34cd6b4c6e13b3f3c79d5290540af5d6c6eb24694462e",
+  "memory": {
+    "used_pct": 63.4,
+    "total_mb": 16102.0,
+    "avail_mb": 5892.9
+  },
+  "lua_hashes": {
+    "autocap_filter.lua": "8b1cb8d836d0e544cc63278f31ab0c6e32a877083972535aa88049b4a6b37663",
+    "calc_translator.lua": "590aab2de4527e9c0832f872d676b8951871104b29b95f258392269cc9e1e4ee",
+    "cn_en_spacer.lua": "5e90e53872c749c7ab212dce8a741a09db4c9fe3c96e7746e7c847723e79cf62",
+    "composition_context.lua": "a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb",
+    "convert_ar_num_to_zh.lua": "858f0fad1b9d2fbe1f065f1015e32699ec32e174bb14d80ba88c45614ad616f0",
+    "corrector.lua": "e9d7a25a1f71473d5e0b7195a1b190ff96d0ad12f4f7bcddcf1df41fa835e051",
+    "date_translator.lua": "025de762f549b2b1a922f695a0f6b196824092455090a6e143c3d4c15ba56712",
+    "debuger.lua": "833af467f40a6c84332788ae0e8ab18b761da5d81972b6f35492f5ec6ce15a65",
+    "en_gate.lua": "190ce22252a0cd8c5f8607fac63da92490e6bd7b062827d9ff6964da1dbc19e1",
+    "en_spacer.lua": "8bcda9df7bff13a69d429fc4119db3532a7aeb2360dbc0a401937f2c3c6231d4",
+    "force_gc.lua": "bdffdf8342eb2167343de3a3cc5529ccfdde13afc0ea0dac3f917419eba0f382",
+    "fuzzy_filter.lua": "790f684d08bd0786a008469da43202973a9ce5700cf9891ebee7e6da7dc04c26",
+    "grid_guard.lua": "590c12e19b1f9f7be9550af0d409cd072bd3704e6d84b49b0e40c09f4b39af54",
+    "is_in_user_dict.lua": "78c0c16daa3fdfba6de0d358487e4377277d2245f536807c363610d8a954c7f7",
+    "long_word_filter.lua": "f024cec6fe1a0e3396eac7450dc41f8e6df13c6735ba64615778e3416dcfcd81",
+    "lua_menu.lua": "605582433fc6f5b4ced3ef2b00df21d2c6e30d0d727a0fd9013775034f0b3a75",
+    "lunar.lua": "27e7c5bfa1e872e4e03a7218a3f7e8c02aab41eafe043e96a6f376b6cddc134c",
+    "menu_filter.lua": "f7b020319e7dbe30fee6e0a1548cadfb6685230d9ee9375f95e390bb1fd6fa87",
+    "menu_processor.lua": "6e2c4fe40e05d512413ffe6b09fae23dd75d7a2530f0764e135b8f736a28465b",
+    "nova_badge.lua": "85ffd126cef45290b377be4c9a51c328ac9d198faadb47b8702f68dc498e634a",
+    "nova_bridge.lua": "76347efb47bae00d046a5e60c9d742f0909c3bda112110147dfa542d47f9b011",
+    "nova_bridge_keys.lua": "05f775f78109a31edebe54debd344be9223776dfe2977460dbe1ace47d9e4a05",
+    "nova_bridge_table.lua": "77ac565bbd21c0609f2a4118bd701d13150c046b38b0731ba7a8cbb4bc9433c4",
+    "nova_candidates.lua": "3d9cbd0bca312be924d4754a829d09b733d0d9eb2a3b451e3beb5d147554a885",
+    "nova_common_chars.lua": "40a393c668194a5081a25a98ca81a58f88b5f6353fa2fd5c3519515cca46e513",
+    "nova_context.lua": "8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804",
+    "nova_probe.lua": "0f5a57083ae9e76acde0097325589aeab811f39ca237237acd48c8c8f46eb6f0",
+    "nova_tree_dump.lua": "65157ba4855424062312510e3e016f3b6e2d211b64c56dcce0a336934a401efb",
+    "nova_weight.lua": "3af38d2f16915489b2077df764a14fb863cf0edf9cf0881d05ab1eebddcb3ce8",
+    "number_translator.lua": "2855c8fe23631d5951ece17759dbf24563d21a3156cbd2a579395daa354eb207",
+    "num_live_data.lua": "54ab0ff69f63c252d2cee6eb6de150ca039b878e6651ebd8f448e69f00371a37",
+    "num_live_proc.lua": "1abf8ef1c2a7ff905cd883eefaa600f0591930b45f5166eee5c2bbbcfc93fcd4",
+    "num_live_trans.lua": "2355505cba84409f9ec232a6f0847ded5fc7a6639787591f7e0781e4ae1a7975",
+    "personal_rank.lua": "2dddb4769bacb4628c284c3967fa699613d5f0ce259f1cc408bd0b8f0aeb95d4",
+    "phrase_first.lua": "6fbe7b9aeb08c22c0e6d28cc8582a785a85b8653ee03c0fd6b11913d442db008",
+    "pin_cand_filter.lua": "dd0ec19f59555aec51738f36625137ab1ee906ad2002f5051123f17cc8901953",
+    "prediction_capture.lua": "894fa88cbd693411fa75d658031acd959a81b2d9e6e45061cd34eea3d8d638b3",
+    "prediction_filter.lua": "13312e65018b43e7d5314a57e48f15871218c889a93d732387aef59621d482d6",
+    "predict_filter.lua": "34253ed41e3f5fd2be459f00bd564239c0479276f0d0d5225695d7869af5fafb",
+    "reduce_english_filter.lua": "4563bf36bb0df9ab940d2f95ea4cab538664d9674b2827e4785233f52391a75f",
+    "search.lua": "30d4619ab5c636185d5ea28d8ed5f3a7b56292112905096bcd76e717b757bf82",
+    "select_character.lua": "51e9975cf23ef42845c763957532b0ca1c8241713204457bb0497db98dbc610e",
+    "smart_pinyin.lua": "22c49a256b7c7bf70b847bbc41335e34db600a9508b9b8ee8f44aead4c3a6fd2",
+    "smart_punct.lua": "ded3a1c306df06044e396f333b4a644818a20f7f8be0bf8ef37f448424e856ef",
+    "smart_punct_filter.lua": "db1839bdb3ecc27cc96f1268bd613cdd87930dab58f4d739bbc1a1e39c8e1b7e",
+    "symbol_gate.lua": "c6c740882f58eeba3ea45e4fb7ab62e021bdb4cbe8069a77dc5c54fc89fa0736",
+    "t9_preedit.lua": "9b69b73950ce23fb2e225263bcf19792cf2faa28a42162fcb6c2c11416123a53",
+    "unicode.lua": "ce41d6f27703c78f3fcb814a08af6307a2b9b0c97e63e9fc3cafb1c65befaa7d",
+    "uuid.lua": "85a950bc871096f4f70bc1f935540f01944536a7e818d30c5eb3d0a71a7900e2",
+    "u_fallback.lua": "07f80e052e227dbc7872536a4d0094585634428f397dd46b9f7b24fb1df2bfdc",
+    "vmenu_core.lua": "ca9797d6a2eb912325ba2b48d317f491b6c7e53f13aa2f6f11de17dad0c9b330",
+    "vmenu_symbols.lua": "4fd3767cbeb9f9230a269d89a809a5d992422c340335592b582d51724af52e3b",
+    "v_filter.lua": "3d1f9a1cda532e0c0eab9b774d727ab37c2a9e468e1219407c5c8fadb964b2e5",
+    "wenshu_pin.lua": "67bf821498b671ebbfdb9af429443a5d1e5d4cab7aac4502b7e803ceee968fe0",
+    "wenshu_presentation.lua": "4f7bb08f2ca8c70a2434b06b36bc34eece578f32350251a851cfad73bae218c9",
+    "zz_tail.lua": "7c77db03a362b212483c6813a62857c2786e2e466a38ead365f8f2713ebf0059"
+  },
+  "dataset_sha256": "7adf39149714e5779f9d694f0f801c071fd03eb47a0955529316d53d31735f48",
+  "cases": [
+    {
+      "id": "report-committed",
+      "context_parts": [
+        [
+          "bushu",
+          "部署"
+        ]
+      ],
+      "input": "benjishurufa",
+      "target": "本机输入法",
+      "variant": "full",
+      "context_committed": "部署",
+      "key_times_ms": [
+        27.94759999960661,
+        50.11490000106278,
+        12.471100002585445,
+        41.90530000050785,
+        15.273500001057982,
+        51.652799997100374,
+        38.25180000058026,
+        14.218799999071052,
+        44.502200002170866,
+        37.12299999824609,
+        68.28379999933532,
+        27.38089999911608
+      ],
+      "actual_input": "benjishurufa",
+      "preedit": "ben ji shu ru fa",
+      "candidates": [
+        {
+          "text": "本机输入法",
+          "comment": "nova"
+        },
+        {
+          "text": "本机输入发",
+          "comment": "Nova"
+        },
+        {
+          "text": "本季输入法",
+          "comment": ""
+        },
+        {
+          "text": "本技术入法",
+          "comment": ""
+        },
+        {
+          "text": "本级输入法",
+          "comment": ""
+        },
+        {
+          "text": "本集输入法",
+          "comment": ""
+        },
+        {
+          "text": "本籍输入法",
+          "comment": ""
+        },
+        {
+          "text": "本技术",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "部署",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "9.818800ms pull=0.008900 本机^=99/本季 输入法=99/输入发 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=4/5 nodes=67 sentences=13 ents=0/0 ent_ms=0.0025+0.4296",
+        "nova_tree": "0a0\t0\t5\tbfji\t本机\u001f\n0a0\t5\t12\tuurufa\t输入法\u001f0",
+        "nova_tree_input": "benjishurufa",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "本机输入法",
+        "prediction/nova_text": "本机输入法",
+        "prediction/pre_native_top": "本季输入法",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "12"
+      },
+      "trace": "部署\n本季输入法\t-30.202606201172\n本机输入法\t-27.441214084625\n本技术入法\t-33.356435388327\n本集输入法\t-29.283550977707\n本级输入法\t-27.095087528229\n本籍输入法\t-30.061606764793",
+      "trace_empty": "",
+      "baseline": "本季输入法",
+      "pre_native_tree": "0a0\t0\t5\tbfji\t本季\u001f0\t本集\u001f16\t本级\u001f16\t本机\u001f16\t本籍\u001f16\t本\u001f16\t本技术\u001f100\n0a0\t5\t12\tuurufa\t输入法\u001f0\t输入\u001f100\t书\u001f16",
+      "decode_paths": "本技术软发\n本基数软发\n本计数软发\n本记述软发\n本集数软发\n本奇数软发\n本季书软发\n本集书软发",
+      "pool": "本机输入法|sentence|0|12|ben ji shu ru fa|\n本技术|phrase|0|8|ben ji shu|\n本季|phrase|0|5|ben ji|\n本集|phrase|0|5|ben ji|\n本级|phrase|0|5|ben ji|\n本机|phrase|0|5|ben ji|\n本籍|phrase|0|5|ben ji|\n苯基|phrase|0|5|ben ji|\n本纪|phrase|0|5|ben ji|\n畚箕|phrase|0|5|ben ji|\n坌集|phrase|0|5|ben ji|\n本|phrase|0|3|ben|",
+      "native_export": {
+        "nova_topn": "-21.3017\t本机输入法\n-26.9677\t本机输入发\n-29.1683\t本季输入法\n-30.4221\t本技术入法\n-31.3725\t本机输入罚\n",
+        "nova_topn_input": "benjishurufa",
+        "nova_topn_context": "部署",
+        "nova_topn_history": "部署",
+        "nova_topn_start": "0",
+        "nova_topn_end": "12",
+        "nova_topn_status": "ok",
+        "prediction/nova_added": "3"
+      },
+      "rank": 1,
+      "top1": true,
+      "final_commit": "本机输入法"
+    },
+    {
+      "id": "report-selected",
+      "selected_prefix": [
+        "bushu",
+        "部署"
+      ],
+      "input": "benjishurufa",
+      "target": "本机输入法",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        65.61240000155522,
+        12.184199997136602,
+        47.65950000000885,
+        44.28420000112965,
+        16.835300000821007,
+        49.699799998052185,
+        61.73750000016298,
+        23.20559999861871,
+        58.18410000210861,
+        27.8794999976526,
+        74.79079999757232,
+        42.41620000175317,
+        14.92560000042431,
+        61.177999999927124,
+        45.89969999869936,
+        82.36289999695146,
+        34.386899998935405
+      ],
+      "actual_input": "bushubenjishurufa",
+      "preedit": "部署ben ji shu ru fa",
+      "candidates": [
+        {
+          "text": "本机输入法",
+          "comment": "nova"
+        },
+        {
+          "text": "本机输入发",
+          "comment": "Nova"
+        },
+        {
+          "text": "本季输入法",
+          "comment": ""
+        },
+        {
+          "text": "本技术入法",
+          "comment": ""
+        },
+        {
+          "text": "本级输入法",
+          "comment": ""
+        },
+        {
+          "text": "本集输入法",
+          "comment": ""
+        },
+        {
+          "text": "本籍输入法",
+          "comment": ""
+        },
+        {
+          "text": "本技术",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "部署",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "75.666500ms pull=7.588300 本机^=99/本季 输入法=99/输入发 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=0/5 nodes=49 sentences=13 ents=0/0 ent_ms=0.0027+1.5631",
+        "nova_tree": "0a0\t5\t10\tbfji\t本机\u001f\n0a0\t10\t17\tuurufa\t输入法\u001f0",
+        "nova_tree_input": "bushubenjishurufa",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "本机输入法",
+        "prediction/nova_text": "本机输入法",
+        "prediction/pre_native_top": "本季输入法",
+        "prediction/baseline_start": "5",
+        "prediction/baseline_end": "17"
+      },
+      "trace": "部署\n本季输入法\t-30.202606201172\n本机输入法\t-27.441214084625\n本技术入法\t-33.356435388327\n本集输入法\t-29.283550977707\n本级输入法\t-27.095087528229\n本籍输入法\t-30.061606764793",
+      "trace_empty": "",
+      "baseline": "本季输入法",
+      "pre_native_tree": "0a0\t5\t10\tbfji\t本季\u001f0\t本集\u001f16\t本级\u001f16\t本机\u001f16\t本籍\u001f16\t本\u001f16\t本技术\u001f100\n0a0\t10\t17\tuurufa\t输入法\u001f0\t输入\u001f100\t书\u001f16",
+      "decode_paths": "本技术软发\n本基数软发\n本计数软发\n本记述软发\n本集数软发\n本奇数软发\n本季书软发\n本集书软发",
+      "pool": "本机输入法|sentence|5|17|ben ji shu ru fa|\n本技术|phrase|5|13|ben ji shu|\n本季|phrase|5|10|ben ji|\n本集|phrase|5|10|ben ji|\n本级|phrase|5|10|ben ji|\n本机|phrase|5|10|ben ji|\n本籍|phrase|5|10|ben ji|\n苯基|phrase|5|10|ben ji|\n本纪|phrase|5|10|ben ji|\n畚箕|phrase|5|10|ben ji|\n坌集|phrase|5|10|ben ji|\n本|phrase|5|8|ben|",
+      "native_export": {
+        "nova_topn": "-21.3017\t本机输入法\n-26.9677\t本机输入发\n-29.1683\t本季输入法\n-30.4221\t本技术入法\n-31.3725\t本机输入罚\n",
+        "nova_topn_input": "bushubenjishurufa",
+        "nova_topn_context": "部署",
+        "nova_topn_history": "部署",
+        "nova_topn_start": "5",
+        "nova_topn_end": "17",
+        "nova_topn_status": "ok",
+        "prediction/nova_added": "3"
+      },
+      "rank": 1,
+      "top1": true,
+      "final_commit": "部署本机输入法"
+    },
+    {
+      "id": "report-bare",
+      "input": "benjishurufa",
+      "target": "本机输入法",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        52.82179999994696,
+        29.91640000254847,
+        12.25210000120569,
+        41.75019999820506,
+        15.391400000225985,
+        59.14470000061556,
+        37.46269999828655,
+        13.182999999116873,
+        45.173000002250774,
+        42.97319999750471,
+        68.8043000009202,
+        27.533099997526733
+      ],
+      "actual_input": "benjishurufa",
+      "preedit": "ben ji shu ru fa",
+      "candidates": [
+        {
+          "text": "本季输入法",
+          "comment": ""
+        },
+        {
+          "text": "本期输入法",
+          "comment": ""
+        },
+        {
+          "text": "本期输入发",
+          "comment": "Nova"
+        },
+        {
+          "text": "本期书入法",
+          "comment": "Nova"
+        },
+        {
+          "text": "本级输入法",
+          "comment": ""
+        },
+        {
+          "text": "本集输入法",
+          "comment": ""
+        },
+        {
+          "text": "本技术入法",
+          "comment": ""
+        },
+        {
+          "text": "本机输入法",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "10.381600ms pull=0.009300 本期^=96/本季 输入法=99/输入发 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=4/5 nodes=56 sentences=13 ents=0/0 ent_ms=0.0027+0.3973",
+        "nova_tree": "0a0\t0\t5\tbfji\t本期\u001f\n0a0\t5\t12\tuurufa\t输入法\u001f0",
+        "nova_tree_input": "benjishurufa",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "本季输入法",
+        "prediction/nova_text": "本期输入法",
+        "prediction/pre_native_top": "本季输入法",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "12"
+      },
+      "trace": "\n本季输入法\t-29.791586399078\n本期输入法\t-28.466255664825\n本技术入法\t-32.362864792347\n本集输入法\t-27.798444628716\n本级输入法\t-26.5174741745\n本机输入法\t-27.430683135986",
+      "trace_empty": "",
+      "baseline": "本季输入法",
+      "pre_native_tree": "0a0\t0\t5\tbfji\t本季\u001f0\t本集\u001f16\t本级\u001f16\t本机\u001f16\t本籍\u001f16\t本\u001f16\t本技术\u001f100\n0a0\t5\t12\tuurufa\t输入法\u001f0\t输入\u001f100\t书\u001f16",
+      "decode_paths": "本技术软发\n本基数软发\n本计数软发\n本记述软发\n本集数软发\n本奇数软发\n本季书软发\n本集书软发",
+      "pool": "本期输入法|sentence|0|12|ben ji shu ru fa|\n本技术|phrase|0|8|ben ji shu|\n本季|phrase|0|5|ben ji|\n本集|phrase|0|5|ben ji|\n本级|phrase|0|5|ben ji|\n本机|phrase|0|5|ben ji|\n本籍|phrase|0|5|ben ji|\n苯基|phrase|0|5|ben ji|\n本纪|phrase|0|5|ben ji|\n畚箕|phrase|0|5|ben ji|\n坌集|phrase|0|5|ben ji|\n本|phrase|0|3|ben|",
+      "native_export": {
+        "nova_topn": "-25.0779\t本期输入法\n-28.4175\t本季输入法\n-31.3459\t本期输入发\n-33.6563\t本期书入法\n-33.7508\t本期输入罚\n",
+        "nova_topn_input": "benjishurufa",
+        "nova_topn_context": "-",
+        "nova_topn_history": "",
+        "nova_topn_start": "0",
+        "nova_topn_end": "12",
+        "nova_topn_status": "ok",
+        "prediction/nova_added": "3"
+      },
+      "rank": 8,
+      "top1": false,
+      "final_commit": "本季输入法"
+    },
+    {
+      "id": "local-machine",
+      "context_parts": [
+        [
+          "bushu",
+          "部署"
+        ]
+      ],
+      "input": "benji",
+      "target": "本机",
+      "variant": "full",
+      "context_committed": "部署",
+      "key_times_ms": [
+        26.140900001337286,
+        53.524700000707526,
+        12.713100000837585,
+        42.68739999679383,
+        17.146000001957873
+      ],
+      "actual_input": "benji",
+      "preedit": "ben ji",
+      "candidates": [
+        {
+          "text": "本级",
+          "comment": "nova"
+        },
+        {
+          "text": "本系",
+          "comment": "Nova"
+        },
+        {
+          "text": "本机",
+          "comment": ""
+        },
+        {
+          "text": "本基",
+          "comment": "Nova"
+        },
+        {
+          "text": "本季",
+          "comment": ""
+        },
+        {
+          "text": "本集",
+          "comment": ""
+        },
+        {
+          "text": "本籍",
+          "comment": ""
+        },
+        {
+          "text": "本纪",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "部署",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.434300ms pull=0.008800 本级^=52/本季 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/2 nodes=25 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t5\tbfji\t本级\u001f",
+        "nova_tree_input": "benji",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "本级",
+        "prediction/nova_text": "本级",
+        "prediction/pre_native_top": "本季",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "部署\n本季\t-13.080370903015\n本级\t-11.889934539795\n本集\t-13.356478691101\n本机\t-11.59535074234\n本籍\t-16.829674720764\n苯基\t-17.349612236023\n本纪\t-13.654873371124\n畚箕\t-26.746047973633\n坌集\t-23.633350849152",
+      "trace_empty": "",
+      "baseline": "本季",
+      "pre_native_tree": "0a0\t0\t5\tbfji\t本季\u001f0\t本集\u001f16\t本级\u001f16\t本机\u001f16\t本籍\u001f16\t本\u001f16\t苯基\u001f16",
+      "decode_paths": "蹦极\n崩级\n蹦级\n绷级\n迸级\n甭级\n嘣级\n崩集",
+      "pool": "本级|phrase|0|5|ben ji|\n本集|phrase|0|5|ben ji|\n本级|phrase|0|5|ben ji|\n本机|phrase|0|5|ben ji|\n本籍|phrase|0|5|ben ji|\n苯基|phrase|0|5|ben ji|\n本纪|phrase|0|5|ben ji|\n畚箕|phrase|0|5|ben ji|\n坌集|phrase|0|5|ben ji|\n本|phrase|0|3|ben|\n奔|phrase|0|3|ben|\n笨|phrase|0|3|ben|",
+      "native_export": {
+        "nova_topn": "-10.3502\t本级\n-11.5135\t本系\n-11.8557\t本机\n-12.2472\t本基\n-12.6104\t本集\n",
+        "nova_topn_input": "benji",
+        "nova_topn_context": "部署",
+        "nova_topn_history": "部署",
+        "nova_topn_start": "0",
+        "nova_topn_end": "5",
+        "nova_topn_status": "ok",
+        "prediction/nova_added": "3"
+      },
+      "rank": 3,
+      "top1": false,
+      "final_commit": "本级"
+    },
+    {
+      "id": "season-control",
+      "input": "benjijiemu",
+      "target": "本季节目",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        49.75500000000466,
+        29.763999998976942,
+        13.119600000209175,
+        48.205399998551,
+        19.352299997990485,
+        51.057000000582775,
+        25.99510000072769,
+        26.93849999923259,
+        62.80909999986761,
+        23.059200000716373
+      ],
+      "actual_input": "benjijiemu",
+      "preedit": "ben ji jie mu",
+      "candidates": [
+        {
+          "text": "本季节目",
+          "comment": ""
+        },
+        {
+          "text": "本期节目",
+          "comment": ""
+        },
+        {
+          "text": "本集节目",
+          "comment": "Nova"
+        },
+        {
+          "text": "本期揭幕",
+          "comment": "Nova"
+        },
+        {
+          "text": "本季",
+          "comment": ""
+        },
+        {
+          "text": "本集",
+          "comment": ""
+        },
+        {
+          "text": "本级",
+          "comment": ""
+        },
+        {
+          "text": "本机",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "9.752700ms pull=0.009100 本期^=97/本季 节目=99/揭幕 flags=0a0,0a1 swaps=1 recut=0 tau=50e-3 from=4/4 nodes=49 sentences=12 ents=0/0 ent_ms=0.0005+0.0264",
+        "nova_tree": "0a0\t0\t5\tbfji\t本期\u001f\n0a1\t5\t10\tjxmu\t节目\u001f0",
+        "nova_tree_input": "benjijiemu",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "本季节目",
+        "prediction/nova_text": "本期节目",
+        "prediction/pre_native_top": "本季节目",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "trace": "\n本季节目\t-23.701647281647\n本期节目\t-15.033431410789",
+      "trace_empty": "",
+      "baseline": "本季节目",
+      "pre_native_tree": "0a0\t0\t5\tbfji\t本季\u001f0\t本集\u001f16\t本级\u001f16\t本机\u001f16\t本籍\u001f16\t本\u001f16\t苯基\u001f16\n0a1\t5\t10\tjxmu\t节目\u001f0\t揭幕\u001f24\t杰姆\u001f24\t接木\u001f24\t接\u001f16",
+      "decode_paths": "本金节目\n奔进节目\n本金揭幕\n本金杰姆\n本金接木\n奔进揭幕\n奔进杰姆\n奔进接木",
+      "pool": "本期节目|phrase|0|10|ben ji jie mu|\n本季|phrase|0|5|ben ji|\n本集|phrase|0|5|ben ji|\n本级|phrase|0|5|ben ji|\n本机|phrase|0|5|ben ji|\n本籍|phrase|0|5|ben ji|\n苯基|phrase|0|5|ben ji|\n本纪|phrase|0|5|ben ji|\n畚箕|phrase|0|5|ben ji|\n坌集|phrase|0|5|ben ji|\n本|phrase|0|3|ben|\n奔|phrase|0|3|ben|",
+      "native_export": {
+        "nova_topn": "-14.1304\t本期节目\n-17.8609\t本集节目\n-19.5605\t本季节目\n-21.373\t本期揭幕\n-25.4494\t本季节木\n",
+        "nova_topn_input": "benjijiemu",
+        "nova_topn_context": "-",
+        "nova_topn_history": "",
+        "nova_topn_start": "0",
+        "nova_topn_end": "10",
+        "nova_topn_status": "ok",
+        "prediction/nova_added": "3"
+      },
+      "rank": 1,
+      "top1": true,
+      "final_commit": "本季节目"
+    },
+    {
+      "id": "episode-control",
+      "input": "benjijuqing",
+      "target": "本集剧情",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        61.82080000144197,
+        29.80079999906593,
+        12.24490000095102,
+        43.125600001076236,
+        15.96369999970193,
+        50.701999996817904,
+        30.26759999920614,
+        67.82720000046538,
+        32.376600000134204,
+        29.509699998016004,
+        23.119800000131363
+      ],
+      "actual_input": "benjijuqing",
+      "preedit": "ben ji ju qing",
+      "candidates": [
+        {
+          "text": "本期剧情",
+          "comment": "nova"
+        },
+        {
+          "text": "本集剧情",
+          "comment": ""
+        },
+        {
+          "text": "本季剧情",
+          "comment": ""
+        },
+        {
+          "text": "本期聚情",
+          "comment": "Nova"
+        },
+        {
+          "text": "本级剧情",
+          "comment": ""
+        },
+        {
+          "text": "本机剧情",
+          "comment": ""
+        },
+        {
+          "text": "本籍剧情",
+          "comment": ""
+        },
+        {
+          "text": "本季",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.314000ms pull=0.010200 本期^=63/本季 剧情=99/聚情 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=3/4 nodes=43 sentences=12 ents=0/0 ent_ms=0.0005+0.0244",
+        "nova_tree": "0a0\t0\t5\tbfji\t本期\u001f\n0a0\t5\t11\tjuqy\t剧情\u001f0",
+        "nova_tree_input": "benjijuqing",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "本期剧情",
+        "prediction/nova_text": "本期剧情",
+        "prediction/pre_native_top": "本季剧情",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "11"
+      },
+      "trace": "\n本季剧情\t-23.328278183937\n本期剧情\t-19.760456085205\n本集剧情\t-21.158726930618\n本级剧情\t-24.927833795547\n本机剧情\t-25.745995998383\n本籍剧情\t-31.024441242218",
+      "trace_empty": "",
+      "baseline": "本季剧情",
+      "pre_native_tree": "0a1\t0\t5\tbfji\t本季\u001f0\t本集\u001f16\t本级\u001f16\t本机\u001f16\t本籍\u001f16\t本\u001f16\t苯基\u001f16\n0a0\t5\t11\tjuqy\t剧情\u001f0\t巨\u001f16",
+      "decode_paths": "本将剧情\n本江剧情\n本讲剧情\n本降剧情\n本蒋剧情\n本奖剧情\n奔将剧情\n笨将剧情",
+      "pool": "本期剧情|sentence|0|11|ben ji ju qing|\n本季|phrase|0|5|ben ji|\n本集|phrase|0|5|ben ji|\n本级|phrase|0|5|ben ji|\n本机|phrase|0|5|ben ji|\n本籍|phrase|0|5|ben ji|\n苯基|phrase|0|5|ben ji|\n本纪|phrase|0|5|ben ji|\n畚箕|phrase|0|5|ben ji|\n坌集|phrase|0|5|ben ji|\n本|phrase|0|3|ben|\n奔|phrase|0|3|ben|",
+      "native_export": {
+        "nova_topn": "-18.5287\t本期剧情\n-19.2183\t本集剧情\n-21.0941\t本季剧情\n-26.4894\t本期聚情\n-26.8972\t本期聚请\n",
+        "nova_topn_input": "benjijuqing",
+        "nova_topn_context": "-",
+        "nova_topn_history": "",
+        "nova_topn_start": "0",
+        "nova_topn_end": "11",
+        "nova_topn_status": "ok",
+        "prediction/nova_added": "3"
+      },
+      "rank": 2,
+      "top1": false,
+      "final_commit": "本期剧情"
+    },
+    {
+      "id": "grade-control",
+      "input": "benjiquanxian",
+      "target": "本级权限",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        58.02630000107456,
+        30.73489999951562,
+        14.005899996845983,
+        44.08960000000661,
+        15.33460000064224,
+        56.413899998005945,
+        33.22689999913564,
+        44.38310000114143,
+        25.63179999924614,
+        69.47300000319956,
+        34.55279999980121,
+        35.814400001981994,
+        38.28119999889168
+      ],
+      "actual_input": "benjiquanxian",
+      "preedit": "ben ji quan xian",
+      "candidates": [
+        {
+          "text": "本期全线",
+          "comment": "nova"
+        },
+        {
+          "text": "本季全线",
+          "comment": "Nova"
+        },
+        {
+          "text": "本期权限",
+          "comment": "Nova"
+        },
+        {
+          "text": "本集全线",
+          "comment": "Nova"
+        },
+        {
+          "text": "本季权限",
+          "comment": ""
+        },
+        {
+          "text": "本级权限",
+          "comment": ""
+        },
+        {
+          "text": "本集权限",
+          "comment": ""
+        },
+        {
+          "text": "本机权限",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "15.790800ms pull=0.009800 本期^=52/本季 全线^=87/权限 flags=0a0,0a0 swaps=2 recut=0 tau=50e-3 from=3/4 nodes=63 sentences=13 ents=0/0 ent_ms=0.0018+0.3573",
+        "nova_tree": "0a0\t0\t5\tbfji\t本期\u001f\n0a0\t5\t13\tqrxm\t全线\u001f",
+        "nova_tree_input": "benjiquanxian",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "本期全线",
+        "prediction/nova_text": "本期全线",
+        "prediction/pre_native_top": "本季权限",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "13"
+      },
+      "trace": "\n本季权限\t-29.312638759613\n本期全线\t-23.620121479034\n本集权限\t-24.314648866653\n本级权限\t-22.440198421478\n本机权限\t-26.179284095764\n本籍权限\t-25.987210988998",
+      "trace_empty": "",
+      "baseline": "本季权限",
+      "pre_native_tree": "0a0\t0\t5\tbfji\t本季\u001f0\t本集\u001f16\t本级\u001f16\t本机\u001f16\t本籍\u001f16\t本\u001f16\t苯基\u001f16\n0a0\t5\t13\tqrxm\t权限\u001f0\t全县\u001f25\t全线\u001f24\t全险\u001f24\t全\u001f16",
+      "decode_paths": "本金权限\n奔进权限\n本金全县\n奔进全县\n本金全线\n奔进全线\n本金全险\n奔进全险",
+      "pool": "本期全线|sentence|0|13|ben ji quan xian|\n本季|phrase|0|5|ben ji|\n本集|phrase|0|5|ben ji|\n本级|phrase|0|5|ben ji|\n本机|phrase|0|5|ben ji|\n本籍|phrase|0|5|ben ji|\n苯基|phrase|0|5|ben ji|\n本纪|phrase|0|5|ben ji|\n畚箕|phrase|0|5|ben ji|\n坌集|phrase|0|5|ben ji|\n本|phrase|0|3|ben|\n奔|phrase|0|3|ben|",
+      "native_export": {
+        "nova_topn": "-22.6313\t本期全线\n-22.8784\t本季全线\n-24.3579\t本期权限\n-24.3712\t本集全线\n-24.5637\t本机全线\n",
+        "nova_topn_input": "benjiquanxian",
+        "nova_topn_context": "-",
+        "nova_topn_history": "",
+        "nova_topn_start": "0",
+        "nova_topn_end": "13",
+        "nova_topn_status": "ok",
+        "prediction/nova_added": "3"
+      },
+      "rank": 6,
+      "top1": false,
+      "final_commit": "本期全线"
+    },
+    {
+      "id": "input-method-control",
+      "input": "shurufa",
+      "target": "输入法",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        62.140899997757515,
+        60.710699999617646,
+        15.709399998740992,
+        72.15700000233483,
+        20.26129999649129,
+        55.409900000086054,
+        18.981599998369347
+      ],
+      "actual_input": "shurufa",
+      "preedit": "shu ru fa",
+      "candidates": [
+        {
+          "text": "输入法",
+          "comment": ""
+        },
+        {
+          "text": "输入发",
+          "comment": "Nova"
+        },
+        {
+          "text": "输入罚",
+          "comment": "Nova"
+        },
+        {
+          "text": "输入",
+          "comment": ""
+        },
+        {
+          "text": "书",
+          "comment": ""
+        },
+        {
+          "text": "数",
+          "comment": ""
+        },
+        {
+          "text": "术",
+          "comment": ""
+        },
+        {
+          "text": "树",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "11.472100ms pull=0.009800 输入法=99/输入发 flags=0a1 swaps=0 recut=0 tau=50e-3 from=3/3 nodes=49 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t7\tuurufa\t输入法\u001f0",
+        "nova_tree_input": "shurufa",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "输入法",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "输入法",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "7"
+      },
+      "trace": "\n输入法\t-13.665823221207",
+      "trace_empty": "",
+      "baseline": "输入法",
+      "pre_native_tree": "0a1\t0\t7\tuurufa\t输入法\u001f0\t输入\u001f100\t书\u001f16",
+      "decode_paths": "孰若发\n孰若法\n孰若罚\n孰若乏\n孰若伐\n孰若阀\n书若发\n数若发",
+      "pool": "输入法|phrase|0|7|shu ru fa|\n输入|phrase|0|5|shu ru|\n书|phrase|0|3|shu|\n数|phrase|0|3|shu|\n术|phrase|0|3|shu|\n树|phrase|0|3|shu|\n属|phrase|0|3|shu|\n熟|phrase|0|3|shu|\n叔|phrase|0|3|shu|\n束|phrase|0|3|shu|\n舒|phrase|0|3|shu|\n输|phrase|0|3|shu|",
+      "native_export": {
+        "nova_topn": "-11.7408\t输入法\n-18.2753\t输入发\n-20.4689\t熟女发\n-21.3515\t输入罚\n-22.7626\t熟女法\n",
+        "nova_topn_input": "shurufa",
+        "nova_topn_context": "-",
+        "nova_topn_history": "",
+        "nova_topn_start": "0",
+        "nova_topn_end": "7",
+        "nova_topn_status": "ok",
+        "prediction/nova_added": "2"
+      },
+      "rank": 1,
+      "top1": true,
+      "final_commit": "输入法"
+    }
+  ],
+  "top1": 4,
+  "errors": 0,
+  "total": 8
+}

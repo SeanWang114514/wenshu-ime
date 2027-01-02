@@ -1,0 +1,611 @@
+{
+  "label": "topn0",
+  "target_pct": 0.0,
+  "overrides": [
+    "nova_lm/model=D:/VibeCoding/wenshu-ime/dev/temp/deploy-20261220/pkg-1.1.3/user/nova_lm/gpt2.gguf",
+    "nova_lm/top_candidates=0"
+  ],
+  "sys_mem_initial": {
+    "used_pct": 60.69,
+    "total_mb": 16102.0,
+    "avail_mb": 6329.2
+  },
+  "worker_ready": {
+    "pid": 18972,
+    "mem": {
+      "ws_mb": 214.4,
+      "private_mb": 274.4,
+      "peak_ws_mb": 223.3
+    },
+    "sys": {
+      "used_pct": 63.02,
+      "total_mb": 16102.0,
+      "avail_mb": 5954.1
+    }
+  },
+  "sys_mem_before_pressure": {
+    "used_pct": 63.02,
+    "total_mb": 16102.0,
+    "avail_mb": 5954.4
+  },
+  "pressure_allocated_mb": 0,
+  "sys_mem_at_go": {
+    "used_pct": 63.02,
+    "total_mb": 16102.0,
+    "avail_mb": 5954.4
+  },
+  "ok": true,
+  "dll": "D:\\wenshu-native-topn\\src\\librime\\dist\\lib\\rime.dll",
+  "nova_lm_ready": true,
+  "proc_mem_start": {
+    "ws_mb": 214.4,
+    "private_mb": 274.4,
+    "peak_ws_mb": 223.3
+  },
+  "proc_mem_end": {
+    "ws_mb": 229.5,
+    "private_mb": 282.4,
+    "peak_ws_mb": 236.1
+  },
+  "key_down_all": {
+    "mean": 33.74,
+    "median": 31.43,
+    "p90": 57.41,
+    "p95": 65.73,
+    "p99": 74.77,
+    "max": 74.77,
+    "min": 4.29
+  },
+  "key_up_all": {
+    "mean": 0.08,
+    "median": 0.08,
+    "p90": 0.09,
+    "p95": 0.12,
+    "p99": 0.19,
+    "max": 0.19,
+    "min": 0.06
+  },
+  "runs": [
+    {
+      "repeat": 0,
+      "sequence": "dazi",
+      "keys": 4,
+      "key_down_ms": [
+        49.639,
+        11.408,
+        47.182,
+        16.591
+      ],
+      "key_up_ms": [
+        0.092,
+        0.072,
+        0.086,
+        0.075
+      ],
+      "down_stats": {
+        "mean": 31.21,
+        "median": 31.89,
+        "p90": 49.64,
+        "p95": 49.64,
+        "p99": 49.64,
+        "max": 49.64,
+        "min": 11.41
+      },
+      "up_stats": {
+        "mean": 0.08,
+        "median": 0.08,
+        "p90": 0.09,
+        "p95": 0.09,
+        "p99": 0.09,
+        "max": 0.09,
+        "min": 0.07
+      },
+      "pair_total_ms": 125.1,
+      "top": [
+        "打字",
+        "大自",
+        "大字",
+        "搭子",
+        "沓子"
+      ],
+      "commit_ms": 5.02,
+      "committed": "打字",
+      "nova_lm_ready": "1",
+      "sys_mem_before": {
+        "used_pct": 62.99,
+        "total_mb": 16102.0,
+        "avail_mb": 5959.1
+      },
+      "sys_mem_after": {
+        "used_pct": 63.0,
+        "total_mb": 16102.0,
+        "avail_mb": 5957.4
+      },
+      "proc_mem_before": {
+        "ws_mb": 215.1,
+        "private_mb": 275.2,
+        "peak_ws_mb": 223.3
+      },
+      "proc_mem_after": {
+        "ws_mb": 220.0,
+        "private_mb": 278.4,
+        "peak_ws_mb": 223.3
+      }
+    },
+    {
+      "repeat": 0,
+      "sequence": "jintiantianqihenhao",
+      "keys": 19,
+      "key_down_ms": [
+        61.067,
+        15.988,
+        15.789,
+        57.312,
+        19.174,
+        45.36,
+        11.97,
+        55.664,
+        22.547,
+        37.738,
+        17.294,
+        57.353,
+        21.681,
+        59.702,
+        41.329,
+        39.15,
+        74.772,
+        24.901,
+        19.244
+      ],
+      "key_up_ms": [
+        0.079,
+        0.072,
+        0.073,
+        0.083,
+        0.076,
+        0.087,
+        0.066,
+        0.082,
+        0.075,
+        0.089,
+        0.067,
+        0.084,
+        0.072,
+        0.188,
+        0.082,
+        0.077,
+        0.09,
+        0.083,
+        0.067
+      ],
+      "down_stats": {
+        "mean": 36.74,
+        "median": 37.74,
+        "p90": 61.07,
+        "p95": 74.77,
+        "p99": 74.77,
+        "max": 74.77,
+        "min": 11.97
+      },
+      "up_stats": {
+        "mean": 0.08,
+        "median": 0.08,
+        "p90": 0.09,
+        "p95": 0.19,
+        "p99": 0.19,
+        "max": 0.19,
+        "min": 0.07
+      },
+      "pair_total_ms": 699.6,
+      "top": [
+        "今天天气很好",
+        "今天天气",
+        "今天",
+        "金田",
+        "今题"
+      ],
+      "commit_ms": 9.25,
+      "committed": "今天天气很好",
+      "nova_lm_ready": "1",
+      "sys_mem_before": {
+        "used_pct": 63.03,
+        "total_mb": 16102.0,
+        "avail_mb": 5953.1
+      },
+      "sys_mem_after": {
+        "used_pct": 63.07,
+        "total_mb": 16102.0,
+        "avail_mb": 5947.2
+      },
+      "proc_mem_before": {
+        "ws_mb": 216.3,
+        "private_mb": 276.1,
+        "peak_ws_mb": 223.3
+      },
+      "proc_mem_after": {
+        "ws_mb": 228.3,
+        "private_mb": 283.3,
+        "peak_ws_mb": 232.0
+      }
+    },
+    {
+      "repeat": 0,
+      "sequence": "womenyiqiqugongyuanwanba",
+      "keys": 24,
+      "key_down_ms": [
+        55.65,
+        19.945,
+        26.341,
+        9.516,
+        4.288,
+        40.129,
+        13.604,
+        40.527,
+        18.752,
+        41.257,
+        34.511,
+        47.339,
+        14.968,
+        20.194,
+        7.752,
+        55.852,
+        39.783,
+        35.722,
+        28.903,
+        56.76,
+        23.602,
+        19.561,
+        65.79,
+        32.924
+      ],
+      "key_up_ms": [
+        0.086,
+        0.079,
+        0.084,
+        0.075,
+        0.062,
+        0.116,
+        0.077,
+        0.082,
+        0.073,
+        0.077,
+        0.078,
+        0.075,
+        0.071,
+        0.078,
+        0.073,
+        0.166,
+        0.074,
+        0.075,
+        0.073,
+        0.119,
+        0.072,
+        0.073,
+        0.081,
+        0.074
+      ],
+      "down_stats": {
+        "mean": 31.4,
+        "median": 30.91,
+        "p90": 55.85,
+        "p95": 56.76,
+        "p99": 65.79,
+        "max": 65.79,
+        "min": 4.29
+      },
+      "up_stats": {
+        "mean": 0.08,
+        "median": 0.08,
+        "p90": 0.12,
+        "p95": 0.12,
+        "p99": 0.17,
+        "max": 0.17,
+        "min": 0.06
+      },
+      "pair_total_ms": 755.7,
+      "top": [
+        "我们一起去公园玩把",
+        "我们一起去",
+        "我们一起",
+        "我们一",
+        "我们"
+      ],
+      "commit_ms": 16.5,
+      "committed": "我们一起去公园玩把",
+      "nova_lm_ready": "1",
+      "sys_mem_before": {
+        "used_pct": 63.04,
+        "total_mb": 16102.0,
+        "avail_mb": 5951.8
+      },
+      "sys_mem_after": {
+        "used_pct": 63.11,
+        "total_mb": 16102.0,
+        "avail_mb": 5940.0
+      },
+      "proc_mem_before": {
+        "ws_mb": 222.6,
+        "private_mb": 281.8,
+        "peak_ws_mb": 232.0
+      },
+      "proc_mem_after": {
+        "ws_mb": 234.6,
+        "private_mb": 286.8,
+        "peak_ws_mb": 234.7
+      }
+    },
+    {
+      "repeat": 1,
+      "sequence": "dazi",
+      "keys": 4,
+      "key_down_ms": [
+        55.128,
+        12.851,
+        55.142,
+        16.321
+      ],
+      "key_up_ms": [
+        0.084,
+        0.072,
+        0.082,
+        0.076
+      ],
+      "down_stats": {
+        "mean": 34.86,
+        "median": 35.72,
+        "p90": 55.14,
+        "p95": 55.14,
+        "p99": 55.14,
+        "max": 55.14,
+        "min": 12.85
+      },
+      "up_stats": {
+        "mean": 0.08,
+        "median": 0.08,
+        "p90": 0.08,
+        "p95": 0.08,
+        "p99": 0.08,
+        "max": 0.08,
+        "min": 0.07
+      },
+      "pair_total_ms": 139.8,
+      "top": [
+        "打字",
+        "大字",
+        "搭子",
+        "沓子",
+        "大姊"
+      ],
+      "commit_ms": 7.03,
+      "committed": "打字",
+      "nova_lm_ready": "1",
+      "sys_mem_before": {
+        "used_pct": 63.04,
+        "total_mb": 16102.0,
+        "avail_mb": 5951.4
+      },
+      "sys_mem_after": {
+        "used_pct": 63.05,
+        "total_mb": 16102.0,
+        "avail_mb": 5948.9
+      },
+      "proc_mem_before": {
+        "ws_mb": 222.1,
+        "private_mb": 277.9,
+        "peak_ws_mb": 234.7
+      },
+      "proc_mem_after": {
+        "ws_mb": 225.8,
+        "private_mb": 281.6,
+        "peak_ws_mb": 234.7
+      }
+    },
+    {
+      "repeat": 1,
+      "sequence": "jintiantianqihenhao",
+      "keys": 19,
+      "key_down_ms": [
+        67.57,
+        15.651,
+        14.632,
+        62.327,
+        20.098,
+        48.056,
+        11.459,
+        56.116,
+        23.512,
+        42.322,
+        18.559,
+        56.029,
+        23.279,
+        65.731,
+        40.726,
+        41.97,
+        73.12,
+        25.518,
+        19.332
+      ],
+      "key_up_ms": [
+        0.082,
+        0.075,
+        0.072,
+        0.087,
+        0.079,
+        0.076,
+        0.064,
+        0.091,
+        0.079,
+        0.079,
+        0.073,
+        0.081,
+        0.076,
+        0.079,
+        0.074,
+        0.081,
+        0.093,
+        0.071,
+        0.073
+      ],
+      "down_stats": {
+        "mean": 38.21,
+        "median": 40.73,
+        "p90": 67.57,
+        "p95": 73.12,
+        "p99": 73.12,
+        "max": 73.12,
+        "min": 11.46
+      },
+      "up_stats": {
+        "mean": 0.08,
+        "median": 0.08,
+        "p90": 0.09,
+        "p95": 0.09,
+        "p99": 0.09,
+        "max": 0.09,
+        "min": 0.06
+      },
+      "pair_total_ms": 727.5,
+      "top": [
+        "今天天气很好",
+        "今天天气",
+        "今天",
+        "金田",
+        "今题"
+      ],
+      "commit_ms": 9.44,
+      "committed": "今天天气很好",
+      "nova_lm_ready": "1",
+      "sys_mem_before": {
+        "used_pct": 63.05,
+        "total_mb": 16102.0,
+        "avail_mb": 5949.5
+      },
+      "sys_mem_after": {
+        "used_pct": 63.0,
+        "total_mb": 16102.0,
+        "avail_mb": 5958.2
+      },
+      "proc_mem_before": {
+        "ws_mb": 224.8,
+        "private_mb": 281.3,
+        "peak_ws_mb": 234.7
+      },
+      "proc_mem_after": {
+        "ws_mb": 232.6,
+        "private_mb": 286.2,
+        "peak_ws_mb": 234.7
+      }
+    },
+    {
+      "repeat": 1,
+      "sequence": "womenyiqiqugongyuanwanba",
+      "keys": 24,
+      "key_down_ms": [
+        52.963,
+        19.03,
+        23.335,
+        10.229,
+        4.389,
+        40.985,
+        11.036,
+        41.543,
+        19.733,
+        41.649,
+        31.69,
+        49.363,
+        13.418,
+        18.904,
+        6.918,
+        54.291,
+        34.782,
+        35.301,
+        27.218,
+        57.412,
+        23.449,
+        20.076,
+        60.923,
+        31.162
+      ],
+      "key_up_ms": [
+        0.085,
+        0.073,
+        0.092,
+        0.07,
+        0.06,
+        0.078,
+        0.067,
+        0.086,
+        0.073,
+        0.075,
+        0.078,
+        0.085,
+        0.071,
+        0.071,
+        0.058,
+        0.083,
+        0.074,
+        0.079,
+        0.074,
+        0.085,
+        0.072,
+        0.07,
+        0.176,
+        0.088
+      ],
+      "down_stats": {
+        "mean": 30.41,
+        "median": 29.19,
+        "p90": 54.29,
+        "p95": 57.41,
+        "p99": 60.92,
+        "max": 60.92,
+        "min": 4.39
+      },
+      "up_stats": {
+        "mean": 0.08,
+        "median": 0.07,
+        "p90": 0.09,
+        "p95": 0.09,
+        "p99": 0.18,
+        "max": 0.18,
+        "min": 0.06
+      },
+      "pair_total_ms": 731.7,
+      "top": [
+        "我们一起去公园玩把",
+        "我们一起去",
+        "我们一起",
+        "我们一",
+        "我们"
+      ],
+      "commit_ms": 12.17,
+      "committed": "我们一起去公园玩把",
+      "nova_lm_ready": "1",
+      "sys_mem_before": {
+        "used_pct": 62.97,
+        "total_mb": 16102.0,
+        "avail_mb": 5962.9
+      },
+      "sys_mem_after": {
+        "used_pct": 62.91,
+        "total_mb": 16102.0,
+        "avail_mb": 5972.5
+      },
+      "proc_mem_before": {
+        "ws_mb": 225.9,
+        "private_mb": 283.6,
+        "peak_ws_mb": 234.7
+      },
+      "proc_mem_after": {
+        "ws_mb": 236.0,
+        "private_mb": 287.9,
+        "peak_ws_mb": 236.1
+      }
+    }
+  ],
+  "sys_mem_after_worker": {
+    "used_pct": 61.55,
+    "total_mb": 16102.0,
+    "avail_mb": 6191.3
+  }
+}

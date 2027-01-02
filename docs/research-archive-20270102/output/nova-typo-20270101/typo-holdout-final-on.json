@@ -1,0 +1,1525 @@
+{
+  "variant": "full",
+  "lua_source": "repo",
+  "top_candidates": 0,
+  "transpose_correction": true,
+  "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b",
+  "memory": {
+    "used_pct": 64.2,
+    "total_mb": 16102.0,
+    "avail_mb": 5763.8
+  },
+  "lua_hashes": {
+    "autocap_filter.lua": "8b1cb8d836d0e544cc63278f31ab0c6e32a877083972535aa88049b4a6b37663",
+    "calc_translator.lua": "590aab2de4527e9c0832f872d676b8951871104b29b95f258392269cc9e1e4ee",
+    "cn_en_spacer.lua": "5e90e53872c749c7ab212dce8a741a09db4c9fe3c96e7746e7c847723e79cf62",
+    "composition_context.lua": "a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb",
+    "convert_ar_num_to_zh.lua": "858f0fad1b9d2fbe1f065f1015e32699ec32e174bb14d80ba88c45614ad616f0",
+    "corrector.lua": "e9d7a25a1f71473d5e0b7195a1b190ff96d0ad12f4f7bcddcf1df41fa835e051",
+    "date_translator.lua": "025de762f549b2b1a922f695a0f6b196824092455090a6e143c3d4c15ba56712",
+    "debuger.lua": "833af467f40a6c84332788ae0e8ab18b761da5d81972b6f35492f5ec6ce15a65",
+    "en_gate.lua": "190ce22252a0cd8c5f8607fac63da92490e6bd7b062827d9ff6964da1dbc19e1",
+    "en_spacer.lua": "8bcda9df7bff13a69d429fc4119db3532a7aeb2360dbc0a401937f2c3c6231d4",
+    "force_gc.lua": "bdffdf8342eb2167343de3a3cc5529ccfdde13afc0ea0dac3f917419eba0f382",
+    "fuzzy_filter.lua": "790f684d08bd0786a008469da43202973a9ce5700cf9891ebee7e6da7dc04c26",
+    "grid_guard.lua": "590c12e19b1f9f7be9550af0d409cd072bd3704e6d84b49b0e40c09f4b39af54",
+    "is_in_user_dict.lua": "78c0c16daa3fdfba6de0d358487e4377277d2245f536807c363610d8a954c7f7",
+    "long_word_filter.lua": "f024cec6fe1a0e3396eac7450dc41f8e6df13c6735ba64615778e3416dcfcd81",
+    "lua_menu.lua": "605582433fc6f5b4ced3ef2b00df21d2c6e30d0d727a0fd9013775034f0b3a75",
+    "lunar.lua": "27e7c5bfa1e872e4e03a7218a3f7e8c02aab41eafe043e96a6f376b6cddc134c",
+    "menu_filter.lua": "f7b020319e7dbe30fee6e0a1548cadfb6685230d9ee9375f95e390bb1fd6fa87",
+    "menu_processor.lua": "6e2c4fe40e05d512413ffe6b09fae23dd75d7a2530f0764e135b8f736a28465b",
+    "nova_badge.lua": "85ffd126cef45290b377be4c9a51c328ac9d198faadb47b8702f68dc498e634a",
+    "nova_bridge.lua": "76347efb47bae00d046a5e60c9d742f0909c3bda112110147dfa542d47f9b011",
+    "nova_bridge_keys.lua": "05f775f78109a31edebe54debd344be9223776dfe2977460dbe1ace47d9e4a05",
+    "nova_bridge_table.lua": "77ac565bbd21c0609f2a4118bd701d13150c046b38b0731ba7a8cbb4bc9433c4",
+    "nova_candidates.lua": "3d9cbd0bca312be924d4754a829d09b733d0d9eb2a3b451e3beb5d147554a885",
+    "nova_common_chars.lua": "40a393c668194a5081a25a98ca81a58f88b5f6353fa2fd5c3519515cca46e513",
+    "nova_context.lua": "8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804",
+    "nova_probe.lua": "0f5a57083ae9e76acde0097325589aeab811f39ca237237acd48c8c8f46eb6f0",
+    "nova_tree_dump.lua": "65157ba4855424062312510e3e016f3b6e2d211b64c56dcce0a336934a401efb",
+    "nova_weight.lua": "3af38d2f16915489b2077df764a14fb863cf0edf9cf0881d05ab1eebddcb3ce8",
+    "number_translator.lua": "2855c8fe23631d5951ece17759dbf24563d21a3156cbd2a579395daa354eb207",
+    "num_live_data.lua": "54ab0ff69f63c252d2cee6eb6de150ca039b878e6651ebd8f448e69f00371a37",
+    "num_live_proc.lua": "1abf8ef1c2a7ff905cd883eefaa600f0591930b45f5166eee5c2bbbcfc93fcd4",
+    "num_live_trans.lua": "2355505cba84409f9ec232a6f0847ded5fc7a6639787591f7e0781e4ae1a7975",
+    "personal_rank.lua": "2dddb4769bacb4628c284c3967fa699613d5f0ce259f1cc408bd0b8f0aeb95d4",
+    "phrase_first.lua": "6fbe7b9aeb08c22c0e6d28cc8582a785a85b8653ee03c0fd6b11913d442db008",
+    "pinyin_correction.lua": "54d30e9dc540c8ccd53c05c53e9495727a8b92444cd321bf87002f86a0785d74",
+    "pin_cand_filter.lua": "dd0ec19f59555aec51738f36625137ab1ee906ad2002f5051123f17cc8901953",
+    "prediction_capture.lua": "894fa88cbd693411fa75d658031acd959a81b2d9e6e45061cd34eea3d8d638b3",
+    "prediction_filter.lua": "f5e4936cc8da7bf06c61bb41de2cdd0b4b62b8f1c1ebf3a983b6fe510b0954fa",
+    "predict_filter.lua": "34253ed41e3f5fd2be459f00bd564239c0479276f0d0d5225695d7869af5fafb",
+    "reduce_english_filter.lua": "4563bf36bb0df9ab940d2f95ea4cab538664d9674b2827e4785233f52391a75f",
+    "search.lua": "30d4619ab5c636185d5ea28d8ed5f3a7b56292112905096bcd76e717b757bf82",
+    "select_character.lua": "51e9975cf23ef42845c763957532b0ca1c8241713204457bb0497db98dbc610e",
+    "smart_pinyin.lua": "22c49a256b7c7bf70b847bbc41335e34db600a9508b9b8ee8f44aead4c3a6fd2",
+    "smart_punct.lua": "ded3a1c306df06044e396f333b4a644818a20f7f8be0bf8ef37f448424e856ef",
+    "smart_punct_filter.lua": "db1839bdb3ecc27cc96f1268bd613cdd87930dab58f4d739bbc1a1e39c8e1b7e",
+    "symbol_gate.lua": "c6c740882f58eeba3ea45e4fb7ab62e021bdb4cbe8069a77dc5c54fc89fa0736",
+    "t9_preedit.lua": "9b69b73950ce23fb2e225263bcf19792cf2faa28a42162fcb6c2c11416123a53",
+    "unicode.lua": "ce41d6f27703c78f3fcb814a08af6307a2b9b0c97e63e9fc3cafb1c65befaa7d",
+    "uuid.lua": "85a950bc871096f4f70bc1f935540f01944536a7e818d30c5eb3d0a71a7900e2",
+    "u_fallback.lua": "07f80e052e227dbc7872536a4d0094585634428f397dd46b9f7b24fb1df2bfdc",
+    "vmenu_core.lua": "ca9797d6a2eb912325ba2b48d317f491b6c7e53f13aa2f6f11de17dad0c9b330",
+    "vmenu_symbols.lua": "4fd3767cbeb9f9230a269d89a809a5d992422c340335592b582d51724af52e3b",
+    "v_filter.lua": "3d1f9a1cda532e0c0eab9b774d727ab37c2a9e468e1219407c5c8fadb964b2e5",
+    "wenshu_pin.lua": "67bf821498b671ebbfdb9af429443a5d1e5d4cab7aac4502b7e803ceee968fe0",
+    "wenshu_presentation.lua": "4f7bb08f2ca8c70a2434b06b36bc34eece578f32350251a851cfad73bae218c9",
+    "zz_tail.lua": "7c77db03a362b212483c6813a62857c2786e2e466a38ead365f8f2713ebf0059"
+  },
+  "dataset_sha256": "ef104ab6dca18e6c16f3211d3037f859b59b49eb829558c72c10d239bd22f72e",
+  "cases": [
+    {
+      "id": "swap-verification",
+      "input": "yanzhnegma",
+      "target": "验证码",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        68.53559999944991,
+        12.739699999656295,
+        15.531200002442347,
+        71.90909999917494,
+        59.948999998596264,
+        100.96160000102827,
+        87.43189999950118,
+        42.36979999768664,
+        83.65880000201287,
+        45.67069999757223
+      ],
+      "actual_input": "yanzhnegma",
+      "preedit": "yan zhneg ma",
+      "candidates": [
+        {
+          "text": "验证码",
+          "comment": ""
+        },
+        {
+          "text": "验证",
+          "comment": ""
+        },
+        {
+          "text": "炎症",
+          "comment": ""
+        },
+        {
+          "text": "严正",
+          "comment": ""
+        },
+        {
+          "text": "严整",
+          "comment": ""
+        },
+        {
+          "text": "盐政",
+          "comment": ""
+        },
+        {
+          "text": "杨震",
+          "comment": ""
+        },
+        {
+          "text": "养正",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "15.882600ms pull=0.009100 验证码=99/炎症吗 flags=0a0 swaps=0 recut=0 tau=50e-3 from=3/3 nodes=92 sentences=13 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t10\tyjvgma\t验证码\u001f0",
+        "nova_tree_input": "yanzhnegma",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "验证码",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "验证码",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "trace": "\n验证码\t-14.437133550644",
+      "trace_empty": "",
+      "baseline": "验证码",
+      "pre_native_tree": "0a0\t0\t10\tyjvgma\t验证码\u001f0\t验证\u001f16\t眼\u001f16",
+      "decode_paths": "严重呢公马\n眼中呢公马\n严重讷公马\n严重哪公马\n眼中讷公马\n眼中哪公马\n言中呢公马\n言重呢公马",
+      "pool": "验证码|phrase|0|10|yan zhneg ma|\n验证|phrase|0|8|yan zhneg|\n炎症|phrase|0|8|yan zhneg|\n严正|phrase|0|8|yan zhneg|\n严整|phrase|0|8|yan zhneg|\n盐政|phrase|0|8|yan zhneg|\n杨震|phrase|0|8|yan zhneg|\n养正|phrase|0|8|yan zhneg|\n雁阵|phrase|0|8|yan zhneg|\n痒疹|phrase|0|8|yan zhneg|\n严阵|phrase|0|8|yan zhneg|\n阳证|phrase|0|8|yan zhneg|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "验证码",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "swap-computer",
+      "input": "diannoa",
+      "target": "电脑",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        70.89820000328473,
+        19.429299998591887,
+        11.62079999994603,
+        16.270100000838283,
+        46.11569999906351,
+        42.57760000109556,
+        8.636800001113443
+      ],
+      "actual_input": "diannoa",
+      "preedit": "dian noa",
+      "candidates": [
+        {
+          "text": "电脑",
+          "comment": ""
+        },
+        {
+          "text": "堤岸",
+          "comment": ""
+        },
+        {
+          "text": "蒂安",
+          "comment": ""
+        },
+        {
+          "text": "迪安",
+          "comment": ""
+        },
+        {
+          "text": "点",
+          "comment": ""
+        },
+        {
+          "text": "·",
+          "comment": ""
+        },
+        {
+          "text": "丶",
+          "comment": ""
+        },
+        {
+          "text": "电",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.091800ms pull=0.009500 电脑=99/点脑 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=29 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t7\tdmnk\t电脑\u001f0",
+        "nova_tree_input": "diannoa",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "电脑",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "电脑",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "7"
+      },
+      "trace": "\n电脑\t-9.5112462043762",
+      "trace_empty": "",
+      "baseline": "电脑",
+      "pre_native_tree": "0a0\t0\t7\tdmnk\t电脑\u001f0\t点\u001f16",
+      "decode_paths": "佃农啊\n佃农阿\n佃农吖\n佃农锕\n佃农腌\n佃农呵\n点弄啊\n点农啊",
+      "pool": "电脑|phrase|0|7|dian noa|\n堤岸|phrase|0|4|di an|\n蒂安|phrase|0|4|di an|\n迪安|phrase|0|4|di an|\n点|phrase|0|4|dian|\n·|simplified|0|4|dian|\n丶|simplified|0|4|dian|\n电|phrase|0|4|dian|\n店|phrase|0|4|dian|\n殿|phrase|0|4|dian|\n典|phrase|0|4|dian|\n颠|phrase|0|4|dian|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "电脑",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "swap-keyboard",
+      "input": "jianpna",
+      "target": "键盘",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        62.42300000303658,
+        18.505100000766106,
+        19.959900000685593,
+        20.50239999880432,
+        59.19319999884465,
+        76.46249999743304,
+        70.2579999997397
+      ],
+      "actual_input": "jianpna",
+      "preedit": "jian p na",
+      "candidates": [
+        {
+          "text": "键盘",
+          "comment": "纠错→jianpan"
+        },
+        {
+          "text": "键盘那",
+          "comment": ""
+        },
+        {
+          "text": "奖品那",
+          "comment": ""
+        },
+        {
+          "text": "建平那",
+          "comment": ""
+        },
+        {
+          "text": "奖牌那",
+          "comment": ""
+        },
+        {
+          "text": "简评那",
+          "comment": ""
+        },
+        {
+          "text": "降坡泥",
+          "comment": ""
+        },
+        {
+          "text": "键盘",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "16.067100ms pull=0.009100 键盘那=98/减胖那 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/3 nodes=57 sentences=13 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t9\tjmpjna\t键盘那\u001f0",
+        "nova_tree_input": "jianpna",
+        "prediction/source": "dictionary",
+        "prediction/status": "corrected",
+        "prediction/top": "键盘",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "键盘那",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "7"
+      },
+      "trace": "\n键盘那\t-17.65848338604\n奖品那\t-20.389468193054\n建平那\t-23.373871326447\n奖牌那\t-20.958455085754\n简评那\t-24.930910110474",
+      "trace_empty": "",
+      "baseline": "键盘那",
+      "pre_native_tree": "0a0\t0\t9\tjmpjna\t键盘那\u001f0\t键盘\u001f33\t见\u001f16",
+      "decode_paths": "剪破那\n剪破哪\n剪破拿\n剪破娜\n剪破纳\n剪破呐\n见破那\n间破那",
+      "pool": "键盘那|sentence|0|7|jian p na|\n降坡泥|phrase|0|6|jian p n|\n键盘|phrase|0|5|jian p|\n奖品|phrase|0|5|jian p|\n建平|phrase|0|5|jian p|\n奖牌|phrase|0|5|jian p|\n简评|phrase|0|5|jian p|\n健脾|phrase|0|5|jian p|\n讲评|phrase|0|5|jian p|\n江畔|phrase|0|5|jian p|\n姜片|phrase|0|5|jian p|\n俭朴|phrase|0|5|jian p|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "jianpan",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "键盘",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "swap-database",
+      "input": "shujkuu",
+      "target": "数据库",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        65.04519999725744,
+        64.01629999891156,
+        16.115500002342742,
+        82.78040000004694,
+        92.1024999988731,
+        82.58670000213897,
+        53.510199999436736
+      ],
+      "actual_input": "shujkuu",
+      "preedit": "shu j kuu",
+      "candidates": [
+        {
+          "text": "数据库",
+          "comment": ""
+        },
+        {
+          "text": "束脚裤",
+          "comment": ""
+        },
+        {
+          "text": "书籍库",
+          "comment": ""
+        },
+        {
+          "text": "数据块",
+          "comment": ""
+        },
+        {
+          "text": "珊瑚节扣",
+          "comment": ""
+        },
+        {
+          "text": "数据卡",
+          "comment": ""
+        },
+        {
+          "text": "守护健康",
+          "comment": ""
+        },
+        {
+          "text": "数据控",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.102800ms pull=0.009200 数据库=99/数据酷 flags=0a0 swaps=0 recut=0 tau=50e-3 from=3/3 nodes=49 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t7\tuujuku\t数据库\u001f0",
+        "nova_tree_input": "shujkuu",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "数据库",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "数据库",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "6"
+      },
+      "trace": "\n数据库\t-10.367242336273\n束脚裤\t-22.579271316528\n书籍库\t-19.149086952209",
+      "trace_empty": "",
+      "baseline": "数据库",
+      "pre_native_tree": "0a0\t0\t7\tuujuku\t数据库\u001f0\t数据\u001f33\t书\u001f16",
+      "decode_paths": "书救苦\n书九酷\n书就哭\n数救苦\n数九酷\n数就哭\n术救苦\n术九酷",
+      "pool": "数据库|phrase|0|6|shu j ku|\n束脚裤|phrase|0|6|shu j ku|\n书籍库|phrase|0|6|shu j ku|\n数据块|phrase|0|5|shu j k|\n珊瑚节扣|phrase|0|5|s hu j k|\n数据卡|phrase|0|5|shu j k|\n守护健康|phrase|0|5|s hu j k|\n数据控|phrase|0|5|shu j k|\n搜狐健康|phrase|0|5|s hu j k|\n数据框|phrase|0|5|shu j k|\n数据|phrase|0|4|shu j|\n书籍|phrase|0|4|shu j|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": false,
+      "final_commit": "",
+      "final_preedit": "数据库u",
+      "partial_selection": true
+    },
+    {
+      "id": "swap-browser",
+      "input": "liulnaqi",
+      "target": "浏览器",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        74.1584999996121,
+        14.567499998520361,
+        11.44659999772557,
+        50.99590000099852,
+        68.93889999992098,
+        63.618700001825346,
+        102.27339999983087,
+        55.32820000007632
+      ],
+      "actual_input": "liulnaqi",
+      "preedit": "liu l na qi",
+      "candidates": [
+        {
+          "text": "浏览器",
+          "comment": "纠错→liulanqi"
+        },
+        {
+          "text": "浏览拿起",
+          "comment": ""
+        },
+        {
+          "text": "浏览那期",
+          "comment": ""
+        },
+        {
+          "text": "流量拿起",
+          "comment": ""
+        },
+        {
+          "text": "流浪拿起",
+          "comment": ""
+        },
+        {
+          "text": "刘丽娜起",
+          "comment": ""
+        },
+        {
+          "text": "流泪拿起",
+          "comment": ""
+        },
+        {
+          "text": "刘丽娜",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "18.870400ms pull=0.009600 浏览=89/刘岚 那期^=19/拿起 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=4/4 nodes=79 sentences=13 ents=0/0 ent_ms=0.0005+0.0251",
+        "nova_tree": "0a0\t0\t6\tlqlj\t浏览\u001f0\n0a0\t6\t10\tnaqi\t那期\u001f",
+        "nova_tree_input": "liulnaqi",
+        "prediction/source": "dictionary",
+        "prediction/status": "corrected",
+        "prediction/top": "浏览器",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "浏览拿起",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "8"
+      },
+      "trace": "\n浏览拿起\t-28.780820965767\n浏览那期\t-28.19682943821\n刘丽娜起\t-29.274168491364\n流量拿起\t-23.653950929642\n流浪拿起\t-26.51051235199\n流泪拿起\t-27.057205438614",
+      "trace_empty": "",
+      "baseline": "浏览拿起",
+      "pre_native_tree": "0a0\t0\t6\tlqlj\t浏览\u001f0\t流\u001f16\n0a0\t6\t10\tnaqi\t拿起\u001f0\t纳气\u001f24\t那起\u001f24\t那期\u001f24\t那\u001f17",
+      "decode_paths": "流利难起\n流利南汽\n流利南起\n流利南齐\n琉璃难起\n琉璃南汽\n琉璃南起\n琉璃南齐",
+      "pool": "浏览那期|sentence|0|8|liu l na qi|\n刘丽娜|phrase|0|6|liu l na|\n流浪女|phrase|0|5|liu l n|\n榴莲男|phrase|0|5|liu l n|\n六〇年|phrase|0|5|liu l n|\n浏览|phrase|0|4|liu l|\n流量|phrase|0|4|liu l|\n流浪|phrase|0|4|liu l|\n流泪|phrase|0|4|liu l|\n留恋|phrase|0|4|liu l|\n流露|phrase|0|4|liu l|\n流利|phrase|0|4|liu l|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "liulanqi",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "浏览器",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "swap-context",
+      "input": "shagnxiawen",
+      "target": "上下文",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        74.9666999981855,
+        64.86059999951976,
+        13.900699999794597,
+        94.3662999998196,
+        21.221999999397667,
+        95.11840000050142,
+        48.57059999994817,
+        17.513800001324853,
+        95.07469999880414,
+        156.7749999994703,
+        20.056600002135383
+      ],
+      "actual_input": "shagnxiawen",
+      "preedit": "shagn xia wen",
+      "candidates": [
+        {
+          "text": "上下文",
+          "comment": ""
+        },
+        {
+          "text": "上下",
+          "comment": ""
+        },
+        {
+          "text": "山下",
+          "comment": ""
+        },
+        {
+          "text": "闪瞎",
+          "comment": ""
+        },
+        {
+          "text": "山峡",
+          "comment": ""
+        },
+        {
+          "text": "山西",
+          "comment": ""
+        },
+        {
+          "text": "陕西",
+          "comment": ""
+        },
+        {
+          "text": "赏析",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.377200ms pull=0.009200 上下文=97/上下吻 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/3 nodes=101 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t11\tuhxwwf\t上下文\u001f0",
+        "nova_tree_input": "shagnxiawen",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "上下文",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "上下文",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "11"
+      },
+      "trace": "\n上下文\t-13.601731061935",
+      "trace_empty": "",
+      "baseline": "上下文",
+      "pre_native_tree": "0a0\t0\t11\tuhxwwf\t上下文\u001f0\t上下\u001f100\t上\u001f17",
+      "decode_paths": "杀个你下文\n啥歌你下文\n杀割你下文\n杀个你下问\n啥歌你下问\n杀割你下问\n杀个尼下文\n啥歌尼下文",
+      "pool": "上下文|phrase|0|11|shagn xia wen|\n上下|phrase|0|8|shagn xia|\n山下|phrase|0|8|shagn xia|\n闪瞎|phrase|0|8|shagn xia|\n山峡|phrase|0|8|shagn xia|\n山西|phrase|0|7|shagn xi|\n陕西|phrase|0|7|shagn xi|\n赏析|phrase|0|7|shagn xi|\n上席|phrase|0|7|shagn xi|\n上戏|phrase|0|7|shagn xi|\n山溪|phrase|0|7|shagn xi|\n山系|phrase|0|7|shagn xi|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "上下文",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "swap-phone",
+      "input": "shouij",
+      "target": "手机",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        75.49079999807873,
+        65.17789999998058,
+        13.924999999289867,
+        16.77199999903678,
+        51.952000001620036,
+        61.00640000295243
+      ],
+      "actual_input": "shouij",
+      "preedit": "s houij",
+      "candidates": [
+        {
+          "text": "时候",
+          "comment": ""
+        },
+        {
+          "text": "随后",
+          "comment": ""
+        },
+        {
+          "text": "身后",
+          "comment": ""
+        },
+        {
+          "text": "事后",
+          "comment": ""
+        },
+        {
+          "text": "术后",
+          "comment": ""
+        },
+        {
+          "text": "售后",
+          "comment": ""
+        },
+        {
+          "text": "死后",
+          "comment": ""
+        },
+        {
+          "text": "深厚",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "12.569000ms pull=0.009500 时候=46/事后 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=37 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t6\tuihb\t时候\u001f0",
+        "nova_tree_input": "shouij",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "时候",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "时候",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "trace": "\n手\t-6.5929069519043\n受\t-7.3200898170471\n收\t-7.4765591621399\n首\t-7.872043132782\n守\t-8.8387823104858\n熟\t-8.6222820281982\n兽\t-9.9391918182373\n授\t-9.2628059387207\n瘦\t-8.5494318008423\n售\t-8.2956695556641\n寿\t-9.7191400527954\n狩\t-12.882349967957",
+      "trace_empty": "",
+      "baseline": "时候",
+      "pre_native_tree": "0a0\t0\t6\tuihb\t时候\u001f0\t事后\u001f20\t侍候\u001f19\t时侯\u001f19\t狮吼\u001f19\t是\u001f18",
+      "decode_paths": "手\n受\n收\n首\n守\n熟",
+      "pool": "时候|phrase|0|4|s hou|\n随后|phrase|0|4|s hou|\n身后|phrase|0|4|s hou|\n事后|phrase|0|4|s hou|\n术后|phrase|0|4|s hou|\n售后|phrase|0|4|s hou|\n死后|phrase|0|4|s hou|\n深厚|phrase|0|4|s hou|\n稍后|phrase|0|4|s hou|\n深喉|phrase|0|4|s hou|\n守候|phrase|0|4|s hou|\n赛后|phrase|0|4|s hou|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": null,
+      "top1": false,
+      "final_commit": "",
+      "final_preedit": "时候ij",
+      "partial_selection": true
+    },
+    {
+      "id": "swap-network",
+      "input": "wnagluo",
+      "target": "网络",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        48.89259999981732,
+        56.21220000102767,
+        47.919000000547385,
+        18.829100001312327,
+        56.841800000256626,
+        45.5151999994996,
+        16.305400000419468
+      ],
+      "actual_input": "wnagluo",
+      "preedit": "wnag luo",
+      "candidates": [
+        {
+          "text": "网络",
+          "comment": ""
+        },
+        {
+          "text": "网罗",
+          "comment": ""
+        },
+        {
+          "text": "弯路",
+          "comment": ""
+        },
+        {
+          "text": "网路",
+          "comment": ""
+        },
+        {
+          "text": "汪璐",
+          "comment": ""
+        },
+        {
+          "text": "望麓",
+          "comment": ""
+        },
+        {
+          "text": "湾路",
+          "comment": ""
+        },
+        {
+          "text": "王",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.285400ms pull=0.008800 网络=92/王珞 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/2 nodes=53 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t7\twhlo\t网络\u001f0",
+        "nova_tree_input": "wnagluo",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "网络",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "网络",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "7"
+      },
+      "trace": "\n网络\t-8.8366079330444\n网罗\t-15.441867828369",
+      "trace_empty": "",
+      "baseline": "网络",
+      "pre_native_tree": "0a0\t0\t7\twhlo\t网络\u001f0\t网罗\u001f49\t王\u001f16",
+      "decode_paths": "我纳贡落\n我纳贡罗\n我纳贡洛\n我纳贡络\n我纳贡裸\n我纳贡逻\n我那公落\n我拿公落",
+      "pool": "网络|phrase|0|7|wnag luo|\n网罗|phrase|0|7|wnag luo|\n弯路|phrase|0|6|wnag lu|\n网路|phrase|0|6|wnag lu|\n汪璐|phrase|0|6|wnag lu|\n望麓|phrase|0|6|wnag lu|\n湾路|phrase|0|6|wnag lu|\n王|phrase|0|4|wnag|\n望|phrase|0|4|wnag|\n完|phrase|0|4|wnag|\n万|phrase|0|4|wnag|\n往|phrase|0|4|wnag|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "网络",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "exact-verification",
+      "input": "yanzhengma",
+      "target": "验证码",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        61.31950000053621,
+        13.265899997350061,
+        18.288100000063423,
+        69.15289999960805,
+        65.19490000209771,
+        23.776600002747728,
+        20.706999999674736,
+        23.966999997355742,
+        67.25350000124308,
+        26.419099998747697
+      ],
+      "actual_input": "yanzhengma",
+      "preedit": "yan zheng ma",
+      "candidates": [
+        {
+          "text": "验证码",
+          "comment": ""
+        },
+        {
+          "text": "验证",
+          "comment": ""
+        },
+        {
+          "text": "炎症",
+          "comment": ""
+        },
+        {
+          "text": "严正",
+          "comment": ""
+        },
+        {
+          "text": "严整",
+          "comment": ""
+        },
+        {
+          "text": "盐政",
+          "comment": ""
+        },
+        {
+          "text": "衍征",
+          "comment": ""
+        },
+        {
+          "text": "严政",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "13.185300ms pull=0.009000 验证码=99/炎症吗 flags=0a1 swaps=0 recut=0 tau=50e-3 from=3/3 nodes=58 sentences=13 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t10\tyjvgma\t验证码\u001f0",
+        "nova_tree_input": "yanzhengma",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "验证码",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "验证码",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "trace": "\n验证码\t-14.437133550644",
+      "trace_empty": "",
+      "baseline": "验证码",
+      "pre_native_tree": "0a1\t0\t10\tyjvgma\t验证码\u001f0\t验证\u001f16\t眼\u001f16",
+      "decode_paths": "养郑码\n养整嘛\n样郑码\n样整嘛\n阳郑码\n阳整嘛\n杨郑码\n杨整嘛",
+      "pool": "验证码|phrase|0|10|yan zheng ma|\n验证|phrase|0|8|yan zheng|\n炎症|phrase|0|8|yan zheng|\n严正|phrase|0|8|yan zheng|\n严整|phrase|0|8|yan zheng|\n盐政|phrase|0|8|yan zheng|\n衍征|phrase|0|8|yan zheng|\n严政|phrase|0|8|yan zheng|\n眼|phrase|0|3|yan|\n言|phrase|0|3|yan|\n严|phrase|0|3|yan|\n烟|phrase|0|3|yan|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "验证码",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "exact-database",
+      "input": "shujuku",
+      "target": "数据库",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        60.65140000282554,
+        62.33879999854253,
+        15.10489999782294,
+        76.17120000213617,
+        32.707700000173645,
+        65.33499999932246,
+        26.649200000974815
+      ],
+      "actual_input": "shujuku",
+      "preedit": "shu ju ku",
+      "candidates": [
+        {
+          "text": "数据库",
+          "comment": ""
+        },
+        {
+          "text": "数据",
+          "comment": ""
+        },
+        {
+          "text": "书局",
+          "comment": ""
+        },
+        {
+          "text": "数句",
+          "comment": ""
+        },
+        {
+          "text": "书",
+          "comment": ""
+        },
+        {
+          "text": "数",
+          "comment": ""
+        },
+        {
+          "text": "术",
+          "comment": ""
+        },
+        {
+          "text": "树",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "13.150900ms pull=0.008800 数据库=99/数据酷 flags=0a1 swaps=0 recut=0 tau=50e-3 from=3/3 nodes=49 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t7\tuujuku\t数据库\u001f0",
+        "nova_tree_input": "shujuku",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "数据库",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "数据库",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "7"
+      },
+      "trace": "\n数据库\t-10.367242336273",
+      "trace_empty": "",
+      "baseline": "数据库",
+      "pre_native_tree": "0a1\t0\t7\tuujuku\t数据库\u001f0\t数据\u001f33\t书\u001f16",
+      "decode_paths": "疏浚苦\n蜀军苦\n蜀郡苦\n疏浚哭\n蜀军哭\n蜀郡哭\n疏浚酷\n蜀军酷",
+      "pool": "数据库|phrase|0|7|shu ju ku|\n数据|phrase|0|5|shu ju|\n书局|phrase|0|5|shu ju|\n数句|phrase|0|5|shu ju|\n书|phrase|0|3|shu|\n数|phrase|0|3|shu|\n术|phrase|0|3|shu|\n树|phrase|0|3|shu|\n属|phrase|0|3|shu|\n熟|phrase|0|3|shu|\n叔|phrase|0|3|shu|\n束|phrase|0|3|shu|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "数据库",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "exact-browser",
+      "input": "liulanqi",
+      "target": "浏览器",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        61.359200000879355,
+        17.28259999799775,
+        13.760900001216214,
+        51.19180000110646,
+        14.659899999969639,
+        5.5118000018410385,
+        54.50189999828581,
+        19.828399999823887
+      ],
+      "actual_input": "liulanqi",
+      "preedit": "liu lan qi",
+      "candidates": [
+        {
+          "text": "浏览器",
+          "comment": ""
+        },
+        {
+          "text": "浏览",
+          "comment": ""
+        },
+        {
+          "text": "6",
+          "comment": ""
+        },
+        {
+          "text": "流",
+          "comment": ""
+        },
+        {
+          "text": "刘",
+          "comment": ""
+        },
+        {
+          "text": "留",
+          "comment": ""
+        },
+        {
+          "text": "六",
+          "comment": ""
+        },
+        {
+          "text": "柳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "12.384500ms pull=0.008700 浏览器=99/浏览起 flags=0a1 swaps=0 recut=0 tau=50e-3 from=3/3 nodes=40 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a1\t0\t8\tlqljqi\t浏览器\u001f0",
+        "nova_tree_input": "liulanqi",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "浏览器",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "浏览器",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "8"
+      },
+      "trace": "\n浏览器\t-11.988169074059",
+      "trace_empty": "",
+      "baseline": "浏览器",
+      "pre_native_tree": "0a1\t0\t8\tlqljqi\t浏览器\u001f0\t浏览\u001f100\t流\u001f16",
+      "decode_paths": "流狼骑\n流浪奇\n刘狼骑\n刘浪奇\n留狼骑\n留浪奇\n六狼骑\n六浪奇",
+      "pool": "浏览器|phrase|0|8|liu lan qi|\n浏览|phrase|0|6|liu lan|\n6|phrase|0|3|liu|\n流|phrase|0|3|liu|\n刘|phrase|0|3|liu|\n留|phrase|0|3|liu|\n六|phrase|0|3|liu|\n柳|phrase|0|3|liu|\n溜|phrase|0|3|liu|\n琉|phrase|0|3|liu|\n榴|phrase|0|3|liu|\n浏|phrase|0|3|liu|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "浏览器",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "exact-context",
+      "input": "shangxiawen",
+      "target": "上下文",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        64.81270000222139,
+        62.76920000163955,
+        14.54320000266307,
+        14.504499999020481,
+        12.169200002972502,
+        87.78449999954319,
+        20.680600002378924,
+        6.649200000538258,
+        92.42319999975734,
+        99.16549999979907,
+        16.702900000382215
+      ],
+      "actual_input": "shangxiawen",
+      "preedit": "shang xia wen",
+      "candidates": [
+        {
+          "text": "上下文",
+          "comment": ""
+        },
+        {
+          "text": "上下",
+          "comment": ""
+        },
+        {
+          "text": "赏析",
+          "comment": ""
+        },
+        {
+          "text": "上席",
+          "comment": ""
+        },
+        {
+          "text": "上戏",
+          "comment": ""
+        },
+        {
+          "text": "上",
+          "comment": ""
+        },
+        {
+          "text": "伤",
+          "comment": ""
+        },
+        {
+          "text": "商",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.206900ms pull=0.009000 上下文=97/上下吻 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/3 nodes=42 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t11\tuhxwwf\t上下文\u001f0",
+        "nova_tree_input": "shangxiawen",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "上下文",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "上下文",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "11"
+      },
+      "trace": "\n上下文\t-13.601731061935",
+      "trace_empty": "",
+      "baseline": "上下文",
+      "pre_native_tree": "0a0\t0\t11\tuhxwwf\t上下文\u001f0\t上下\u001f100\t上\u001f17",
+      "decode_paths": "上笑问\n上小雯\n上晓雯\n上小文\n上笑纹\n伤笑问\n伤小雯\n伤晓雯",
+      "pool": "上下文|phrase|0|11|shang xia wen|\n上下|phrase|0|8|shang xia|\n赏析|phrase|0|7|shang xi|\n上席|phrase|0|7|shang xi|\n上戏|phrase|0|7|shang xi|\n上|phrase|0|5|shang|\n伤|phrase|0|5|shang|\n商|phrase|0|5|shang|\n尚|phrase|0|5|shang|\n赏|phrase|0|5|shang|\n晌|phrase|0|5|shang|\n裳|phrase|0|5|shang|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "上下文",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "exact-name",
+      "input": "zhangsan",
+      "target": "张三",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        77.27830000294489,
+        87.26930000193533,
+        14.040400001249509,
+        13.490000001183944,
+        15.86690000112867,
+        96.76910000052885,
+        32.04660000119475,
+        13.276400000904687
+      ],
+      "actual_input": "zhangsan",
+      "preedit": "zhang san",
+      "candidates": [
+        {
+          "text": "张三",
+          "comment": ""
+        },
+        {
+          "text": "长三",
+          "comment": ""
+        },
+        {
+          "text": "长",
+          "comment": ""
+        },
+        {
+          "text": "张",
+          "comment": ""
+        },
+        {
+          "text": "章",
+          "comment": ""
+        },
+        {
+          "text": "掌",
+          "comment": ""
+        },
+        {
+          "text": "丈",
+          "comment": ""
+        },
+        {
+          "text": "帐",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.626100ms pull=0.008900 长三^=50/张三 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/2 nodes=31 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t8\tvhsj\t长三\u001f",
+        "nova_tree_input": "zhangsan",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "张三",
+        "prediction/nova_text": "长三",
+        "prediction/pre_native_top": "张三",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "8"
+      },
+      "trace": "\n张三\t-13.629949092865\n长三\t-12.37166595459",
+      "trace_empty": "",
+      "baseline": "张三",
+      "pre_native_tree": "0a0\t0\t8\tvhsj\t张三\u001f0\t长\u001f16",
+      "decode_paths": "张三\n长三\n章三\n掌三\n长散\n丈三\n帐三\n长伞",
+      "pool": "长三|phrase|0|8|zhang san|\n长|phrase|0|5|zhang|\n张|phrase|0|5|zhang|\n章|phrase|0|5|zhang|\n掌|phrase|0|5|zhang|\n丈|phrase|0|5|zhang|\n帐|phrase|0|5|zhang|\n仗|phrase|0|5|zhang|\n障|phrase|0|5|zhang|\n涨|phrase|0|5|zhang|\n杖|phrase|0|5|zhang|\n账|phrase|0|5|zhang|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "张三",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "exact-uncommon",
+      "input": "taotie",
+      "target": "饕餮",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        60.326399998302804,
+        18.948699998873053,
+        12.841299998399336,
+        45.262100000400096,
+        13.90460000038729,
+        10.834600001544459
+      ],
+      "actual_input": "taotie",
+      "preedit": "tao tie",
+      "candidates": [
+        {
+          "text": "饕餮",
+          "comment": ""
+        },
+        {
+          "text": "套",
+          "comment": ""
+        },
+        {
+          "text": "逃",
+          "comment": ""
+        },
+        {
+          "text": "讨",
+          "comment": ""
+        },
+        {
+          "text": "桃",
+          "comment": ""
+        },
+        {
+          "text": "涛",
+          "comment": ""
+        },
+        {
+          "text": "掏",
+          "comment": ""
+        },
+        {
+          "text": "陶",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.189200ms pull=0.008900 饕餮=98/陶铁 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=28 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t6\ttktx\t饕餮\u001f0",
+        "nova_tree_input": "taotie",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "饕餮",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "饕餮",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "6"
+      },
+      "trace": "\n饕餮\t-15.948315382004",
+      "trace_empty": "",
+      "baseline": "饕餮",
+      "pre_native_tree": "0a0\t0\t6\ttktx\t饕餮\u001f0\t套\u001f16",
+      "decode_paths": "饕餮\n套铁\n逃铁\n讨铁\n桃铁\n涛铁\n掏铁\n套贴",
+      "pool": "饕餮|phrase|0|6|tao tie|\n套|phrase|0|3|tao|\n逃|phrase|0|3|tao|\n讨|phrase|0|3|tao|\n桃|phrase|0|3|tao|\n涛|phrase|0|3|tao|\n掏|phrase|0|3|tao|\n陶|phrase|0|3|tao|\n滔|phrase|0|3|tao|\n萄|phrase|0|3|tao|\n淘|phrase|0|3|tao|\n韬|phrase|0|3|tao|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "饕餮",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "exact-specialized",
+      "input": "duotaixing",
+      "target": "多态性",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        60.32960000084131,
+        13.978499999211635,
+        13.208600001235027,
+        45.74579999825801,
+        12.66389999727835,
+        14.415099998586811,
+        44.81909999958589,
+        20.535499999823514,
+        12.73370000126306,
+        6.073299999115989
+      ],
+      "actual_input": "duotaixing",
+      "preedit": "duo tai xing",
+      "candidates": [
+        {
+          "text": "多态性",
+          "comment": ""
+        },
+        {
+          "text": "多台",
+          "comment": ""
+        },
+        {
+          "text": "多态",
+          "comment": ""
+        },
+        {
+          "text": "多肽",
+          "comment": ""
+        },
+        {
+          "text": "堕胎",
+          "comment": ""
+        },
+        {
+          "text": "多胎",
+          "comment": ""
+        },
+        {
+          "text": "多",
+          "comment": ""
+        },
+        {
+          "text": "躲",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.227700ms pull=0.008800 多态性=61/堕胎行 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/3 nodes=32 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t10\tdotlxy\t多态性\u001f0",
+        "nova_tree_input": "duotaixing",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "多态性",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "多态性",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "trace": "\n多态性\t-20.040161132812",
+      "trace_empty": "",
+      "baseline": "多态性",
+      "pre_native_tree": "0a0\t0\t10\tdotlxy\t多态性\u001f0\t多台\u001f20\t多\u001f17",
+      "decode_paths": "多态性\n多太行\n多太腥\n多泰星\n多邰姓\n躲太行\n躲太腥\n躲泰星",
+      "pool": "多态性|phrase|0|10|duo tai xing|\n多台|phrase|0|6|duo tai|\n多态|phrase|0|6|duo tai|\n多肽|phrase|0|6|duo tai|\n堕胎|phrase|0|6|duo tai|\n多胎|phrase|0|6|duo tai|\n多|phrase|0|3|duo|\n躲|phrase|0|3|duo|\n朵|phrase|0|3|duo|\n夺|phrase|0|3|duo|\n堕|phrase|0|3|duo|\n哆|phrase|0|3|duo|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "多态性",
+      "final_preedit": "",
+      "partial_selection": false
+    },
+    {
+      "id": "exact-sentence",
+      "input": "woxiangchifan",
+      "target": "我想吃饭",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        48.54369999884511,
+        19.978100001026178,
+        27.043399997637607,
+        11.812499997176928,
+        10.719100002461346,
+        11.44199999907869,
+        6.279999997786945,
+        38.555600000108825,
+        30.458499997621402,
+        6.104400003096089,
+        47.486100000242004,
+        27.34490000148071,
+        32.39250000115135
+      ],
+      "actual_input": "woxiangchifan",
+      "preedit": "wo xiang chi fan",
+      "candidates": [
+        {
+          "text": "我想吃饭",
+          "comment": ""
+        },
+        {
+          "text": "我向吃饭",
+          "comment": ""
+        },
+        {
+          "text": "我像吃饭",
+          "comment": ""
+        },
+        {
+          "text": "我乡吃饭",
+          "comment": ""
+        },
+        {
+          "text": "我想吃",
+          "comment": ""
+        },
+        {
+          "text": "我想",
+          "comment": ""
+        },
+        {
+          "text": "我向",
+          "comment": ""
+        },
+        {
+          "text": "我像",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "7.401000ms pull=0.009000 我想^=99/我像 吃饭=67/吃番 flags=0a1,0a0 swaps=1 recut=0 tau=50e-3 from=3/4 nodes=43 sentences=12 ents=0/0 ent_ms=0.0015+0.03",
+        "nova_tree": "0a1\t0\t7\twoxd\t我想\u001f\n0a0\t7\t13\tiifj\t吃饭\u001f0",
+        "nova_tree_input": "woxiangchifan",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "我想吃饭",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "我想吃饭",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "13"
+      },
+      "trace": "\n我想吃饭\t-15.850544691086\n我向吃饭\t-23.285208463669\n我像吃饭\t-22.686698436737\n我乡吃饭\t-24.96620798111",
+      "trace_empty": "",
+      "baseline": "我想吃饭",
+      "pre_native_tree": "0a0\t0\t7\twoxd\t我像\u001f0\t我想\u001f25\t我向\u001f24\t我乡\u001f24\t我\u001f19\t我想吃\u001f100\n0a0\t7\t13\tiifj\t吃饭\u001f0\t吃\u001f16",
+      "decode_paths": "我像吃饭\n我想吃饭\n我向吃饭\n我乡吃饭\n握像吃饭\n握想吃饭\n窝想吃饭\n窝像吃饭",
+      "pool": "我想吃饭|sentence|0|13|wo xiang chi fan|\n我想吃|phrase|0|10|wo xiang chi|\n我想|phrase|0|7|wo xiang|\n我向|phrase|0|7|wo xiang|\n我像|phrase|0|7|wo xiang|\n我乡|phrase|0|7|wo xiang|\n我系|phrase|0|4|wo xi|\n我洗|phrase|0|4|wo xi|\n我喜|phrase|0|4|wo xi|\n我|phrase|0|2|wo|\n握|phrase|0|2|wo|\n窝|phrase|0|2|wo|",
+      "native_export": {
+        "nova_topn": "",
+        "nova_topn_input": "",
+        "nova_topn_context": "",
+        "nova_topn_history": "",
+        "nova_topn_start": "",
+        "nova_topn_end": "",
+        "nova_topn_status": "",
+        "prediction/nova_added": "0"
+      },
+      "correction": "",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "我想吃饭",
+      "final_preedit": "",
+      "partial_selection": false
+    }
+  ],
+  "top1": 14,
+  "errors": 0,
+  "total": 16
+}

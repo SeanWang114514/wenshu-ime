@@ -1,0 +1,1385 @@
+{
+  "target": 6163512,
+  "rows": [
+    {
+      "name": "before-focus",
+      "t": 0.0,
+      "state": "rime_ice:text",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            501,
+            435,
+            549,
+            483
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "address-focused",
+      "t": 0.703,
+      "state": "rime_ice:text",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            1056,
+            260,
+            1104,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-80ms",
+      "t": 0.968,
+      "state": "rime_ice:ascii",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 527726,
+          "pid": 5980,
+          "cls": "ATL:00007FFD6046CD00",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1036,
+            321,
+            1104,
+            417
+          ]
+        },
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1056,
+            260,
+            1104,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-280ms",
+      "t": 1.265,
+      "state": "rime_ice:ascii",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 527726,
+          "pid": 5980,
+          "cls": "ATL:00007FFD6046CD00",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1036,
+            321,
+            1104,
+            417
+          ]
+        },
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1056,
+            260,
+            1104,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-630ms",
+      "t": 1.75,
+      "state": "rime_ice:ascii",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 527726,
+          "pid": 5980,
+          "cls": "ATL:00007FFD6046CD00",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1036,
+            321,
+            1104,
+            417
+          ]
+        },
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1056,
+            260,
+            1104,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1130ms",
+      "t": 2.359,
+      "state": "rime_ice:ascii",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 527726,
+          "pid": 5980,
+          "cls": "ATL:00007FFD6046CD00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            1036,
+            321,
+            1104,
+            417
+          ]
+        },
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            1056,
+            260,
+            1104,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1530ms",
+      "t": 2.875,
+      "state": "rime_ice:ascii",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 527726,
+          "pid": 5980,
+          "cls": "ATL:00007FFD6046CD00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            1036,
+            321,
+            1104,
+            417
+          ]
+        },
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            1056,
+            260,
+            1104,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "restored",
+      "t": 3.406,
+      "state": "rime_ice:text",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 527726,
+          "pid": 5980,
+          "cls": "ATL:00007FFD6046CD00",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1036,
+            321,
+            1104,
+            417
+          ]
+        },
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1056,
+            260,
+            1104,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "name": "escaped",
+      "t": 3.89,
+      "state": "rime_ice:text",
+      "fg": 6163512,
+      "windows": [
+        {
+          "hwnd": 527726,
+          "pid": 5980,
+          "cls": "ATL:00007FFD6046CD00",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1017,
+            321,
+            1085,
+            417
+          ]
+        },
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            1037,
+            260,
+            1085,
+            308
+          ]
+        },
+        {
+          "hwnd": 66276,
+          "pid": 10580,
+          "cls": "ATL:00007FFD6113A050",
+          "title": "",
+          "visible": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "hwnd": 6163512,
+          "pid": 5980,
+          "cls": "Chrome_WidgetWin_1",
+          "title": "高二物理作业解答 - DeepSeek - Google Chrome",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2523,
+            1345
+          ]
+        },
+        {
+          "hwnd": 66610,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            266,
+            266,
+            2186,
+            1263
+          ]
+        },
+        {
+          "hwnd": 66602,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            228,
+            228,
+            2148,
+            1225
+          ]
+        },
+        {
+          "hwnd": 66594,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            190,
+            190,
+            2110,
+            1187
+          ]
+        },
+        {
+          "hwnd": 66558,
+          "pid": 9456,
+          "cls": "ATL:00007FFD78B9E0C0",
+          "title": "",
+          "visible": false,
+          "rect": [
+            152,
+            152,
+            2072,
+            1149
+          ]
+        },
+        {
+          "hwnd": 66474,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EBF30",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        },
+        {
+          "hwnd": 132002,
+          "pid": 13852,
+          "cls": "ATL:00007FF7C50EB250",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            144,
+            540,
+            720
+          ]
+        },
+        {
+          "hwnd": 197376,
+          "pid": 2996,
+          "cls": "ATL:00007FF744E10A00",
+          "title": "",
+          "visible": false,
+          "rect": [
+            108,
+            36,
+            540,
+            180
+          ]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "name": "before-focus.png",
+      "t": 0.14,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "address-focused.png",
+      "t": 0.828,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-80ms.png",
+      "t": 1.062,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-280ms.png",
+      "t": 1.39,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-630ms.png",
+      "t": 1.843,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1130ms.png",
+      "t": 2.468,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1530ms.png",
+      "t": 2.984,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "restored.png",
+      "t": 3.531,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "escaped.png",
+      "t": 4.015,
+      "state": "rime_ice:text"
+    }
+  ]
+}

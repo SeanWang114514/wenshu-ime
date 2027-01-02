@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2027-01-02T13:32:16.0306610+08:00",
+  "zip": "D:\\VibeCoding\\wenshu-voice-integration-20270102\\out\\WenshuIME-1.1.11.zip",
+  "sha256": "2e1edc266be7d6f96af0cb869f1b7d853a344550a5b2df9392ed10d73221b183",
+  "entries": 262,
+  "rootManifestFiles": 258,
+  "voiceManifestFiles": 40,
+  "productCommit": "9895c03",
+  "gitDirtyFiles": 0,
+  "voiceSource": {
+    "repository": "SeanWang114514/say-it",
+    "commit": "03f32522269a09ae41a44cf71e8b489e08b85f35",
+    "runtimeCommit": "d3eafb74880df1518ad59d5e0c60925536d3fa1f",
+    "upstreamRepository": "henjicc/say-it",
+    "upstreamCommit": "489b7a4e23079ce5e0c157d0b542d430b186fb6a",
+    "upstreamVersion": "2.2.12",
+    "license": "GPL-3.0-only",
+    "rustFeature": "wenshu-integrated",
+    "frontendEnvironment": "VITE_WENSHU_INTEGRATED=1",
+    "sourceArchive": "Wenshu-voice-source-1.1.11.zip",
+    "buildGuide": "README-WENSHU.md"
+  },
+  "legacySayItAbsent": true,
+  "allPassed": true
+}

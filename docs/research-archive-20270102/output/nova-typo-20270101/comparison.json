@@ -1,0 +1,170 @@
+{
+  "date": "2027-01-01T18:54:12.876252+08:00",
+  "regression": {
+    "control": {
+      "n": 147,
+      "ok": 147,
+      "errors": 0,
+      "top1": 0.9727891156462585,
+      "mrr": 0.9829931972789115,
+      "hit_rate": 0.9931972789115646,
+      "latency_ms": {
+        "mean": 209.3549231291023,
+        "median": 153.0004000014742,
+        "p95": 683.7171999977727,
+        "min": 34.4662999996217,
+        "max": 1313.3481000004394
+      },
+      "sources": {
+        "msime": 13,
+        "nova": 21,
+        "rime": 113
+      }
+    },
+    "patched": {
+      "n": 147,
+      "ok": 147,
+      "errors": 0,
+      "top1": 0.9727891156462585,
+      "mrr": 0.9829931972789115,
+      "hit_rate": 0.9931972789115646,
+      "latency_ms": {
+        "mean": 216.82029183673157,
+        "median": 147.62490000066464,
+        "p95": 779.4985000000452,
+        "min": 35.34630000285688,
+        "max": 1616.7305999988457
+      },
+      "sources": {
+        "msime": 13,
+        "nova": 21,
+        "rime": 113
+      }
+    },
+    "differences": []
+  },
+  "samples": {
+    "support": {
+      "off": {
+        "total": 18,
+        "top1": 11,
+        "errors": 0,
+        "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b",
+        "unresolved": [
+          {
+            "id": "report-bare",
+            "rank": null,
+            "commit": "见忒半",
+            "remaining_preedit": ""
+          },
+          {
+            "id": "report-context",
+            "rank": null,
+            "commit": "剪忒半",
+            "remaining_preedit": ""
+          },
+          {
+            "id": "report-selected",
+            "rank": null,
+            "commit": "复制到简忒半",
+            "remaining_preedit": ""
+          },
+          {
+            "id": "typo-software",
+            "rank": 7,
+            "commit": "软件爱你",
+            "remaining_preedit": ""
+          },
+          {
+            "id": "typo-input-method",
+            "rank": 7,
+            "commit": "输入伏案",
+            "remaining_preedit": ""
+          },
+          {
+            "id": "typo-computer",
+            "rank": null,
+            "commit": "激素哪几",
+            "remaining_preedit": ""
+          },
+          {
+            "id": "typo-document",
+            "rank": 8,
+            "commit": "文件爱你",
+            "remaining_preedit": ""
+          }
+        ]
+      },
+      "on": {
+        "total": 18,
+        "top1": 18,
+        "errors": 0,
+        "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b",
+        "unresolved": []
+      }
+    },
+    "holdout": {
+      "off": {
+        "total": 16,
+        "top1": 12,
+        "errors": 0,
+        "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b",
+        "unresolved": [
+          {
+            "id": "swap-keyboard",
+            "rank": 7,
+            "commit": "键盘那",
+            "remaining_preedit": ""
+          },
+          {
+            "id": "swap-database",
+            "rank": 1,
+            "commit": "",
+            "remaining_preedit": "数据库u"
+          },
+          {
+            "id": "swap-browser",
+            "rank": null,
+            "commit": "浏览拿起",
+            "remaining_preedit": ""
+          },
+          {
+            "id": "swap-phone",
+            "rank": null,
+            "commit": "",
+            "remaining_preedit": "时候ij"
+          }
+        ]
+      },
+      "on": {
+        "total": 16,
+        "top1": 14,
+        "errors": 0,
+        "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b",
+        "unresolved": [
+          {
+            "id": "swap-database",
+            "rank": 1,
+            "commit": "",
+            "remaining_preedit": "数据库u"
+          },
+          {
+            "id": "swap-phone",
+            "rank": null,
+            "commit": "",
+            "remaining_preedit": "时候ij"
+          }
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "rime-sandbox\\lua\\pinyin_correction.lua": "54d30e9dc540c8ccd53c05c53e9495727a8b92444cd321bf87002f86a0785d74",
+    "rime-sandbox\\lua\\prediction_filter.lua": "7be375a9c0f502c5bfc8f7db79da80a54dc8b7ff2e48d830c2659dc8aa7e4986",
+    "tests\\test_pinyin_correction.py": "355a038a12cc082ac7979d1e926eb29ae6d74d86a4a4f78cf8f96bfc3c6a4715",
+    "tests\\test_prediction_filter.py": "9eea98ac1e48c028c3afe43b8d8a9b488596afd345b3ee1d1f9c48eb180bc517",
+    "tests\\test_engine_candidate_fusion.py": "cc0ea74d6f9c45c251b8a926a1d3734484d301c238e10824d1b63774a03d66eb",
+    "tests\\data\\prediction_typo_support.json": "1bdd583106281ea7f3d85081a0c6dc9a094cbc7e4d1285aef9f4f7ca3e27fa03",
+    "tests\\data\\prediction_typo_holdout.json": "ef104ab6dca18e6c16f3211d3037f859b59b49eb829558c72c10d239bd22f72e"
+  }
+}

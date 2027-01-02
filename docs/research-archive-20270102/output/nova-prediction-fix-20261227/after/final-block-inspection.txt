@@ -1,0 +1,59 @@
+=== PRE(no context) ===
+PF_OUT ok=true status=no_candidates source=rime top=像个方案 nova=想个方案
+  [1] text=像个方案 type=sentence q=0.0 start=0 end=13 comment=
+  [2] text=想个方案 type=sentence q=0.0 start=0 end=13 comment=
+  [3] text=向各方 type=phrase q=2.0461650461524 start=0 end=11 comment=
+  [4] text=像个 type=phrase q=1.7396022383653 start=0 end=7 comment=
+  [5] text=想个 type=phrase q=1.7395979884329 start=0 end=7 comment=
+  [6] text=相隔 type=phrase q=1.7389761886489 start=0 end=7 comment=
+  [7] text=香阁 type=phrase q=1.7385183384737 start=0 end=7 comment=
+  [8] text=象个 type=phrase q=1.7385168184617 start=0 end=7 comment=
+  [9] text=香格 type=phrase q=1.7384907384682 start=0 end=7 comment=
+  [10] text=献歌 type=phrase q=1.7384845884625 start=0 end=7 comment=
+  [11] text=弦歌 type=phrase q=1.7384638884619 start=0 end=7 comment=
+  [12] text=西安 type=phrase q=1.585165414618 start=0 end=5 comment=
+  [13] text=西岸 type=phrase q=1.5849510844752 start=0 end=5 comment=
+
+=== AFTER no context ===
+PF_OUT ok=true status=ok source=rime top=像个方案 nova=想个方案
+  [1] text=像个方案 type=sentence q=0.0 start=0 end=13 comment=
+  [2] text=想个方案 type=sentence q=0.0 start=0 end=13 comment=
+  [3] text=向各方 type=phrase q=2.0461650461524 start=0 end=11 comment=
+  [4] text=像个 type=phrase q=1.7396022383653 start=0 end=7 comment=
+  [5] text=想个 type=phrase q=1.7395979884329 start=0 end=7 comment=
+  [6] text=相隔 type=phrase q=1.7389761886489 start=0 end=7 comment=
+  [7] text=香阁 type=phrase q=1.7385183384737 start=0 end=7 comment=
+  [8] text=象个 type=phrase q=1.7385168184617 start=0 end=7 comment=
+  [9] text=香格 type=phrase q=1.7384907384682 start=0 end=7 comment=
+  [10] text=想 type=phrase q=1.6460208617021 start=0 end=5 comment=
+  [11] text=向 type=phrase q=1.6103250217974 start=0 end=5 comment=
+  [12] text=相 type=phrase q=1.604991957646 start=0 end=5 comment=
+  [13] text=像 type=phrase q=1.6034501770644 start=0 end=5 comment=
+
+=== AFTER context wo:我 ===
+PF_OUT ok=true status=ok source=nova top=想个方案 nova=想个方案
+  [1] text=想个方案 type=sentence q=0.0 start=0 end=13 comment=
+  [2] text=像个方案 type=sentence q=0.0 start=0 end=13 comment=
+  [3] text=向各方 type=phrase q=2.0461650461524 start=0 end=11 comment=
+  [4] text=像个 type=phrase q=1.7396022383653 start=0 end=7 comment=
+  [5] text=想个 type=phrase q=1.7395979884329 start=0 end=7 comment=
+  [6] text=相隔 type=phrase q=1.7389761886489 start=0 end=7 comment=
+  [7] text=香阁 type=phrase q=1.7385183384737 start=0 end=7 comment=
+  [8] text=象个 type=phrase q=1.7385168184617 start=0 end=7 comment=
+  [9] text=香格 type=phrase q=1.7384907384682 start=0 end=7 comment=
+  [10] text=想 type=phrase q=1.6460208617021 start=0 end=5 comment=
+  [11] text=向 type=phrase q=1.6103250217974 start=0 end=5 comment=
+  [12] text=相 type=phrase q=1.604991957646 start=0 end=5 comment=
+  [13] text=像 type=phrase q=1.6034501770644 start=0 end=5 comment=
+
+=== PRE preblock ===
+PRE raw=xianggefangan
+candidates=212 anomalous_final_lines=2
+
+=== AFTER no context preblock ===
+PRE raw=xianggefangan
+candidates=145 anomalous_final_lines=0
+
+=== AFTER context preblock ===
+PRE raw=xianggefangan
+candidates=145 anomalous_final_lines=0

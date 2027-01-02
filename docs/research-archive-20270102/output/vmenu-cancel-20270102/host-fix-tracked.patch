@@ -1,0 +1,199 @@
+diff --git a/RimeWithWeasel/RimeWithWeasel.cpp b/RimeWithWeasel/RimeWithWeasel.cpp
+index a4378d2..8627776 100644
+--- a/RimeWithWeasel/RimeWithWeasel.cpp
++++ b/RimeWithWeasel/RimeWithWeasel.cpp
+@@ -1865,6 +1865,9 @@ bool RimeWithWeaselHandler::_Respond(WeaselSessionId ipc_id, EatLine eat) {
+     int num_live_candidates = 0;
+     if (is_composing) {
+       actions.insert("ctx");
++      messages.push_back(std::string("ctx.preedit_is_menu=") +
++                         (_IsVMenu(rime_api, session_id,
++                                   ctx.composition.preedit) ? "1\n" : "0\n"));
+       switch (session_status.style.preedit_type) {
+         case UIStyle::PREVIEW:
+           if (ctx.commit_text_preview != NULL) {
+diff --git a/WeaselIPC/ContextUpdater.cpp b/WeaselIPC/ContextUpdater.cpp
+index dfdbcf5..0ca9ead 100644
+--- a/WeaselIPC/ContextUpdater.cpp
++++ b/WeaselIPC/ContextUpdater.cpp
+@@ -33,6 +33,11 @@ void ContextUpdater::Store(Deserializer::KeyType const& k,
+     return;
+   }
+ 
++  if (k[1] == L"preedit_is_menu") {
++    m_pTarget->p_context->preedit_is_menu = value == L"1";
++    return;
++  }
++
+   if (k[1] == L"cand") {
+     _StoreCand(k, value);
+     return;
+diff --git a/WeaselTSF/Composition.cpp b/WeaselTSF/Composition.cpp
+index ad98e79..67a8458 100644
+--- a/WeaselTSF/Composition.cpp
++++ b/WeaselTSF/Composition.cpp
+@@ -274,6 +274,8 @@ STDAPI CInlinePreeditEditSession::DoEditSession(TfEditCookie ec) {
+                                   static_cast<LONG>(preedit.length()))) != S_OK)
+     return E_FAIL;
+ 
++  _pTextService->_SetMenuPreedit(_context->preedit_is_menu);
++
+   /* TODO: Check the availability and correctness of these values */
+   int sel_cursor = -1;
+   for (size_t i = 0; i < _context->preedit.attributes.size(); i++) {
+@@ -356,6 +358,8 @@ STDMETHODIMP CInsertTextEditSession::DoEditSession(TfEditCookie ec) {
+                              static_cast<LONG>(_text.length()))))
+     return E_FAIL;
+ 
++  _pTextService->_SetMenuPreedit(false);
++
+   /* update the selection to an insertion point just past the inserted text. */
+   pRange->Collapse(ec, TF_ANCHOR_END);
+ 
+@@ -401,6 +405,12 @@ STDAPI WeaselTSF::OnCompositionTerminated(TfEditCookie ecWrite,
+   // This will be called when an edit session ended up with an empty composition
+   // string, Even if it is closed normally. Silly M$.
+ 
++  if (_menuPreedit && pComposition && _pComposition == pComposition) {
++    _menuPreedit = false;
++    com_ptr<ITfRange> range;
++    if (SUCCEEDED(pComposition->GetRange(&range)))
++      range->SetText(ecWrite, 0, L"", 0);
++  }
+   _AbortComposition();
+   return S_OK;
+ }
+@@ -408,7 +418,7 @@ STDAPI WeaselTSF::OnCompositionTerminated(TfEditCookie ecWrite,
+ void WeaselTSF::_AbortComposition(bool clear) {
+   m_client.ClearComposition();
+   if (_IsComposing()) {
+-    _EndComposition(_pEditSessionContext, clear);
++    _EndComposition(_pEditSessionContext, clear || _menuPreedit);
+   }
+   _committed = TRUE;
+   _cand->Destroy();
+@@ -416,6 +426,7 @@ void WeaselTSF::_AbortComposition(bool clear) {
+ 
+ void WeaselTSF::_FinalizeComposition() {
+   _pComposition = nullptr;
++  _menuPreedit = false;
+ }
+ 
+ void WeaselTSF::_SetComposition(com_ptr<ITfComposition> pComposition) {
+diff --git a/WeaselTSF/WeaselTSF.h b/WeaselTSF/WeaselTSF.h
+index 820edb2..b23e0a2 100644
+--- a/WeaselTSF/WeaselTSF.h
++++ b/WeaselTSF/WeaselTSF.h
+@@ -162,6 +162,7 @@ class WeaselTSF : public ITfTextInputProcessorEx,
+   BOOL _UpdateCompositionWindow(com_ptr<ITfContext> pContext);
+   void _FinalizeComposition();
+   void _AbortComposition(bool clear = true);
++  void _SetMenuPreedit(bool is_menu) { _menuPreedit = is_menu; }
+ 
+   /* Language bar */
+   HWND _GetFocusedContextWindow();
+@@ -275,6 +276,7 @@ class WeaselTSF : public ITfTextInputProcessorEx,
+   TfGuidAtom _gaDisplayAttributeInput;
+   BOOL _async_edit = false;
+   BOOL _committed = false;
++  bool _menuPreedit = false;
+   BOOL _isToOpenClose = false;
+   BOOL _updatingLanguageBar = false;
+ };
+diff --git a/WeaselUI/WeaselPanel.cpp b/WeaselUI/WeaselPanel.cpp
+index 86628f0..b1556b9 100644
+--- a/WeaselUI/WeaselPanel.cpp
++++ b/WeaselUI/WeaselPanel.cpp
+@@ -606,6 +606,15 @@ void WeaselPanel::_HighlightText(CDCHandle& dc,
+     pBitmapDropShadow = NULL;
+   }
+ 
++  if (type == BackType::CAND && NOT_FULLSCREENLAYOUT(m_style)) {
++    CRect bounds = m_layout->GetContentRect();
++    const int inset = (DPI_SCALE(m_style.border) + 1) / 2;
++    bounds.DeflateRect(inset, inset);
++    GraphicsRoundRectPath clip(bounds,
++        max(0, DPI_SCALE(m_style.round_corner_ex) - inset));
++    g_back.SetClip(&clip, Gdiplus::CombineModeIntersect);
++  }
++
+   // 必须back_color非完全透明才绘制
+   if (COLORNOTTRANSPARENT(color)) {
+     Gdiplus::Color back_color = GDPCOLOR_FROM_COLORREF(color);
+diff --git a/include/WeaselIPCData.h b/include/WeaselIPCData.h
+index 4ca413b..f869811 100644
+--- a/include/WeaselIPCData.h
++++ b/include/WeaselIPCData.h
+@@ -119,17 +119,18 @@ struct CandidateInfo {
+ };
+ 
+ struct Context {
+-  Context() : grid_cols(0), grid_2d(1), pick_cats(0) {}
++  Context() : grid_cols(0), grid_2d(1), pick_cats(0), preedit_is_menu(false) {}
+   void clear() {
+     preedit.clear();
+     aux.clear();
+     cinfo.clear();
++    preedit_is_menu = false;
+   }
+   bool empty() const { return preedit.empty() && aux.empty() && cinfo.empty(); }
+   bool operator==(const Context& ctx) {
+     if (preedit == ctx.preedit && aux == ctx.aux && cinfo == ctx.cinfo &&
+         grid_cols == ctx.grid_cols && grid_2d == ctx.grid_2d &&
+-        pick_cats == ctx.pick_cats)
++        pick_cats == ctx.pick_cats && preedit_is_menu == ctx.preedit_is_menu)
+       return true;
+     return false;
+   }
+@@ -159,6 +160,7 @@ struct Context {
+   //   0 = 旧服务端没发这个键 → 客户端退回「按候选宽度猜大类个数」的老办法
+   //   （那个猜法在格宽变大时会把第一个符号误当成第 5 个大类，导致居中算错）。
+   int pick_cats;
++  bool preedit_is_menu;
+ };
+ // for icon type in tip
+ enum IconType { SCHEMA, FULL_SHAPE };
+diff --git a/test/TestResponseParser/TestResponseParser.cpp b/test/TestResponseParser/TestResponseParser.cpp
+index 643fd67..05d4aba 100644
+--- a/test/TestResponseParser/TestResponseParser.cpp
++++ b/test/TestResponseParser/TestResponseParser.cpp
+@@ -85,11 +85,39 @@ void test_4() {
+   BOOST_TEST_EQ(1, c.totalPages);
+ }
+ 
++void test_menu_preedit() {
++  weasel::Context context;
++  BOOST_TEST(!context.preedit_is_menu);
++  weasel::ResponseParser parser(nullptr, &context, nullptr);
++  parser.Feed(L"action=ctx");
++  parser.Feed(L"ctx.preedit_is_menu=1");
++  parser.Feed(L"ctx.preedit=Clipboard");
++  BOOST_TEST(context.preedit_is_menu);
++  BOOST_TEST(context.preedit.str == L"Clipboard");
++
++  weasel::Context ordinary = context;
++  ordinary.preedit_is_menu = false;
++  BOOST_TEST(context != ordinary);
++  parser.Feed(L"ctx.preedit_is_menu=0");
++  BOOST_TEST(!context.preedit_is_menu);
++  BOOST_TEST(context == ordinary);
++
++  parser.Feed(L"ctx.preedit_is_menu=1");
++  context.clear();
++  BOOST_TEST(!context.preedit_is_menu);
++  BOOST_TEST(context.empty());
++}
++
+ int _tmain(int argc, _TCHAR* argv[]) {
+   test_1();
+   test_2();
+   test_3();
++  if (argc > 1 && _tcscmp(argv[1], _T("--menu-preedit")) == 0) {
++    test_menu_preedit();
++    return boost::report_errors();
++  }
+   test_4();
++  test_menu_preedit();
+ 
+   system("pause");
+   return boost::report_errors();

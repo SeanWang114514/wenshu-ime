@@ -1,0 +1,241 @@
+{
+  "notepad_pid": 21972,
+  "rows": [
+    {
+      "name": "before",
+      "t": 3.015,
+      "state": "rime_ice:text",
+      "fg": 3540328,
+      "windows": [
+        {
+          "hwnd": 3540328,
+          "pid": 4636,
+          "cls": "Notepad",
+          "title": "无标题 - Notepad",
+          "visible": true,
+          "rect": [
+            468,
+            375,
+            1616,
+            1014
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-80ms",
+      "t": 3.453,
+      "state": "rime_ice:ascii",
+      "fg": 3540328,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            501,
+            435,
+            549,
+            483
+          ]
+        },
+        {
+          "hwnd": 3540328,
+          "pid": 4636,
+          "cls": "Notepad",
+          "title": "无标题 - Notepad",
+          "visible": true,
+          "rect": [
+            468,
+            375,
+            1616,
+            1014
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-280ms",
+      "t": 3.859,
+      "state": "rime_ice:ascii",
+      "fg": 3540328,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            501,
+            435,
+            549,
+            483
+          ]
+        },
+        {
+          "hwnd": 3540328,
+          "pid": 4636,
+          "cls": "Notepad",
+          "title": "无标题 - Notepad",
+          "visible": true,
+          "rect": [
+            468,
+            375,
+            1616,
+            1014
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-630ms",
+      "t": 4.406,
+      "state": "rime_ice:ascii",
+      "fg": 3540328,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            501,
+            435,
+            549,
+            483
+          ]
+        },
+        {
+          "hwnd": 3540328,
+          "pid": 4636,
+          "cls": "Notepad",
+          "title": "无标题 - Notepad",
+          "visible": true,
+          "rect": [
+            468,
+            375,
+            1616,
+            1014
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1130ms",
+      "t": 5.187,
+      "state": "rime_ice:ascii",
+      "fg": 3540328,
+      "windows": [
+        {
+          "hwnd": 3540328,
+          "pid": 4636,
+          "cls": "Notepad",
+          "title": "无标题 - Notepad",
+          "visible": true,
+          "rect": [
+            468,
+            375,
+            1616,
+            1014
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1530ms",
+      "t": 5.781,
+      "state": "rime_ice:ascii",
+      "fg": 3540328,
+      "windows": [
+        {
+          "hwnd": 3540328,
+          "pid": 4636,
+          "cls": "Notepad",
+          "title": "无标题 - Notepad",
+          "visible": true,
+          "rect": [
+            468,
+            375,
+            1616,
+            1014
+          ]
+        }
+      ]
+    },
+    {
+      "name": "restored",
+      "t": 6.422,
+      "state": "rime_ice:text",
+      "fg": 3540328,
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "title": "",
+          "visible": true,
+          "rect": [
+            501,
+            435,
+            549,
+            483
+          ]
+        },
+        {
+          "hwnd": 3540328,
+          "pid": 4636,
+          "cls": "Notepad",
+          "title": "无标题 - Notepad",
+          "visible": true,
+          "rect": [
+            468,
+            375,
+            1616,
+            1014
+          ]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "name": "before.png",
+      "t": 3.312,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-80ms.png",
+      "t": 3.656,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-280ms.png",
+      "t": 4.047,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-630ms.png",
+      "t": 4.672,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1130ms.png",
+      "t": 5.375,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1530ms.png",
+      "t": 6.015,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "restored.png",
+      "t": 6.625,
+      "state": "rime_ice:text"
+    }
+  ]
+}

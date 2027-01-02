@@ -1,0 +1,577 @@
+{
+  "label": "cyc8_lmoff",
+  "target_pct": 0.0,
+  "overrides": [
+    "nova_lm/enabled=false"
+  ],
+  "sys_mem_initial": {
+    "used_pct": 67.09,
+    "total_mb": 16102.0,
+    "avail_mb": 5299.0
+  },
+  "worker_ready": {
+    "pid": 33980,
+    "mem": {
+      "ws_mb": 60.4,
+      "private_mb": 47.2,
+      "peak_ws_mb": 70.6
+    },
+    "sys": {
+      "used_pct": 69.25,
+      "total_mb": 16102.0,
+      "avail_mb": 4951.2
+    }
+  },
+  "sys_mem_before_pressure": {
+    "used_pct": 69.25,
+    "total_mb": 16102.0,
+    "avail_mb": 4951.2
+  },
+  "pressure_allocated_mb": 0,
+  "sys_mem_at_go": {
+    "used_pct": 69.25,
+    "total_mb": 16102.0,
+    "avail_mb": 4951.2
+  },
+  "ok": true,
+  "dll": "C:\\Program Files\\Wenshu\\rime.dll",
+  "nova_lm_ready": true,
+  "cycles_requested": 8,
+  "cycles_done": 8,
+  "key_down_all": {
+    "mean": 64.57,
+    "median": 48.8,
+    "p90": 143.48,
+    "p95": 170.12,
+    "p99": 195.59,
+    "max": 223.38,
+    "min": 10.41
+  },
+  "commit_all": {
+    "mean": 0.25,
+    "median": 0.25,
+    "p90": 0.5,
+    "p95": 0.5,
+    "p99": 0.5,
+    "max": 0.5,
+    "min": 0.1
+  },
+  "tail_key_down": {
+    "mean": 64.57,
+    "median": 48.8,
+    "p90": 143.48,
+    "p95": 170.12,
+    "p99": 195.59,
+    "max": 223.38,
+    "min": 10.41
+  },
+  "tail_commit": {
+    "mean": 0.25,
+    "median": 0.25,
+    "p90": 0.5,
+    "p95": 0.5,
+    "p99": 0.5,
+    "max": 0.5,
+    "min": 0.1
+  },
+  "proc_mem_end": {
+    "ws_mb": 71.0,
+    "private_mb": 58.2,
+    "peak_ws_mb": 75.1
+  },
+  "rows": [
+    {
+      "cycle": 0,
+      "key_down_ms": [
+        44.523,
+        10.409,
+        15.702,
+        48.642,
+        21.556,
+        16.548,
+        18.622,
+        47.18,
+        20.835,
+        19.681,
+        17.564,
+        48.943,
+        13.056,
+        55.611,
+        32.137,
+        30.798,
+        58.799,
+        31.19,
+        28.906
+      ],
+      "down_stats": {
+        "mean": 30.56,
+        "median": 28.91,
+        "p90": 55.61,
+        "p95": 58.8,
+        "p99": 58.8,
+        "max": 58.8,
+        "min": 10.41
+      },
+      "commit_ms": [
+        0.27
+      ],
+      "committed": [
+        "今天天气很好"
+      ],
+      "nova_context": "-",
+      "nova_lm_ready": "",
+      "sys_mem_before": {
+        "used_pct": 69.54,
+        "total_mb": 16102.0,
+        "avail_mb": 4904.0
+      },
+      "sys_mem_after": {
+        "used_pct": 69.63,
+        "total_mb": 16102.0,
+        "avail_mb": 4890.6
+      },
+      "proc_mem_before": {
+        "ws_mb": 60.7,
+        "private_mb": 48.6,
+        "peak_ws_mb": 70.6
+      },
+      "proc_mem_after": {
+        "ws_mb": 71.8,
+        "private_mb": 57.6,
+        "peak_ws_mb": 73.0
+      }
+    },
+    {
+      "cycle": 1,
+      "key_down_ms": [
+        31.931,
+        12.125,
+        15.649,
+        50.124,
+        19.313,
+        16.54,
+        17.632,
+        45.593,
+        20.706,
+        21.659,
+        18.14,
+        48.77,
+        11.741,
+        56.491,
+        33.772,
+        30.768,
+        59.945,
+        35.643,
+        28.057
+      ],
+      "down_stats": {
+        "mean": 30.24,
+        "median": 28.06,
+        "p90": 56.49,
+        "p95": 59.95,
+        "p99": 59.95,
+        "max": 59.95,
+        "min": 11.74
+      },
+      "commit_ms": [
+        0.12
+      ],
+      "committed": [
+        "今天天气很好"
+      ],
+      "nova_context": "今天天气很好",
+      "nova_lm_ready": "",
+      "sys_mem_before": {
+        "used_pct": 69.63,
+        "total_mb": 16102.0,
+        "avail_mb": 4890.6
+      },
+      "sys_mem_after": {
+        "used_pct": 69.59,
+        "total_mb": 16102.0,
+        "avail_mb": 4896.6
+      },
+      "proc_mem_before": {
+        "ws_mb": 71.8,
+        "private_mb": 57.6,
+        "peak_ws_mb": 73.0
+      },
+      "proc_mem_after": {
+        "ws_mb": 73.3,
+        "private_mb": 59.0,
+        "peak_ws_mb": 74.3
+      }
+    },
+    {
+      "cycle": 2,
+      "key_down_ms": [
+        35.251,
+        11.395,
+        15.65,
+        47.871,
+        20.031,
+        17.437,
+        19.399,
+        45.912,
+        21.437,
+        19.354,
+        17.685,
+        46.41,
+        11.553,
+        57.605,
+        33.725,
+        30.421,
+        60.479,
+        32.307,
+        28.223
+      ],
+      "down_stats": {
+        "mean": 30.11,
+        "median": 28.22,
+        "p90": 57.61,
+        "p95": 60.48,
+        "p99": 60.48,
+        "max": 60.48,
+        "min": 11.4
+      },
+      "commit_ms": [
+        0.14
+      ],
+      "committed": [
+        "今天天气很好"
+      ],
+      "nova_context": "今天天气很好今天天气很好",
+      "nova_lm_ready": "",
+      "sys_mem_before": {
+        "used_pct": 69.59,
+        "total_mb": 16102.0,
+        "avail_mb": 4896.6
+      },
+      "sys_mem_after": {
+        "used_pct": 69.55,
+        "total_mb": 16102.0,
+        "avail_mb": 4902.7
+      },
+      "proc_mem_before": {
+        "ws_mb": 73.3,
+        "private_mb": 59.0,
+        "peak_ws_mb": 74.3
+      },
+      "proc_mem_after": {
+        "ws_mb": 74.4,
+        "private_mb": 60.2,
+        "peak_ws_mb": 74.4
+      }
+    },
+    {
+      "cycle": 3,
+      "key_down_ms": [
+        36.165,
+        11.474,
+        16.096,
+        47.91,
+        21.031,
+        17.192,
+        17.574,
+        48.835,
+        20.814,
+        20.373,
+        55.133,
+        195.592,
+        29.056,
+        115.027,
+        62.945,
+        79.696,
+        127.093,
+        65.499,
+        70.669
+      ],
+      "down_stats": {
+        "mean": 55.69,
+        "median": 47.91,
+        "p90": 127.09,
+        "p95": 195.59,
+        "p99": 195.59,
+        "max": 195.59,
+        "min": 11.47
+      },
+      "commit_ms": [
+        0.5
+      ],
+      "committed": [
+        "今天天气很好"
+      ],
+      "nova_context": "今天天气很好今天天气很好今天天气很好",
+      "nova_lm_ready": "",
+      "sys_mem_before": {
+        "used_pct": 69.55,
+        "total_mb": 16102.0,
+        "avail_mb": 4902.7
+      },
+      "sys_mem_after": {
+        "used_pct": 69.53,
+        "total_mb": 16102.0,
+        "avail_mb": 4906.3
+      },
+      "proc_mem_before": {
+        "ws_mb": 74.4,
+        "private_mb": 60.2,
+        "peak_ws_mb": 74.4
+      },
+      "proc_mem_after": {
+        "ws_mb": 74.6,
+        "private_mb": 60.6,
+        "peak_ws_mb": 74.6
+      }
+    },
+    {
+      "cycle": 4,
+      "key_down_ms": [
+        131.938,
+        41.515,
+        57.574,
+        164.931,
+        96.12,
+        53.422,
+        49.329,
+        136.263,
+        51.51,
+        44.088,
+        36.607,
+        114.614,
+        28.988,
+        125.669,
+        70.253,
+        67.256,
+        137.515,
+        98.694,
+        38.522
+      ],
+      "down_stats": {
+        "mean": 81.31,
+        "median": 67.26,
+        "p90": 137.51,
+        "p95": 164.93,
+        "p99": 164.93,
+        "max": 164.93,
+        "min": 28.99
+      },
+      "commit_ms": [
+        0.1
+      ],
+      "committed": [
+        "今天天气很好"
+      ],
+      "nova_context": "今天天气很好今天天气很好今天天气很好今天天气很好",
+      "nova_lm_ready": "",
+      "sys_mem_before": {
+        "used_pct": 69.53,
+        "total_mb": 16102.0,
+        "avail_mb": 4906.3
+      },
+      "sys_mem_after": {
+        "used_pct": 69.56,
+        "total_mb": 16102.0,
+        "avail_mb": 4901.3
+      },
+      "proc_mem_before": {
+        "ws_mb": 74.6,
+        "private_mb": 60.6,
+        "peak_ws_mb": 74.6
+      },
+      "proc_mem_after": {
+        "ws_mb": 74.3,
+        "private_mb": 60.5,
+        "peak_ws_mb": 74.6
+      }
+    },
+    {
+      "cycle": 5,
+      "key_down_ms": [
+        126.645,
+        34.471,
+        53.64,
+        180.517,
+        78.483,
+        59.404,
+        76.407,
+        114.338,
+        41.093,
+        39.043,
+        37.765,
+        170.017,
+        18.103,
+        172.523,
+        91.057,
+        128.064,
+        148.306,
+        90.645,
+        81.165
+      ],
+      "down_stats": {
+        "mean": 91.67,
+        "median": 81.17,
+        "p90": 172.52,
+        "p95": 180.52,
+        "p99": 180.52,
+        "max": 180.52,
+        "min": 18.1
+      },
+      "commit_ms": [
+        0.23
+      ],
+      "committed": [
+        "今天天气很好"
+      ],
+      "nova_context": "今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好",
+      "nova_lm_ready": "",
+      "sys_mem_before": {
+        "used_pct": 69.56,
+        "total_mb": 16102.0,
+        "avail_mb": 4901.3
+      },
+      "sys_mem_after": {
+        "used_pct": 69.32,
+        "total_mb": 16102.0,
+        "avail_mb": 4939.8
+      },
+      "proc_mem_before": {
+        "ws_mb": 74.3,
+        "private_mb": 60.5,
+        "peak_ws_mb": 74.6
+      },
+      "proc_mem_after": {
+        "ws_mb": 75.0,
+        "private_mb": 61.3,
+        "peak_ws_mb": 75.0
+      }
+    },
+    {
+      "cycle": 6,
+      "key_down_ms": [
+        170.985,
+        58.847,
+        85.376,
+        223.384,
+        76.292,
+        43.512,
+        41.761,
+        170.112,
+        69.949,
+        71.039,
+        68.376,
+        137.584,
+        31.455,
+        166.838,
+        75.02,
+        102.383,
+        151.306,
+        105.83,
+        91.043
+      ],
+      "down_stats": {
+        "mean": 102.16,
+        "median": 85.38,
+        "p90": 170.98,
+        "p95": 223.38,
+        "p99": 223.38,
+        "max": 223.38,
+        "min": 31.46
+      },
+      "commit_ms": [
+        0.32
+      ],
+      "committed": [
+        "今天天气很好"
+      ],
+      "nova_context": "今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好",
+      "nova_lm_ready": "",
+      "sys_mem_before": {
+        "used_pct": 69.32,
+        "total_mb": 16102.0,
+        "avail_mb": 4939.8
+      },
+      "sys_mem_after": {
+        "used_pct": 69.19,
+        "total_mb": 16102.0,
+        "avail_mb": 4960.3
+      },
+      "proc_mem_before": {
+        "ws_mb": 75.0,
+        "private_mb": 61.3,
+        "peak_ws_mb": 75.0
+      },
+      "proc_mem_after": {
+        "ws_mb": 73.4,
+        "private_mb": 59.3,
+        "peak_ws_mb": 75.0
+      }
+    },
+    {
+      "cycle": 7,
+      "key_down_ms": [
+        125.466,
+        40.268,
+        66.894,
+        170.124,
+        66.575,
+        62.342,
+        59.761,
+        155.117,
+        72.956,
+        40.891,
+        42.69,
+        143.476,
+        38.675,
+        191.322,
+        112.468,
+        78.743,
+        191.254,
+        62.474,
+        79.589
+      ],
+      "down_stats": {
+        "mean": 94.79,
+        "median": 72.96,
+        "p90": 191.25,
+        "p95": 191.32,
+        "p99": 191.32,
+        "max": 191.32,
+        "min": 38.68
+      },
+      "commit_ms": [
+        0.35
+      ],
+      "committed": [
+        "今天天气很好"
+      ],
+      "nova_context": "今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好",
+      "nova_lm_ready": "",
+      "sys_mem_before": {
+        "used_pct": 69.19,
+        "total_mb": 16102.0,
+        "avail_mb": 4960.3
+      },
+      "sys_mem_after": {
+        "used_pct": 69.34,
+        "total_mb": 16102.0,
+        "avail_mb": 4937.0
+      },
+      "proc_mem_before": {
+        "ws_mb": 73.4,
+        "private_mb": 59.3,
+        "peak_ws_mb": 75.0
+      },
+      "proc_mem_after": {
+        "ws_mb": 75.1,
+        "private_mb": 62.1,
+        "peak_ws_mb": 75.1
+      }
+    }
+  ],
+  "sys_mem_after_worker": {
+    "used_pct": 68.95,
+    "total_mb": 16102.0,
+    "avail_mb": 5000.4
+  }
+}

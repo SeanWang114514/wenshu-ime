@@ -1,0 +1,30 @@
+{
+  "state": "ready",
+  "checks": [
+    {
+      "nova_topn_status": "ok",
+      "nova_lm_ready": "1",
+      "nova_topn": "-25.0779\t本期输入法\n-28.4175\t本季输入法\n-31.3459\t本期输入发\n-33.6563\t本期书入法\n-33.7508\t本期输入罚\n",
+      "nova_topn_input": "benjishurufa",
+      "nova_topn_start": "0",
+      "nova_topn_end": "12",
+      "prediction/nova_added": "3",
+      "candidates": [
+        "本季输入法",
+        "本期输入法",
+        "本期输入发",
+        "本期书入法",
+        "本级输入法",
+        "本集输入法",
+        "本技术入法",
+        "本机输入法"
+      ]
+    },
+    {
+      "nova_topn_status": "no_tree",
+      "nova_topn": "",
+      "nova_topn_input": "",
+      "prediction/nova_added": "0"
+    }
+  ]
+}

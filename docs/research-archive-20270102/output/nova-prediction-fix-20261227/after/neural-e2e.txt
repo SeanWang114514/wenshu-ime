@@ -1,0 +1,108 @@
+--- committed='dongtian' pinyin=huixiaxue
+  pinyin = 'huixiaxue'
+  cands =
+    0. 会下雪   []
+    1. 麾下   []
+    2. 慧黠   []
+    3. 回席   []
+    4. 回戏   []
+    5. 会   []
+  status = 'ok'
+  source = 'rime'
+  top = '会下雪'
+  nova_text = ''
+  model = ''
+  guard = ''
+  nova_status = ''
+  ms = 247.0
+--- committed='women' pinyin=yiqi
+  pinyin = 'yiqi'
+  cands =
+    0. 一起   []
+    1. 一期   []
+    2. 一汽   []
+    3. 一齐   []
+    4. 以其   []
+    5. 一气   []
+  status = 'ok'
+  source = 'rime'
+  top = '一起'
+  nova_text = ''
+  model = ''
+  guard = ''
+  nova_status = ''
+  ms = 157.3
+--- committed='zhongguo' pinyin=liyou
+  pinyin = 'liyou'
+  cands =
+    0. 离有   [nova]
+    1. 理由   []
+    2. 里又   []
+    3. 离忧   []
+    4. 利诱   []
+    5. 里   []
+  status = 'ok'
+  source = 'nova'
+  top = '离有'
+  nova_text = '离有'
+  model = ''
+  guard = ''
+  nova_status = ''
+  ms = 159.0
+--- committed='' pinyin=dazi
+  pinyin = 'dazi'
+  cands =
+    0. 打字   []
+    1. 大字   []
+    2. 搭子   []
+    3. 沓子   []
+    4. 大姊   []
+    5. 鞑子   []
+  status = 'ok'
+  source = 'rime'
+  top = '打字'
+  nova_text = ''
+  model = ''
+  guard = ''
+  nova_status = ''
+  ms = 149.3
+--- committed='' pinyin=weilai
+  pinyin = 'weilai'
+  cands =
+    0. 未来   []
+    1. 蔚来   []
+    2. 喂！(#`O′)   []
+    3. (#`O′)   []
+    4. 为   []
+    5. 位   []
+  status = 'ok'
+  source = 'rime'
+  top = '未来'
+  nova_text = ''
+  model = ''
+  guard = ''
+  nova_status = ''
+  ms = 189.2
+--- committed='' pinyin=nihao
+  pinyin = 'nihao'
+  cands =
+    0. 你好   []
+    1. 拟好   []
+    2. 你   []
+    3. 尼   []
+    4. 泥   []
+    5. 逆   []
+  status = 'ok'
+  source = 'rime'
+  top = '你好'
+  nova_text = ''
+  model = ''
+  guard = ''
+  nova_status = ''
+  ms = 141.2
+
+=== probe-logs rime tail ===
+(no rime log)
+
+=== prediction log tail ===
+(no prediction.log)

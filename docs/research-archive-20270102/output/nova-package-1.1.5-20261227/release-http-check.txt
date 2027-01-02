@@ -1,0 +1,2 @@
+https://github.com/SeanWang114514/wenshu-ime/releases/download/v1.1.5/WenshuIME-Setup-1.1.5.exe|200|202345144
+https://github.com/SeanWang114514/wenshu-ime/releases/download/v1.1.5/WenshuIME-1.1.5.zip|200|210216794

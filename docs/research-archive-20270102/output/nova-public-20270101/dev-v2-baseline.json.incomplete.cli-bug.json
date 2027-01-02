@@ -1,0 +1,15 @@
+{
+  "complete": false,
+  "variant": "baseline",
+  "error": "Worker failed 2 for batch 0:40; incomplete batch must not be scored. log=D:\\VibeCoding\\微信输入法逆向\\output\\nova-public-20270101\\dev-v2-baseline.json.parts\\baseline-0000-0040.worker.log tail='usage: bench_ud_pinyin.py [-h] --dataset DATASET --out OUT [--dll DLL]\\n                          --gpt2 GPT2\\n                          [--variant {baseline,full,full-no-correction}]\\n                          --frozen-profile FROZEN_PROFILE [--profile PROFILE]\\n                          [--prepare-profile] [--part-out PART_OUT]\\n                          [--batch-start BATCH_START] [--batch-end BATCH_END]\\n                          [--batch-size BATCH_SIZE]\\n                          [--memory-wait MEMORY_WAIT] [--timeout TIMEOUT]\\nbench_ud_pinyin.py: error: the following arguments are required: --out\\n'",
+  "failed_batch": {
+    "batch_start": 0,
+    "batch_end": 40
+  },
+  "completed_batches": [],
+  "finished_rows": 0,
+  "dataset_sha256": "475a28c7d41b2a60d9878c7db4861043af8a2023f2a865368e4025ff5e16ca58",
+  "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b",
+  "gpt2_sha256": "b72e0c8728e05454677373c700aba7860c8595c589d73b39683e3de2671708e3",
+  "recorded": "2027-01-01T13:05:23.277511+00:00"
+}

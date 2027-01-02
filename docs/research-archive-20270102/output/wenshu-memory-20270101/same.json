@@ -1,0 +1,429 @@
+{
+  "generated_at": "2027-01-01T13:58:30.832832+00:00",
+  "dll": "D:\\wenshu-native-topn\\src\\librime\\build\\bin\\rime.dll",
+  "dll_sha256": "7a8f596b33ffee676c47ad4dfdced202813cac3967bfcdb396096e6ab94d6c82",
+  "model_ready": true,
+  "memory": {
+    "before_engine": {
+      "ws_mb": 24.7,
+      "private_mb": 15.8,
+      "peak_ws_mb": 24.7
+    },
+    "after_engine_init": {
+      "ws_mb": 26.6,
+      "private_mb": 17.2,
+      "peak_ws_mb": 26.6
+    },
+    "after_model_ready": {
+      "ws_mb": 189.4,
+      "private_mb": 145.6,
+      "peak_ws_mb": 197.9
+    },
+    "after_nihao": {
+      "ws_mb": 189.9,
+      "private_mb": 147.8,
+      "peak_ws_mb": 197.9
+    },
+    "after_zaijian": {
+      "ws_mb": 194.8,
+      "private_mb": 150.8,
+      "peak_ws_mb": 197.9
+    },
+    "after_keyi": {
+      "ws_mb": 194.5,
+      "private_mb": 151.8,
+      "peak_ws_mb": 197.9
+    },
+    "after_xiexie": {
+      "ws_mb": 195.3,
+      "private_mb": 151.7,
+      "peak_ws_mb": 197.9
+    },
+    "after_jintiantianqihenhao": {
+      "ws_mb": 207.8,
+      "private_mb": 155.4,
+      "peak_ws_mb": 211.4
+    },
+    "after_womenyiqiqugongyuanwanba": {
+      "ws_mb": 213.6,
+      "private_mb": 158.7,
+      "peak_ws_mb": 213.8
+    },
+    "after_dian": {
+      "ws_mb": 210.5,
+      "private_mb": 158.9,
+      "peak_ws_mb": 214.0
+    },
+    "after_ge": {
+      "ws_mb": 210.3,
+      "private_mb": 158.9,
+      "peak_ws_mb": 214.0
+    },
+    "after_shi": {
+      "ws_mb": 212.1,
+      "private_mb": 159.5,
+      "peak_ws_mb": 214.0
+    },
+    "after_jiantieban": {
+      "ws_mb": 212.9,
+      "private_mb": 160.6,
+      "peak_ws_mb": 214.0
+    },
+    "after_idle_1s": {
+      "ws_mb": 212.9,
+      "private_mb": 160.6,
+      "peak_ws_mb": 214.0
+    },
+    "after_idle_unload": {
+      "ws_mb": 71.4,
+      "private_mb": 59.0,
+      "peak_ws_mb": 214.0
+    },
+    "after_reload": {
+      "ws_mb": 200.1,
+      "private_mb": 157.8,
+      "peak_ws_mb": 214.0
+    }
+  },
+  "queries": [
+    {
+      "input": "nihao",
+      "candidates": [
+        "你好",
+        "拟好",
+        "你",
+        "尼",
+        "泥",
+        "逆",
+        "拟",
+        "腻"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.254100ms pull=0.009900 你好=99/你号 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=17 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t5\tnihk\t你好\u001f0",
+        "nova_tree_input": "nihao",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "你好",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "你好",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "input_ms": 119.83,
+      "key_mean_ms": 23.91,
+      "key_max_ms": 51.87
+    },
+    {
+      "input": "zaijian",
+      "candidates": [
+        "再见",
+        "在建",
+        "再建",
+        "再减",
+        "在肩",
+        "载见",
+        "在即",
+        "载机"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.226000ms pull=0.009500 再见=80/再坚 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=15 sentences=12 ents=0/0 ent_ms=0+0.0002",
+        "nova_tree": "0a0\t0\t7\tzljm\t再见\u001f0",
+        "nova_tree_input": "zaijian",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "再见",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "再见",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "7"
+      },
+      "input_ms": 165.73,
+      "key_mean_ms": 23.65,
+      "key_max_ms": 59.96
+    },
+    {
+      "input": "keyi",
+      "candidates": [
+        "可以",
+        "刻意",
+        "可疑",
+        "科一",
+        "可依",
+        "课椅",
+        "可意",
+        "可"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "14.675400ms pull=0.009500 可以^=99/可一 flags=0a0 swaps=1 recut=0 tau=50e-3 from=2/2 nodes=26 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t4\tkeyi\t可以\u001f",
+        "nova_tree_input": "keyi",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "可以",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "可以",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "input_ms": 138.1,
+      "key_mean_ms": 34.47,
+      "key_max_ms": 50.93
+    },
+    {
+      "input": "xiexie",
+      "candidates": [
+        "谢谢",
+        "写写",
+        "斜斜",
+        "写些",
+        "歇歇",
+        "泄泻",
+        "歇息",
+        "血洗"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.240600ms pull=0.010100 谢谢^=98/些些 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/2 nodes=19 sentences=13 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t6\txxxx\t谢谢\u001f",
+        "nova_tree_input": "xiexie",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "谢谢",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "谢谢",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "6"
+      },
+      "input_ms": 188.58,
+      "key_mean_ms": 31.39,
+      "key_max_ms": 59.49
+    },
+    {
+      "input": "jintiantianqihenhao",
+      "candidates": [
+        "今天天气很好",
+        "今天天气",
+        "今天",
+        "金田",
+        "今题",
+        "浸提",
+        "近体",
+        "惊天"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.502400ms pull=0.023900 今天=100 天气=99/天启 很好=99/狠好 flags=0a2,0a2,0a0 swaps=0 recut=0 tau=50e-3 from=5/6 nodes=108 sentences=12 ents=0/0 ent_ms=0.0011+0.0342",
+        "nova_tree": "0a2\t0\t7\tjntm\t今天\u001f0\n0a2\t7\t13\ttmqi\t天气\u001f0\n0a0\t13\t19\thfhk\t很好\u001f0",
+        "nova_tree_input": "jintiantianqihenhao",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "今天天气很好",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "今天天气很好",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "19"
+      },
+      "input_ms": 760.43,
+      "key_mean_ms": 40.01,
+      "key_max_ms": 73.97
+    },
+    {
+      "input": "womenyiqiqugongyuanwanba",
+      "candidates": [
+        "我们一起去公园玩把",
+        "我们一起去",
+        "我们一起",
+        "我们一",
+        "我们",
+        "我",
+        "握",
+        "窝"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "12.675500ms pull=0.010300 我们=100 一起去=100 公园=99/贡院 玩吧=99/玩把 flags=0a1,0a1,0a1,0a1 swaps=0 recut=0 tau=50e-3 from=9/9 nodes=128 sentences=12 ents=0/0 ent_ms=0.0024+0.0529",
+        "nova_tree": "0a1\t0\t5\twomf\t我们\u001f0\n0a1\t5\t11\tyiqiqu\t一起去\u001f0\n0a1\t11\t19\tgsyr\t公园\u001f0\n0a1\t19\t24\twjba\t玩吧\u001f0",
+        "nova_tree_input": "womenyiqiqugongyuanwanba",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "我们一起去公园玩把",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "我们一起去公园玩把",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "24"
+      },
+      "input_ms": 769.28,
+      "key_mean_ms": 32.04,
+      "key_max_ms": 65.56
+    },
+    {
+      "input": "dian",
+      "candidates": [
+        "点",
+        "电",
+        "·",
+        "店",
+        "典",
+        "殿",
+        "丶",
+        "垫"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.093000ms pull=0.009800 电^=57/点 flags=0a0 swaps=1 recut=0 tau=50e-3 from=0/1 nodes=5 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t4\tdm\t电\u001f",
+        "nova_tree_input": "dian",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "点",
+        "prediction/nova_text": "电",
+        "prediction/pre_native_top": "点",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "input_ms": 94.98,
+      "key_mean_ms": 23.7,
+      "key_max_ms": 52.45
+    },
+    {
+      "input": "ge",
+      "candidates": [
+        "个",
+        "哥",
+        "各",
+        "格",
+        "歌",
+        "革",
+        "隔",
+        "阁"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "16.564800ms pull=0.009700 哥^=35/个 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/1 nodes=13 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t2\tge\t哥\u001f",
+        "nova_tree_input": "ge",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "个",
+        "prediction/nova_text": "哥",
+        "prediction/pre_native_top": "个",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "2"
+      },
+      "input_ms": 80.28,
+      "key_mean_ms": 40.04,
+      "key_max_ms": 54.76
+    },
+    {
+      "input": "shi",
+      "candidates": [
+        "是",
+        "时",
+        "事",
+        "实",
+        "十",
+        "师",
+        "使",
+        "世"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.154100ms pull=0.009600 是=32/什 flags=0a1 swaps=0 recut=0 tau=50e-3 from=1/1 nodes=13 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t3\tui\t是\u001f0",
+        "nova_tree_input": "shi",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "是",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "是",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "3"
+      },
+      "input_ms": 136.85,
+      "key_mean_ms": 45.56,
+      "key_max_ms": 67.13
+    },
+    {
+      "input": "jiantieban",
+      "candidates": [
+        "剪贴板",
+        "剪贴",
+        "柬帖",
+        "简帖",
+        "简体",
+        "健体",
+        "舰体",
+        "坚蹄"
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.256800ms pull=0.009800 剪贴板=98/剪铁板 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/3 nodes=32 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t10\tjmtxbj\t剪贴板\u001f0",
+        "nova_tree_input": "jiantieban",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "剪贴板",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "剪贴板",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "input_ms": 335.37,
+      "key_mean_ms": 33.52,
+      "key_max_ms": 65.52
+    }
+  ],
+  "reload": {
+    "ready_again": true,
+    "reload_ms": 353.59,
+    "candidates": [
+      "你好",
+      "拟好",
+      "你",
+      "尼",
+      "泥",
+      "逆",
+      "拟",
+      "腻"
+    ],
+    "properties": {
+      "nova_context/text": "-",
+      "nova_lm_history": "",
+      "nova_lm_ready": "1",
+      "nova_lm": "0.271200ms pull=0.010000 你好=99/你号 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=17 sentences=12 ents=0/0 ent_ms=0+0.0001",
+      "nova_tree": "0a0\t0\t5\tnihk\t你好\u001f0",
+      "nova_tree_input": "nihao",
+      "prediction/source": "rime",
+      "prediction/status": "ok",
+      "prediction/top": "你好",
+      "prediction/nova_text": "",
+      "prediction/pre_native_top": "你好",
+      "prediction/baseline_start": "0",
+      "prediction/baseline_end": "5"
+    }
+  }
+}

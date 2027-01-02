@@ -1,0 +1,1 @@
+PASS nova_badge: quality-ratio x rank-decay percent/bar, placeholder guard, single guard, 99% clamp, config, badge coexistence

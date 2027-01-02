@@ -1,0 +1,7149 @@
+{
+  "chrome_pid": 11240,
+  "window": 6491192,
+  "rows": [
+    {
+      "t": 0.015,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.031,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.031,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.046,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.062,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.078,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.093,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.109,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.125,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.14,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.156,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "before",
+      "t": 0.156,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.187,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.203,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.218,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.234,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.25,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.265,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.281,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.296,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.312,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.328,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.343,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.359,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.375,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.375,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-70ms",
+      "t": 0.39,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.421,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.437,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.437,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.453,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.468,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.5,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.515,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.531,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.531,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.546,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.578,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.593,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.609,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.625,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.64,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.656,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-250ms",
+      "t": 0.656,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.703,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.718,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.718,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.734,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.75,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.765,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.781,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.796,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.812,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.843,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.859,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.875,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.89,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.906,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.921,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.937,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.953,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 0.968,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.0,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.015,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.031,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.046,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-550ms",
+      "t": 1.062,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.093,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.109,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.125,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.14,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.156,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.171,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.187,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.203,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.218,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.25,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.265,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.281,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.296,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.328,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.343,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.359,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.375,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.39,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.406,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.421,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.437,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.453,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.468,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.484,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.5,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.515,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.531,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.546,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.562,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.578,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.593,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.609,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.64,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.656,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.671,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1050ms",
+      "t": 1.687,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.718,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.734,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.734,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.75,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.765,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.781,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.796,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.812,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.828,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.843,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.859,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.89,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.906,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.921,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.937,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.937,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.953,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 1.984,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.0,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.015,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.031,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.046,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.062,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.093,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.109,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.125,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1400ms",
+      "t": 2.125,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.156,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.171,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.187,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.203,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.218,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.234,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.25,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.265,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.281,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.296,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.312,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.328,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.343,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.375,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.39,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.406,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.421,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.437,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.453,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.468,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.5,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.515,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "after-1700ms",
+      "t": 2.515,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.546,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.562,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.578,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.593,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.609,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.625,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.64,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.656,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.671,
+      "state": "rime_ice:ascii",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.687,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.703,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.718,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.734,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.75,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.765,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.781,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.796,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.812,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.828,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.859,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.875,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.89,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.906,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.921,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.937,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "restored",
+      "t": 2.937,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 2.984,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.0,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.0,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.015,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.031,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.046,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.062,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.078,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.093,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.125,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.14,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.156,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.171,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "t": 3.187,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    },
+    {
+      "name": "restored+400ms",
+      "t": 3.187,
+      "state": "rime_ice:text",
+      "windows": [
+        {
+          "hwnd": 3015824,
+          "pid": 24604,
+          "cls": "ATL:00007FF6F8A03DD0",
+          "visible": true,
+          "rect": [
+            867,
+            610,
+            915,
+            658
+          ]
+        },
+        {
+          "hwnd": 6491192,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            803,
+            248,
+            2541,
+            1363
+          ]
+        },
+        {
+          "hwnd": 1443902,
+          "pid": 11240,
+          "cls": "Chrome_WidgetWin_1",
+          "visible": true,
+          "rect": [
+            788,
+            233,
+            2524,
+            1347
+          ]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "name": "before.png",
+      "t": 0.265,
+      "state": "rime_ice:text"
+    },
+    {
+      "name": "after-70ms.png",
+      "t": 0.468,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-250ms.png",
+      "t": 0.75,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-550ms.png",
+      "t": 1.171,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1050ms.png",
+      "t": 1.765,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1400ms.png",
+      "t": 2.218,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "after-1700ms.png",
+      "t": 2.625,
+      "state": "rime_ice:ascii"
+    },
+    {
+      "name": "restored.png",
+      "t": 3.046,
+      "state": "rime_ice:text"
+    }
+  ]
+}

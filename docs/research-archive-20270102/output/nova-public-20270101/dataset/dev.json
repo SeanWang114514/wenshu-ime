@@ -1,0 +1,8943 @@
+{
+  "name": "ud_gsdsimp_dev",
+  "source_commit": "7b61ed473f963e911788efdf1f478154bc1053e4",
+  "description": "External wiki words; source Translit normalized; synthetic swaps separately tagged.",
+  "cases": [
+    {
+      "id": "dev-s1-26-normal",
+      "input": "jiacheng",
+      "target": "加成",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s1",
+      "source_token": "26",
+      "source_translit": "jiāchéng",
+      "source_upos": "VERB",
+      "expected_input": "jiacheng"
+    },
+    {
+      "id": "dev-s1-26-context",
+      "input": "jiacheng",
+      "target": "加成",
+      "context_parts": [
+        [
+          "yi",
+          "亦"
+        ],
+        [
+          "keyi",
+          "可以"
+        ],
+        [
+          "cong",
+          "从"
+        ],
+        [
+          "xiangliang",
+          "向量"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s1",
+      "source_token": "26",
+      "source_translit": "jiāchéng",
+      "source_upos": "VERB",
+      "expected_input": "jiacheng"
+    },
+    {
+      "id": "dev-s1-26-typo",
+      "input": "jiahceng",
+      "target": "加成",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s1",
+      "source_token": "26",
+      "source_translit": "jiāchéng",
+      "source_upos": "VERB",
+      "expected_input": "jiacheng"
+    },
+    {
+      "id": "dev-s1-26-typo_context",
+      "input": "jiahceng",
+      "target": "加成",
+      "context_parts": [
+        [
+          "yi",
+          "亦"
+        ],
+        [
+          "keyi",
+          "可以"
+        ],
+        [
+          "cong",
+          "从"
+        ],
+        [
+          "xiangliang",
+          "向量"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s1",
+      "source_token": "26",
+      "source_translit": "jiāchéng",
+      "source_upos": "VERB",
+      "expected_input": "jiacheng"
+    },
+    {
+      "id": "dev-s2-11-normal",
+      "input": "caichan",
+      "target": "财产",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s2",
+      "source_token": "11",
+      "source_translit": "cáichǎn",
+      "source_upos": "NOUN",
+      "expected_input": "caichan"
+    },
+    {
+      "id": "dev-s2-11-context",
+      "input": "caichan",
+      "target": "财产",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ],
+        [
+          "jiazhang",
+          "加长"
+        ],
+        [
+          "xing",
+          "型"
+        ],
+        [
+          "liche",
+          "礼车"
+        ],
+        [
+          "zeshi",
+          "则是"
+        ],
+        [
+          "zuche",
+          "租车"
+        ],
+        [
+          "gongsi",
+          "公司"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s2",
+      "source_token": "11",
+      "source_translit": "cáichǎn",
+      "source_upos": "NOUN",
+      "expected_input": "caichan"
+    },
+    {
+      "id": "dev-s2-11-typo",
+      "input": "caihcan",
+      "target": "财产",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s2",
+      "source_token": "11",
+      "source_translit": "cáichǎn",
+      "source_upos": "NOUN",
+      "expected_input": "caichan"
+    },
+    {
+      "id": "dev-s2-11-typo_context",
+      "input": "caihcan",
+      "target": "财产",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ],
+        [
+          "jiazhang",
+          "加长"
+        ],
+        [
+          "xing",
+          "型"
+        ],
+        [
+          "liche",
+          "礼车"
+        ],
+        [
+          "zeshi",
+          "则是"
+        ],
+        [
+          "zuche",
+          "租车"
+        ],
+        [
+          "gongsi",
+          "公司"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s2",
+      "source_token": "11",
+      "source_translit": "cáichǎn",
+      "source_upos": "NOUN",
+      "expected_input": "caichan"
+    },
+    {
+      "id": "dev-s3-25-normal",
+      "input": "bingxiang",
+      "target": "冰箱",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s3",
+      "source_token": "25",
+      "source_translit": "bīngxiāng",
+      "source_upos": "NOUN",
+      "expected_input": "bingxiang"
+    },
+    {
+      "id": "dev-s3-25-context",
+      "input": "bingxiang",
+      "target": "冰箱",
+      "context_parts": [
+        [
+          "yiji",
+          "以及"
+        ],
+        [
+          "batai",
+          "吧台"
+        ],
+        [
+          "he",
+          "和"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s3",
+      "source_token": "25",
+      "source_translit": "bīngxiāng",
+      "source_upos": "NOUN",
+      "expected_input": "bingxiang"
+    },
+    {
+      "id": "dev-s3-25-typo",
+      "input": "bingixang",
+      "target": "冰箱",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s3",
+      "source_token": "25",
+      "source_translit": "bīngxiāng",
+      "source_upos": "NOUN",
+      "expected_input": "bingxiang"
+    },
+    {
+      "id": "dev-s3-25-typo_context",
+      "input": "bingixang",
+      "target": "冰箱",
+      "context_parts": [
+        [
+          "yiji",
+          "以及"
+        ],
+        [
+          "batai",
+          "吧台"
+        ],
+        [
+          "he",
+          "和"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s3",
+      "source_token": "25",
+      "source_translit": "bīngxiāng",
+      "source_upos": "NOUN",
+      "expected_input": "bingxiang"
+    },
+    {
+      "id": "dev-s4-21-normal",
+      "input": "tezheng",
+      "target": "特征",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s4",
+      "source_token": "21",
+      "source_translit": "tèzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "tezheng"
+    },
+    {
+      "id": "dev-s4-21-context",
+      "input": "tezheng",
+      "target": "特征",
+      "context_parts": [
+        [
+          "ta",
+          "它"
+        ],
+        [
+          "ronghe",
+          "融合"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "dongzuo",
+          "动作"
+        ],
+        [
+          "youxi",
+          "游戏"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "yixie",
+          "一些"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s4",
+      "source_token": "21",
+      "source_translit": "tèzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "tezheng"
+    },
+    {
+      "id": "dev-s4-21-typo",
+      "input": "tezehng",
+      "target": "特征",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s4",
+      "source_token": "21",
+      "source_translit": "tèzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "tezheng"
+    },
+    {
+      "id": "dev-s4-21-typo_context",
+      "input": "tezehng",
+      "target": "特征",
+      "context_parts": [
+        [
+          "ta",
+          "它"
+        ],
+        [
+          "ronghe",
+          "融合"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "dongzuo",
+          "动作"
+        ],
+        [
+          "youxi",
+          "游戏"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "yixie",
+          "一些"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s4",
+      "source_token": "21",
+      "source_translit": "tèzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "tezheng"
+    },
+    {
+      "id": "dev-s5-28-normal",
+      "input": "pingtai",
+      "target": "平台",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s5",
+      "source_token": "28",
+      "source_translit": "píngtái",
+      "source_upos": "NOUN",
+      "expected_input": "pingtai"
+    },
+    {
+      "id": "dev-s5-28-context",
+      "input": "pingtai",
+      "target": "平台",
+      "context_parts": [
+        [
+          "tigong",
+          "提供"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "lilun",
+          "理论"
+        ],
+        [
+          "xing",
+          "性"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "jiaoliu",
+          "交流"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s5",
+      "source_token": "28",
+      "source_translit": "píngtái",
+      "source_upos": "NOUN",
+      "expected_input": "pingtai"
+    },
+    {
+      "id": "dev-s5-28-typo",
+      "input": "pintgai",
+      "target": "平台",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s5",
+      "source_token": "28",
+      "source_translit": "píngtái",
+      "source_upos": "NOUN",
+      "expected_input": "pingtai"
+    },
+    {
+      "id": "dev-s5-28-typo_context",
+      "input": "pintgai",
+      "target": "平台",
+      "context_parts": [
+        [
+          "tigong",
+          "提供"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "lilun",
+          "理论"
+        ],
+        [
+          "xing",
+          "性"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "jiaoliu",
+          "交流"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s5",
+      "source_token": "28",
+      "source_translit": "píngtái",
+      "source_upos": "NOUN",
+      "expected_input": "pingtai"
+    },
+    {
+      "id": "dev-s6-19-normal",
+      "input": "sibaiwushiwan",
+      "target": "四百五十万",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s6",
+      "source_token": "19",
+      "source_translit": "sìbǎiwǔshíwàn",
+      "source_upos": "NUM",
+      "expected_input": "sibaiwushiwan"
+    },
+    {
+      "id": "dev-s6-19-context",
+      "input": "sibaiwushiwan",
+      "target": "四百五十万",
+      "context_parts": [
+        [
+          "gongsi",
+          "公司"
+        ],
+        [
+          "sunshi",
+          "损失"
+        ],
+        [
+          "da",
+          "达"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s6",
+      "source_token": "19",
+      "source_translit": "sìbǎiwǔshíwàn",
+      "source_upos": "NUM",
+      "expected_input": "sibaiwushiwan"
+    },
+    {
+      "id": "dev-s6-19-typo",
+      "input": "sibaiwsuhiwan",
+      "target": "四百五十万",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s6",
+      "source_token": "19",
+      "source_translit": "sìbǎiwǔshíwàn",
+      "source_upos": "NUM",
+      "expected_input": "sibaiwushiwan"
+    },
+    {
+      "id": "dev-s6-19-typo_context",
+      "input": "sibaiwsuhiwan",
+      "target": "四百五十万",
+      "context_parts": [
+        [
+          "gongsi",
+          "公司"
+        ],
+        [
+          "sunshi",
+          "损失"
+        ],
+        [
+          "da",
+          "达"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s6",
+      "source_token": "19",
+      "source_translit": "sìbǎiwǔshíwàn",
+      "source_upos": "NUM",
+      "expected_input": "sibaiwushiwan"
+    },
+    {
+      "id": "dev-s7-26-normal",
+      "input": "dabimuyu",
+      "target": "大比目鱼",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s7",
+      "source_token": "26",
+      "source_translit": "dàbǐmùyú",
+      "source_upos": "NOUN",
+      "expected_input": "dabimuyu"
+    },
+    {
+      "id": "dev-s7-26-context",
+      "input": "dabimuyu",
+      "target": "大比目鱼",
+      "context_parts": [
+        [
+          "he",
+          "和"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s7",
+      "source_token": "26",
+      "source_translit": "dàbǐmùyú",
+      "source_upos": "NOUN",
+      "expected_input": "dabimuyu"
+    },
+    {
+      "id": "dev-s7-26-typo",
+      "input": "dabmiuyu",
+      "target": "大比目鱼",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s7",
+      "source_token": "26",
+      "source_translit": "dàbǐmùyú",
+      "source_upos": "NOUN",
+      "expected_input": "dabimuyu"
+    },
+    {
+      "id": "dev-s7-26-typo_context",
+      "input": "dabmiuyu",
+      "target": "大比目鱼",
+      "context_parts": [
+        [
+          "he",
+          "和"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s7",
+      "source_token": "26",
+      "source_translit": "dàbǐmùyú",
+      "source_upos": "NOUN",
+      "expected_input": "dabimuyu"
+    },
+    {
+      "id": "dev-s8-8-normal",
+      "input": "dingju",
+      "target": "定居",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s8",
+      "source_token": "8",
+      "source_translit": "dìngjū",
+      "source_upos": "VERB",
+      "expected_input": "dingju"
+    },
+    {
+      "id": "dev-s8-8-context",
+      "input": "dingju",
+      "target": "定居",
+      "context_parts": [
+        [
+          "suihou",
+          "随后"
+        ],
+        [
+          "aisijimo",
+          "爱斯基摩"
+        ],
+        [
+          "ren",
+          "人"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "weijing",
+          "维京"
+        ],
+        [
+          "ren",
+          "人"
+        ],
+        [
+          "xiangji",
+          "相继"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s8",
+      "source_token": "8",
+      "source_translit": "dìngjū",
+      "source_upos": "VERB",
+      "expected_input": "dingju"
+    },
+    {
+      "id": "dev-s8-8-typo",
+      "input": "dignju",
+      "target": "定居",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s8",
+      "source_token": "8",
+      "source_translit": "dìngjū",
+      "source_upos": "VERB",
+      "expected_input": "dingju"
+    },
+    {
+      "id": "dev-s8-8-typo_context",
+      "input": "dignju",
+      "target": "定居",
+      "context_parts": [
+        [
+          "suihou",
+          "随后"
+        ],
+        [
+          "aisijimo",
+          "爱斯基摩"
+        ],
+        [
+          "ren",
+          "人"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "weijing",
+          "维京"
+        ],
+        [
+          "ren",
+          "人"
+        ],
+        [
+          "xiangji",
+          "相继"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s8",
+      "source_token": "8",
+      "source_translit": "dìngjū",
+      "source_upos": "VERB",
+      "expected_input": "dingju"
+    },
+    {
+      "id": "dev-s9-15-normal",
+      "input": "beilei",
+      "target": "贝勒",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s9",
+      "source_token": "15",
+      "source_translit": "bèilēi",
+      "source_upos": "NOUN",
+      "expected_input": "beilei"
+    },
+    {
+      "id": "dev-s9-15-context",
+      "input": "beilei",
+      "target": "贝勒",
+      "context_parts": [
+        [
+          "bu",
+          "部"
+        ],
+        [
+          "aoba",
+          "奥巴"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s9",
+      "source_token": "15",
+      "source_translit": "bèilēi",
+      "source_upos": "NOUN",
+      "expected_input": "beilei"
+    },
+    {
+      "id": "dev-s9-15-typo",
+      "input": "beliei",
+      "target": "贝勒",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s9",
+      "source_token": "15",
+      "source_translit": "bèilēi",
+      "source_upos": "NOUN",
+      "expected_input": "beilei"
+    },
+    {
+      "id": "dev-s9-15-typo_context",
+      "input": "beliei",
+      "target": "贝勒",
+      "context_parts": [
+        [
+          "bu",
+          "部"
+        ],
+        [
+          "aoba",
+          "奥巴"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s9",
+      "source_token": "15",
+      "source_translit": "bèilēi",
+      "source_upos": "NOUN",
+      "expected_input": "beilei"
+    },
+    {
+      "id": "dev-s10-17-normal",
+      "input": "huashi",
+      "target": "化石",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s10",
+      "source_token": "17",
+      "source_translit": "huàshí",
+      "source_upos": "NOUN",
+      "expected_input": "huashi"
+    },
+    {
+      "id": "dev-s10-17-context",
+      "input": "huashi",
+      "target": "化石",
+      "context_parts": [
+        [
+          "dezhi",
+          "地质"
+        ],
+        [
+          "diaocha",
+          "调查"
+        ],
+        [
+          "ju",
+          "局"
+        ],
+        [
+          "bowu",
+          "博物"
+        ],
+        [
+          "guan",
+          "馆"
+        ],
+        [
+          "zhong",
+          "中"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "konglong",
+          "恐龙"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s10",
+      "source_token": "17",
+      "source_translit": "huàshí",
+      "source_upos": "NOUN",
+      "expected_input": "huashi"
+    },
+    {
+      "id": "dev-s10-17-typo",
+      "input": "husahi",
+      "target": "化石",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s10",
+      "source_token": "17",
+      "source_translit": "huàshí",
+      "source_upos": "NOUN",
+      "expected_input": "huashi"
+    },
+    {
+      "id": "dev-s10-17-typo_context",
+      "input": "husahi",
+      "target": "化石",
+      "context_parts": [
+        [
+          "dezhi",
+          "地质"
+        ],
+        [
+          "diaocha",
+          "调查"
+        ],
+        [
+          "ju",
+          "局"
+        ],
+        [
+          "bowu",
+          "博物"
+        ],
+        [
+          "guan",
+          "馆"
+        ],
+        [
+          "zhong",
+          "中"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "konglong",
+          "恐龙"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s10",
+      "source_token": "17",
+      "source_translit": "huàshí",
+      "source_upos": "NOUN",
+      "expected_input": "huashi"
+    },
+    {
+      "id": "dev-s11-11-normal",
+      "input": "sishi",
+      "target": "四世",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s11",
+      "source_token": "11",
+      "source_translit": "sìshì",
+      "source_upos": "PROPN",
+      "expected_input": "sishi"
+    },
+    {
+      "id": "dev-s11-11-context",
+      "input": "sishi",
+      "target": "四世",
+      "context_parts": [
+        [
+          "bolandengbao",
+          "勃兰登堡"
+        ],
+        [
+          "bei",
+          "被"
+        ],
+        [
+          "shensheng",
+          "神圣"
+        ],
+        [
+          "luoma",
+          "罗马"
+        ],
+        [
+          "diguo",
+          "帝国"
+        ],
+        [
+          "huangdi",
+          "皇帝"
+        ],
+        [
+          "chali",
+          "查理"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s11",
+      "source_token": "11",
+      "source_translit": "sìshì",
+      "source_upos": "PROPN",
+      "expected_input": "sishi"
+    },
+    {
+      "id": "dev-s11-11-typo",
+      "input": "sihsi",
+      "target": "四世",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s11",
+      "source_token": "11",
+      "source_translit": "sìshì",
+      "source_upos": "PROPN",
+      "expected_input": "sishi"
+    },
+    {
+      "id": "dev-s11-11-typo_context",
+      "input": "sihsi",
+      "target": "四世",
+      "context_parts": [
+        [
+          "bolandengbao",
+          "勃兰登堡"
+        ],
+        [
+          "bei",
+          "被"
+        ],
+        [
+          "shensheng",
+          "神圣"
+        ],
+        [
+          "luoma",
+          "罗马"
+        ],
+        [
+          "diguo",
+          "帝国"
+        ],
+        [
+          "huangdi",
+          "皇帝"
+        ],
+        [
+          "chali",
+          "查理"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s11",
+      "source_token": "11",
+      "source_translit": "sìshì",
+      "source_upos": "PROPN",
+      "expected_input": "sishi"
+    },
+    {
+      "id": "dev-s12-14-normal",
+      "input": "zhinei",
+      "target": "之内",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s12",
+      "source_token": "14",
+      "source_translit": "zhīnèi",
+      "source_upos": "ADP",
+      "expected_input": "zhinei"
+    },
+    {
+      "id": "dev-s12-14-context",
+      "input": "zhinei",
+      "target": "之内",
+      "context_parts": [
+        [
+          "buhui",
+          "不会"
+        ],
+        [
+          "dou",
+          "都"
+        ],
+        [
+          "tai",
+          "太"
+        ],
+        [
+          "juxian",
+          "局限"
+        ],
+        [
+          "yu",
+          "于"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "fanwei",
+          "范围"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s12",
+      "source_token": "14",
+      "source_translit": "zhīnèi",
+      "source_upos": "ADP",
+      "expected_input": "zhinei"
+    },
+    {
+      "id": "dev-s12-14-typo",
+      "input": "zhniei",
+      "target": "之内",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s12",
+      "source_token": "14",
+      "source_translit": "zhīnèi",
+      "source_upos": "ADP",
+      "expected_input": "zhinei"
+    },
+    {
+      "id": "dev-s12-14-typo_context",
+      "input": "zhniei",
+      "target": "之内",
+      "context_parts": [
+        [
+          "buhui",
+          "不会"
+        ],
+        [
+          "dou",
+          "都"
+        ],
+        [
+          "tai",
+          "太"
+        ],
+        [
+          "juxian",
+          "局限"
+        ],
+        [
+          "yu",
+          "于"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "fanwei",
+          "范围"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s12",
+      "source_token": "14",
+      "source_translit": "zhīnèi",
+      "source_upos": "ADP",
+      "expected_input": "zhinei"
+    },
+    {
+      "id": "dev-s13-34-normal",
+      "input": "donghua",
+      "target": "动画",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s13",
+      "source_token": "34",
+      "source_translit": "dònghuà",
+      "source_upos": "NOUN",
+      "expected_input": "donghua"
+    },
+    {
+      "id": "dev-s13-34-context",
+      "input": "donghua",
+      "target": "动画",
+      "context_parts": [
+        [
+          "qita",
+          "其他"
+        ],
+        [
+          "mingxing",
+          "明星"
+        ],
+        [
+          "ji",
+          "及"
+        ],
+        [
+          "zhuanye",
+          "专业"
+        ],
+        [
+          "peiyin",
+          "配音"
+        ],
+        [
+          "yuan",
+          "员"
+        ],
+        [
+          "qiqi",
+          "齐齐"
+        ],
+        [
+          "shengyan",
+          "声演"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s13",
+      "source_token": "34",
+      "source_translit": "dònghuà",
+      "source_upos": "NOUN",
+      "expected_input": "donghua"
+    },
+    {
+      "id": "dev-s13-34-typo",
+      "input": "donhgua",
+      "target": "动画",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s13",
+      "source_token": "34",
+      "source_translit": "dònghuà",
+      "source_upos": "NOUN",
+      "expected_input": "donghua"
+    },
+    {
+      "id": "dev-s13-34-typo_context",
+      "input": "donhgua",
+      "target": "动画",
+      "context_parts": [
+        [
+          "qita",
+          "其他"
+        ],
+        [
+          "mingxing",
+          "明星"
+        ],
+        [
+          "ji",
+          "及"
+        ],
+        [
+          "zhuanye",
+          "专业"
+        ],
+        [
+          "peiyin",
+          "配音"
+        ],
+        [
+          "yuan",
+          "员"
+        ],
+        [
+          "qiqi",
+          "齐齐"
+        ],
+        [
+          "shengyan",
+          "声演"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s13",
+      "source_token": "34",
+      "source_translit": "dònghuà",
+      "source_upos": "NOUN",
+      "expected_input": "donghua"
+    },
+    {
+      "id": "dev-s14-28-normal",
+      "input": "zhanzheng",
+      "target": "战争",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s14",
+      "source_token": "28",
+      "source_translit": "zhànzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "zhanzheng"
+    },
+    {
+      "id": "dev-s14-28-context",
+      "input": "zhanzheng",
+      "target": "战争",
+      "context_parts": [
+        [
+          "canjia",
+          "参加"
+        ],
+        [
+          "shensheng",
+          "神圣"
+        ],
+        [
+          "luoma",
+          "罗马"
+        ],
+        [
+          "diguo",
+          "帝国"
+        ],
+        [
+          "faqi",
+          "发起"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shisan",
+          "十三"
+        ],
+        [
+          "nian",
+          "年"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s14",
+      "source_token": "28",
+      "source_translit": "zhànzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "zhanzheng"
+    },
+    {
+      "id": "dev-s14-28-typo",
+      "input": "zhanhzeng",
+      "target": "战争",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s14",
+      "source_token": "28",
+      "source_translit": "zhànzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "zhanzheng"
+    },
+    {
+      "id": "dev-s14-28-typo_context",
+      "input": "zhanhzeng",
+      "target": "战争",
+      "context_parts": [
+        [
+          "canjia",
+          "参加"
+        ],
+        [
+          "shensheng",
+          "神圣"
+        ],
+        [
+          "luoma",
+          "罗马"
+        ],
+        [
+          "diguo",
+          "帝国"
+        ],
+        [
+          "faqi",
+          "发起"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shisan",
+          "十三"
+        ],
+        [
+          "nian",
+          "年"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s14",
+      "source_token": "28",
+      "source_translit": "zhànzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "zhanzheng"
+    },
+    {
+      "id": "dev-s15-23-normal",
+      "input": "zuozhan",
+      "target": "作战",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s15",
+      "source_token": "23",
+      "source_translit": "zuòzhàn",
+      "source_upos": "VERB",
+      "expected_input": "zuozhan"
+    },
+    {
+      "id": "dev-s15-23-context",
+      "input": "zuozhan",
+      "target": "作战",
+      "context_parts": [
+        [
+          "wanjia",
+          "玩家"
+        ],
+        [
+          "jiang",
+          "将"
+        ],
+        [
+          "hui",
+          "会"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "suiji",
+          "随机"
+        ],
+        [
+          "yudao",
+          "遇到"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "diren",
+          "敌人"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s15",
+      "source_token": "23",
+      "source_translit": "zuòzhàn",
+      "source_upos": "VERB",
+      "expected_input": "zuozhan"
+    },
+    {
+      "id": "dev-s15-23-typo",
+      "input": "zuohzan",
+      "target": "作战",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s15",
+      "source_token": "23",
+      "source_translit": "zuòzhàn",
+      "source_upos": "VERB",
+      "expected_input": "zuozhan"
+    },
+    {
+      "id": "dev-s15-23-typo_context",
+      "input": "zuohzan",
+      "target": "作战",
+      "context_parts": [
+        [
+          "wanjia",
+          "玩家"
+        ],
+        [
+          "jiang",
+          "将"
+        ],
+        [
+          "hui",
+          "会"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "suiji",
+          "随机"
+        ],
+        [
+          "yudao",
+          "遇到"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "diren",
+          "敌人"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s15",
+      "source_token": "23",
+      "source_translit": "zuòzhàn",
+      "source_upos": "VERB",
+      "expected_input": "zuozhan"
+    },
+    {
+      "id": "dev-s16-20-normal",
+      "input": "keneng",
+      "target": "可能",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s16",
+      "source_token": "20",
+      "source_translit": "kěnéng",
+      "source_upos": "AUX",
+      "expected_input": "keneng"
+    },
+    {
+      "id": "dev-s16-20-context",
+      "input": "keneng",
+      "target": "可能",
+      "context_parts": [
+        [
+          "sibaiwan",
+          "四百万"
+        ],
+        [
+          "riben",
+          "日本"
+        ],
+        [
+          "ren",
+          "人"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s16",
+      "source_token": "20",
+      "source_translit": "kěnéng",
+      "source_upos": "AUX",
+      "expected_input": "keneng"
+    },
+    {
+      "id": "dev-s16-20-typo",
+      "input": "keenng",
+      "target": "可能",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s16",
+      "source_token": "20",
+      "source_translit": "kěnéng",
+      "source_upos": "AUX",
+      "expected_input": "keneng"
+    },
+    {
+      "id": "dev-s16-20-typo_context",
+      "input": "keenng",
+      "target": "可能",
+      "context_parts": [
+        [
+          "sibaiwan",
+          "四百万"
+        ],
+        [
+          "riben",
+          "日本"
+        ],
+        [
+          "ren",
+          "人"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s16",
+      "source_token": "20",
+      "source_translit": "kěnéng",
+      "source_upos": "AUX",
+      "expected_input": "keneng"
+    },
+    {
+      "id": "dev-s17-22-normal",
+      "input": "jixiang",
+      "target": "吉祥",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s17",
+      "source_token": "22",
+      "source_translit": "jíxiáng",
+      "source_upos": "ADJ",
+      "expected_input": "jixiang"
+    },
+    {
+      "id": "dev-s17-22-context",
+      "input": "jixiang",
+      "target": "吉祥",
+      "context_parts": [
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "cheng",
+          "成"
+        ],
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "xilie",
+          "系列"
+        ],
+        [
+          "guanfang",
+          "官方"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s17",
+      "source_token": "22",
+      "source_translit": "jíxiáng",
+      "source_upos": "ADJ",
+      "expected_input": "jixiang"
+    },
+    {
+      "id": "dev-s17-22-typo",
+      "input": "jixaing",
+      "target": "吉祥",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s17",
+      "source_token": "22",
+      "source_translit": "jíxiáng",
+      "source_upos": "ADJ",
+      "expected_input": "jixiang"
+    },
+    {
+      "id": "dev-s17-22-typo_context",
+      "input": "jixaing",
+      "target": "吉祥",
+      "context_parts": [
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "cheng",
+          "成"
+        ],
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "xilie",
+          "系列"
+        ],
+        [
+          "guanfang",
+          "官方"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s17",
+      "source_token": "22",
+      "source_translit": "jíxiáng",
+      "source_upos": "ADJ",
+      "expected_input": "jixiang"
+    },
+    {
+      "id": "dev-s18-13-normal",
+      "input": "jindu",
+      "target": "进度",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s18",
+      "source_token": "13",
+      "source_translit": "jìndù",
+      "source_upos": "NOUN",
+      "expected_input": "jindu"
+    },
+    {
+      "id": "dev-s18-13-context",
+      "input": "jindu",
+      "target": "进度",
+      "context_parts": [
+        [
+          "qian",
+          "前"
+        ],
+        [
+          "liang",
+          "两"
+        ],
+        [
+          "zuo",
+          "作"
+        ],
+        [
+          "tongguo",
+          "通过"
+        ],
+        [
+          "mima",
+          "密码"
+        ],
+        [
+          "jiyi",
+          "记忆"
+        ],
+        [
+          "xitong",
+          "系统"
+        ],
+        [
+          "jilu",
+          "记录"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s18",
+      "source_token": "13",
+      "source_translit": "jìndù",
+      "source_upos": "NOUN",
+      "expected_input": "jindu"
+    },
+    {
+      "id": "dev-s18-13-typo",
+      "input": "jidnu",
+      "target": "进度",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s18",
+      "source_token": "13",
+      "source_translit": "jìndù",
+      "source_upos": "NOUN",
+      "expected_input": "jindu"
+    },
+    {
+      "id": "dev-s18-13-typo_context",
+      "input": "jidnu",
+      "target": "进度",
+      "context_parts": [
+        [
+          "qian",
+          "前"
+        ],
+        [
+          "liang",
+          "两"
+        ],
+        [
+          "zuo",
+          "作"
+        ],
+        [
+          "tongguo",
+          "通过"
+        ],
+        [
+          "mima",
+          "密码"
+        ],
+        [
+          "jiyi",
+          "记忆"
+        ],
+        [
+          "xitong",
+          "系统"
+        ],
+        [
+          "jilu",
+          "记录"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s18",
+      "source_token": "13",
+      "source_translit": "jìndù",
+      "source_upos": "NOUN",
+      "expected_input": "jindu"
+    },
+    {
+      "id": "dev-s19-26-normal",
+      "input": "baogao",
+      "target": "报告",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s19",
+      "source_token": "26",
+      "source_translit": "bàogào",
+      "source_upos": "NOUN",
+      "expected_input": "baogao"
+    },
+    {
+      "id": "dev-s19-26-context",
+      "input": "baogao",
+      "target": "报告",
+      "context_parts": [
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "juti",
+          "具体"
+        ],
+        [
+          "ji",
+          "及"
+        ],
+        [
+          "tongyi",
+          "统一"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shigu",
+          "事故"
+        ],
+        [
+          "diaocha",
+          "调查"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s19",
+      "source_token": "26",
+      "source_translit": "bàogào",
+      "source_upos": "NOUN",
+      "expected_input": "baogao"
+    },
+    {
+      "id": "dev-s19-26-typo",
+      "input": "bagoao",
+      "target": "报告",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s19",
+      "source_token": "26",
+      "source_translit": "bàogào",
+      "source_upos": "NOUN",
+      "expected_input": "baogao"
+    },
+    {
+      "id": "dev-s19-26-typo_context",
+      "input": "bagoao",
+      "target": "报告",
+      "context_parts": [
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "juti",
+          "具体"
+        ],
+        [
+          "ji",
+          "及"
+        ],
+        [
+          "tongyi",
+          "统一"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shigu",
+          "事故"
+        ],
+        [
+          "diaocha",
+          "调查"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s19",
+      "source_token": "26",
+      "source_translit": "bàogào",
+      "source_upos": "NOUN",
+      "expected_input": "baogao"
+    },
+    {
+      "id": "dev-s20-32-normal",
+      "input": "liangxin",
+      "target": "良心",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s20",
+      "source_token": "32",
+      "source_translit": "liángxīn",
+      "source_upos": "NOUN",
+      "expected_input": "liangxin"
+    },
+    {
+      "id": "dev-s20-32-context",
+      "input": "liangxin",
+      "target": "良心",
+      "context_parts": [
+        [
+          "kangyi",
+          "抗议"
+        ],
+        [
+          "guanya",
+          "关押"
+        ],
+        [
+          "guba",
+          "古巴"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "suoyou",
+          "所有"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s20",
+      "source_token": "32",
+      "source_translit": "liángxīn",
+      "source_upos": "NOUN",
+      "expected_input": "liangxin"
+    },
+    {
+      "id": "dev-s20-32-typo",
+      "input": "liagnxin",
+      "target": "良心",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s20",
+      "source_token": "32",
+      "source_translit": "liángxīn",
+      "source_upos": "NOUN",
+      "expected_input": "liangxin"
+    },
+    {
+      "id": "dev-s20-32-typo_context",
+      "input": "liagnxin",
+      "target": "良心",
+      "context_parts": [
+        [
+          "kangyi",
+          "抗议"
+        ],
+        [
+          "guanya",
+          "关押"
+        ],
+        [
+          "guba",
+          "古巴"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "suoyou",
+          "所有"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s20",
+      "source_token": "32",
+      "source_translit": "liángxīn",
+      "source_upos": "NOUN",
+      "expected_input": "liangxin"
+    },
+    {
+      "id": "dev-s21-23-normal",
+      "input": "shouru",
+      "target": "收入",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s21",
+      "source_token": "23",
+      "source_translit": "shōurù",
+      "source_upos": "NOUN",
+      "expected_input": "shouru"
+    },
+    {
+      "id": "dev-s21-23-context",
+      "input": "shouru",
+      "target": "收入",
+      "context_parts": [
+        [
+          "guomin",
+          "国民"
+        ],
+        [
+          "pingjun",
+          "平均"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s21",
+      "source_token": "23",
+      "source_translit": "shōurù",
+      "source_upos": "NOUN",
+      "expected_input": "shouru"
+    },
+    {
+      "id": "dev-s21-23-typo",
+      "input": "shuoru",
+      "target": "收入",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s21",
+      "source_token": "23",
+      "source_translit": "shōurù",
+      "source_upos": "NOUN",
+      "expected_input": "shouru"
+    },
+    {
+      "id": "dev-s21-23-typo_context",
+      "input": "shuoru",
+      "target": "收入",
+      "context_parts": [
+        [
+          "guomin",
+          "国民"
+        ],
+        [
+          "pingjun",
+          "平均"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s21",
+      "source_token": "23",
+      "source_translit": "shōurù",
+      "source_upos": "NOUN",
+      "expected_input": "shouru"
+    },
+    {
+      "id": "dev-s22-47-normal",
+      "input": "lifangmi",
+      "target": "立方米",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s22",
+      "source_token": "47",
+      "source_translit": "lìfāngmǐ",
+      "source_upos": "NOUN",
+      "expected_input": "lifangmi"
+    },
+    {
+      "id": "dev-s22-47-context",
+      "input": "lifangmi",
+      "target": "立方米",
+      "context_parts": [],
+      "stratum": "context",
+      "source_sentence": "dev-s22",
+      "source_token": "47",
+      "source_translit": "lìfāngmǐ",
+      "source_upos": "NOUN",
+      "expected_input": "lifangmi"
+    },
+    {
+      "id": "dev-s22-47-typo",
+      "input": "lifnagmi",
+      "target": "立方米",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s22",
+      "source_token": "47",
+      "source_translit": "lìfāngmǐ",
+      "source_upos": "NOUN",
+      "expected_input": "lifangmi"
+    },
+    {
+      "id": "dev-s22-47-typo_context",
+      "input": "lifnagmi",
+      "target": "立方米",
+      "context_parts": [],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s22",
+      "source_token": "47",
+      "source_translit": "lìfāngmǐ",
+      "source_upos": "NOUN",
+      "expected_input": "lifangmi"
+    },
+    {
+      "id": "dev-s23-15-normal",
+      "input": "pingfanggongli",
+      "target": "平方公里",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s23",
+      "source_token": "15",
+      "source_translit": "píngfānggōnglǐ",
+      "source_upos": "NOUN",
+      "expected_input": "pingfanggongli"
+    },
+    {
+      "id": "dev-s23-15-context",
+      "input": "pingfanggongli",
+      "target": "平方公里",
+      "context_parts": [],
+      "stratum": "context",
+      "source_sentence": "dev-s23",
+      "source_token": "15",
+      "source_translit": "píngfānggōnglǐ",
+      "source_upos": "NOUN",
+      "expected_input": "pingfanggongli"
+    },
+    {
+      "id": "dev-s23-15-typo",
+      "input": "pingfagngongli",
+      "target": "平方公里",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s23",
+      "source_token": "15",
+      "source_translit": "píngfānggōnglǐ",
+      "source_upos": "NOUN",
+      "expected_input": "pingfanggongli"
+    },
+    {
+      "id": "dev-s23-15-typo_context",
+      "input": "pingfagngongli",
+      "target": "平方公里",
+      "context_parts": [],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s23",
+      "source_token": "15",
+      "source_translit": "píngfānggōnglǐ",
+      "source_upos": "NOUN",
+      "expected_input": "pingfanggongli"
+    },
+    {
+      "id": "dev-s24-7-normal",
+      "input": "chezhan",
+      "target": "车站",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s24",
+      "source_token": "7",
+      "source_translit": "chēzhàn",
+      "source_upos": "NOUN",
+      "expected_input": "chezhan"
+    },
+    {
+      "id": "dev-s24-7-context",
+      "input": "chezhan",
+      "target": "车站",
+      "context_parts": [
+        [
+          "bao",
+          "包"
+        ],
+        [
+          "bai",
+          "白"
+        ],
+        [
+          "tielu",
+          "铁路"
+        ],
+        [
+          "quanxian",
+          "全线"
+        ],
+        [
+          "gong",
+          "共"
+        ],
+        [
+          "sheyou",
+          "设有"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s24",
+      "source_token": "7",
+      "source_translit": "chēzhàn",
+      "source_upos": "NOUN",
+      "expected_input": "chezhan"
+    },
+    {
+      "id": "dev-s24-7-typo",
+      "input": "chehzan",
+      "target": "车站",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s24",
+      "source_token": "7",
+      "source_translit": "chēzhàn",
+      "source_upos": "NOUN",
+      "expected_input": "chezhan"
+    },
+    {
+      "id": "dev-s24-7-typo_context",
+      "input": "chehzan",
+      "target": "车站",
+      "context_parts": [
+        [
+          "bao",
+          "包"
+        ],
+        [
+          "bai",
+          "白"
+        ],
+        [
+          "tielu",
+          "铁路"
+        ],
+        [
+          "quanxian",
+          "全线"
+        ],
+        [
+          "gong",
+          "共"
+        ],
+        [
+          "sheyou",
+          "设有"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s24",
+      "source_token": "7",
+      "source_translit": "chēzhàn",
+      "source_upos": "NOUN",
+      "expected_input": "chezhan"
+    },
+    {
+      "id": "dev-s25-18-normal",
+      "input": "zhagenisi",
+      "target": "扎格尼斯",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s25",
+      "source_token": "18",
+      "source_translit": "zhāgénísī",
+      "source_upos": "PROPN",
+      "expected_input": "zhagenisi"
+    },
+    {
+      "id": "dev-s25-18-context",
+      "input": "zhagenisi",
+      "target": "扎格尼斯",
+      "context_parts": [],
+      "stratum": "context",
+      "source_sentence": "dev-s25",
+      "source_token": "18",
+      "source_translit": "zhāgénísī",
+      "source_upos": "PROPN",
+      "expected_input": "zhagenisi"
+    },
+    {
+      "id": "dev-s25-18-typo",
+      "input": "zhagneisi",
+      "target": "扎格尼斯",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s25",
+      "source_token": "18",
+      "source_translit": "zhāgénísī",
+      "source_upos": "PROPN",
+      "expected_input": "zhagenisi"
+    },
+    {
+      "id": "dev-s25-18-typo_context",
+      "input": "zhagneisi",
+      "target": "扎格尼斯",
+      "context_parts": [],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s25",
+      "source_token": "18",
+      "source_translit": "zhāgénísī",
+      "source_upos": "PROPN",
+      "expected_input": "zhagenisi"
+    },
+    {
+      "id": "dev-s26-39-normal",
+      "input": "heerweiyi",
+      "target": "合而为一",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s26",
+      "source_token": "39",
+      "source_translit": "hé'érwèiyī",
+      "source_upos": "VERB",
+      "expected_input": "heerweiyi"
+    },
+    {
+      "id": "dev-s26-39-context",
+      "input": "heerweiyi",
+      "target": "合而为一",
+      "context_parts": [
+        [
+          "zhuzhong",
+          "注重"
+        ],
+        [
+          "jianzhu",
+          "建筑"
+        ],
+        [
+          "zaoxing",
+          "造型"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "shiyong",
+          "实用"
+        ],
+        [
+          "jineng",
+          "机能"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s26",
+      "source_token": "39",
+      "source_translit": "hé'érwèiyī",
+      "source_upos": "VERB",
+      "expected_input": "heerweiyi"
+    },
+    {
+      "id": "dev-s26-39-typo",
+      "input": "heerewiyi",
+      "target": "合而为一",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s26",
+      "source_token": "39",
+      "source_translit": "hé'érwèiyī",
+      "source_upos": "VERB",
+      "expected_input": "heerweiyi"
+    },
+    {
+      "id": "dev-s26-39-typo_context",
+      "input": "heerewiyi",
+      "target": "合而为一",
+      "context_parts": [
+        [
+          "zhuzhong",
+          "注重"
+        ],
+        [
+          "jianzhu",
+          "建筑"
+        ],
+        [
+          "zaoxing",
+          "造型"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "shiyong",
+          "实用"
+        ],
+        [
+          "jineng",
+          "机能"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s26",
+      "source_token": "39",
+      "source_translit": "hé'érwèiyī",
+      "source_upos": "VERB",
+      "expected_input": "heerweiyi"
+    },
+    {
+      "id": "dev-s27-27-normal",
+      "input": "gaibian",
+      "target": "改变",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s27",
+      "source_token": "27",
+      "source_translit": "gǎibiàn",
+      "source_upos": "NOUN",
+      "expected_input": "gaibian"
+    },
+    {
+      "id": "dev-s27-27-context",
+      "input": "gaibian",
+      "target": "改变",
+      "context_parts": [
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "waijiao",
+          "外交"
+        ],
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "que",
+          "却"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "renhe",
+          "任何"
+        ],
+        [
+          "da",
+          "大"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s27",
+      "source_token": "27",
+      "source_translit": "gǎibiàn",
+      "source_upos": "NOUN",
+      "expected_input": "gaibian"
+    },
+    {
+      "id": "dev-s27-27-typo",
+      "input": "gaiiban",
+      "target": "改变",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s27",
+      "source_token": "27",
+      "source_translit": "gǎibiàn",
+      "source_upos": "NOUN",
+      "expected_input": "gaibian"
+    },
+    {
+      "id": "dev-s27-27-typo_context",
+      "input": "gaiiban",
+      "target": "改变",
+      "context_parts": [
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "waijiao",
+          "外交"
+        ],
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "que",
+          "却"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "renhe",
+          "任何"
+        ],
+        [
+          "da",
+          "大"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s27",
+      "source_token": "27",
+      "source_translit": "gǎibiàn",
+      "source_upos": "NOUN",
+      "expected_input": "gaibian"
+    },
+    {
+      "id": "dev-s28-15-normal",
+      "input": "defang",
+      "target": "地方",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s28",
+      "source_token": "15",
+      "source_translit": "defāng",
+      "source_upos": "NOUN",
+      "expected_input": "defang"
+    },
+    {
+      "id": "dev-s28-15-context",
+      "input": "defang",
+      "target": "地方",
+      "context_parts": [
+        [
+          "ji",
+          "即"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "kaihua",
+          "开化"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s28",
+      "source_token": "15",
+      "source_translit": "defāng",
+      "source_upos": "NOUN",
+      "expected_input": "defang"
+    },
+    {
+      "id": "dev-s28-15-typo",
+      "input": "deafng",
+      "target": "地方",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s28",
+      "source_token": "15",
+      "source_translit": "defāng",
+      "source_upos": "NOUN",
+      "expected_input": "defang"
+    },
+    {
+      "id": "dev-s28-15-typo_context",
+      "input": "deafng",
+      "target": "地方",
+      "context_parts": [
+        [
+          "ji",
+          "即"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "kaihua",
+          "开化"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s28",
+      "source_token": "15",
+      "source_translit": "defāng",
+      "source_upos": "NOUN",
+      "expected_input": "defang"
+    },
+    {
+      "id": "dev-s29-28-normal",
+      "input": "detie",
+      "target": "地铁",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s29",
+      "source_token": "28",
+      "source_translit": "detiě",
+      "source_upos": "NOUN",
+      "expected_input": "detie"
+    },
+    {
+      "id": "dev-s29-28-context",
+      "input": "detie",
+      "target": "地铁",
+      "context_parts": [
+        [
+          "dexia",
+          "地下"
+        ],
+        [
+          "san",
+          "三"
+        ],
+        [
+          "ceng",
+          "层"
+        ],
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "zheng",
+          "正"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "jianshe",
+          "建设"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s29",
+      "source_token": "28",
+      "source_translit": "detiě",
+      "source_upos": "NOUN",
+      "expected_input": "detie"
+    },
+    {
+      "id": "dev-s29-28-typo",
+      "input": "deite",
+      "target": "地铁",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s29",
+      "source_token": "28",
+      "source_translit": "detiě",
+      "source_upos": "NOUN",
+      "expected_input": "detie"
+    },
+    {
+      "id": "dev-s29-28-typo_context",
+      "input": "deite",
+      "target": "地铁",
+      "context_parts": [
+        [
+          "dexia",
+          "地下"
+        ],
+        [
+          "san",
+          "三"
+        ],
+        [
+          "ceng",
+          "层"
+        ],
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "zheng",
+          "正"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "jianshe",
+          "建设"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s29",
+      "source_token": "28",
+      "source_translit": "detiě",
+      "source_upos": "NOUN",
+      "expected_input": "detie"
+    },
+    {
+      "id": "dev-s30-30-normal",
+      "input": "zhongjian",
+      "target": "重建",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s30",
+      "source_token": "30",
+      "source_translit": "zhòngjiàn",
+      "source_upos": "VERB",
+      "expected_input": "zhongjian"
+    },
+    {
+      "id": "dev-s30-30-context",
+      "input": "zhongjian",
+      "target": "重建",
+      "context_parts": [
+        [
+          "nian",
+          "年"
+        ],
+        [
+          "chaichu",
+          "拆除"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s30",
+      "source_token": "30",
+      "source_translit": "zhòngjiàn",
+      "source_upos": "VERB",
+      "expected_input": "zhongjian"
+    },
+    {
+      "id": "dev-s30-30-typo",
+      "input": "zhonjgian",
+      "target": "重建",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s30",
+      "source_token": "30",
+      "source_translit": "zhòngjiàn",
+      "source_upos": "VERB",
+      "expected_input": "zhongjian"
+    },
+    {
+      "id": "dev-s30-30-typo_context",
+      "input": "zhonjgian",
+      "target": "重建",
+      "context_parts": [
+        [
+          "nian",
+          "年"
+        ],
+        [
+          "chaichu",
+          "拆除"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s30",
+      "source_token": "30",
+      "source_translit": "zhòngjiàn",
+      "source_upos": "VERB",
+      "expected_input": "zhongjian"
+    },
+    {
+      "id": "dev-s31-30-normal",
+      "input": "shiba",
+      "target": "十八",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s31",
+      "source_token": "30",
+      "source_translit": "shíbā",
+      "source_upos": "NUM",
+      "expected_input": "shiba"
+    },
+    {
+      "id": "dev-s31-30-context",
+      "input": "shiba",
+      "target": "十八",
+      "context_parts": [
+        [
+          "guoan",
+          "国安"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "xian",
+          "线"
+        ],
+        [
+          "dui",
+          "队"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "zhuce",
+          "注册"
+        ],
+        [
+          "duiyuan",
+          "队员"
+        ],
+        [
+          "zhiyou",
+          "只有"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s31",
+      "source_token": "30",
+      "source_translit": "shíbā",
+      "source_upos": "NUM",
+      "expected_input": "shiba"
+    },
+    {
+      "id": "dev-s31-30-typo",
+      "input": "shbia",
+      "target": "十八",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s31",
+      "source_token": "30",
+      "source_translit": "shíbā",
+      "source_upos": "NUM",
+      "expected_input": "shiba"
+    },
+    {
+      "id": "dev-s31-30-typo_context",
+      "input": "shbia",
+      "target": "十八",
+      "context_parts": [
+        [
+          "guoan",
+          "国安"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "xian",
+          "线"
+        ],
+        [
+          "dui",
+          "队"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "zhuce",
+          "注册"
+        ],
+        [
+          "duiyuan",
+          "队员"
+        ],
+        [
+          "zhiyou",
+          "只有"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s31",
+      "source_token": "30",
+      "source_translit": "shíbā",
+      "source_upos": "NUM",
+      "expected_input": "shiba"
+    },
+    {
+      "id": "dev-s32-68-normal",
+      "input": "xiaozu",
+      "target": "小组",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s32",
+      "source_token": "68",
+      "source_translit": "xiǎozǔ",
+      "source_upos": "NOUN",
+      "expected_input": "xiaozu"
+    },
+    {
+      "id": "dev-s32-68-context",
+      "input": "xiaozu",
+      "target": "小组",
+      "context_parts": [],
+      "stratum": "context",
+      "source_sentence": "dev-s32",
+      "source_token": "68",
+      "source_translit": "xiǎozǔ",
+      "source_upos": "NOUN",
+      "expected_input": "xiaozu"
+    },
+    {
+      "id": "dev-s32-68-typo",
+      "input": "xioazu",
+      "target": "小组",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s32",
+      "source_token": "68",
+      "source_translit": "xiǎozǔ",
+      "source_upos": "NOUN",
+      "expected_input": "xiaozu"
+    },
+    {
+      "id": "dev-s32-68-typo_context",
+      "input": "xioazu",
+      "target": "小组",
+      "context_parts": [],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s32",
+      "source_token": "68",
+      "source_translit": "xiǎozǔ",
+      "source_upos": "NOUN",
+      "expected_input": "xiaozu"
+    },
+    {
+      "id": "dev-s33-8-normal",
+      "input": "wangong",
+      "target": "完工",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s33",
+      "source_token": "8",
+      "source_translit": "wángōng",
+      "source_upos": "VERB",
+      "expected_input": "wangong"
+    },
+    {
+      "id": "dev-s33-8-context",
+      "input": "wangong",
+      "target": "完工",
+      "context_parts": [
+        [
+          "gai",
+          "该"
+        ],
+        [
+          "gongcheng",
+          "工程"
+        ],
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "wei",
+          "未"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s33",
+      "source_token": "8",
+      "source_translit": "wángōng",
+      "source_upos": "VERB",
+      "expected_input": "wangong"
+    },
+    {
+      "id": "dev-s33-8-typo",
+      "input": "wanogng",
+      "target": "完工",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s33",
+      "source_token": "8",
+      "source_translit": "wángōng",
+      "source_upos": "VERB",
+      "expected_input": "wangong"
+    },
+    {
+      "id": "dev-s33-8-typo_context",
+      "input": "wanogng",
+      "target": "完工",
+      "context_parts": [
+        [
+          "gai",
+          "该"
+        ],
+        [
+          "gongcheng",
+          "工程"
+        ],
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "wei",
+          "未"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s33",
+      "source_token": "8",
+      "source_translit": "wángōng",
+      "source_upos": "VERB",
+      "expected_input": "wangong"
+    },
+    {
+      "id": "dev-s34-22-normal",
+      "input": "bianmen",
+      "target": "便门",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s34",
+      "source_token": "22",
+      "source_translit": "biànmén",
+      "source_upos": "NOUN",
+      "expected_input": "bianmen"
+    },
+    {
+      "id": "dev-s34-22-context",
+      "input": "bianmen",
+      "target": "便门",
+      "context_parts": [
+        [
+          "ciwai",
+          "此外"
+        ],
+        [
+          "hai",
+          "还"
+        ],
+        [
+          "you",
+          "有"
+        ],
+        [
+          "liang",
+          "两"
+        ],
+        [
+          "zuo",
+          "座"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s34",
+      "source_token": "22",
+      "source_translit": "biànmén",
+      "source_upos": "NOUN",
+      "expected_input": "bianmen"
+    },
+    {
+      "id": "dev-s34-22-typo",
+      "input": "biamnen",
+      "target": "便门",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s34",
+      "source_token": "22",
+      "source_translit": "biànmén",
+      "source_upos": "NOUN",
+      "expected_input": "bianmen"
+    },
+    {
+      "id": "dev-s34-22-typo_context",
+      "input": "biamnen",
+      "target": "便门",
+      "context_parts": [
+        [
+          "ciwai",
+          "此外"
+        ],
+        [
+          "hai",
+          "还"
+        ],
+        [
+          "you",
+          "有"
+        ],
+        [
+          "liang",
+          "两"
+        ],
+        [
+          "zuo",
+          "座"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s34",
+      "source_token": "22",
+      "source_translit": "biànmén",
+      "source_upos": "NOUN",
+      "expected_input": "bianmen"
+    },
+    {
+      "id": "dev-s35-37-normal",
+      "input": "zhalou",
+      "target": "闸楼",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s35",
+      "source_token": "37",
+      "source_translit": "zhálóu",
+      "source_upos": "NOUN",
+      "expected_input": "zhalou"
+    },
+    {
+      "id": "dev-s35-37-context",
+      "input": "zhalou",
+      "target": "闸楼",
+      "context_parts": [
+        [
+          "nanmian",
+          "南面"
+        ],
+        [
+          "pi",
+          "辟"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s35",
+      "source_token": "37",
+      "source_translit": "zhálóu",
+      "source_upos": "NOUN",
+      "expected_input": "zhalou"
+    },
+    {
+      "id": "dev-s35-37-typo",
+      "input": "zhlaou",
+      "target": "闸楼",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s35",
+      "source_token": "37",
+      "source_translit": "zhálóu",
+      "source_upos": "NOUN",
+      "expected_input": "zhalou"
+    },
+    {
+      "id": "dev-s35-37-typo_context",
+      "input": "zhlaou",
+      "target": "闸楼",
+      "context_parts": [
+        [
+          "nanmian",
+          "南面"
+        ],
+        [
+          "pi",
+          "辟"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s35",
+      "source_token": "37",
+      "source_translit": "zhálóu",
+      "source_upos": "NOUN",
+      "expected_input": "zhalou"
+    },
+    {
+      "id": "dev-s36-6-normal",
+      "input": "yixue",
+      "target": "医学",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s36",
+      "source_token": "6",
+      "source_translit": "yīxué",
+      "source_upos": "NOUN",
+      "expected_input": "yixue"
+    },
+    {
+      "id": "dev-s36-6-context",
+      "input": "yixue",
+      "target": "医学",
+      "context_parts": [
+        [
+          "gaibu",
+          "该部"
+        ],
+        [
+          "wei",
+          "位"
+        ],
+        [
+          "yu",
+          "于"
+        ],
+        [
+          "beijing",
+          "北京"
+        ],
+        [
+          "daxue",
+          "大学"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s36",
+      "source_token": "6",
+      "source_translit": "yīxué",
+      "source_upos": "NOUN",
+      "expected_input": "yixue"
+    },
+    {
+      "id": "dev-s36-6-typo",
+      "input": "yiuxe",
+      "target": "医学",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s36",
+      "source_token": "6",
+      "source_translit": "yīxué",
+      "source_upos": "NOUN",
+      "expected_input": "yixue"
+    },
+    {
+      "id": "dev-s36-6-typo_context",
+      "input": "yiuxe",
+      "target": "医学",
+      "context_parts": [
+        [
+          "gaibu",
+          "该部"
+        ],
+        [
+          "wei",
+          "位"
+        ],
+        [
+          "yu",
+          "于"
+        ],
+        [
+          "beijing",
+          "北京"
+        ],
+        [
+          "daxue",
+          "大学"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s36",
+      "source_token": "6",
+      "source_translit": "yīxué",
+      "source_upos": "NOUN",
+      "expected_input": "yixue"
+    },
+    {
+      "id": "dev-s37-28-normal",
+      "input": "xinglie",
+      "target": "行列",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s37",
+      "source_token": "28",
+      "source_translit": "xíngliè",
+      "source_upos": "NOUN",
+      "expected_input": "xinglie"
+    },
+    {
+      "id": "dev-s37-28-context",
+      "input": "xinglie",
+      "target": "行列",
+      "context_parts": [
+        [
+          "jiaru",
+          "加入"
+        ],
+        [
+          "gong",
+          "公"
+        ],
+        [
+          "li",
+          "立"
+        ],
+        [
+          "xiao",
+          "校"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s37",
+      "source_token": "28",
+      "source_translit": "xíngliè",
+      "source_upos": "NOUN",
+      "expected_input": "xinglie"
+    },
+    {
+      "id": "dev-s37-28-typo",
+      "input": "xinlgie",
+      "target": "行列",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s37",
+      "source_token": "28",
+      "source_translit": "xíngliè",
+      "source_upos": "NOUN",
+      "expected_input": "xinglie"
+    },
+    {
+      "id": "dev-s37-28-typo_context",
+      "input": "xinlgie",
+      "target": "行列",
+      "context_parts": [
+        [
+          "jiaru",
+          "加入"
+        ],
+        [
+          "gong",
+          "公"
+        ],
+        [
+          "li",
+          "立"
+        ],
+        [
+          "xiao",
+          "校"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s37",
+      "source_token": "28",
+      "source_translit": "xíngliè",
+      "source_upos": "NOUN",
+      "expected_input": "xinglie"
+    },
+    {
+      "id": "dev-s38-12-normal",
+      "input": "zaixiao",
+      "target": "在校",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s38",
+      "source_token": "12",
+      "source_translit": "zàixiào",
+      "source_upos": "VERB",
+      "expected_input": "zaixiao"
+    },
+    {
+      "id": "dev-s38-12-context",
+      "input": "zaixiao",
+      "target": "在校",
+      "context_parts": [
+        [
+          "huoshi",
+          "伙食"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "zhusu",
+          "住宿"
+        ],
+        [
+          "tiaojian",
+          "条件"
+        ],
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "duo",
+          "多"
+        ],
+        [
+          "nian",
+          "年"
+        ],
+        [
+          "zaodao",
+          "遭到"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s38",
+      "source_token": "12",
+      "source_translit": "zàixiào",
+      "source_upos": "VERB",
+      "expected_input": "zaixiao"
+    },
+    {
+      "id": "dev-s38-12-typo",
+      "input": "zaiixao",
+      "target": "在校",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s38",
+      "source_token": "12",
+      "source_translit": "zàixiào",
+      "source_upos": "VERB",
+      "expected_input": "zaixiao"
+    },
+    {
+      "id": "dev-s38-12-typo_context",
+      "input": "zaiixao",
+      "target": "在校",
+      "context_parts": [
+        [
+          "huoshi",
+          "伙食"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "zhusu",
+          "住宿"
+        ],
+        [
+          "tiaojian",
+          "条件"
+        ],
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "duo",
+          "多"
+        ],
+        [
+          "nian",
+          "年"
+        ],
+        [
+          "zaodao",
+          "遭到"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s38",
+      "source_token": "12",
+      "source_translit": "zàixiào",
+      "source_upos": "VERB",
+      "expected_input": "zaixiao"
+    },
+    {
+      "id": "dev-s39-23-normal",
+      "input": "xiaoqu",
+      "target": "小区",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s39",
+      "source_token": "23",
+      "source_translit": "xiǎoqū",
+      "source_upos": "NOUN",
+      "expected_input": "xiaoqu"
+    },
+    {
+      "id": "dev-s39-23-context",
+      "input": "xiaoqu",
+      "target": "小区",
+      "context_parts": [
+        [
+          "huayuan",
+          "花园"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s39",
+      "source_token": "23",
+      "source_translit": "xiǎoqū",
+      "source_upos": "NOUN",
+      "expected_input": "xiaoqu"
+    },
+    {
+      "id": "dev-s39-23-typo",
+      "input": "xioaqu",
+      "target": "小区",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s39",
+      "source_token": "23",
+      "source_translit": "xiǎoqū",
+      "source_upos": "NOUN",
+      "expected_input": "xiaoqu"
+    },
+    {
+      "id": "dev-s39-23-typo_context",
+      "input": "xioaqu",
+      "target": "小区",
+      "context_parts": [
+        [
+          "huayuan",
+          "花园"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s39",
+      "source_token": "23",
+      "source_translit": "xiǎoqū",
+      "source_upos": "NOUN",
+      "expected_input": "xiaoqu"
+    },
+    {
+      "id": "dev-s40-24-normal",
+      "input": "luquan",
+      "target": "路权",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s40",
+      "source_token": "24",
+      "source_translit": "lùquán",
+      "source_upos": "NOUN",
+      "expected_input": "luquan"
+    },
+    {
+      "id": "dev-s40-24-context",
+      "input": "luquan",
+      "target": "路权",
+      "context_parts": [
+        [
+          "hao",
+          "号"
+        ],
+        [
+          "xian",
+          "线"
+        ],
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "quanxian",
+          "全线"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "zhuanyong",
+          "专用"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s40",
+      "source_token": "24",
+      "source_translit": "lùquán",
+      "source_upos": "NOUN",
+      "expected_input": "luquan"
+    },
+    {
+      "id": "dev-s40-24-typo",
+      "input": "luuqan",
+      "target": "路权",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s40",
+      "source_token": "24",
+      "source_translit": "lùquán",
+      "source_upos": "NOUN",
+      "expected_input": "luquan"
+    },
+    {
+      "id": "dev-s40-24-typo_context",
+      "input": "luuqan",
+      "target": "路权",
+      "context_parts": [
+        [
+          "hao",
+          "号"
+        ],
+        [
+          "xian",
+          "线"
+        ],
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "quanxian",
+          "全线"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "zhuanyong",
+          "专用"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s40",
+      "source_token": "24",
+      "source_translit": "lùquán",
+      "source_upos": "NOUN",
+      "expected_input": "luquan"
+    },
+    {
+      "id": "dev-s41-68-normal",
+      "input": "gongxian",
+      "target": "贡献",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s41",
+      "source_token": "68",
+      "source_translit": "gòngxiàn",
+      "source_upos": "NOUN",
+      "expected_input": "gongxian"
+    },
+    {
+      "id": "dev-s41-68-context",
+      "input": "gongxian",
+      "target": "贡献",
+      "context_parts": [
+        [
+          "quan",
+          "全"
+        ],
+        [
+          "shijie",
+          "世界"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "yingxiang",
+          "影响"
+        ],
+        [
+          "zuochu",
+          "做出"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "zhongyao",
+          "重要"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s41",
+      "source_token": "68",
+      "source_translit": "gòngxiàn",
+      "source_upos": "NOUN",
+      "expected_input": "gongxian"
+    },
+    {
+      "id": "dev-s41-68-typo",
+      "input": "gonxgian",
+      "target": "贡献",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s41",
+      "source_token": "68",
+      "source_translit": "gòngxiàn",
+      "source_upos": "NOUN",
+      "expected_input": "gongxian"
+    },
+    {
+      "id": "dev-s41-68-typo_context",
+      "input": "gonxgian",
+      "target": "贡献",
+      "context_parts": [
+        [
+          "quan",
+          "全"
+        ],
+        [
+          "shijie",
+          "世界"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "yingxiang",
+          "影响"
+        ],
+        [
+          "zuochu",
+          "做出"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "zhongyao",
+          "重要"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s41",
+      "source_token": "68",
+      "source_translit": "gòngxiàn",
+      "source_upos": "NOUN",
+      "expected_input": "gongxian"
+    },
+    {
+      "id": "dev-s42-17-normal",
+      "input": "chaoguo",
+      "target": "超过",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s42",
+      "source_token": "17",
+      "source_translit": "chāoguò",
+      "source_upos": "VERB",
+      "expected_input": "chaoguo"
+    },
+    {
+      "id": "dev-s42-17-context",
+      "input": "chaoguo",
+      "target": "超过",
+      "context_parts": [
+        [
+          "taotai",
+          "淘汰"
+        ],
+        [
+          "lv",
+          "率"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s42",
+      "source_token": "17",
+      "source_translit": "chāoguò",
+      "source_upos": "VERB",
+      "expected_input": "chaoguo"
+    },
+    {
+      "id": "dev-s42-17-typo",
+      "input": "chagouo",
+      "target": "超过",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s42",
+      "source_token": "17",
+      "source_translit": "chāoguò",
+      "source_upos": "VERB",
+      "expected_input": "chaoguo"
+    },
+    {
+      "id": "dev-s42-17-typo_context",
+      "input": "chagouo",
+      "target": "超过",
+      "context_parts": [
+        [
+          "taotai",
+          "淘汰"
+        ],
+        [
+          "lv",
+          "率"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s42",
+      "source_token": "17",
+      "source_translit": "chāoguò",
+      "source_upos": "VERB",
+      "expected_input": "chaoguo"
+    },
+    {
+      "id": "dev-s43-24-normal",
+      "input": "keyun",
+      "target": "客运",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s43",
+      "source_token": "24",
+      "source_translit": "kèyùn",
+      "source_upos": "NOUN",
+      "expected_input": "keyun"
+    },
+    {
+      "id": "dev-s43-24-context",
+      "input": "keyun",
+      "target": "客运",
+      "context_parts": [
+        [
+          "yeshi",
+          "也是"
+        ],
+        [
+          "diyi",
+          "第一"
+        ],
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "xiandai",
+          "现代"
+        ],
+        [
+          "hua",
+          "化"
+        ],
+        [
+          "daxing",
+          "大型"
+        ],
+        [
+          "tielu",
+          "铁路"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s43",
+      "source_token": "24",
+      "source_translit": "kèyùn",
+      "source_upos": "NOUN",
+      "expected_input": "keyun"
+    },
+    {
+      "id": "dev-s43-24-typo",
+      "input": "keuyn",
+      "target": "客运",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s43",
+      "source_token": "24",
+      "source_translit": "kèyùn",
+      "source_upos": "NOUN",
+      "expected_input": "keyun"
+    },
+    {
+      "id": "dev-s43-24-typo_context",
+      "input": "keuyn",
+      "target": "客运",
+      "context_parts": [
+        [
+          "yeshi",
+          "也是"
+        ],
+        [
+          "diyi",
+          "第一"
+        ],
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "xiandai",
+          "现代"
+        ],
+        [
+          "hua",
+          "化"
+        ],
+        [
+          "daxing",
+          "大型"
+        ],
+        [
+          "tielu",
+          "铁路"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s43",
+      "source_token": "24",
+      "source_translit": "kèyùn",
+      "source_upos": "NOUN",
+      "expected_input": "keyun"
+    },
+    {
+      "id": "dev-s44-31-normal",
+      "input": "mendong",
+      "target": "门洞",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s44",
+      "source_token": "31",
+      "source_translit": "méndòng",
+      "source_upos": "NOUN",
+      "expected_input": "mendong"
+    },
+    {
+      "id": "dev-s44-31-context",
+      "input": "mendong",
+      "target": "门洞",
+      "context_parts": [],
+      "stratum": "context",
+      "source_sentence": "dev-s44",
+      "source_token": "31",
+      "source_translit": "méndòng",
+      "source_upos": "NOUN",
+      "expected_input": "mendong"
+    },
+    {
+      "id": "dev-s44-31-typo",
+      "input": "menodng",
+      "target": "门洞",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s44",
+      "source_token": "31",
+      "source_translit": "méndòng",
+      "source_upos": "NOUN",
+      "expected_input": "mendong"
+    },
+    {
+      "id": "dev-s44-31-typo_context",
+      "input": "menodng",
+      "target": "门洞",
+      "context_parts": [],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s44",
+      "source_token": "31",
+      "source_translit": "méndòng",
+      "source_upos": "NOUN",
+      "expected_input": "mendong"
+    },
+    {
+      "id": "dev-s45-13-normal",
+      "input": "renshu",
+      "target": "人数",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s45",
+      "source_token": "13",
+      "source_translit": "rénshù",
+      "source_upos": "NOUN",
+      "expected_input": "renshu"
+    },
+    {
+      "id": "dev-s45-13-context",
+      "input": "renshu",
+      "target": "人数",
+      "context_parts": [
+        [
+          "zong",
+          "总"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s45",
+      "source_token": "13",
+      "source_translit": "rénshù",
+      "source_upos": "NOUN",
+      "expected_input": "renshu"
+    },
+    {
+      "id": "dev-s45-13-typo",
+      "input": "resnhu",
+      "target": "人数",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s45",
+      "source_token": "13",
+      "source_translit": "rénshù",
+      "source_upos": "NOUN",
+      "expected_input": "renshu"
+    },
+    {
+      "id": "dev-s45-13-typo_context",
+      "input": "resnhu",
+      "target": "人数",
+      "context_parts": [
+        [
+          "zong",
+          "总"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s45",
+      "source_token": "13",
+      "source_translit": "rénshù",
+      "source_upos": "NOUN",
+      "expected_input": "renshu"
+    },
+    {
+      "id": "dev-s46-36-normal",
+      "input": "zuojie",
+      "target": "作结",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s46",
+      "source_token": "36",
+      "source_translit": "zuòjié",
+      "source_upos": "VERB",
+      "expected_input": "zuojie"
+    },
+    {
+      "id": "dev-s46-36-context",
+      "input": "zuojie",
+      "target": "作结",
+      "context_parts": [
+        [
+          "zimu",
+          "字母"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s46",
+      "source_token": "36",
+      "source_translit": "zuòjié",
+      "source_upos": "VERB",
+      "expected_input": "zuojie"
+    },
+    {
+      "id": "dev-s46-36-typo",
+      "input": "zujoie",
+      "target": "作结",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s46",
+      "source_token": "36",
+      "source_translit": "zuòjié",
+      "source_upos": "VERB",
+      "expected_input": "zuojie"
+    },
+    {
+      "id": "dev-s46-36-typo_context",
+      "input": "zujoie",
+      "target": "作结",
+      "context_parts": [
+        [
+          "zimu",
+          "字母"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s46",
+      "source_token": "36",
+      "source_translit": "zuòjié",
+      "source_upos": "VERB",
+      "expected_input": "zuojie"
+    },
+    {
+      "id": "dev-s47-16-normal",
+      "input": "xingcheng",
+      "target": "形成",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s47",
+      "source_token": "16",
+      "source_translit": "xíngchéng",
+      "source_upos": "VERB",
+      "expected_input": "xingcheng"
+    },
+    {
+      "id": "dev-s47-16-context",
+      "input": "xingcheng",
+      "target": "形成",
+      "context_parts": [
+        [
+          "yue",
+          "月"
+        ],
+        [
+          "qijian",
+          "期间"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s47",
+      "source_token": "16",
+      "source_translit": "xíngchéng",
+      "source_upos": "VERB",
+      "expected_input": "xingcheng"
+    },
+    {
+      "id": "dev-s47-16-typo",
+      "input": "xinghceng",
+      "target": "形成",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s47",
+      "source_token": "16",
+      "source_translit": "xíngchéng",
+      "source_upos": "VERB",
+      "expected_input": "xingcheng"
+    },
+    {
+      "id": "dev-s47-16-typo_context",
+      "input": "xinghceng",
+      "target": "形成",
+      "context_parts": [
+        [
+          "yue",
+          "月"
+        ],
+        [
+          "qijian",
+          "期间"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s47",
+      "source_token": "16",
+      "source_translit": "xíngchéng",
+      "source_upos": "VERB",
+      "expected_input": "xingcheng"
+    },
+    {
+      "id": "dev-s48-15-normal",
+      "input": "xiuzhi",
+      "target": "休止",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s48",
+      "source_token": "15",
+      "source_translit": "xiūzhǐ",
+      "source_upos": "VERB",
+      "expected_input": "xiuzhi"
+    },
+    {
+      "id": "dev-s48-15-context",
+      "input": "xiuzhi",
+      "target": "休止",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ],
+        [
+          "duijue",
+          "对决"
+        ],
+        [
+          "huaxia",
+          "划下"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s48",
+      "source_token": "15",
+      "source_translit": "xiūzhǐ",
+      "source_upos": "VERB",
+      "expected_input": "xiuzhi"
+    },
+    {
+      "id": "dev-s48-15-typo",
+      "input": "xizuhi",
+      "target": "休止",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s48",
+      "source_token": "15",
+      "source_translit": "xiūzhǐ",
+      "source_upos": "VERB",
+      "expected_input": "xiuzhi"
+    },
+    {
+      "id": "dev-s48-15-typo_context",
+      "input": "xizuhi",
+      "target": "休止",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ],
+        [
+          "duijue",
+          "对决"
+        ],
+        [
+          "huaxia",
+          "划下"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s48",
+      "source_token": "15",
+      "source_translit": "xiūzhǐ",
+      "source_upos": "VERB",
+      "expected_input": "xiuzhi"
+    },
+    {
+      "id": "dev-s49-22-normal",
+      "input": "baozuo",
+      "target": "宝座",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s49",
+      "source_token": "22",
+      "source_translit": "bǎozuò",
+      "source_upos": "NOUN",
+      "expected_input": "baozuo"
+    },
+    {
+      "id": "dev-s49-22-context",
+      "input": "baozuo",
+      "target": "宝座",
+      "context_parts": [
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "jiang",
+          "将"
+        ],
+        [
+          "beifang",
+          "北方"
+        ],
+        [
+          "zhi",
+          "之"
+        ],
+        [
+          "huo",
+          "火"
+        ],
+        [
+          "tuishang",
+          "推上"
+        ],
+        [
+          "quanli",
+          "权力"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s49",
+      "source_token": "22",
+      "source_translit": "bǎozuò",
+      "source_upos": "NOUN",
+      "expected_input": "baozuo"
+    },
+    {
+      "id": "dev-s49-22-typo",
+      "input": "bazouo",
+      "target": "宝座",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s49",
+      "source_token": "22",
+      "source_translit": "bǎozuò",
+      "source_upos": "NOUN",
+      "expected_input": "baozuo"
+    },
+    {
+      "id": "dev-s49-22-typo_context",
+      "input": "bazouo",
+      "target": "宝座",
+      "context_parts": [
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "jiang",
+          "将"
+        ],
+        [
+          "beifang",
+          "北方"
+        ],
+        [
+          "zhi",
+          "之"
+        ],
+        [
+          "huo",
+          "火"
+        ],
+        [
+          "tuishang",
+          "推上"
+        ],
+        [
+          "quanli",
+          "权力"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s49",
+      "source_token": "22",
+      "source_translit": "bǎozuò",
+      "source_upos": "NOUN",
+      "expected_input": "baozuo"
+    },
+    {
+      "id": "dev-s50-24-normal",
+      "input": "kuangqi",
+      "target": "狂气",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s50",
+      "source_token": "24",
+      "source_translit": "kuángqì",
+      "source_upos": "NOUN",
+      "expected_input": "kuangqi"
+    },
+    {
+      "id": "dev-s50-24-context",
+      "input": "kuangqi",
+      "target": "狂气",
+      "context_parts": [
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s50",
+      "source_token": "24",
+      "source_translit": "kuángqì",
+      "source_upos": "NOUN",
+      "expected_input": "kuangqi"
+    },
+    {
+      "id": "dev-s50-24-typo",
+      "input": "kuagnqi",
+      "target": "狂气",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s50",
+      "source_token": "24",
+      "source_translit": "kuángqì",
+      "source_upos": "NOUN",
+      "expected_input": "kuangqi"
+    },
+    {
+      "id": "dev-s50-24-typo_context",
+      "input": "kuagnqi",
+      "target": "狂气",
+      "context_parts": [
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s50",
+      "source_token": "24",
+      "source_translit": "kuángqì",
+      "source_upos": "NOUN",
+      "expected_input": "kuangqi"
+    },
+    {
+      "id": "dev-s51-22-normal",
+      "input": "pinfan",
+      "target": "频繁",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s51",
+      "source_token": "22",
+      "source_translit": "pínfán",
+      "source_upos": "ADJ",
+      "expected_input": "pinfan"
+    },
+    {
+      "id": "dev-s51-22-context",
+      "input": "pinfan",
+      "target": "频繁",
+      "context_parts": [
+        [
+          "qita",
+          "其他"
+        ],
+        [
+          "dequ",
+          "地区"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "jiaoliu",
+          "交流"
+        ],
+        [
+          "cai",
+          "才"
+        ],
+        [
+          "kaishi",
+          "开始"
+        ],
+        [
+          "bian",
+          "变"
+        ],
+        [
+          "de",
+          "得"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s51",
+      "source_token": "22",
+      "source_translit": "pínfán",
+      "source_upos": "ADJ",
+      "expected_input": "pinfan"
+    },
+    {
+      "id": "dev-s51-22-typo",
+      "input": "pifnan",
+      "target": "频繁",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s51",
+      "source_token": "22",
+      "source_translit": "pínfán",
+      "source_upos": "ADJ",
+      "expected_input": "pinfan"
+    },
+    {
+      "id": "dev-s51-22-typo_context",
+      "input": "pifnan",
+      "target": "频繁",
+      "context_parts": [
+        [
+          "qita",
+          "其他"
+        ],
+        [
+          "dequ",
+          "地区"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "jiaoliu",
+          "交流"
+        ],
+        [
+          "cai",
+          "才"
+        ],
+        [
+          "kaishi",
+          "开始"
+        ],
+        [
+          "bian",
+          "变"
+        ],
+        [
+          "de",
+          "得"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s51",
+      "source_token": "22",
+      "source_translit": "pínfán",
+      "source_upos": "ADJ",
+      "expected_input": "pinfan"
+    },
+    {
+      "id": "dev-s52-33-normal",
+      "input": "weixiu",
+      "target": "维修",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s52",
+      "source_token": "33",
+      "source_translit": "wéixiū",
+      "source_upos": "NOUN",
+      "expected_input": "weixiu"
+    },
+    {
+      "id": "dev-s52-33-context",
+      "input": "weixiu",
+      "target": "维修",
+      "context_parts": [
+        [
+          "dou",
+          "都"
+        ],
+        [
+          "xuyao",
+          "需要"
+        ],
+        [
+          "gengwei",
+          "更为"
+        ],
+        [
+          "yange",
+          "严格"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "fanghu",
+          "防护"
+        ],
+        [
+          "xing",
+          "性"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s52",
+      "source_token": "33",
+      "source_translit": "wéixiū",
+      "source_upos": "NOUN",
+      "expected_input": "weixiu"
+    },
+    {
+      "id": "dev-s52-33-typo",
+      "input": "wexiiu",
+      "target": "维修",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s52",
+      "source_token": "33",
+      "source_translit": "wéixiū",
+      "source_upos": "NOUN",
+      "expected_input": "weixiu"
+    },
+    {
+      "id": "dev-s52-33-typo_context",
+      "input": "wexiiu",
+      "target": "维修",
+      "context_parts": [
+        [
+          "dou",
+          "都"
+        ],
+        [
+          "xuyao",
+          "需要"
+        ],
+        [
+          "gengwei",
+          "更为"
+        ],
+        [
+          "yange",
+          "严格"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "fanghu",
+          "防护"
+        ],
+        [
+          "xing",
+          "性"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s52",
+      "source_token": "33",
+      "source_translit": "wéixiū",
+      "source_upos": "NOUN",
+      "expected_input": "weixiu"
+    },
+    {
+      "id": "dev-s53-59-normal",
+      "input": "fuzai",
+      "target": "负载",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s53",
+      "source_token": "59",
+      "source_translit": "fùzài",
+      "source_upos": "NOUN",
+      "expected_input": "fuzai"
+    },
+    {
+      "id": "dev-s53-59-context",
+      "input": "fuzai",
+      "target": "负载",
+      "context_parts": [
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "zengjia",
+          "增加"
+        ],
+        [
+          "youxiao",
+          "有效"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s53",
+      "source_token": "59",
+      "source_translit": "fùzài",
+      "source_upos": "NOUN",
+      "expected_input": "fuzai"
+    },
+    {
+      "id": "dev-s53-59-typo",
+      "input": "fuazi",
+      "target": "负载",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s53",
+      "source_token": "59",
+      "source_translit": "fùzài",
+      "source_upos": "NOUN",
+      "expected_input": "fuzai"
+    },
+    {
+      "id": "dev-s53-59-typo_context",
+      "input": "fuazi",
+      "target": "负载",
+      "context_parts": [
+        [
+          "bing",
+          "并"
+        ],
+        [
+          "zengjia",
+          "增加"
+        ],
+        [
+          "youxiao",
+          "有效"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s53",
+      "source_token": "59",
+      "source_translit": "fùzài",
+      "source_upos": "NOUN",
+      "expected_input": "fuzai"
+    },
+    {
+      "id": "dev-s54-56-normal",
+      "input": "gongjin",
+      "target": "公斤",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s54",
+      "source_token": "56",
+      "source_translit": "gōngjīn",
+      "source_upos": "NOUN",
+      "expected_input": "gongjin"
+    },
+    {
+      "id": "dev-s54-56-context",
+      "input": "gongjin",
+      "target": "公斤",
+      "context_parts": [],
+      "stratum": "context",
+      "source_sentence": "dev-s54",
+      "source_token": "56",
+      "source_translit": "gōngjīn",
+      "source_upos": "NOUN",
+      "expected_input": "gongjin"
+    },
+    {
+      "id": "dev-s54-56-typo",
+      "input": "gonjgin",
+      "target": "公斤",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s54",
+      "source_token": "56",
+      "source_translit": "gōngjīn",
+      "source_upos": "NOUN",
+      "expected_input": "gongjin"
+    },
+    {
+      "id": "dev-s54-56-typo_context",
+      "input": "gonjgin",
+      "target": "公斤",
+      "context_parts": [],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s54",
+      "source_token": "56",
+      "source_translit": "gōngjīn",
+      "source_upos": "NOUN",
+      "expected_input": "gongjin"
+    },
+    {
+      "id": "dev-s55-34-normal",
+      "input": "jianzhu",
+      "target": "建筑",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s55",
+      "source_token": "34",
+      "source_translit": "jiànzhù",
+      "source_upos": "VERB",
+      "expected_input": "jianzhu"
+    },
+    {
+      "id": "dev-s55-34-context",
+      "input": "jianzhu",
+      "target": "建筑",
+      "context_parts": [
+        [
+          "duo",
+          "多"
+        ],
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "mingzhi",
+          "明治"
+        ],
+        [
+          "shiqi",
+          "时期"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s55",
+      "source_token": "34",
+      "source_translit": "jiànzhù",
+      "source_upos": "VERB",
+      "expected_input": "jianzhu"
+    },
+    {
+      "id": "dev-s55-34-typo",
+      "input": "jiaznhu",
+      "target": "建筑",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s55",
+      "source_token": "34",
+      "source_translit": "jiànzhù",
+      "source_upos": "VERB",
+      "expected_input": "jianzhu"
+    },
+    {
+      "id": "dev-s55-34-typo_context",
+      "input": "jiaznhu",
+      "target": "建筑",
+      "context_parts": [
+        [
+          "duo",
+          "多"
+        ],
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "mingzhi",
+          "明治"
+        ],
+        [
+          "shiqi",
+          "时期"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s55",
+      "source_token": "34",
+      "source_translit": "jiànzhù",
+      "source_upos": "VERB",
+      "expected_input": "jianzhu"
+    },
+    {
+      "id": "dev-s56-13-normal",
+      "input": "touji",
+      "target": "投机",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s56",
+      "source_token": "13",
+      "source_translit": "tóujī",
+      "source_upos": "VERB",
+      "expected_input": "touji"
+    },
+    {
+      "id": "dev-s56-13-context",
+      "input": "touji",
+      "target": "投机",
+      "context_parts": [
+        [
+          "deduan",
+          "地段"
+        ],
+        [
+          "yi",
+          "亦"
+        ],
+        [
+          "bei",
+          "被"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s56",
+      "source_token": "13",
+      "source_translit": "tóujī",
+      "source_upos": "VERB",
+      "expected_input": "touji"
+    },
+    {
+      "id": "dev-s56-13-typo",
+      "input": "tojui",
+      "target": "投机",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s56",
+      "source_token": "13",
+      "source_translit": "tóujī",
+      "source_upos": "VERB",
+      "expected_input": "touji"
+    },
+    {
+      "id": "dev-s56-13-typo_context",
+      "input": "tojui",
+      "target": "投机",
+      "context_parts": [
+        [
+          "deduan",
+          "地段"
+        ],
+        [
+          "yi",
+          "亦"
+        ],
+        [
+          "bei",
+          "被"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s56",
+      "source_token": "13",
+      "source_translit": "tóujī",
+      "source_upos": "VERB",
+      "expected_input": "touji"
+    },
+    {
+      "id": "dev-s57-34-normal",
+      "input": "jianzhu",
+      "target": "建筑",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s57",
+      "source_token": "34",
+      "source_translit": "jiànzhù",
+      "source_upos": "NOUN",
+      "expected_input": "jianzhu"
+    },
+    {
+      "id": "dev-s57-34-context",
+      "input": "jianzhu",
+      "target": "建筑",
+      "context_parts": [
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "mati",
+          "马蹄"
+        ],
+        [
+          "xing",
+          "形"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shuini",
+          "水泥"
+        ],
+        [
+          "gangjin",
+          "钢筋"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s57",
+      "source_token": "34",
+      "source_translit": "jiànzhù",
+      "source_upos": "NOUN",
+      "expected_input": "jianzhu"
+    },
+    {
+      "id": "dev-s57-34-typo",
+      "input": "jiaznhu",
+      "target": "建筑",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s57",
+      "source_token": "34",
+      "source_translit": "jiànzhù",
+      "source_upos": "NOUN",
+      "expected_input": "jianzhu"
+    },
+    {
+      "id": "dev-s57-34-typo_context",
+      "input": "jiaznhu",
+      "target": "建筑",
+      "context_parts": [
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "mati",
+          "马蹄"
+        ],
+        [
+          "xing",
+          "形"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "shuini",
+          "水泥"
+        ],
+        [
+          "gangjin",
+          "钢筋"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s57",
+      "source_token": "34",
+      "source_translit": "jiànzhù",
+      "source_upos": "NOUN",
+      "expected_input": "jianzhu"
+    },
+    {
+      "id": "dev-s58-46-normal",
+      "input": "renyuan",
+      "target": "人员",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s58",
+      "source_token": "46",
+      "source_translit": "rényuán",
+      "source_upos": "NOUN",
+      "expected_input": "renyuan"
+    },
+    {
+      "id": "dev-s58-46-context",
+      "input": "renyuan",
+      "target": "人员",
+      "context_parts": [
+        [
+          "yundong",
+          "运动"
+        ],
+        [
+          "yuan",
+          "员"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "hua",
+          "华"
+        ],
+        [
+          "bei",
+          "北"
+        ],
+        [
+          "yundong",
+          "运动"
+        ],
+        [
+          "hui",
+          "会"
+        ],
+        [
+          "gongzuo",
+          "工作"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s58",
+      "source_token": "46",
+      "source_translit": "rényuán",
+      "source_upos": "NOUN",
+      "expected_input": "renyuan"
+    },
+    {
+      "id": "dev-s58-46-typo",
+      "input": "renuyan",
+      "target": "人员",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s58",
+      "source_token": "46",
+      "source_translit": "rényuán",
+      "source_upos": "NOUN",
+      "expected_input": "renyuan"
+    },
+    {
+      "id": "dev-s58-46-typo_context",
+      "input": "renuyan",
+      "target": "人员",
+      "context_parts": [
+        [
+          "yundong",
+          "运动"
+        ],
+        [
+          "yuan",
+          "员"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "hua",
+          "华"
+        ],
+        [
+          "bei",
+          "北"
+        ],
+        [
+          "yundong",
+          "运动"
+        ],
+        [
+          "hui",
+          "会"
+        ],
+        [
+          "gongzuo",
+          "工作"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s58",
+      "source_token": "46",
+      "source_translit": "rényuán",
+      "source_upos": "NOUN",
+      "expected_input": "renyuan"
+    },
+    {
+      "id": "dev-s59-23-normal",
+      "input": "zhuanche",
+      "target": "转车",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s59",
+      "source_token": "23",
+      "source_translit": "zhuǎnchē",
+      "source_upos": "VERB",
+      "expected_input": "zhuanche"
+    },
+    {
+      "id": "dev-s59-23-context",
+      "input": "zhuanche",
+      "target": "转车",
+      "context_parts": [
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "gangdao",
+          "港岛"
+        ],
+        [
+          "xian",
+          "线"
+        ],
+        [
+          "ji",
+          "及"
+        ],
+        [
+          "jiangjun",
+          "将军"
+        ],
+        [
+          "ao",
+          "澳"
+        ],
+        [
+          "xian",
+          "线"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s59",
+      "source_token": "23",
+      "source_translit": "zhuǎnchē",
+      "source_upos": "VERB",
+      "expected_input": "zhuanche"
+    },
+    {
+      "id": "dev-s59-23-typo",
+      "input": "zhunache",
+      "target": "转车",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s59",
+      "source_token": "23",
+      "source_translit": "zhuǎnchē",
+      "source_upos": "VERB",
+      "expected_input": "zhuanche"
+    },
+    {
+      "id": "dev-s59-23-typo_context",
+      "input": "zhunache",
+      "target": "转车",
+      "context_parts": [
+        [
+          "wei",
+          "为"
+        ],
+        [
+          "gangdao",
+          "港岛"
+        ],
+        [
+          "xian",
+          "线"
+        ],
+        [
+          "ji",
+          "及"
+        ],
+        [
+          "jiangjun",
+          "将军"
+        ],
+        [
+          "ao",
+          "澳"
+        ],
+        [
+          "xian",
+          "线"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s59",
+      "source_token": "23",
+      "source_translit": "zhuǎnchē",
+      "source_upos": "VERB",
+      "expected_input": "zhuanche"
+    },
+    {
+      "id": "dev-s60-32-normal",
+      "input": "zhicai",
+      "target": "制裁",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s60",
+      "source_token": "32",
+      "source_translit": "zhìcái",
+      "source_upos": "NOUN",
+      "expected_input": "zhicai"
+    },
+    {
+      "id": "dev-s60-32-context",
+      "input": "zhicai",
+      "target": "制裁",
+      "context_parts": [
+        [
+          "gei",
+          "给"
+        ],
+        [
+          "yi",
+          "以"
+        ],
+        [
+          "jueshi",
+          "绝市"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s60",
+      "source_token": "32",
+      "source_translit": "zhìcái",
+      "source_upos": "NOUN",
+      "expected_input": "zhicai"
+    },
+    {
+      "id": "dev-s60-32-typo",
+      "input": "zhciai",
+      "target": "制裁",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s60",
+      "source_token": "32",
+      "source_translit": "zhìcái",
+      "source_upos": "NOUN",
+      "expected_input": "zhicai"
+    },
+    {
+      "id": "dev-s60-32-typo_context",
+      "input": "zhciai",
+      "target": "制裁",
+      "context_parts": [
+        [
+          "gei",
+          "给"
+        ],
+        [
+          "yi",
+          "以"
+        ],
+        [
+          "jueshi",
+          "绝市"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s60",
+      "source_token": "32",
+      "source_translit": "zhìcái",
+      "source_upos": "NOUN",
+      "expected_input": "zhicai"
+    },
+    {
+      "id": "dev-s61-42-normal",
+      "input": "bianma",
+      "target": "编码",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s61",
+      "source_token": "42",
+      "source_translit": "biānmǎ",
+      "source_upos": "NOUN",
+      "expected_input": "bianma"
+    },
+    {
+      "id": "dev-s61-42-context",
+      "input": "bianma",
+      "target": "编码",
+      "context_parts": [
+        [
+          "youzheng",
+          "邮政"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s61",
+      "source_token": "42",
+      "source_translit": "biānmǎ",
+      "source_upos": "NOUN",
+      "expected_input": "bianma"
+    },
+    {
+      "id": "dev-s61-42-typo",
+      "input": "binama",
+      "target": "编码",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s61",
+      "source_token": "42",
+      "source_translit": "biānmǎ",
+      "source_upos": "NOUN",
+      "expected_input": "bianma"
+    },
+    {
+      "id": "dev-s61-42-typo_context",
+      "input": "binama",
+      "target": "编码",
+      "context_parts": [
+        [
+          "youzheng",
+          "邮政"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s61",
+      "source_token": "42",
+      "source_translit": "biānmǎ",
+      "source_upos": "NOUN",
+      "expected_input": "bianma"
+    },
+    {
+      "id": "dev-s62-33-normal",
+      "input": "jinmi",
+      "target": "紧密",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s62",
+      "source_token": "33",
+      "source_translit": "jǐnmì",
+      "source_upos": "ADJ",
+      "expected_input": "jinmi"
+    },
+    {
+      "id": "dev-s62-33-context",
+      "input": "jinmi",
+      "target": "紧密",
+      "context_parts": [
+        [
+          "jituan",
+          "集团"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "aobo",
+          "澳博"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "hezuo",
+          "合作"
+        ],
+        [
+          "yi",
+          "亦"
+        ],
+        [
+          "yiner",
+          "因而"
+        ],
+        [
+          "gengqu",
+          "更趋"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s62",
+      "source_token": "33",
+      "source_translit": "jǐnmì",
+      "source_upos": "ADJ",
+      "expected_input": "jinmi"
+    },
+    {
+      "id": "dev-s62-33-typo",
+      "input": "jimni",
+      "target": "紧密",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s62",
+      "source_token": "33",
+      "source_translit": "jǐnmì",
+      "source_upos": "ADJ",
+      "expected_input": "jinmi"
+    },
+    {
+      "id": "dev-s62-33-typo_context",
+      "input": "jimni",
+      "target": "紧密",
+      "context_parts": [
+        [
+          "jituan",
+          "集团"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "aobo",
+          "澳博"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "hezuo",
+          "合作"
+        ],
+        [
+          "yi",
+          "亦"
+        ],
+        [
+          "yiner",
+          "因而"
+        ],
+        [
+          "gengqu",
+          "更趋"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s62",
+      "source_token": "33",
+      "source_translit": "jǐnmì",
+      "source_upos": "ADJ",
+      "expected_input": "jinmi"
+    },
+    {
+      "id": "dev-s63-17-normal",
+      "input": "kecheng",
+      "target": "课程",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s63",
+      "source_token": "17",
+      "source_translit": "kèchéng",
+      "source_upos": "NOUN",
+      "expected_input": "kecheng"
+    },
+    {
+      "id": "dev-s63-17-context",
+      "input": "kecheng",
+      "target": "课程",
+      "context_parts": [
+        [
+          "suo",
+          "所"
+        ],
+        [
+          "xuexiao",
+          "学校"
+        ],
+        [
+          "jiang",
+          "将"
+        ],
+        [
+          "pike",
+          "匹克"
+        ],
+        [
+          "qiu",
+          "球"
+        ],
+        [
+          "she",
+          "设"
+        ],
+        [
+          "wei",
+          "为"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s63",
+      "source_token": "17",
+      "source_translit": "kèchéng",
+      "source_upos": "NOUN",
+      "expected_input": "kecheng"
+    },
+    {
+      "id": "dev-s63-17-typo",
+      "input": "kecehng",
+      "target": "课程",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s63",
+      "source_token": "17",
+      "source_translit": "kèchéng",
+      "source_upos": "NOUN",
+      "expected_input": "kecheng"
+    },
+    {
+      "id": "dev-s63-17-typo_context",
+      "input": "kecehng",
+      "target": "课程",
+      "context_parts": [
+        [
+          "suo",
+          "所"
+        ],
+        [
+          "xuexiao",
+          "学校"
+        ],
+        [
+          "jiang",
+          "将"
+        ],
+        [
+          "pike",
+          "匹克"
+        ],
+        [
+          "qiu",
+          "球"
+        ],
+        [
+          "she",
+          "设"
+        ],
+        [
+          "wei",
+          "为"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s63",
+      "source_token": "17",
+      "source_translit": "kèchéng",
+      "source_upos": "NOUN",
+      "expected_input": "kecheng"
+    },
+    {
+      "id": "dev-s64-17-normal",
+      "input": "wenti",
+      "target": "问题",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s64",
+      "source_token": "17",
+      "source_translit": "wèntí",
+      "source_upos": "NOUN",
+      "expected_input": "wenti"
+    },
+    {
+      "id": "dev-s64-17-context",
+      "input": "wenti",
+      "target": "问题",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ],
+        [
+          "deli",
+          "地理"
+        ],
+        [
+          "fangwei",
+          "方位"
+        ],
+        [
+          "ji",
+          "及"
+        ],
+        [
+          "qi",
+          "其"
+        ],
+        [
+          "xingcheng",
+          "形成"
+        ],
+        [
+          "yuanyin",
+          "原因"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s64",
+      "source_token": "17",
+      "source_translit": "wèntí",
+      "source_upos": "NOUN",
+      "expected_input": "wenti"
+    },
+    {
+      "id": "dev-s64-17-typo",
+      "input": "wetni",
+      "target": "问题",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s64",
+      "source_token": "17",
+      "source_translit": "wèntí",
+      "source_upos": "NOUN",
+      "expected_input": "wenti"
+    },
+    {
+      "id": "dev-s64-17-typo_context",
+      "input": "wetni",
+      "target": "问题",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ],
+        [
+          "deli",
+          "地理"
+        ],
+        [
+          "fangwei",
+          "方位"
+        ],
+        [
+          "ji",
+          "及"
+        ],
+        [
+          "qi",
+          "其"
+        ],
+        [
+          "xingcheng",
+          "形成"
+        ],
+        [
+          "yuanyin",
+          "原因"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s64",
+      "source_token": "17",
+      "source_translit": "wèntí",
+      "source_upos": "NOUN",
+      "expected_input": "wenti"
+    },
+    {
+      "id": "dev-s65-20-normal",
+      "input": "zhengli",
+      "target": "整理",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s65",
+      "source_token": "20",
+      "source_translit": "zhěnglǐ",
+      "source_upos": "VERB",
+      "expected_input": "zhengli"
+    },
+    {
+      "id": "dev-s65-20-context",
+      "input": "zhengli",
+      "target": "整理",
+      "context_parts": [
+        [
+          "renti",
+          "人体"
+        ],
+        [
+          "gongneng",
+          "功能"
+        ],
+        [
+          "jiaowei",
+          "较为"
+        ],
+        [
+          "xiangguan",
+          "相关"
+        ],
+        [
+          "bufen",
+          "部分"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s65",
+      "source_token": "20",
+      "source_translit": "zhěnglǐ",
+      "source_upos": "VERB",
+      "expected_input": "zhengli"
+    },
+    {
+      "id": "dev-s65-20-typo",
+      "input": "zhegnli",
+      "target": "整理",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s65",
+      "source_token": "20",
+      "source_translit": "zhěnglǐ",
+      "source_upos": "VERB",
+      "expected_input": "zhengli"
+    },
+    {
+      "id": "dev-s65-20-typo_context",
+      "input": "zhegnli",
+      "target": "整理",
+      "context_parts": [
+        [
+          "renti",
+          "人体"
+        ],
+        [
+          "gongneng",
+          "功能"
+        ],
+        [
+          "jiaowei",
+          "较为"
+        ],
+        [
+          "xiangguan",
+          "相关"
+        ],
+        [
+          "bufen",
+          "部分"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s65",
+      "source_token": "20",
+      "source_translit": "zhěnglǐ",
+      "source_upos": "VERB",
+      "expected_input": "zhengli"
+    },
+    {
+      "id": "dev-s66-47-normal",
+      "input": "chixu",
+      "target": "持续",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s66",
+      "source_token": "47",
+      "source_translit": "chíxù",
+      "source_upos": "VERB",
+      "expected_input": "chixu"
+    },
+    {
+      "id": "dev-s66-47-context",
+      "input": "chixu",
+      "target": "持续",
+      "context_parts": [
+        [
+          "quebao",
+          "确保"
+        ],
+        [
+          "fangan",
+          "方案"
+        ],
+        [
+          "kexue",
+          "科学"
+        ],
+        [
+          "he",
+          "和"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s66",
+      "source_token": "47",
+      "source_translit": "chíxù",
+      "source_upos": "VERB",
+      "expected_input": "chixu"
+    },
+    {
+      "id": "dev-s66-47-typo",
+      "input": "chxiu",
+      "target": "持续",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s66",
+      "source_token": "47",
+      "source_translit": "chíxù",
+      "source_upos": "VERB",
+      "expected_input": "chixu"
+    },
+    {
+      "id": "dev-s66-47-typo_context",
+      "input": "chxiu",
+      "target": "持续",
+      "context_parts": [
+        [
+          "quebao",
+          "确保"
+        ],
+        [
+          "fangan",
+          "方案"
+        ],
+        [
+          "kexue",
+          "科学"
+        ],
+        [
+          "he",
+          "和"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s66",
+      "source_token": "47",
+      "source_translit": "chíxù",
+      "source_upos": "VERB",
+      "expected_input": "chixu"
+    },
+    {
+      "id": "dev-s67-43-normal",
+      "input": "jiedao",
+      "target": "街道",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s67",
+      "source_token": "43",
+      "source_translit": "jiēdào",
+      "source_upos": "NOUN",
+      "expected_input": "jiedao"
+    },
+    {
+      "id": "dev-s67-43-context",
+      "input": "jiedao",
+      "target": "街道",
+      "context_parts": [
+        [
+          "jizhong",
+          "集中"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "tese",
+          "特色"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s67",
+      "source_token": "43",
+      "source_translit": "jiēdào",
+      "source_upos": "NOUN",
+      "expected_input": "jiedao"
+    },
+    {
+      "id": "dev-s67-43-typo",
+      "input": "jideao",
+      "target": "街道",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s67",
+      "source_token": "43",
+      "source_translit": "jiēdào",
+      "source_upos": "NOUN",
+      "expected_input": "jiedao"
+    },
+    {
+      "id": "dev-s67-43-typo_context",
+      "input": "jideao",
+      "target": "街道",
+      "context_parts": [
+        [
+          "jizhong",
+          "集中"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "tese",
+          "特色"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s67",
+      "source_token": "43",
+      "source_translit": "jiēdào",
+      "source_upos": "NOUN",
+      "expected_input": "jiedao"
+    },
+    {
+      "id": "dev-s68-7-normal",
+      "input": "feichang",
+      "target": "非常",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s68",
+      "source_token": "7",
+      "source_translit": "fēicháng",
+      "source_upos": "ADV",
+      "expected_input": "feichang"
+    },
+    {
+      "id": "dev-s68-7-context",
+      "input": "feichang",
+      "target": "非常",
+      "context_parts": [
+        [
+          "guanyu",
+          "关于"
+        ],
+        [
+          "shiba",
+          "十八"
+        ],
+        [
+          "tongren",
+          "铜人"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "juti",
+          "具体"
+        ],
+        [
+          "miaoshu",
+          "描述"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s68",
+      "source_token": "7",
+      "source_translit": "fēicháng",
+      "source_upos": "ADV",
+      "expected_input": "feichang"
+    },
+    {
+      "id": "dev-s68-7-typo",
+      "input": "feihcang",
+      "target": "非常",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s68",
+      "source_token": "7",
+      "source_translit": "fēicháng",
+      "source_upos": "ADV",
+      "expected_input": "feichang"
+    },
+    {
+      "id": "dev-s68-7-typo_context",
+      "input": "feihcang",
+      "target": "非常",
+      "context_parts": [
+        [
+          "guanyu",
+          "关于"
+        ],
+        [
+          "shiba",
+          "十八"
+        ],
+        [
+          "tongren",
+          "铜人"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "juti",
+          "具体"
+        ],
+        [
+          "miaoshu",
+          "描述"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s68",
+      "source_token": "7",
+      "source_translit": "fēicháng",
+      "source_upos": "ADV",
+      "expected_input": "feichang"
+    },
+    {
+      "id": "dev-s69-16-normal",
+      "input": "xiaoyur",
+      "target": "小鱼儿",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s69",
+      "source_token": "16",
+      "source_translit": "xiǎoyúr",
+      "source_upos": "PROPN",
+      "expected_input": "xiaoyur"
+    },
+    {
+      "id": "dev-s69-16-context",
+      "input": "xiaoyur",
+      "target": "小鱼儿",
+      "context_parts": [
+        [
+          "shuofu",
+          "说服"
+        ],
+        [
+          "shi",
+          "十"
+        ],
+        [
+          "da",
+          "大"
+        ],
+        [
+          "eren",
+          "恶人"
+        ],
+        [
+          "raoguo",
+          "饶过"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s69",
+      "source_token": "16",
+      "source_translit": "xiǎoyúr",
+      "source_upos": "PROPN",
+      "expected_input": "xiaoyur"
+    },
+    {
+      "id": "dev-s69-16-typo",
+      "input": "xiayour",
+      "target": "小鱼儿",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s69",
+      "source_token": "16",
+      "source_translit": "xiǎoyúr",
+      "source_upos": "PROPN",
+      "expected_input": "xiaoyur"
+    },
+    {
+      "id": "dev-s69-16-typo_context",
+      "input": "xiayour",
+      "target": "小鱼儿",
+      "context_parts": [
+        [
+          "shuofu",
+          "说服"
+        ],
+        [
+          "shi",
+          "十"
+        ],
+        [
+          "da",
+          "大"
+        ],
+        [
+          "eren",
+          "恶人"
+        ],
+        [
+          "raoguo",
+          "饶过"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s69",
+      "source_token": "16",
+      "source_translit": "xiǎoyúr",
+      "source_upos": "PROPN",
+      "expected_input": "xiaoyur"
+    },
+    {
+      "id": "dev-s70-42-normal",
+      "input": "zuopin",
+      "target": "作品",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s70",
+      "source_token": "42",
+      "source_translit": "zuòpǐn",
+      "source_upos": "NOUN",
+      "expected_input": "zuopin"
+    },
+    {
+      "id": "dev-s70-42-context",
+      "input": "zuopin",
+      "target": "作品",
+      "context_parts": [
+        [
+          "deng",
+          "等"
+        ],
+        [
+          "zuopin",
+          "作品"
+        ],
+        [
+          "doushi",
+          "都是"
+        ],
+        [
+          "huode",
+          "获得"
+        ],
+        [
+          "gai",
+          "该"
+        ],
+        [
+          "jiangxiang",
+          "奖项"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "wenxue",
+          "文学"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s70",
+      "source_token": "42",
+      "source_translit": "zuòpǐn",
+      "source_upos": "NOUN",
+      "expected_input": "zuopin"
+    },
+    {
+      "id": "dev-s70-42-typo",
+      "input": "zupoin",
+      "target": "作品",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s70",
+      "source_token": "42",
+      "source_translit": "zuòpǐn",
+      "source_upos": "NOUN",
+      "expected_input": "zuopin"
+    },
+    {
+      "id": "dev-s70-42-typo_context",
+      "input": "zupoin",
+      "target": "作品",
+      "context_parts": [
+        [
+          "deng",
+          "等"
+        ],
+        [
+          "zuopin",
+          "作品"
+        ],
+        [
+          "doushi",
+          "都是"
+        ],
+        [
+          "huode",
+          "获得"
+        ],
+        [
+          "gai",
+          "该"
+        ],
+        [
+          "jiangxiang",
+          "奖项"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "wenxue",
+          "文学"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s70",
+      "source_token": "42",
+      "source_translit": "zuòpǐn",
+      "source_upos": "NOUN",
+      "expected_input": "zuopin"
+    },
+    {
+      "id": "dev-s71-19-normal",
+      "input": "jieranbutong",
+      "target": "截然不同",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s71",
+      "source_token": "19",
+      "source_translit": "jiéránbùtóng",
+      "source_upos": "ADJ",
+      "expected_input": "jieranbutong"
+    },
+    {
+      "id": "dev-s71-19-context",
+      "input": "jieranbutong",
+      "target": "截然不同",
+      "context_parts": [
+        [
+          "gushi",
+          "故事"
+        ],
+        [
+          "beijing",
+          "背景"
+        ],
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "shangji",
+          "上集"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s71",
+      "source_token": "19",
+      "source_translit": "jiéránbùtóng",
+      "source_upos": "ADJ",
+      "expected_input": "jieranbutong"
+    },
+    {
+      "id": "dev-s71-19-typo",
+      "input": "jierabnutong",
+      "target": "截然不同",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s71",
+      "source_token": "19",
+      "source_translit": "jiéránbùtóng",
+      "source_upos": "ADJ",
+      "expected_input": "jieranbutong"
+    },
+    {
+      "id": "dev-s71-19-typo_context",
+      "input": "jierabnutong",
+      "target": "截然不同",
+      "context_parts": [
+        [
+          "gushi",
+          "故事"
+        ],
+        [
+          "beijing",
+          "背景"
+        ],
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "shangji",
+          "上集"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s71",
+      "source_token": "19",
+      "source_translit": "jiéránbùtóng",
+      "source_upos": "ADJ",
+      "expected_input": "jieranbutong"
+    },
+    {
+      "id": "dev-s72-22-normal",
+      "input": "matou",
+      "target": "码头",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s72",
+      "source_token": "22",
+      "source_translit": "mǎtóu",
+      "source_upos": "NOUN",
+      "expected_input": "matou"
+    },
+    {
+      "id": "dev-s72-22-context",
+      "input": "matou",
+      "target": "码头",
+      "context_parts": [
+        [
+          "jin",
+          "仅"
+        ],
+        [
+          "ci",
+          "次"
+        ],
+        [
+          "yu",
+          "于"
+        ],
+        [
+          "haijun",
+          "海军"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s72",
+      "source_token": "22",
+      "source_translit": "mǎtóu",
+      "source_upos": "NOUN",
+      "expected_input": "matou"
+    },
+    {
+      "id": "dev-s72-22-typo",
+      "input": "maotu",
+      "target": "码头",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s72",
+      "source_token": "22",
+      "source_translit": "mǎtóu",
+      "source_upos": "NOUN",
+      "expected_input": "matou"
+    },
+    {
+      "id": "dev-s72-22-typo_context",
+      "input": "maotu",
+      "target": "码头",
+      "context_parts": [
+        [
+          "jin",
+          "仅"
+        ],
+        [
+          "ci",
+          "次"
+        ],
+        [
+          "yu",
+          "于"
+        ],
+        [
+          "haijun",
+          "海军"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s72",
+      "source_token": "22",
+      "source_translit": "mǎtóu",
+      "source_upos": "NOUN",
+      "expected_input": "matou"
+    },
+    {
+      "id": "dev-s73-39-normal",
+      "input": "mude",
+      "target": "目的",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s73",
+      "source_token": "39",
+      "source_translit": "mùde",
+      "source_upos": "NOUN",
+      "expected_input": "mude"
+    },
+    {
+      "id": "dev-s73-39-context",
+      "input": "mude",
+      "target": "目的",
+      "context_parts": [
+        [
+          "er",
+          "而"
+        ],
+        [
+          "zhi",
+          "治"
+        ],
+        [
+          "zhi",
+          "之"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s73",
+      "source_token": "39",
+      "source_translit": "mùde",
+      "source_upos": "NOUN",
+      "expected_input": "mude"
+    },
+    {
+      "id": "dev-s73-39-typo",
+      "input": "mdue",
+      "target": "目的",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s73",
+      "source_token": "39",
+      "source_translit": "mùde",
+      "source_upos": "NOUN",
+      "expected_input": "mude"
+    },
+    {
+      "id": "dev-s73-39-typo_context",
+      "input": "mdue",
+      "target": "目的",
+      "context_parts": [
+        [
+          "er",
+          "而"
+        ],
+        [
+          "zhi",
+          "治"
+        ],
+        [
+          "zhi",
+          "之"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s73",
+      "source_token": "39",
+      "source_translit": "mùde",
+      "source_upos": "NOUN",
+      "expected_input": "mude"
+    },
+    {
+      "id": "dev-s74-44-normal",
+      "input": "xiaodiao",
+      "target": "小调",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s74",
+      "source_token": "44",
+      "source_translit": "xiǎodiào",
+      "source_upos": "NOUN",
+      "expected_input": "xiaodiao"
+    },
+    {
+      "id": "dev-s74-44-context",
+      "input": "xiaodiao",
+      "target": "小调",
+      "context_parts": [
+        [
+          "hesheng",
+          "和声"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s74",
+      "source_token": "44",
+      "source_translit": "xiǎodiào",
+      "source_upos": "NOUN",
+      "expected_input": "xiaodiao"
+    },
+    {
+      "id": "dev-s74-44-typo",
+      "input": "xiadoiao",
+      "target": "小调",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s74",
+      "source_token": "44",
+      "source_translit": "xiǎodiào",
+      "source_upos": "NOUN",
+      "expected_input": "xiaodiao"
+    },
+    {
+      "id": "dev-s74-44-typo_context",
+      "input": "xiadoiao",
+      "target": "小调",
+      "context_parts": [
+        [
+          "hesheng",
+          "和声"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s74",
+      "source_token": "44",
+      "source_translit": "xiǎodiào",
+      "source_upos": "NOUN",
+      "expected_input": "xiaodiao"
+    },
+    {
+      "id": "dev-s75-29-normal",
+      "input": "fuxiang",
+      "target": "佛像",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s75",
+      "source_token": "29",
+      "source_translit": "fúxiàng",
+      "source_upos": "NOUN",
+      "expected_input": "fuxiang"
+    },
+    {
+      "id": "dev-s75-29-context",
+      "input": "fuxiang",
+      "target": "佛像",
+      "context_parts": [
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "zuo",
+          "座"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "shanya",
+          "山崖"
+        ],
+        [
+          "shibi",
+          "石壁"
+        ],
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "diaoke",
+          "雕刻"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s75",
+      "source_token": "29",
+      "source_translit": "fúxiàng",
+      "source_upos": "NOUN",
+      "expected_input": "fuxiang"
+    },
+    {
+      "id": "dev-s75-29-typo",
+      "input": "fuxaing",
+      "target": "佛像",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s75",
+      "source_token": "29",
+      "source_translit": "fúxiàng",
+      "source_upos": "NOUN",
+      "expected_input": "fuxiang"
+    },
+    {
+      "id": "dev-s75-29-typo_context",
+      "input": "fuxaing",
+      "target": "佛像",
+      "context_parts": [
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "zuo",
+          "座"
+        ],
+        [
+          "zai",
+          "在"
+        ],
+        [
+          "shanya",
+          "山崖"
+        ],
+        [
+          "shibi",
+          "石壁"
+        ],
+        [
+          "shang",
+          "上"
+        ],
+        [
+          "diaoke",
+          "雕刻"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s75",
+      "source_token": "29",
+      "source_translit": "fúxiàng",
+      "source_upos": "NOUN",
+      "expected_input": "fuxiang"
+    },
+    {
+      "id": "dev-s76-15-normal",
+      "input": "shenbaiminglie",
+      "target": "身败名裂",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s76",
+      "source_token": "15",
+      "source_translit": "shēnbàimíngliè",
+      "source_upos": "VERB",
+      "expected_input": "shenbaiminglie"
+    },
+    {
+      "id": "dev-s76-15-context",
+      "input": "shenbaiminglie",
+      "target": "身败名裂",
+      "context_parts": [],
+      "stratum": "context",
+      "source_sentence": "dev-s76",
+      "source_token": "15",
+      "source_translit": "shēnbàimíngliè",
+      "source_upos": "VERB",
+      "expected_input": "shenbaiminglie"
+    },
+    {
+      "id": "dev-s76-15-typo",
+      "input": "shenbamiinglie",
+      "target": "身败名裂",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s76",
+      "source_token": "15",
+      "source_translit": "shēnbàimíngliè",
+      "source_upos": "VERB",
+      "expected_input": "shenbaiminglie"
+    },
+    {
+      "id": "dev-s76-15-typo_context",
+      "input": "shenbamiinglie",
+      "target": "身败名裂",
+      "context_parts": [],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s76",
+      "source_token": "15",
+      "source_translit": "shēnbàimíngliè",
+      "source_upos": "VERB",
+      "expected_input": "shenbaiminglie"
+    },
+    {
+      "id": "dev-s77-17-normal",
+      "input": "zuowei",
+      "target": "座位",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s77",
+      "source_token": "17",
+      "source_translit": "zuòwèi",
+      "source_upos": "NOUN",
+      "expected_input": "zuowei"
+    },
+    {
+      "id": "dev-s77-17-context",
+      "input": "zuowei",
+      "target": "座位",
+      "context_parts": [
+        [
+          "tielu",
+          "铁路"
+        ],
+        [
+          "cheliang",
+          "车辆"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s77",
+      "source_token": "17",
+      "source_translit": "zuòwèi",
+      "source_upos": "NOUN",
+      "expected_input": "zuowei"
+    },
+    {
+      "id": "dev-s77-17-typo",
+      "input": "zuwoei",
+      "target": "座位",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s77",
+      "source_token": "17",
+      "source_translit": "zuòwèi",
+      "source_upos": "NOUN",
+      "expected_input": "zuowei"
+    },
+    {
+      "id": "dev-s77-17-typo_context",
+      "input": "zuwoei",
+      "target": "座位",
+      "context_parts": [
+        [
+          "tielu",
+          "铁路"
+        ],
+        [
+          "cheliang",
+          "车辆"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s77",
+      "source_token": "17",
+      "source_translit": "zuòwèi",
+      "source_upos": "NOUN",
+      "expected_input": "zuowei"
+    },
+    {
+      "id": "dev-s78-33-normal",
+      "input": "xiangzheng",
+      "target": "象征",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s78",
+      "source_token": "33",
+      "source_translit": "xiàngzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "xiangzheng"
+    },
+    {
+      "id": "dev-s78-33-context",
+      "input": "xiangzheng",
+      "target": "象征",
+      "context_parts": [
+        [
+          "eduo",
+          "掠夺"
+        ],
+        [
+          "chengzhang",
+          "成长"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "guojia",
+          "国家"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "jingji",
+          "经济"
+        ],
+        [
+          "xitong",
+          "系统"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s78",
+      "source_token": "33",
+      "source_translit": "xiàngzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "xiangzheng"
+    },
+    {
+      "id": "dev-s78-33-typo",
+      "input": "xianzgheng",
+      "target": "象征",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s78",
+      "source_token": "33",
+      "source_translit": "xiàngzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "xiangzheng"
+    },
+    {
+      "id": "dev-s78-33-typo_context",
+      "input": "xianzgheng",
+      "target": "象征",
+      "context_parts": [
+        [
+          "eduo",
+          "掠夺"
+        ],
+        [
+          "chengzhang",
+          "成长"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "guojia",
+          "国家"
+        ],
+        [
+          "he",
+          "和"
+        ],
+        [
+          "jingji",
+          "经济"
+        ],
+        [
+          "xitong",
+          "系统"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s78",
+      "source_token": "33",
+      "source_translit": "xiàngzhēng",
+      "source_upos": "NOUN",
+      "expected_input": "xiangzheng"
+    },
+    {
+      "id": "dev-s79-10-normal",
+      "input": "guanzhi",
+      "target": "管制",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s79",
+      "source_token": "10",
+      "source_translit": "guǎnzhì",
+      "source_upos": "NOUN",
+      "expected_input": "guanzhi"
+    },
+    {
+      "id": "dev-s79-10-context",
+      "input": "guanzhi",
+      "target": "管制",
+      "context_parts": [
+        [
+          "jie",
+          "街"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "gongsi",
+          "公司"
+        ],
+        [
+          "fandui",
+          "反对"
+        ],
+        [
+          "zhengfu",
+          "政府"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "jiandu",
+          "监督"
+        ],
+        [
+          "yu",
+          "与"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s79",
+      "source_token": "10",
+      "source_translit": "guǎnzhì",
+      "source_upos": "NOUN",
+      "expected_input": "guanzhi"
+    },
+    {
+      "id": "dev-s79-10-typo",
+      "input": "guaznhi",
+      "target": "管制",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s79",
+      "source_token": "10",
+      "source_translit": "guǎnzhì",
+      "source_upos": "NOUN",
+      "expected_input": "guanzhi"
+    },
+    {
+      "id": "dev-s79-10-typo_context",
+      "input": "guaznhi",
+      "target": "管制",
+      "context_parts": [
+        [
+          "jie",
+          "街"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "gongsi",
+          "公司"
+        ],
+        [
+          "fandui",
+          "反对"
+        ],
+        [
+          "zhengfu",
+          "政府"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "jiandu",
+          "监督"
+        ],
+        [
+          "yu",
+          "与"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s79",
+      "source_token": "10",
+      "source_translit": "guǎnzhì",
+      "source_upos": "NOUN",
+      "expected_input": "guanzhi"
+    },
+    {
+      "id": "dev-s80-13-normal",
+      "input": "zhiwu",
+      "target": "植物",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s80",
+      "source_token": "13",
+      "source_translit": "zhíwù",
+      "source_upos": "NOUN",
+      "expected_input": "zhiwu"
+    },
+    {
+      "id": "dev-s80-13-context",
+      "input": "zhiwu",
+      "target": "植物",
+      "context_parts": [
+        [
+          "shi",
+          "是"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "zhong",
+          "种"
+        ],
+        [
+          "songke",
+          "松科"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s80",
+      "source_token": "13",
+      "source_translit": "zhíwù",
+      "source_upos": "NOUN",
+      "expected_input": "zhiwu"
+    },
+    {
+      "id": "dev-s80-13-typo",
+      "input": "zhwiu",
+      "target": "植物",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s80",
+      "source_token": "13",
+      "source_translit": "zhíwù",
+      "source_upos": "NOUN",
+      "expected_input": "zhiwu"
+    },
+    {
+      "id": "dev-s80-13-typo_context",
+      "input": "zhwiu",
+      "target": "植物",
+      "context_parts": [
+        [
+          "shi",
+          "是"
+        ],
+        [
+          "yi",
+          "一"
+        ],
+        [
+          "zhong",
+          "种"
+        ],
+        [
+          "songke",
+          "松科"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s80",
+      "source_token": "13",
+      "source_translit": "zhíwù",
+      "source_upos": "NOUN",
+      "expected_input": "zhiwu"
+    },
+    {
+      "id": "dev-s81-15-normal",
+      "input": "tupo",
+      "target": "突破",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s81",
+      "source_token": "15",
+      "source_translit": "tūpò",
+      "source_upos": "VERB",
+      "expected_input": "tupo"
+    },
+    {
+      "id": "dev-s81-15-context",
+      "input": "tupo",
+      "target": "突破",
+      "context_parts": [
+        [
+          "bolan",
+          "波兰"
+        ],
+        [
+          "diwu",
+          "第五"
+        ],
+        [
+          "juntuan",
+          "军团"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "zhanxian",
+          "战线"
+        ],
+        [
+          "bei",
+          "被"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s81",
+      "source_token": "15",
+      "source_translit": "tūpò",
+      "source_upos": "VERB",
+      "expected_input": "tupo"
+    },
+    {
+      "id": "dev-s81-15-typo",
+      "input": "tpuo",
+      "target": "突破",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s81",
+      "source_token": "15",
+      "source_translit": "tūpò",
+      "source_upos": "VERB",
+      "expected_input": "tupo"
+    },
+    {
+      "id": "dev-s81-15-typo_context",
+      "input": "tpuo",
+      "target": "突破",
+      "context_parts": [
+        [
+          "bolan",
+          "波兰"
+        ],
+        [
+          "diwu",
+          "第五"
+        ],
+        [
+          "juntuan",
+          "军团"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "zhanxian",
+          "战线"
+        ],
+        [
+          "bei",
+          "被"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s81",
+      "source_token": "15",
+      "source_translit": "tūpò",
+      "source_upos": "VERB",
+      "expected_input": "tupo"
+    },
+    {
+      "id": "dev-s82-31-normal",
+      "input": "huasha",
+      "target": "华沙",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s82",
+      "source_token": "31",
+      "source_translit": "huáshā",
+      "source_upos": "PROPN",
+      "expected_input": "huasha"
+    },
+    {
+      "id": "dev-s82-31-context",
+      "input": "huasha",
+      "target": "华沙",
+      "context_parts": [
+        [
+          "zhong",
+          "中"
+        ],
+        [
+          "caiyong",
+          "采用"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "fangfa",
+          "方法"
+        ],
+        [
+          "qu",
+          "去"
+        ],
+        [
+          "zhanling",
+          "占领"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s82",
+      "source_token": "31",
+      "source_translit": "huáshā",
+      "source_upos": "PROPN",
+      "expected_input": "huasha"
+    },
+    {
+      "id": "dev-s82-31-typo",
+      "input": "husaha",
+      "target": "华沙",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s82",
+      "source_token": "31",
+      "source_translit": "huáshā",
+      "source_upos": "PROPN",
+      "expected_input": "huasha"
+    },
+    {
+      "id": "dev-s82-31-typo_context",
+      "input": "husaha",
+      "target": "华沙",
+      "context_parts": [
+        [
+          "zhong",
+          "中"
+        ],
+        [
+          "caiyong",
+          "采用"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "fangfa",
+          "方法"
+        ],
+        [
+          "qu",
+          "去"
+        ],
+        [
+          "zhanling",
+          "占领"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s82",
+      "source_token": "31",
+      "source_translit": "huáshā",
+      "source_upos": "PROPN",
+      "expected_input": "huasha"
+    },
+    {
+      "id": "dev-s83-13-normal",
+      "input": "xingshi",
+      "target": "形势",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s83",
+      "source_token": "13",
+      "source_translit": "xíngshì",
+      "source_upos": "NOUN",
+      "expected_input": "xingshi"
+    },
+    {
+      "id": "dev-s83-13-context",
+      "input": "xingshi",
+      "target": "形势",
+      "context_parts": [
+        [
+          "keshi",
+          "可是"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s83",
+      "source_token": "13",
+      "source_translit": "xíngshì",
+      "source_upos": "NOUN",
+      "expected_input": "xingshi"
+    },
+    {
+      "id": "dev-s83-13-typo",
+      "input": "xinsghi",
+      "target": "形势",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s83",
+      "source_token": "13",
+      "source_translit": "xíngshì",
+      "source_upos": "NOUN",
+      "expected_input": "xingshi"
+    },
+    {
+      "id": "dev-s83-13-typo_context",
+      "input": "xinsghi",
+      "target": "形势",
+      "context_parts": [
+        [
+          "keshi",
+          "可是"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s83",
+      "source_token": "13",
+      "source_translit": "xíngshì",
+      "source_upos": "NOUN",
+      "expected_input": "xingshi"
+    },
+    {
+      "id": "dev-s84-17-normal",
+      "input": "shuohua",
+      "target": "说话",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s84",
+      "source_token": "17",
+      "source_translit": "shuōhuà",
+      "source_upos": "VERB",
+      "expected_input": "shuohua"
+    },
+    {
+      "id": "dev-s84-17-context",
+      "input": "shuohua",
+      "target": "说话",
+      "context_parts": [
+        [
+          "shui",
+          "谁"
+        ],
+        [
+          "hui",
+          "会"
+        ],
+        [
+          "xiang",
+          "想"
+        ],
+        [
+          "yao",
+          "要"
+        ],
+        [
+          "tingdao",
+          "听到"
+        ],
+        [
+          "yanyuan",
+          "演员"
+        ],
+        [
+          "kaikou",
+          "开口"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s84",
+      "source_token": "17",
+      "source_translit": "shuōhuà",
+      "source_upos": "VERB",
+      "expected_input": "shuohua"
+    },
+    {
+      "id": "dev-s84-17-typo",
+      "input": "shuhoua",
+      "target": "说话",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s84",
+      "source_token": "17",
+      "source_translit": "shuōhuà",
+      "source_upos": "VERB",
+      "expected_input": "shuohua"
+    },
+    {
+      "id": "dev-s84-17-typo_context",
+      "input": "shuhoua",
+      "target": "说话",
+      "context_parts": [
+        [
+          "shui",
+          "谁"
+        ],
+        [
+          "hui",
+          "会"
+        ],
+        [
+          "xiang",
+          "想"
+        ],
+        [
+          "yao",
+          "要"
+        ],
+        [
+          "tingdao",
+          "听到"
+        ],
+        [
+          "yanyuan",
+          "演员"
+        ],
+        [
+          "kaikou",
+          "开口"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s84",
+      "source_token": "17",
+      "source_translit": "shuōhuà",
+      "source_upos": "VERB",
+      "expected_input": "shuohua"
+    },
+    {
+      "id": "dev-s85-29-normal",
+      "input": "daji",
+      "target": "打击",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s85",
+      "source_token": "29",
+      "source_translit": "dǎjī",
+      "source_upos": "VERB",
+      "expected_input": "daji"
+    },
+    {
+      "id": "dev-s85-29-context",
+      "input": "daji",
+      "target": "打击",
+      "context_parts": [
+        [
+          "huana",
+          "华纳"
+        ],
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "yin",
+          "因"
+        ],
+        [
+          "xiongzhang",
+          "兄长"
+        ],
+        [
+          "shishi",
+          "逝世"
+        ],
+        [
+          "er",
+          "而"
+        ],
+        [
+          "zaoshou",
+          "遭受"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s85",
+      "source_token": "29",
+      "source_translit": "dǎjī",
+      "source_upos": "VERB",
+      "expected_input": "daji"
+    },
+    {
+      "id": "dev-s85-29-typo",
+      "input": "djai",
+      "target": "打击",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s85",
+      "source_token": "29",
+      "source_translit": "dǎjī",
+      "source_upos": "VERB",
+      "expected_input": "daji"
+    },
+    {
+      "id": "dev-s85-29-typo_context",
+      "input": "djai",
+      "target": "打击",
+      "context_parts": [
+        [
+          "huana",
+          "华纳"
+        ],
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "yin",
+          "因"
+        ],
+        [
+          "xiongzhang",
+          "兄长"
+        ],
+        [
+          "shishi",
+          "逝世"
+        ],
+        [
+          "er",
+          "而"
+        ],
+        [
+          "zaoshou",
+          "遭受"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s85",
+      "source_token": "29",
+      "source_translit": "dǎjī",
+      "source_upos": "VERB",
+      "expected_input": "daji"
+    },
+    {
+      "id": "dev-s86-30-normal",
+      "input": "yimin",
+      "target": "移民",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s86",
+      "source_token": "30",
+      "source_translit": "yímín",
+      "source_upos": "VERB",
+      "expected_input": "yimin"
+    },
+    {
+      "id": "dev-s86-30-context",
+      "input": "yimin",
+      "target": "移民",
+      "context_parts": [
+        [
+          "wanquan",
+          "完全"
+        ],
+        [
+          "jinzhi",
+          "禁止"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "hua",
+          "华"
+        ],
+        [
+          "ren",
+          "人"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s86",
+      "source_token": "30",
+      "source_translit": "yímín",
+      "source_upos": "VERB",
+      "expected_input": "yimin"
+    },
+    {
+      "id": "dev-s86-30-typo",
+      "input": "yiimn",
+      "target": "移民",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s86",
+      "source_token": "30",
+      "source_translit": "yímín",
+      "source_upos": "VERB",
+      "expected_input": "yimin"
+    },
+    {
+      "id": "dev-s86-30-typo_context",
+      "input": "yiimn",
+      "target": "移民",
+      "context_parts": [
+        [
+          "wanquan",
+          "完全"
+        ],
+        [
+          "jinzhi",
+          "禁止"
+        ],
+        [
+          "le",
+          "了"
+        ],
+        [
+          "hua",
+          "华"
+        ],
+        [
+          "ren",
+          "人"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s86",
+      "source_token": "30",
+      "source_translit": "yímín",
+      "source_upos": "VERB",
+      "expected_input": "yimin"
+    },
+    {
+      "id": "dev-s87-24-normal",
+      "input": "faan",
+      "target": "法案",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s87",
+      "source_token": "24",
+      "source_translit": "fǎ'àn",
+      "source_upos": "NOUN",
+      "expected_input": "faan"
+    },
+    {
+      "id": "dev-s87-24-context",
+      "input": "faan",
+      "target": "法案",
+      "context_parts": [
+        [
+          "bixu",
+          "必须"
+        ],
+        [
+          "feichu",
+          "废除"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "xuanyan",
+          "宣言"
+        ],
+        [
+          "dichu",
+          "抵触"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "pai",
+          "排"
+        ],
+        [
+          "hua",
+          "华"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s87",
+      "source_token": "24",
+      "source_translit": "fǎ'àn",
+      "source_upos": "NOUN",
+      "expected_input": "faan"
+    },
+    {
+      "id": "dev-s87-24-typo",
+      "input": "fana",
+      "target": "法案",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s87",
+      "source_token": "24",
+      "source_translit": "fǎ'àn",
+      "source_upos": "NOUN",
+      "expected_input": "faan"
+    },
+    {
+      "id": "dev-s87-24-typo_context",
+      "input": "fana",
+      "target": "法案",
+      "context_parts": [
+        [
+          "bixu",
+          "必须"
+        ],
+        [
+          "feichu",
+          "废除"
+        ],
+        [
+          "yu",
+          "与"
+        ],
+        [
+          "xuanyan",
+          "宣言"
+        ],
+        [
+          "dichu",
+          "抵触"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "pai",
+          "排"
+        ],
+        [
+          "hua",
+          "华"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s87",
+      "source_token": "24",
+      "source_translit": "fǎ'àn",
+      "source_upos": "NOUN",
+      "expected_input": "faan"
+    },
+    {
+      "id": "dev-s88-12-normal",
+      "input": "duolunduo",
+      "target": "多伦多",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s88",
+      "source_token": "12",
+      "source_translit": "duōlúnduō",
+      "source_upos": "PROPN",
+      "expected_input": "duolunduo"
+    },
+    {
+      "id": "dev-s88-12-context",
+      "input": "duolunduo",
+      "target": "多伦多",
+      "context_parts": [
+        [
+          "mengtelier",
+          "蒙特利尔"
+        ],
+        [
+          "he",
+          "和"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s88",
+      "source_token": "12",
+      "source_translit": "duōlúnduō",
+      "source_upos": "PROPN",
+      "expected_input": "duolunduo"
+    },
+    {
+      "id": "dev-s88-12-typo",
+      "input": "duolnuduo",
+      "target": "多伦多",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s88",
+      "source_token": "12",
+      "source_translit": "duōlúnduō",
+      "source_upos": "PROPN",
+      "expected_input": "duolunduo"
+    },
+    {
+      "id": "dev-s88-12-typo_context",
+      "input": "duolnuduo",
+      "target": "多伦多",
+      "context_parts": [
+        [
+          "mengtelier",
+          "蒙特利尔"
+        ],
+        [
+          "he",
+          "和"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s88",
+      "source_token": "12",
+      "source_translit": "duōlúnduō",
+      "source_upos": "PROPN",
+      "expected_input": "duolunduo"
+    },
+    {
+      "id": "dev-s89-48-normal",
+      "input": "yuqi",
+      "target": "预期",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s89",
+      "source_token": "48",
+      "source_translit": "yùqī",
+      "source_upos": "NOUN",
+      "expected_input": "yuqi"
+    },
+    {
+      "id": "dev-s89-48-context",
+      "input": "yuqi",
+      "target": "预期",
+      "context_parts": [
+        [
+          "bufen",
+          "部分"
+        ],
+        [
+          "paimai",
+          "拍卖"
+        ],
+        [
+          "pin",
+          "品"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "chengjiao",
+          "成交"
+        ],
+        [
+          "jia",
+          "价"
+        ],
+        [
+          "yuanchao",
+          "远超"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s89",
+      "source_token": "48",
+      "source_translit": "yùqī",
+      "source_upos": "NOUN",
+      "expected_input": "yuqi"
+    },
+    {
+      "id": "dev-s89-48-typo",
+      "input": "yqui",
+      "target": "预期",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s89",
+      "source_token": "48",
+      "source_translit": "yùqī",
+      "source_upos": "NOUN",
+      "expected_input": "yuqi"
+    },
+    {
+      "id": "dev-s89-48-typo_context",
+      "input": "yqui",
+      "target": "预期",
+      "context_parts": [
+        [
+          "bufen",
+          "部分"
+        ],
+        [
+          "paimai",
+          "拍卖"
+        ],
+        [
+          "pin",
+          "品"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "chengjiao",
+          "成交"
+        ],
+        [
+          "jia",
+          "价"
+        ],
+        [
+          "yuanchao",
+          "远超"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s89",
+      "source_token": "48",
+      "source_translit": "yùqī",
+      "source_upos": "NOUN",
+      "expected_input": "yuqi"
+    },
+    {
+      "id": "dev-s90-75-normal",
+      "input": "shiyong",
+      "target": "使用",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s90",
+      "source_token": "75",
+      "source_translit": "shǐyòng",
+      "source_upos": "VERB",
+      "expected_input": "shiyong"
+    },
+    {
+      "id": "dev-s90-75-context",
+      "input": "shiyong",
+      "target": "使用",
+      "context_parts": [
+        [
+          "zhexie",
+          "这些"
+        ],
+        [
+          "paimai",
+          "拍卖"
+        ],
+        [
+          "wupin",
+          "物品"
+        ],
+        [
+          "doushi",
+          "都是"
+        ],
+        [
+          "conglai",
+          "从来"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "bei",
+          "被"
+        ],
+        [
+          "lvke",
+          "旅客"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s90",
+      "source_token": "75",
+      "source_translit": "shǐyòng",
+      "source_upos": "VERB",
+      "expected_input": "shiyong"
+    },
+    {
+      "id": "dev-s90-75-typo",
+      "input": "shioyng",
+      "target": "使用",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s90",
+      "source_token": "75",
+      "source_translit": "shǐyòng",
+      "source_upos": "VERB",
+      "expected_input": "shiyong"
+    },
+    {
+      "id": "dev-s90-75-typo_context",
+      "input": "shioyng",
+      "target": "使用",
+      "context_parts": [
+        [
+          "zhexie",
+          "这些"
+        ],
+        [
+          "paimai",
+          "拍卖"
+        ],
+        [
+          "wupin",
+          "物品"
+        ],
+        [
+          "doushi",
+          "都是"
+        ],
+        [
+          "conglai",
+          "从来"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "bei",
+          "被"
+        ],
+        [
+          "lvke",
+          "旅客"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s90",
+      "source_token": "75",
+      "source_translit": "shǐyòng",
+      "source_upos": "VERB",
+      "expected_input": "shiyong"
+    },
+    {
+      "id": "dev-s91-12-normal",
+      "input": "waihao",
+      "target": "外号",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s91",
+      "source_token": "12",
+      "source_translit": "wàihào",
+      "source_upos": "NOUN",
+      "expected_input": "waihao"
+    },
+    {
+      "id": "dev-s91-12-context",
+      "input": "waihao",
+      "target": "外号",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s91",
+      "source_token": "12",
+      "source_translit": "wàihào",
+      "source_upos": "NOUN",
+      "expected_input": "waihao"
+    },
+    {
+      "id": "dev-s91-12-typo",
+      "input": "wahiao",
+      "target": "外号",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s91",
+      "source_token": "12",
+      "source_translit": "wàihào",
+      "source_upos": "NOUN",
+      "expected_input": "waihao"
+    },
+    {
+      "id": "dev-s91-12-typo_context",
+      "input": "wahiao",
+      "target": "外号",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s91",
+      "source_token": "12",
+      "source_translit": "wàihào",
+      "source_upos": "NOUN",
+      "expected_input": "waihao"
+    },
+    {
+      "id": "dev-s92-25-normal",
+      "input": "keneng",
+      "target": "可能",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s92",
+      "source_token": "25",
+      "source_translit": "kěnéng",
+      "source_upos": "NOUN",
+      "expected_input": "keneng"
+    },
+    {
+      "id": "dev-s92-25-context",
+      "input": "keneng",
+      "target": "可能",
+      "context_parts": [
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "xieyin",
+          "协音"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s92",
+      "source_token": "25",
+      "source_translit": "kěnéng",
+      "source_upos": "NOUN",
+      "expected_input": "keneng"
+    },
+    {
+      "id": "dev-s92-25-typo",
+      "input": "keenng",
+      "target": "可能",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s92",
+      "source_token": "25",
+      "source_translit": "kěnéng",
+      "source_upos": "NOUN",
+      "expected_input": "keneng"
+    },
+    {
+      "id": "dev-s92-25-typo_context",
+      "input": "keenng",
+      "target": "可能",
+      "context_parts": [
+        [
+          "ye",
+          "也"
+        ],
+        [
+          "meiyou",
+          "没有"
+        ],
+        [
+          "xieyin",
+          "协音"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s92",
+      "source_token": "25",
+      "source_translit": "kěnéng",
+      "source_upos": "NOUN",
+      "expected_input": "keneng"
+    },
+    {
+      "id": "dev-s93-19-normal",
+      "input": "zhuren",
+      "target": "主任",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s93",
+      "source_token": "19",
+      "source_translit": "zhǔrèn",
+      "source_upos": "NOUN",
+      "expected_input": "zhuren"
+    },
+    {
+      "id": "dev-s93-19-context",
+      "input": "zhuren",
+      "target": "主任",
+      "context_parts": [
+        [
+          "danxian",
+          "单县"
+        ],
+        [
+          "liren",
+          "历任"
+        ],
+        [
+          "xianzhang",
+          "县长"
+        ],
+        [
+          "huo",
+          "或"
+        ],
+        [
+          "gewei",
+          "革委"
+        ],
+        [
+          "hui",
+          "会"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s93",
+      "source_token": "19",
+      "source_translit": "zhǔrèn",
+      "source_upos": "NOUN",
+      "expected_input": "zhuren"
+    },
+    {
+      "id": "dev-s93-19-typo",
+      "input": "zhruen",
+      "target": "主任",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s93",
+      "source_token": "19",
+      "source_translit": "zhǔrèn",
+      "source_upos": "NOUN",
+      "expected_input": "zhuren"
+    },
+    {
+      "id": "dev-s93-19-typo_context",
+      "input": "zhruen",
+      "target": "主任",
+      "context_parts": [
+        [
+          "danxian",
+          "单县"
+        ],
+        [
+          "liren",
+          "历任"
+        ],
+        [
+          "xianzhang",
+          "县长"
+        ],
+        [
+          "huo",
+          "或"
+        ],
+        [
+          "gewei",
+          "革委"
+        ],
+        [
+          "hui",
+          "会"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s93",
+      "source_token": "19",
+      "source_translit": "zhǔrèn",
+      "source_upos": "NOUN",
+      "expected_input": "zhuren"
+    },
+    {
+      "id": "dev-s94-24-normal",
+      "input": "jianshao",
+      "target": "减少",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s94",
+      "source_token": "24",
+      "source_translit": "jiǎnshǎo",
+      "source_upos": "VERB",
+      "expected_input": "jianshao"
+    },
+    {
+      "id": "dev-s94-24-context",
+      "input": "jianshao",
+      "target": "减少",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ],
+        [
+          "fei",
+          "非"
+        ],
+        [
+          "zhuquan",
+          "主权"
+        ],
+        [
+          "zhengzhi",
+          "政治"
+        ],
+        [
+          "shiti",
+          "实体"
+        ],
+        [
+          "jianjian",
+          "渐渐"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s94",
+      "source_token": "24",
+      "source_translit": "jiǎnshǎo",
+      "source_upos": "VERB",
+      "expected_input": "jianshao"
+    },
+    {
+      "id": "dev-s94-24-typo",
+      "input": "jiasnhao",
+      "target": "减少",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s94",
+      "source_token": "24",
+      "source_translit": "jiǎnshǎo",
+      "source_upos": "VERB",
+      "expected_input": "jianshao"
+    },
+    {
+      "id": "dev-s94-24-typo_context",
+      "input": "jiasnhao",
+      "target": "减少",
+      "context_parts": [
+        [
+          "de",
+          "的"
+        ],
+        [
+          "fei",
+          "非"
+        ],
+        [
+          "zhuquan",
+          "主权"
+        ],
+        [
+          "zhengzhi",
+          "政治"
+        ],
+        [
+          "shiti",
+          "实体"
+        ],
+        [
+          "jianjian",
+          "渐渐"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s94",
+      "source_token": "24",
+      "source_translit": "jiǎnshǎo",
+      "source_upos": "VERB",
+      "expected_input": "jianshao"
+    },
+    {
+      "id": "dev-s95-17-normal",
+      "input": "shuyu",
+      "target": "术语",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s95",
+      "source_token": "17",
+      "source_translit": "shùyǔ",
+      "source_upos": "NOUN",
+      "expected_input": "shuyu"
+    },
+    {
+      "id": "dev-s95-17-context",
+      "input": "shuyu",
+      "target": "术语",
+      "context_parts": [
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "xueke",
+          "学科"
+        ],
+        [
+          "yijing",
+          "已经"
+        ],
+        [
+          "fazhan",
+          "发展"
+        ],
+        [
+          "chu",
+          "出"
+        ],
+        [
+          "shaowei",
+          "稍微"
+        ],
+        [
+          "butong",
+          "不同"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s95",
+      "source_token": "17",
+      "source_translit": "shùyǔ",
+      "source_upos": "NOUN",
+      "expected_input": "shuyu"
+    },
+    {
+      "id": "dev-s95-17-typo",
+      "input": "shyuu",
+      "target": "术语",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s95",
+      "source_token": "17",
+      "source_translit": "shùyǔ",
+      "source_upos": "NOUN",
+      "expected_input": "shuyu"
+    },
+    {
+      "id": "dev-s95-17-typo_context",
+      "input": "shyuu",
+      "target": "术语",
+      "context_parts": [
+        [
+          "ge",
+          "个"
+        ],
+        [
+          "xueke",
+          "学科"
+        ],
+        [
+          "yijing",
+          "已经"
+        ],
+        [
+          "fazhan",
+          "发展"
+        ],
+        [
+          "chu",
+          "出"
+        ],
+        [
+          "shaowei",
+          "稍微"
+        ],
+        [
+          "butong",
+          "不同"
+        ],
+        [
+          "de",
+          "的"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s95",
+      "source_token": "17",
+      "source_translit": "shùyǔ",
+      "source_upos": "NOUN",
+      "expected_input": "shuyu"
+    },
+    {
+      "id": "dev-s96-30-normal",
+      "input": "yiyang",
+      "target": "一样",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s96",
+      "source_token": "30",
+      "source_translit": "yīyàng",
+      "source_upos": "ADJ",
+      "expected_input": "yiyang"
+    },
+    {
+      "id": "dev-s96-30-context",
+      "input": "yiyang",
+      "target": "一样",
+      "context_parts": [
+        [
+          "baochi",
+          "保持"
+        ],
+        [
+          "tong",
+          "同"
+        ],
+        [
+          "geng",
+          "更"
+        ],
+        [
+          "yiban",
+          "一般"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "xu",
+          "序"
+        ],
+        [
+          "lilun",
+          "理论"
+        ],
+        [
+          "dingyi",
+          "定义"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s96",
+      "source_token": "30",
+      "source_translit": "yīyàng",
+      "source_upos": "ADJ",
+      "expected_input": "yiyang"
+    },
+    {
+      "id": "dev-s96-30-typo",
+      "input": "yiayng",
+      "target": "一样",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s96",
+      "source_token": "30",
+      "source_translit": "yīyàng",
+      "source_upos": "ADJ",
+      "expected_input": "yiyang"
+    },
+    {
+      "id": "dev-s96-30-typo_context",
+      "input": "yiayng",
+      "target": "一样",
+      "context_parts": [
+        [
+          "baochi",
+          "保持"
+        ],
+        [
+          "tong",
+          "同"
+        ],
+        [
+          "geng",
+          "更"
+        ],
+        [
+          "yiban",
+          "一般"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "xu",
+          "序"
+        ],
+        [
+          "lilun",
+          "理论"
+        ],
+        [
+          "dingyi",
+          "定义"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s96",
+      "source_token": "30",
+      "source_translit": "yīyàng",
+      "source_upos": "ADJ",
+      "expected_input": "yiyang"
+    },
+    {
+      "id": "dev-s97-12-normal",
+      "input": "chetui",
+      "target": "撤退",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s97",
+      "source_token": "12",
+      "source_translit": "chètuì",
+      "source_upos": "VERB",
+      "expected_input": "chetui"
+    },
+    {
+      "id": "dev-s97-12-context",
+      "input": "chetui",
+      "target": "撤退",
+      "context_parts": [
+        [
+          "yin",
+          "因"
+        ],
+        [
+          "ci",
+          "此"
+        ],
+        [
+          "xialing",
+          "下令"
+        ],
+        [
+          "quanxian",
+          "全线"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s97",
+      "source_token": "12",
+      "source_translit": "chètuì",
+      "source_upos": "VERB",
+      "expected_input": "chetui"
+    },
+    {
+      "id": "dev-s97-12-typo",
+      "input": "chteui",
+      "target": "撤退",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s97",
+      "source_token": "12",
+      "source_translit": "chètuì",
+      "source_upos": "VERB",
+      "expected_input": "chetui"
+    },
+    {
+      "id": "dev-s97-12-typo_context",
+      "input": "chteui",
+      "target": "撤退",
+      "context_parts": [
+        [
+          "yin",
+          "因"
+        ],
+        [
+          "ci",
+          "此"
+        ],
+        [
+          "xialing",
+          "下令"
+        ],
+        [
+          "quanxian",
+          "全线"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s97",
+      "source_token": "12",
+      "source_translit": "chètuì",
+      "source_upos": "VERB",
+      "expected_input": "chetui"
+    },
+    {
+      "id": "dev-s98-24-normal",
+      "input": "xiaoqu",
+      "target": "校区",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s98",
+      "source_token": "24",
+      "source_translit": "xiàoqū",
+      "source_upos": "NOUN",
+      "expected_input": "xiaoqu"
+    },
+    {
+      "id": "dev-s98-24-context",
+      "input": "xiaoqu",
+      "target": "校区",
+      "context_parts": [
+        [
+          "xiaoqu",
+          "校区"
+        ],
+        [
+          "banqian",
+          "搬迁"
+        ],
+        [
+          "zhi",
+          "至"
+        ],
+        [
+          "xin",
+          "新"
+        ],
+        [
+          "jiancheng",
+          "建成"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "xianlin",
+          "仙林"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s98",
+      "source_token": "24",
+      "source_translit": "xiàoqū",
+      "source_upos": "NOUN",
+      "expected_input": "xiaoqu"
+    },
+    {
+      "id": "dev-s98-24-typo",
+      "input": "xioaqu",
+      "target": "校区",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s98",
+      "source_token": "24",
+      "source_translit": "xiàoqū",
+      "source_upos": "NOUN",
+      "expected_input": "xiaoqu"
+    },
+    {
+      "id": "dev-s98-24-typo_context",
+      "input": "xioaqu",
+      "target": "校区",
+      "context_parts": [
+        [
+          "xiaoqu",
+          "校区"
+        ],
+        [
+          "banqian",
+          "搬迁"
+        ],
+        [
+          "zhi",
+          "至"
+        ],
+        [
+          "xin",
+          "新"
+        ],
+        [
+          "jiancheng",
+          "建成"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "xianlin",
+          "仙林"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s98",
+      "source_token": "24",
+      "source_translit": "xiàoqū",
+      "source_upos": "NOUN",
+      "expected_input": "xiaoqu"
+    },
+    {
+      "id": "dev-s99-9-normal",
+      "input": "yuyan",
+      "target": "语言",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s99",
+      "source_token": "9",
+      "source_translit": "yǔyán",
+      "source_upos": "NOUN",
+      "expected_input": "yuyan"
+    },
+    {
+      "id": "dev-s99-9-context",
+      "input": "yuyan",
+      "target": "语言",
+      "context_parts": [
+        [
+          "nanjing",
+          "南京"
+        ],
+        [
+          "guanhua",
+          "官话"
+        ],
+        [
+          "cengjing",
+          "曾经"
+        ],
+        [
+          "zhangqi",
+          "长期"
+        ],
+        [
+          "shi",
+          "是"
+        ],
+        [
+          "zhongguo",
+          "中国"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "guanfang",
+          "官方"
+        ]
+      ],
+      "stratum": "context",
+      "source_sentence": "dev-s99",
+      "source_token": "9",
+      "source_translit": "yǔyán",
+      "source_upos": "NOUN",
+      "expected_input": "yuyan"
+    },
+    {
+      "id": "dev-s99-9-typo",
+      "input": "yuayn",
+      "target": "语言",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s99",
+      "source_token": "9",
+      "source_translit": "yǔyán",
+      "source_upos": "NOUN",
+      "expected_input": "yuyan"
+    },
+    {
+      "id": "dev-s99-9-typo_context",
+      "input": "yuayn",
+      "target": "语言",
+      "context_parts": [
+        [
+          "nanjing",
+          "南京"
+        ],
+        [
+          "guanhua",
+          "官话"
+        ],
+        [
+          "cengjing",
+          "曾经"
+        ],
+        [
+          "zhangqi",
+          "长期"
+        ],
+        [
+          "shi",
+          "是"
+        ],
+        [
+          "zhongguo",
+          "中国"
+        ],
+        [
+          "de",
+          "的"
+        ],
+        [
+          "guanfang",
+          "官方"
+        ]
+      ],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s99",
+      "source_token": "9",
+      "source_translit": "yǔyán",
+      "source_upos": "NOUN",
+      "expected_input": "yuyan"
+    },
+    {
+      "id": "dev-s100-13-normal",
+      "input": "guanhua",
+      "target": "官话",
+      "context_parts": [],
+      "stratum": "normal",
+      "source_sentence": "dev-s100",
+      "source_token": "13",
+      "source_translit": "guānhuà",
+      "source_upos": "NOUN",
+      "expected_input": "guanhua"
+    },
+    {
+      "id": "dev-s100-13-context",
+      "input": "guanhua",
+      "target": "官话",
+      "context_parts": [],
+      "stratum": "context",
+      "source_sentence": "dev-s100",
+      "source_token": "13",
+      "source_translit": "guānhuà",
+      "source_upos": "NOUN",
+      "expected_input": "guanhua"
+    },
+    {
+      "id": "dev-s100-13-typo",
+      "input": "guahnua",
+      "target": "官话",
+      "context_parts": [],
+      "stratum": "typo",
+      "source_sentence": "dev-s100",
+      "source_token": "13",
+      "source_translit": "guānhuà",
+      "source_upos": "NOUN",
+      "expected_input": "guanhua"
+    },
+    {
+      "id": "dev-s100-13-typo_context",
+      "input": "guahnua",
+      "target": "官话",
+      "context_parts": [],
+      "stratum": "typo_context",
+      "source_sentence": "dev-s100",
+      "source_token": "13",
+      "source_translit": "guānhuà",
+      "source_upos": "NOUN",
+      "expected_input": "guanhua"
+    }
+  ]
+}

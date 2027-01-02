@@ -1,0 +1,18 @@
+--- a/tests/bench_nova_stability.py
++++ b/tests/bench_nova_stability.py
+@@ -74,3 +74,3 @@
+     trace = hashlib.sha256()
+-    checkpoints = []
++    first_checkpoint = None
+     for session in range(2):
+@@ -136,3 +136,4 @@
+         emit(checkpoint)
+-        checkpoints.append(checkpoint)
++        if first_checkpoint is None:
++            first_checkpoint = checkpoint
+         if rounds % 10 == 0:
+@@ -145,3 +146,3 @@
+             "partial_commits": partial, "key_ms": key_summary(histogram),
+-            "first_checkpoint": checkpoints[0], "last_checkpoint": checkpoints[-1],
++            "first_checkpoint": first_checkpoint, "last_checkpoint": checkpoint,
+             "trace_sha256": trace.hexdigest()}

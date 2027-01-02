@@ -1,0 +1,73 @@
+﻿{
+    "stage":  "D:\\VibeCoding\\wenshu-ime\\stage\\WenshuIME-1.1.8",
+    "generatedAt":  "2027-01-01T01:23:13.0396933+08:00",
+    "total":  13,
+    "passed":  13,
+    "checks":  [
+                   {
+                       "Name":  "package_assert",
+                       "Ok":  true,
+                       "Detail":  "D:\\VibeCoding\\wenshu-ime\\stage\\WenshuIME-1.1.8"
+                   },
+                   {
+                       "Name":  "fresh_gpt2_in_shared_data",
+                       "Ok":  true,
+                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-8e31ef15c4514d51bf92338d3468187d\\ProgramFiles\\Wenshu\\data\\nova_lm\\gpt2.gguf"
+                   },
+                   {
+                       "Name":  "fresh_charmap_in_shared_data",
+                       "Ok":  true,
+                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-8e31ef15c4514d51bf92338d3468187d\\ProgramFiles\\Wenshu\\data\\nova_lm\\charmap.tsv"
+                   },
+                   {
+                       "Name":  "fresh_neural_in_shared_data",
+                       "Ok":  true,
+                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-8e31ef15c4514d51bf92338d3468187d\\ProgramFiles\\Wenshu\\data"
+                   },
+                   {
+                       "Name":  "fresh_user_has_no_duplicate_model",
+                       "Ok":  true,
+                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-8e31ef15c4514d51bf92338d3468187d\\AppData\\Wenshu"
+                   },
+                   {
+                       "Name":  "fresh_composition_context",
+                       "Ok":  true,
+                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-8e31ef15c4514d51bf92338d3468187d\\AppData\\Wenshu"
+                   },
+                   {
+                       "Name":  "tools_no_machine_paths",
+                       "Ok":  true,
+                       "Detail":  "hits="
+                   },
+                   {
+                       "Name":  "fresh_default_schema_order",
+                       "Ok":  true,
+                       "Detail":  "first=rime_ice"
+                   },
+                   {
+                       "Name":  "upgrade_preserves_user_dict",
+                       "Ok":  true,
+                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-8e31ef15c4514d51bf92338d3468187d\\AppData\\Wenshu\\cn_dicts\\mydict.dict.yaml"
+                   },
+                   {
+                       "Name":  "upgrade_preserves_custom_yaml",
+                       "Ok":  true,
+                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-8e31ef15c4514d51bf92338d3468187d\\AppData\\Wenshu\\rime_ice.custom.yaml"
+                   },
+                   {
+                       "Name":  "upgrade_preserves_user_yaml",
+                       "Ok":  true,
+                       "Detail":  "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-release-test-8e31ef15c4514d51bf92338d3468187d\\AppData\\Wenshu\\user.yaml"
+                   },
+                   {
+                       "Name":  "tamper_gpt2_rejected",
+                       "Ok":  true,
+                       "Detail":  "语言模型运行时 SHA-256 校验失败：nova_lm\\gpt2.gguf"
+                   },
+                   {
+                       "Name":  "tamper_lua_rejected",
+                       "Ok":  true,
+                       "Detail":  "预测 Lua 模块 SHA-256 校验失败：lua\\composition_context.lua"
+                   }
+               ]
+}

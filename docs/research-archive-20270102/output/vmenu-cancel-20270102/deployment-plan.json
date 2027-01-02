@@ -1,0 +1,54 @@
+{
+  "Created": "2027-01-02T13:32:27.6297146+08:00",
+  "Backup": "D:\\VibeCoding\\微信输入法逆向\\backup\\vmenu-host-20270102-133227",
+  "Files": [
+    {
+      "Name": "WenshuServer.exe",
+      "Source": "D:\\VibeCoding\\微信输入法逆向\\output\\vmenu-cancel-20270102\\native\\WenshuServer.exe",
+      "Target": "C:\\Program Files\\Wenshu\\WenshuServer.exe",
+      "Backup": "D:\\VibeCoding\\微信输入法逆向\\backup\\vmenu-host-20270102-133227\\WenshuServer.exe",
+      "OldHash": "E1DF70CC8107A97DDA793EC5B6CBF528A0762F7737E14751E4EA52EFB82E9BF5",
+      "NewHash": "19E818CEC6F730BB73F3B76AE09A23E15F678D8150DFCAC9F041C39EEDC1F95A"
+    },
+    {
+      "Name": "wenshu.dll",
+      "Source": "D:\\VibeCoding\\微信输入法逆向\\output\\vmenu-cancel-20270102\\native\\wenshu.dll",
+      "Target": "C:\\Program Files\\Wenshu\\wenshu.dll",
+      "Backup": "D:\\VibeCoding\\微信输入法逆向\\backup\\vmenu-host-20270102-133227\\wenshu.dll",
+      "OldHash": "7FFF63856FC1A794FE3DFF364348E808CCED59B5B779BAAB533CC50BDFCE1514",
+      "NewHash": "F1CE0CD17486BC01BFB048A6A6026A59EA8B0CD06551C7FF7FB6D5472A4024D9"
+    },
+    {
+      "Name": "wenshux64.dll",
+      "Source": "D:\\VibeCoding\\微信输入法逆向\\output\\vmenu-cancel-20270102\\native\\wenshux64.dll",
+      "Target": "C:\\Program Files\\Wenshu\\wenshux64.dll",
+      "Backup": "D:\\VibeCoding\\微信输入法逆向\\backup\\vmenu-host-20270102-133227\\wenshux64.dll",
+      "OldHash": "450F97A7229D83C454910B8794B8A2B372E90FB87C2A1CC25CA5E59452D232DA",
+      "NewHash": "528614FACD4905F3C2CB210B7577C89AEA3CE50183D51C86E09EF9A15643FAF5"
+    }
+  ],
+  "Protected": [
+    {
+      "Path": "C:\\Program Files\\Wenshu\\rime.dll",
+      "Hash": "D3F39F2B6FA2C6AD491F238D89121529553EB525EC6160B64531DC581970B165"
+    },
+    {
+      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\weasel.custom.yaml",
+      "Hash": "1A2004F59435B620D687D27D9FFD4F088A2249195C7115526BDADC104B1713D8"
+    },
+    {
+      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\build\\weasel.yaml",
+      "Hash": "7089AC5B3C19D640EB9B45B093611B19838117392C48E26D55AE2DA8CC365E90"
+    },
+    {
+      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\rime_ice.custom.yaml",
+      "Hash": "406F0EA1EE3E3FF7FAA105C1CC55922BD13944DA47A3141673BA22825993D981"
+    },
+    {
+      "Path": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu\\lua\\prediction_filter.lua",
+      "Hash": "A5AF7600988F5A7B1B6096B8793B24714CE22268936B98823C3C35E539B8FB5B"
+    }
+  ],
+  "ServerPid": 2592,
+  "Status": "backed-up-not-deployed"
+}

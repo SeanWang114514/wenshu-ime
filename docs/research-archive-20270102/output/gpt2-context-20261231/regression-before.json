@@ -1,0 +1,1585 @@
+{
+  "generated_at": "2026-12-31T15:53:31.024054+00:00",
+  "lua_source": "deployed",
+  "profile": "C:\\Users\\SeanWang\\AppData\\Local\\Temp\\wenshu-selection-regression-64dn042q\\Wenshu",
+  "dll": "C:\\Program Files\\Wenshu\\rime.dll",
+  "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b",
+  "lua_hashes": {
+    "nova_context.lua": "5359deb89383ba580aaeb93d20ee51cf03b92b1d182e51065e53dde70990d9d1",
+    "nova_bridge.lua": "b8c281c09b6c3947b507b1b7a1ee71e275ee55fbfe081c4a15555060ef7ba2b4",
+    "prediction_filter.lua": "10c30214922d75b9726f3692ab64ebd8c0f1c88d1b2a67ebdc3e3bdd680d34ee"
+  },
+  "cases": [
+    {
+      "mode": "committed",
+      "prefix_pinyin": "you",
+      "prefix": "有",
+      "input": "dian",
+      "target": "点",
+      "prefix_commit": "有",
+      "key_times_ms": [
+        26.460400000360096,
+        13.492400001268834,
+        9.799299999940558,
+        15.974399999322486
+      ],
+      "preedit": "dian",
+      "candidates": [
+        {
+          "text": "点",
+          "comment": ""
+        },
+        {
+          "text": "·",
+          "comment": ""
+        },
+        {
+          "text": "电",
+          "comment": ""
+        },
+        {
+          "text": "店",
+          "comment": ""
+        },
+        {
+          "text": "颠",
+          "comment": ""
+        },
+        {
+          "text": "典",
+          "comment": ""
+        },
+        {
+          "text": "垫",
+          "comment": ""
+        },
+        {
+          "text": "殿",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "有",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.415700ms pull=0.009700 点=96/电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/1 nodes=6 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t4\tdm\t点\u001f0",
+        "nova_tree_input": "dian",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "点",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "点",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "final_commit": "点",
+      "failures": []
+    },
+    {
+      "mode": "selected",
+      "prefix_pinyin": "you",
+      "prefix": "有",
+      "input": "dian",
+      "target": "点",
+      "key_times_ms": [
+        61.504400000558235,
+        9.61480000114534,
+        13.84200000029523,
+        59.19089999952121,
+        19.647500001156004,
+        11.66919999923266,
+        15.449599999556085
+      ],
+      "before_selection": {
+        "preedit": "youdian",
+        "candidates": [
+          {
+            "text": "you",
+            "comment": ""
+          },
+          {
+            "text": "有",
+            "comment": ""
+          },
+          {
+            "text": "又",
+            "comment": ""
+          },
+          {
+            "text": "由",
+            "comment": ""
+          },
+          {
+            "text": "友",
+            "comment": ""
+          },
+          {
+            "text": "游",
+            "comment": ""
+          },
+          {
+            "text": "右",
+            "comment": ""
+          },
+          {
+            "text": "优",
+            "comment": ""
+          }
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "10.671500ms pull=0.010300 有点=94/有电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=30 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a0\t0\t7\tybdm\t有点\u001f0",
+          "nova_tree_input": "youdian",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/top": "you",
+          "prediction/nova_text": "",
+          "prediction/pre_native_top": "you",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "3"
+        }
+      },
+      "prefix_commit": "",
+      "preedit": "有di an",
+      "candidates": [
+        {
+          "text": "堤岸",
+          "comment": ""
+        },
+        {
+          "text": "蒂安",
+          "comment": ""
+        },
+        {
+          "text": "迪安",
+          "comment": ""
+        },
+        {
+          "text": "点",
+          "comment": ""
+        },
+        {
+          "text": "·",
+          "comment": ""
+        },
+        {
+          "text": "丶",
+          "comment": ""
+        },
+        {
+          "text": "电",
+          "comment": ""
+        },
+        {
+          "text": "店",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.434700ms pull=0.009600 有点=94/有电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=31 sentences=13 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t7\tybdm\t有点\u001f0",
+        "nova_tree_input": "youdian",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "堤岸",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "堤岸",
+        "prediction/baseline_start": "3",
+        "prediction/baseline_end": "7"
+      },
+      "final_commit": "有堤岸",
+      "failures": [
+        "left context '-' != '有'",
+        "neural rerank did not run: no_candidates",
+        "tree crosses active scope: ['0a0', '0', '7']",
+        "top candidate != '点'",
+        "commit '有堤岸' != '有点'"
+      ]
+    },
+    {
+      "mode": "committed",
+      "prefix_pinyin": "ting",
+      "prefix": "停",
+      "input": "dian",
+      "target": "电",
+      "prefix_commit": "停",
+      "key_times_ms": [
+        25.468599998930586,
+        13.347999998586602,
+        9.910400000080699,
+        14.954399999624002
+      ],
+      "preedit": "dian",
+      "candidates": [
+        {
+          "text": "电",
+          "comment": ""
+        },
+        {
+          "text": "点",
+          "comment": ""
+        },
+        {
+          "text": "·",
+          "comment": ""
+        },
+        {
+          "text": "店",
+          "comment": ""
+        },
+        {
+          "text": "垫",
+          "comment": ""
+        },
+        {
+          "text": "殿",
+          "comment": ""
+        },
+        {
+          "text": "颠",
+          "comment": ""
+        },
+        {
+          "text": "奠",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "停",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.808200ms pull=0.008800 电^=99/点 flags=0a0 swaps=1 recut=0 tau=50e-3 from=0/1 nodes=6 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t4\tdm\t电\u001f",
+        "nova_tree_input": "dian",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "电",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "电",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "final_commit": "电",
+      "failures": []
+    },
+    {
+      "mode": "selected",
+      "prefix_pinyin": "ting",
+      "prefix": "停",
+      "input": "dian",
+      "target": "电",
+      "key_times_ms": [
+        51.852999999027816,
+        14.32560000102967,
+        13.84640000105719,
+        23.595500000737957,
+        38.97289999986242,
+        16.809400000056485,
+        18.723700000919052,
+        17.094599999836646
+      ],
+      "before_selection": {
+        "preedit": "tingdian",
+        "candidates": [
+          {
+            "text": "听",
+            "comment": ""
+          },
+          {
+            "text": "停",
+            "comment": ""
+          },
+          {
+            "text": "厅",
+            "comment": ""
+          },
+          {
+            "text": "挺",
+            "comment": ""
+          },
+          {
+            "text": "庭",
+            "comment": ""
+          },
+          {
+            "text": "廷",
+            "comment": ""
+          },
+          {
+            "text": "婷",
+            "comment": ""
+          },
+          {
+            "text": "亭",
+            "comment": ""
+          }
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "16.303500ms pull=0.011100 停电=92/听电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=30 sentences=12 ents=0/0 ent_ms=0+0.0008",
+          "nova_tree": "0a0\t0\t8\ttydm\t停电\u001f0",
+          "nova_tree_input": "tingdian",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/top": "听",
+          "prediction/nova_text": "",
+          "prediction/pre_native_top": "听",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "4"
+        }
+      },
+      "prefix_commit": "",
+      "preedit": "停dian",
+      "candidates": [
+        {
+          "text": "电",
+          "comment": ""
+        },
+        {
+          "text": "堤岸",
+          "comment": ""
+        },
+        {
+          "text": "蒂安",
+          "comment": ""
+        },
+        {
+          "text": "迪安",
+          "comment": ""
+        },
+        {
+          "text": "点",
+          "comment": ""
+        },
+        {
+          "text": "·",
+          "comment": ""
+        },
+        {
+          "text": "丶",
+          "comment": ""
+        },
+        {
+          "text": "店",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.105600ms pull=0.010900 停电=92/听电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=30 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t8\ttydm\t停电\u001f0",
+        "nova_tree_input": "tingdian",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "电",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "电",
+        "prediction/baseline_start": "4",
+        "prediction/baseline_end": "8"
+      },
+      "final_commit": "停电",
+      "failures": [
+        "left context '-' != '停'",
+        "neural rerank did not run: no_candidates",
+        "tree crosses active scope: ['0a0', '0', '8']"
+      ]
+    },
+    {
+      "mode": "committed",
+      "prefix_pinyin": "chang",
+      "prefix": "唱",
+      "input": "ge",
+      "target": "歌",
+      "prefix_commit": "唱",
+      "key_times_ms": [
+        31.22549999898183,
+        16.54679999955988
+      ],
+      "preedit": "ge",
+      "candidates": [
+        {
+          "text": "歌",
+          "comment": ""
+        },
+        {
+          "text": "个",
+          "comment": ""
+        },
+        {
+          "text": "哥",
+          "comment": ""
+        },
+        {
+          "text": "各",
+          "comment": ""
+        },
+        {
+          "text": "革",
+          "comment": ""
+        },
+        {
+          "text": "隔",
+          "comment": ""
+        },
+        {
+          "text": "格",
+          "comment": ""
+        },
+        {
+          "text": "戈",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "唱",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "6.296900ms pull=0.010000 歌^=96/个 flags=0a0 swaps=1 recut=0 tau=50e-3 from=0/1 nodes=4 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t2\tge\t歌\u001f",
+        "nova_tree_input": "ge",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "歌",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "歌",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "2"
+      },
+      "final_commit": "歌",
+      "failures": []
+    },
+    {
+      "mode": "selected",
+      "prefix_pinyin": "chang",
+      "prefix": "唱",
+      "input": "ge",
+      "target": "歌",
+      "key_times_ms": [
+        61.020600000119884,
+        70.7961999996769,
+        18.396699999357224,
+        16.21800000066287,
+        15.14360000146553,
+        88.99039999960223,
+        25.06609999909415
+      ],
+      "before_selection": {
+        "preedit": "changge",
+        "candidates": [
+          {
+            "text": "chang",
+            "comment": ""
+          },
+          {
+            "text": "长",
+            "comment": ""
+          },
+          {
+            "text": "常",
+            "comment": ""
+          },
+          {
+            "text": "场",
+            "comment": ""
+          },
+          {
+            "text": "唱",
+            "comment": ""
+          },
+          {
+            "text": "厂",
+            "comment": ""
+          },
+          {
+            "text": "尝",
+            "comment": ""
+          },
+          {
+            "text": "昌",
+            "comment": ""
+          }
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "23.646500ms pull=0.010800 唱歌=81/长个 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=40 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t7\tihge\t唱歌\u001f0",
+          "nova_tree_input": "changge",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/top": "chang",
+          "prediction/nova_text": "",
+          "prediction/pre_native_top": "chang",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "5"
+        }
+      },
+      "prefix_commit": "",
+      "preedit": "唱ge",
+      "candidates": [
+        {
+          "text": "歌",
+          "comment": ""
+        },
+        {
+          "text": "个",
+          "comment": ""
+        },
+        {
+          "text": "哥",
+          "comment": ""
+        },
+        {
+          "text": "各",
+          "comment": ""
+        },
+        {
+          "text": "格",
+          "comment": ""
+        },
+        {
+          "text": "革",
+          "comment": ""
+        },
+        {
+          "text": "隔",
+          "comment": ""
+        },
+        {
+          "text": "阁",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.132800ms pull=0.010500 唱歌=81/长个 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=40 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t7\tihge\t唱歌\u001f0",
+        "nova_tree_input": "changge",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "歌",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "歌",
+        "prediction/baseline_start": "5",
+        "prediction/baseline_end": "7"
+      },
+      "final_commit": "唱歌",
+      "failures": [
+        "left context '-' != '唱'",
+        "neural rerank did not run: no_candidates",
+        "tree crosses active scope: ['0a0', '0', '7']"
+      ]
+    },
+    {
+      "mode": "committed",
+      "prefix_pinyin": "yi",
+      "prefix": "一",
+      "input": "ge",
+      "target": "个",
+      "prefix_commit": "一",
+      "key_times_ms": [
+        32.41179999895394,
+        27.087500000561704
+      ],
+      "preedit": "ge",
+      "candidates": [
+        {
+          "text": "个",
+          "comment": ""
+        },
+        {
+          "text": "哥",
+          "comment": ""
+        },
+        {
+          "text": "格",
+          "comment": ""
+        },
+        {
+          "text": "各",
+          "comment": ""
+        },
+        {
+          "text": "歌",
+          "comment": ""
+        },
+        {
+          "text": "阁",
+          "comment": ""
+        },
+        {
+          "text": "革",
+          "comment": ""
+        },
+        {
+          "text": "隔",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "一",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "18.103400ms pull=0.009700 个=99/哥 flags=0a1 swaps=0 recut=0 tau=50e-3 from=1/1 nodes=14 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t2\tge\t个\u001f0",
+        "nova_tree_input": "ge",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "个",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "个",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "2"
+      },
+      "final_commit": "个",
+      "failures": []
+    },
+    {
+      "mode": "selected",
+      "prefix_pinyin": "yi",
+      "prefix": "一",
+      "input": "ge",
+      "target": "个",
+      "key_times_ms": [
+        69.72049999967567,
+        27.537599999050144,
+        53.7175000008574,
+        36.121899998761364
+      ],
+      "before_selection": {
+        "preedit": "yige",
+        "candidates": [
+          {
+            "text": "一",
+            "comment": ""
+          },
+          {
+            "text": "以",
+            "comment": ""
+          },
+          {
+            "text": "已",
+            "comment": ""
+          },
+          {
+            "text": "意",
+            "comment": ""
+          },
+          {
+            "text": "衣",
+            "comment": ""
+          },
+          {
+            "text": "亿",
+            "comment": ""
+          },
+          {
+            "text": "易",
+            "comment": ""
+          },
+          {
+            "text": "依",
+            "comment": ""
+          }
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "0.148500ms pull=0.009800 一个=99/一哥 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=25 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a1\t0\t4\tyige\t一个\u001f0",
+          "nova_tree_input": "yige",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/top": "一",
+          "prediction/nova_text": "",
+          "prediction/pre_native_top": "一",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "2"
+        }
+      },
+      "prefix_commit": "",
+      "preedit": "一ge",
+      "candidates": [
+        {
+          "text": "个",
+          "comment": ""
+        },
+        {
+          "text": "哥",
+          "comment": ""
+        },
+        {
+          "text": "各",
+          "comment": ""
+        },
+        {
+          "text": "格",
+          "comment": ""
+        },
+        {
+          "text": "歌",
+          "comment": ""
+        },
+        {
+          "text": "革",
+          "comment": ""
+        },
+        {
+          "text": "隔",
+          "comment": ""
+        },
+        {
+          "text": "阁",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.140100ms pull=0.011800 一个=99/一哥 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=25 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a1\t0\t4\tyige\t一个\u001f0",
+        "nova_tree_input": "yige",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "个",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "个",
+        "prediction/baseline_start": "2",
+        "prediction/baseline_end": "4"
+      },
+      "final_commit": "一个",
+      "failures": [
+        "left context '-' != '一'",
+        "neural rerank did not run: no_candidates",
+        "tree crosses active scope: ['0a1', '0', '4']"
+      ]
+    },
+    {
+      "mode": "committed",
+      "prefix_pinyin": "deng",
+      "prefix": "等",
+      "input": "ji",
+      "target": "级",
+      "prefix_commit": "等",
+      "key_times_ms": [
+        40.65029999947001,
+        20.106200001464458
+      ],
+      "preedit": "ji",
+      "candidates": [
+        {
+          "text": "级",
+          "comment": ""
+        },
+        {
+          "text": "技",
+          "comment": ""
+        },
+        {
+          "text": "几",
+          "comment": ""
+        },
+        {
+          "text": "机",
+          "comment": ""
+        },
+        {
+          "text": "基",
+          "comment": ""
+        },
+        {
+          "text": "集",
+          "comment": ""
+        },
+        {
+          "text": "及",
+          "comment": ""
+        },
+        {
+          "text": "记",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "等",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "6.741700ms pull=0.009600 级=56/几 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/1 nodes=4 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t2\tji\t级\u001f0",
+        "nova_tree_input": "ji",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "级",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "级",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "2"
+      },
+      "final_commit": "级",
+      "failures": []
+    },
+    {
+      "mode": "selected",
+      "prefix_pinyin": "deng",
+      "prefix": "等",
+      "input": "ji",
+      "target": "级",
+      "key_times_ms": [
+        67.36070000079053,
+        18.50219999869296,
+        9.975000000849832,
+        20.7884000010381,
+        41.238500001782086,
+        25.025599999935366
+      ],
+      "before_selection": {
+        "preedit": "dengji",
+        "candidates": [
+          {
+            "text": "等",
+            "comment": ""
+          },
+          {
+            "text": "灯",
+            "comment": ""
+          },
+          {
+            "text": "登",
+            "comment": ""
+          },
+          {
+            "text": "瞪",
+            "comment": ""
+          },
+          {
+            "text": "邓",
+            "comment": ""
+          },
+          {
+            "text": "凳",
+            "comment": ""
+          },
+          {
+            "text": "蹬",
+            "comment": ""
+          },
+          {
+            "text": "噔",
+            "comment": ""
+          }
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "0.113600ms pull=0.010400 等级=34/登记 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=28 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a1\t0\t6\tdgji\t等级\u001f0",
+          "nova_tree_input": "dengji",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/top": "等",
+          "prediction/nova_text": "",
+          "prediction/pre_native_top": "等",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "4"
+        }
+      },
+      "prefix_commit": "",
+      "preedit": "等ji",
+      "candidates": [
+        {
+          "text": "级",
+          "comment": ""
+        },
+        {
+          "text": "技",
+          "comment": ""
+        },
+        {
+          "text": "基",
+          "comment": ""
+        },
+        {
+          "text": "集",
+          "comment": ""
+        },
+        {
+          "text": "几",
+          "comment": ""
+        },
+        {
+          "text": "及",
+          "comment": ""
+        },
+        {
+          "text": "机",
+          "comment": ""
+        },
+        {
+          "text": "记",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.111800ms pull=0.010400 等级=34/登记 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=28 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t6\tdgji\t等级\u001f0",
+        "nova_tree_input": "dengji",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "级",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "级",
+        "prediction/baseline_start": "4",
+        "prediction/baseline_end": "6"
+      },
+      "final_commit": "等级",
+      "failures": [
+        "left context '-' != '等'",
+        "neural rerank did not run: no_candidates",
+        "tree crosses active scope: ['0a1', '0', '6']"
+      ]
+    },
+    {
+      "mode": "committed",
+      "prefix_pinyin": "lao",
+      "prefix": "老",
+      "input": "shi",
+      "target": "师",
+      "prefix_commit": "老",
+      "key_times_ms": [
+        36.1153000012564,
+        71.24800000019604,
+        13.071600000330363
+      ],
+      "preedit": "shi",
+      "candidates": [
+        {
+          "text": "师",
+          "comment": ""
+        },
+        {
+          "text": "是",
+          "comment": ""
+        },
+        {
+          "text": "实",
+          "comment": ""
+        },
+        {
+          "text": "式",
+          "comment": ""
+        },
+        {
+          "text": "时",
+          "comment": ""
+        },
+        {
+          "text": "十",
+          "comment": ""
+        },
+        {
+          "text": "事",
+          "comment": ""
+        },
+        {
+          "text": "使",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "老",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.138600ms pull=0.010500 师^=82/是 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/1 nodes=14 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t3\tui\t师\u001f",
+        "nova_tree_input": "shi",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "师",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "师",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "3"
+      },
+      "final_commit": "师",
+      "failures": []
+    },
+    {
+      "mode": "selected",
+      "prefix_pinyin": "lao",
+      "prefix": "老",
+      "input": "shi",
+      "target": "师",
+      "key_times_ms": [
+        68.85429999965709,
+        15.181299999312614,
+        13.55880000119214,
+        59.36680000013439,
+        52.18600000080187,
+        17.4302000013995
+      ],
+      "before_selection": {
+        "preedit": "laoshi",
+        "candidates": [
+          {
+            "text": "老",
+            "comment": ""
+          },
+          {
+            "text": "劳",
+            "comment": ""
+          },
+          {
+            "text": "牢",
+            "comment": ""
+          },
+          {
+            "text": "姥",
+            "comment": ""
+          },
+          {
+            "text": "捞",
+            "comment": ""
+          },
+          {
+            "text": "唠",
+            "comment": ""
+          },
+          {
+            "text": "佬",
+            "comment": ""
+          },
+          {
+            "text": "烙",
+            "comment": ""
+          }
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "16.975700ms pull=0.009400 老师=82/老实 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=39 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t6\tlkui\t老师\u001f",
+          "nova_tree_input": "laoshi",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/top": "老",
+          "prediction/nova_text": "",
+          "prediction/pre_native_top": "老",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "3"
+        }
+      },
+      "prefix_commit": "",
+      "preedit": "老shi",
+      "candidates": [
+        {
+          "text": "师",
+          "comment": ""
+        },
+        {
+          "text": "式",
+          "comment": ""
+        },
+        {
+          "text": "是",
+          "comment": ""
+        },
+        {
+          "text": "时",
+          "comment": ""
+        },
+        {
+          "text": "事",
+          "comment": ""
+        },
+        {
+          "text": "实",
+          "comment": ""
+        },
+        {
+          "text": "十",
+          "comment": ""
+        },
+        {
+          "text": "使",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.172000ms pull=0.009900 老师=82/老实 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=39 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t6\tlkui\t老师\u001f",
+        "nova_tree_input": "laoshi",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "师",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "师",
+        "prediction/baseline_start": "3",
+        "prediction/baseline_end": "6"
+      },
+      "final_commit": "老师",
+      "failures": [
+        "left context '-' != '老'",
+        "neural rerank did not run: no_candidates",
+        "tree crosses active scope: ['0a0', '0', '6']"
+      ]
+    },
+    {
+      "mode": "committed",
+      "prefix_pinyin": "shi",
+      "prefix": "事",
+      "input": "shi",
+      "target": "实",
+      "prefix_commit": "事",
+      "key_times_ms": [
+        38.2355000001553,
+        64.0664000002289,
+        11.805600001025596
+      ],
+      "preedit": "shi",
+      "candidates": [
+        {
+          "text": "实",
+          "comment": ""
+        },
+        {
+          "text": "是",
+          "comment": ""
+        },
+        {
+          "text": "事",
+          "comment": ""
+        },
+        {
+          "text": "时",
+          "comment": ""
+        },
+        {
+          "text": "史",
+          "comment": ""
+        },
+        {
+          "text": "使",
+          "comment": ""
+        },
+        {
+          "text": "十",
+          "comment": ""
+        },
+        {
+          "text": "失",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "事",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.117000ms pull=0.009500 实^=92/是 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/1 nodes=14 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t3\tui\t实\u001f",
+        "nova_tree_input": "shi",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "实",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "实",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "3"
+      },
+      "final_commit": "实",
+      "failures": []
+    },
+    {
+      "mode": "selected",
+      "prefix_pinyin": "shi",
+      "prefix": "事",
+      "input": "shi",
+      "target": "实",
+      "key_times_ms": [
+        62.69070000053034,
+        63.9513000005536,
+        11.636799999905634,
+        65.76800000038929,
+        77.28169999973034,
+        17.70810000016354
+      ],
+      "before_selection": {
+        "preedit": "shishi",
+        "candidates": [
+          {
+            "text": "是",
+            "comment": ""
+          },
+          {
+            "text": "时",
+            "comment": ""
+          },
+          {
+            "text": "事",
+            "comment": ""
+          },
+          {
+            "text": "实",
+            "comment": ""
+          },
+          {
+            "text": "十",
+            "comment": ""
+          },
+          {
+            "text": "师",
+            "comment": ""
+          },
+          {
+            "text": "使",
+            "comment": ""
+          },
+          {
+            "text": "屎",
+            "comment": ""
+          }
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "0.114700ms pull=0.008900 是时=26/事实 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=25 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t6\tuiui\t是时\u001f",
+          "nova_tree_input": "shishi",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/top": "是",
+          "prediction/nova_text": "",
+          "prediction/pre_native_top": "是",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "3"
+        }
+      },
+      "prefix_commit": "",
+      "preedit": "事shi",
+      "candidates": [
+        {
+          "text": "实",
+          "comment": ""
+        },
+        {
+          "text": "史",
+          "comment": ""
+        },
+        {
+          "text": "是",
+          "comment": ""
+        },
+        {
+          "text": "时",
+          "comment": ""
+        },
+        {
+          "text": "事",
+          "comment": ""
+        },
+        {
+          "text": "十",
+          "comment": ""
+        },
+        {
+          "text": "师",
+          "comment": ""
+        },
+        {
+          "text": "使",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.084400ms pull=0.009200 是时=26/事实 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=25 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t6\tuiui\t是时\u001f",
+        "nova_tree_input": "shishi",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "实",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "实",
+        "prediction/baseline_start": "3",
+        "prediction/baseline_end": "6"
+      },
+      "final_commit": "事实",
+      "failures": [
+        "left context '-' != '事'",
+        "neural rerank did not run: no_candidates",
+        "tree crosses active scope: ['0a0', '0', '6']"
+      ]
+    },
+    {
+      "mode": "committed",
+      "prefix_pinyin": "kai",
+      "prefix": "开",
+      "input": "hui",
+      "target": "会",
+      "prefix_commit": "开",
+      "key_times_ms": [
+        33.411500000511296,
+        14.27010000043083,
+        13.073100000838167
+      ],
+      "preedit": "hui",
+      "candidates": [
+        {
+          "text": "会",
+          "comment": ""
+        },
+        {
+          "text": "回",
+          "comment": ""
+        },
+        {
+          "text": "挥",
+          "comment": ""
+        },
+        {
+          "text": "灰",
+          "comment": ""
+        },
+        {
+          "text": "辉",
+          "comment": ""
+        },
+        {
+          "text": "毁",
+          "comment": ""
+        },
+        {
+          "text": "慧",
+          "comment": ""
+        },
+        {
+          "text": "惠",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "开",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.386800ms pull=0.008900 会=97/回 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/1 nodes=5 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t3\thv\t会\u001f0",
+        "nova_tree_input": "hui",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "会",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "会",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "3"
+      },
+      "final_commit": "会",
+      "failures": []
+    },
+    {
+      "mode": "selected",
+      "prefix_pinyin": "kai",
+      "prefix": "开",
+      "input": "hui",
+      "target": "会",
+      "key_times_ms": [
+        41.74039999998058,
+        9.124499998506508,
+        10.906199999226374,
+        35.25190000073053,
+        17.94540000082634,
+        9.222599999702652
+      ],
+      "before_selection": {
+        "preedit": "kaihui",
+        "candidates": [
+          {
+            "text": "开",
+            "comment": ""
+          },
+          {
+            "text": "凯",
+            "comment": ""
+          },
+          {
+            "text": "慨",
+            "comment": ""
+          },
+          {
+            "text": "铠",
+            "comment": ""
+          },
+          {
+            "text": "楷",
+            "comment": ""
+          },
+          {
+            "text": "恺",
+            "comment": ""
+          },
+          {
+            "text": "揩",
+            "comment": ""
+          },
+          {
+            "text": "锴",
+            "comment": ""
+          }
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "12.633400ms pull=0.008900 开会=96/开回 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=35 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t6\tklhv\t开会\u001f0",
+          "nova_tree_input": "kaihui",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/top": "开",
+          "prediction/nova_text": "",
+          "prediction/pre_native_top": "开",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "3"
+        }
+      },
+      "prefix_commit": "",
+      "preedit": "开hui",
+      "candidates": [
+        {
+          "text": "会",
+          "comment": ""
+        },
+        {
+          "text": "回",
+          "comment": ""
+        },
+        {
+          "text": "挥",
+          "comment": ""
+        },
+        {
+          "text": "灰",
+          "comment": ""
+        },
+        {
+          "text": "慧",
+          "comment": ""
+        },
+        {
+          "text": "辉",
+          "comment": ""
+        },
+        {
+          "text": "恢",
+          "comment": ""
+        },
+        {
+          "text": "毁",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.098100ms pull=0.009600 开会=96/开回 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=35 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t6\tklhv\t开会\u001f0",
+        "nova_tree_input": "kaihui",
+        "prediction/source": "rime",
+        "prediction/status": "no_candidates",
+        "prediction/top": "会",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "会",
+        "prediction/baseline_start": "3",
+        "prediction/baseline_end": "6"
+      },
+      "final_commit": "开会",
+      "failures": [
+        "left context '-' != '开'",
+        "neural rerank did not run: no_candidates",
+        "tree crosses active scope: ['0a0', '0', '6']"
+      ]
+    },
+    {
+      "preedit": "dian",
+      "candidates": [
+        {
+          "text": "点",
+          "comment": ""
+        },
+        {
+          "text": "电",
+          "comment": ""
+        },
+        {
+          "text": "·",
+          "comment": ""
+        },
+        {
+          "text": "店",
+          "comment": ""
+        },
+        {
+          "text": "典",
+          "comment": ""
+        },
+        {
+          "text": "殿",
+          "comment": ""
+        },
+        {
+          "text": "丶",
+          "comment": ""
+        },
+        {
+          "text": "垫",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "8.490900ms pull=0.009100 电^=57/点 flags=0a0 swaps=1 recut=0 tau=50e-3 from=0/1 nodes=5 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t4\tdm\t电\u001f",
+        "nova_tree_input": "dian",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "点",
+        "prediction/nova_text": "电",
+        "prediction/pre_native_top": "点",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "mode": "fresh-session",
+      "failures": []
+    }
+  ],
+  "passed": 9,
+  "total": 17
+}

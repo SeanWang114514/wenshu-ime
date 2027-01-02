@@ -1,0 +1,521 @@
+{
+  "variant": "full",
+  "lua_source": "deployed",
+  "dll_sha256": "d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165",
+  "memory": {
+    "used_pct": 52.74,
+    "total_mb": 16102.0,
+    "avail_mb": 7610.5
+  },
+  "lua_hashes": {
+    "autocap_filter.lua": "8b1cb8d836d0e544cc63278f31ab0c6e32a877083972535aa88049b4a6b37663",
+    "calc_translator.lua": "590aab2de4527e9c0832f872d676b8951871104b29b95f258392269cc9e1e4ee",
+    "cn_en_spacer.lua": "5e90e53872c749c7ab212dce8a741a09db4c9fe3c96e7746e7c847723e79cf62",
+    "composition_context.lua": "a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb",
+    "convert_ar_num_to_zh.lua": "858f0fad1b9d2fbe1f065f1015e32699ec32e174bb14d80ba88c45614ad616f0",
+    "corrector.lua": "e9d7a25a1f71473d5e0b7195a1b190ff96d0ad12f4f7bcddcf1df41fa835e051",
+    "date_translator.lua": "025de762f549b2b1a922f695a0f6b196824092455090a6e143c3d4c15ba56712",
+    "debuger.lua": "833af467f40a6c84332788ae0e8ab18b761da5d81972b6f35492f5ec6ce15a65",
+    "en_gate.lua": "190ce22252a0cd8c5f8607fac63da92490e6bd7b062827d9ff6964da1dbc19e1",
+    "en_spacer.lua": "8bcda9df7bff13a69d429fc4119db3532a7aeb2360dbc0a401937f2c3c6231d4",
+    "force_gc.lua": "bdffdf8342eb2167343de3a3cc5529ccfdde13afc0ea0dac3f917419eba0f382",
+    "fuzzy_filter.lua": "790f684d08bd0786a008469da43202973a9ce5700cf9891ebee7e6da7dc04c26",
+    "grid_guard.lua": "590c12e19b1f9f7be9550af0d409cd072bd3704e6d84b49b0e40c09f4b39af54",
+    "is_in_user_dict.lua": "78c0c16daa3fdfba6de0d358487e4377277d2245f536807c363610d8a954c7f7",
+    "long_word_filter.lua": "f024cec6fe1a0e3396eac7450dc41f8e6df13c6735ba64615778e3416dcfcd81",
+    "lua_menu.lua": "605582433fc6f5b4ced3ef2b00df21d2c6e30d0d727a0fd9013775034f0b3a75",
+    "lunar.lua": "27e7c5bfa1e872e4e03a7218a3f7e8c02aab41eafe043e96a6f376b6cddc134c",
+    "menu_filter.lua": "f7b020319e7dbe30fee6e0a1548cadfb6685230d9ee9375f95e390bb1fd6fa87",
+    "menu_processor.lua": "6e2c4fe40e05d512413ffe6b09fae23dd75d7a2530f0764e135b8f736a28465b",
+    "nova_badge.lua": "85ffd126cef45290b377be4c9a51c328ac9d198faadb47b8702f68dc498e634a",
+    "nova_bridge.lua": "76347efb47bae00d046a5e60c9d742f0909c3bda112110147dfa542d47f9b011",
+    "nova_bridge_keys.lua": "05f775f78109a31edebe54debd344be9223776dfe2977460dbe1ace47d9e4a05",
+    "nova_bridge_table.lua": "77ac565bbd21c0609f2a4118bd701d13150c046b38b0731ba7a8cbb4bc9433c4",
+    "nova_common_chars.lua": "40a393c668194a5081a25a98ca81a58f88b5f6353fa2fd5c3519515cca46e513",
+    "nova_context.lua": "8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804",
+    "nova_probe.lua": "0f5a57083ae9e76acde0097325589aeab811f39ca237237acd48c8c8f46eb6f0",
+    "nova_tree_dump.lua": "65157ba4855424062312510e3e016f3b6e2d211b64c56dcce0a336934a401efb",
+    "nova_weight.lua": "3af38d2f16915489b2077df764a14fb863cf0edf9cf0881d05ab1eebddcb3ce8",
+    "number_translator.lua": "2855c8fe23631d5951ece17759dbf24563d21a3156cbd2a579395daa354eb207",
+    "num_live_data.lua": "54ab0ff69f63c252d2cee6eb6de150ca039b878e6651ebd8f448e69f00371a37",
+    "num_live_proc.lua": "64d0bfd96c1c636d2a7ac39bed477815f1785a9ea274d7a573eeab594ad7cd95",
+    "num_live_trans.lua": "2355505cba84409f9ec232a6f0847ded5fc7a6639787591f7e0781e4ae1a7975",
+    "personal_rank.lua": "2dddb4769bacb4628c284c3967fa699613d5f0ce259f1cc408bd0b8f0aeb95d4",
+    "phrase_first.lua": "6fbe7b9aeb08c22c0e6d28cc8582a785a85b8653ee03c0fd6b11913d442db008",
+    "pin_cand_filter.lua": "dd0ec19f59555aec51738f36625137ab1ee906ad2002f5051123f17cc8901953",
+    "prediction_capture.lua": "894fa88cbd693411fa75d658031acd959a81b2d9e6e45061cd34eea3d8d638b3",
+    "prediction_filter.lua": "e8307c85ef418ad2fefb78a5ab3868c880622c4825aa245ffa912ce799deb7fc",
+    "predict_filter.lua": "34253ed41e3f5fd2be459f00bd564239c0479276f0d0d5225695d7869af5fafb",
+    "reduce_english_filter.lua": "4563bf36bb0df9ab940d2f95ea4cab538664d9674b2827e4785233f52391a75f",
+    "search.lua": "30d4619ab5c636185d5ea28d8ed5f3a7b56292112905096bcd76e717b757bf82",
+    "select_character.lua": "51e9975cf23ef42845c763957532b0ca1c8241713204457bb0497db98dbc610e",
+    "smart_pinyin.lua": "22c49a256b7c7bf70b847bbc41335e34db600a9508b9b8ee8f44aead4c3a6fd2",
+    "smart_punct.lua": "ded3a1c306df06044e396f333b4a644818a20f7f8be0bf8ef37f448424e856ef",
+    "smart_punct_filter.lua": "db1839bdb3ecc27cc96f1268bd613cdd87930dab58f4d739bbc1a1e39c8e1b7e",
+    "symbol_gate.lua": "c6c740882f58eeba3ea45e4fb7ab62e021bdb4cbe8069a77dc5c54fc89fa0736",
+    "t9_preedit.lua": "9b69b73950ce23fb2e225263bcf19792cf2faa28a42162fcb6c2c11416123a53",
+    "unicode.lua": "ce41d6f27703c78f3fcb814a08af6307a2b9b0c97e63e9fc3cafb1c65befaa7d",
+    "uuid.lua": "85a950bc871096f4f70bc1f935540f01944536a7e818d30c5eb3d0a71a7900e2",
+    "u_fallback.lua": "07f80e052e227dbc7872536a4d0094585634428f397dd46b9f7b24fb1df2bfdc",
+    "vmenu_core.lua": "ca9797d6a2eb912325ba2b48d317f491b6c7e53f13aa2f6f11de17dad0c9b330",
+    "vmenu_symbols.lua": "4fd3767cbeb9f9230a269d89a809a5d992422c340335592b582d51724af52e3b",
+    "v_filter.lua": "3d1f9a1cda532e0c0eab9b774d727ab37c2a9e468e1219407c5c8fadb964b2e5",
+    "wenshu_pin.lua": "67bf821498b671ebbfdb9af429443a5d1e5d4cab7aac4502b7e803ceee968fe0",
+    "wenshu_presentation.lua": "4f7bb08f2ca8c70a2434b06b36bc34eece578f32350251a851cfad73bae218c9",
+    "zz_tail.lua": "7c77db03a362b212483c6813a62857c2786e2e466a38ead365f8f2713ebf0059"
+  },
+  "dataset_sha256": "4ad1124bb02104acbdb2cc4a7561f6830d8ebd29ee6412ed1f7348164f8fc451",
+  "cases": [
+    {
+      "id": "fault-reported-tail",
+      "input": "zhongzhihefasong",
+      "fault_sentence": "终止合法送",
+      "target": "终止和发送",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        69.65480000008029,
+        59.04039999995803,
+        14.287399999830086,
+        21.12719999968249,
+        2.6463000003786874,
+        75.97740000028352,
+        90.87749999980588,
+        29.72749999980806,
+        110.26850000007471,
+        26.142199999867444,
+        105.12719999996989,
+        19.90639999985433,
+        104.57399999995687,
+        59.17410000029122,
+        29.176400000324065,
+        29.403300000012678
+      ],
+      "actual_input": "zhongzhihefasong",
+      "preedit": "zhong zhi he fa song",
+      "candidates": [
+        {
+          "text": "终止合法送",
+          "comment": ""
+        },
+        {
+          "text": "中止合法送",
+          "comment": ""
+        },
+        {
+          "text": "种植合法送",
+          "comment": ""
+        },
+        {
+          "text": "中指合法送",
+          "comment": ""
+        },
+        {
+          "text": "中职合法送",
+          "comment": ""
+        },
+        {
+          "text": "种植",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        },
+        {
+          "text": "中止",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "13.252900ms pull=0.009300 中止合^=31/中之和 发送=50/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=5/5 nodes=98 sentences=13 ents=0/0 ent_ms=0.0023+1.3388",
+        "nova_tree": "0a0\t0\t10\tvsvihe\t中止合\u001f\n0a0\t10\t16\tfass\t发送\u001f0",
+        "nova_tree_input": "zhongzhihefasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "终止合法送",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "终止合法送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "16"
+      },
+      "trace": "\n终止合法送\t-28.145506381989\n种植合法送\t-31.325592041016\n中止合法送\t-29.405866622925\n中指合法送\t-31.268616676331\n中职合法送\t-34.833008289337",
+      "trace_empty": "",
+      "baseline": "终止合法送",
+      "pre_native_tree": "0a0\t0\t10\tvsvihe\t中之和\u001f0\t种植\u001f16\t中\u001f17\n0a0\t10\t16\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "中制衡发送\n中志恒发送\n种制衡发送\n种志恒发送\n重制衡发送\n重志恒发送\n终制衡发送\n终志恒发送",
+      "pool": "终止合法送|sentence|0|16|zhong zhi he fa song|\n种植|phrase|0|8|zhong zhi|\n终止|phrase|0|8|zhong zhi|\n中止|phrase|0|8|zhong zhi|\n中指|phrase|0|8|zhong zhi|\n中职|phrase|0|8|zhong zhi|\n中置|phrase|0|8|zhong zhi|\n中直|phrase|0|8|zhong zhi|\n终值|phrase|0|8|zhong zhi|\n终至|phrase|0|8|zhong zhi|\n中值|phrase|0|8|zhong zhi|\n中智|phrase|0|8|zhong zhi|",
+      "rank": null,
+      "top1": false,
+      "final_commit": "终止合法送",
+      "remaining": ""
+    },
+    {
+      "id": "fault-reported-context",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "zhongzhihefasong",
+      "fault_sentence": "终止合法送",
+      "target": "终止和发送",
+      "variant": "full",
+      "context_committed": "请",
+      "key_times_ms": [
+        34.97169999991456,
+        65.08089999988442,
+        10.035699999662029,
+        7.929500000045664,
+        2.6077999996232393,
+        73.62629999988712,
+        89.23929999991742,
+        26.816800000233343,
+        118.0357999996886,
+        50.69950000006429,
+        111.0979000000043,
+        32.71110000014232,
+        103.87270000001081,
+        67.33649999978297,
+        28.856200000063836,
+        22.29089999991629
+      ],
+      "actual_input": "zhongzhihefasong",
+      "preedit": "zhong zhi he fa song",
+      "candidates": [
+        {
+          "text": "终止合法送",
+          "comment": ""
+        },
+        {
+          "text": "中止合法送",
+          "comment": ""
+        },
+        {
+          "text": "种植合法送",
+          "comment": ""
+        },
+        {
+          "text": "中指合法送",
+          "comment": ""
+        },
+        {
+          "text": "中职合法送",
+          "comment": ""
+        },
+        {
+          "text": "种植",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        },
+        {
+          "text": "中止",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.620400ms pull=0.008700 终止和^=54/中之和 发送=96/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=5/5 nodes=109 sentences=13 ents=0/0 ent_ms=0.0007+0.0308",
+        "nova_tree": "0a0\t0\t10\tvsvihe\t终止和\u001f\n0a0\t10\t16\tfass\t发送\u001f0",
+        "nova_tree_input": "zhongzhihefasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "终止合法送",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "终止合法送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "16"
+      },
+      "trace": "请\n终止合法送\t-26.173346161842\n种植合法送\t-31.232402086258\n中止合法送\t-29.796847581863\n中指合法送\t-32.387742042542\n中职合法送\t-35.991649627686",
+      "trace_empty": "",
+      "baseline": "终止合法送",
+      "pre_native_tree": "0a0\t0\t10\tvsvihe\t中之和\u001f0\t种植\u001f16\t中\u001f17\n0a0\t10\t16\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "中制衡发送\n中志恒发送\n种制衡发送\n种志恒发送\n重制衡发送\n重志恒发送\n终制衡发送\n终志恒发送",
+      "pool": "终止合法送|sentence|0|16|zhong zhi he fa song|\n种植|phrase|0|8|zhong zhi|\n终止|phrase|0|8|zhong zhi|\n中止|phrase|0|8|zhong zhi|\n中指|phrase|0|8|zhong zhi|\n中职|phrase|0|8|zhong zhi|\n中置|phrase|0|8|zhong zhi|\n中直|phrase|0|8|zhong zhi|\n终值|phrase|0|8|zhong zhi|\n终至|phrase|0|8|zhong zhi|\n中值|phrase|0|8|zhong zhi|\n中智|phrase|0|8|zhong zhi|",
+      "rank": null,
+      "top1": false,
+      "final_commit": "终止合法送",
+      "remaining": ""
+    },
+    {
+      "id": "fault-cancel-save",
+      "input": "quxiaohebaocun",
+      "fault_sentence": "取消合包村",
+      "target": "取消和保存",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        59.109799999987445,
+        12.534299999970244,
+        43.00080000029993,
+        16.614900000149646,
+        13.773399999990943,
+        8.572300000196265,
+        59.47080000032656,
+        16.79839999997057,
+        49.291599999833124,
+        33.08100000003833,
+        29.904399999850284,
+        49.898599999778526,
+        39.11259999995309,
+        30.372499999884894
+      ],
+      "actual_input": "quxiaohebaocun",
+      "preedit": "qu xiao he bao cun",
+      "candidates": [
+        {
+          "text": "取消合包村",
+          "comment": ""
+        },
+        {
+          "text": "取笑合包村",
+          "comment": ""
+        },
+        {
+          "text": "取消",
+          "comment": ""
+        },
+        {
+          "text": "取笑",
+          "comment": ""
+        },
+        {
+          "text": "取下",
+          "comment": ""
+        },
+        {
+          "text": "屈膝",
+          "comment": ""
+        },
+        {
+          "text": "去洗",
+          "comment": ""
+        },
+        {
+          "text": "区系",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "14.005700ms pull=0.009800 取消和^=99/去小河 保存=98/报存 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=4/5 nodes=64 sentences=13 ents=0/0 ent_ms=0.002+0.3496",
+        "nova_tree": "0a0\t0\t8\tquxche\t取消和\u001f\n0a0\t8\t14\tbkcp\t保存\u001f0",
+        "nova_tree_input": "quxiaohebaocun",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "取消合包村",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "取消合包村",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "14"
+      },
+      "trace": "\n取消合包村\t-35.766468763351\n取笑合包村\t-42.167046546936",
+      "trace_empty": "",
+      "baseline": "取消合包村",
+      "pre_native_tree": "0a0\t0\t8\tquxche\t去小河\u001f0\t取消\u001f50\t去\u001f17\n0a0\t8\t14\tbkcp\t保存\u001f0\t包村\u001f49\t保\u001f16",
+      "decode_paths": "群小和保存\n群小和包村\n群小河保存\n群小盒保存\n群小鹤保存\n群萧何保存\n群小核保存\n群洨河保存",
+      "pool": "取消合包村|sentence|0|14|qu xiao he bao cun|\n取消|phrase|0|6|qu xiao|\n取笑|phrase|0|6|qu xiao|\n取下|phrase|0|5|qu xia|\n屈膝|phrase|0|4|qu xi|\n去洗|phrase|0|4|qu xi|\n区系|phrase|0|4|qu xi|\n曲膝|phrase|0|4|qu xi|\n去吸|phrase|0|4|qu xi|\n取息|phrase|0|4|qu xi|\n去|phrase|0|2|qu|\n取|phrase|0|2|qu|",
+      "rank": null,
+      "top1": false,
+      "final_commit": "取消合包村",
+      "remaining": ""
+    },
+    {
+      "id": "fault-delete-submit",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "shanchuhetijiao",
+      "fault_sentence": "删除合体交",
+      "target": "删除和提交",
+      "variant": "full",
+      "context_committed": "请",
+      "key_times_ms": [
+        31.415500000093743,
+        54.988699999739765,
+        20.641400000386056,
+        15.514599999733036,
+        89.18010000024879,
+        104.05420000006416,
+        37.37239999964004,
+        107.73129999961384,
+        26.620399999956135,
+        94.55780000007508,
+        32.76710000000094,
+        116.35040000010122,
+        23.87640000006286,
+        50.48020000003817,
+        28.673499999968044
+      ],
+      "actual_input": "shanchuhetijiao",
+      "preedit": "shan chu he ti jiao",
+      "candidates": [
+        {
+          "text": "删除合体交",
+          "comment": ""
+        },
+        {
+          "text": "善处合体交",
+          "comment": ""
+        },
+        {
+          "text": "闪出合体交",
+          "comment": ""
+        },
+        {
+          "text": "芟除合体交",
+          "comment": ""
+        },
+        {
+          "text": "删除",
+          "comment": ""
+        },
+        {
+          "text": "闪出",
+          "comment": ""
+        },
+        {
+          "text": "善处",
+          "comment": ""
+        },
+        {
+          "text": "芟除",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.148300ms pull=0.009800 删除=100 和提交=97/和踢脚 flags=0sa3,0a0 swaps=0 recut=0 tau=50e-3 from=4/5 nodes=98 sentences=12 ents=0/0 ent_ms=0.0015+0.4453",
+        "nova_tree": "0sa3\t0\t7\tujiu\t删除\u001f0\n0a0\t7\t15\thetijc\t和提交\u001f0",
+        "nova_tree_input": "shanchuhetijiao",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "删除合体交",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "删除合体交",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "15"
+      },
+      "trace": "请\n删除合体交\t-30.502193450928\n闪出合体交\t-37.361729621887\n善处合体交\t-37.040908813477\n芟除合体交\t-46.725179672241",
+      "trace_empty": "",
+      "baseline": "删除合体交",
+      "pre_native_tree": "0sa3\t0\t7\tujiu\t删除\u001f0\t闪出\u001f24\t善处\u001f24\t芟除\u001f24\t山\u001f16\n0a0\t7\t15\thetijc\t和提交\u001f0\t合体\u001f25\t和\u001f17",
+      "decode_paths": "和提交\n和踢脚\n和啼叫\n合体叫\n赫梯叫\n合题叫\n核体叫\n何提交",
+      "pool": "删除合体交|sentence|0|15|shan chu he ti jiao|\n删除|phrase|0|7|shan chu|\n闪出|phrase|0|7|shan chu|\n善处|phrase|0|7|shan chu|\n芟除|phrase|0|7|shan chu|\n山|phrase|0|4|shan|\n删|phrase|0|4|shan|\n闪|phrase|0|4|shan|\n善|phrase|0|4|shan|\n扇|phrase|0|4|shan|\n衫|phrase|0|4|shan|\n珊|phrase|0|4|shan|",
+      "rank": null,
+      "top1": false,
+      "final_commit": "删除合体交",
+      "remaining": ""
+    },
+    {
+      "id": "fault-review-send",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "shenhehefasong",
+      "fault_sentence": "审核合法送",
+      "target": "审核和发送",
+      "variant": "full",
+      "context_committed": "请",
+      "key_times_ms": [
+        33.83660000008604,
+        55.71199999985765,
+        14.895300000262068,
+        15.293899999960558,
+        83.74890000004598,
+        32.90719999995417,
+        66.07269999994969,
+        20.14389999976629,
+        103.6923999999999,
+        24.357600000257662,
+        148.01020000004428,
+        41.3061999997808,
+        30.606599999828177,
+        21.262899999783258
+      ],
+      "actual_input": "shenhehefasong",
+      "preedit": "shen he he fa song",
+      "candidates": [
+        {
+          "text": "审核合法送",
+          "comment": ""
+        },
+        {
+          "text": "深河合法送",
+          "comment": ""
+        },
+        {
+          "text": "深壑合法送",
+          "comment": ""
+        },
+        {
+          "text": "审核",
+          "comment": ""
+        },
+        {
+          "text": "深壑",
+          "comment": ""
+        },
+        {
+          "text": "深河",
+          "comment": ""
+        },
+        {
+          "text": "神",
+          "comment": ""
+        },
+        {
+          "text": "深",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "7.477400ms pull=0.009300 审核和^=95/神呵呵 发送=95/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=5/5 nodes=108 sentences=13 ents=0/0 ent_ms=0.0012+0.0258",
+        "nova_tree": "0a0\t0\t8\tufhehe\t审核和\u001f\n0a0\t8\t14\tfass\t发送\u001f0",
+        "nova_tree_input": "shenhehefasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "审核合法送",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "审核合法送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "14"
+      },
+      "trace": "请\n审核合法送\t-29.644626796246\n深壑合法送\t-45.797909259796\n深河合法送\t-40.207530021667",
+      "trace_empty": "",
+      "baseline": "审核合法送",
+      "pre_native_tree": "0a0\t0\t8\tufhehe\t神呵呵\u001f0\t审核\u001f33\t神\u001f17\n0a0\t8\t14\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "深黑和发送\n神黑河发送\n神黑盒发送\n神黑褐发送\n深黑河发送\n深黑盒发送\n深黑褐发送\n深黑何发送",
+      "pool": "审核合法送|sentence|0|14|shen he he fa song|\n审核|phrase|0|6|shen he|\n深壑|phrase|0|6|shen he|\n深河|phrase|0|6|shen he|\n神|phrase|0|4|shen|\n深|phrase|0|4|shen|\n身|phrase|0|4|shen|\n甚|phrase|0|4|shen|\n什|phrase|0|4|shen|\n伸|phrase|0|4|shen|\n沈|phrase|0|4|shen|\n审|phrase|0|4|shen|",
+      "rank": null,
+      "top1": false,
+      "final_commit": "审核合法送",
+      "remaining": ""
+    }
+  ],
+  "top1": 0,
+  "errors": 0,
+  "total": 5
+}

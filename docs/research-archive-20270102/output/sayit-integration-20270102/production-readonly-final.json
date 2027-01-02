@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2027-01-02T13:37:38.4449980+08:00",
+  "deployedByThisTask": false,
+  "processes": [
+    {
+      "name": "SayIt",
+      "pid": 3504,
+      "path": "D:\\软件\\say-it\\SayIt.exe",
+      "startTime": "2027-01-02T09:57:07.2057560+08:00"
+    },
+    {
+      "name": "WenshuServer",
+      "pid": 2100,
+      "path": "C:\\Program Files\\Wenshu\\WenshuServer.exe",
+      "startTime": "2027-01-02T13:34:01.4730894+08:00"
+    }
+  ],
+  "installedFiles": [
+    {
+      "path": "C:\\Program Files\\Wenshu\\rime.dll",
+      "sha256": "d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165"
+    },
+    {
+      "path": "C:\\Program Files\\Wenshu\\WenshuServer.exe",
+      "sha256": "19e818cec6f730bb73f3b76ae09a23e15f678d8150dfcac9f041c39eedc1f95a"
+    }
+  ],
+  "note": "Read-only snapshot. No production process was stopped or replaced."
+}

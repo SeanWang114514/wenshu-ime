@@ -1,0 +1,88 @@
+﻿{
+  "schemaVersion": 1,
+  "release": {
+    "repository": "SeanWang114514/wenshu-ime",
+    "tag": "v0.17.4.53-wenshu",
+    "asset": "wenshu-ime-0.17.4.53-installer.exe",
+    "url": "https://github.com/SeanWang114514/wenshu-ime/releases/download/v0.17.4.53-wenshu/wenshu-ime-0.17.4.53-installer.exe",
+    "sizeBytes": 29194428,
+    "sha256": "80b5a181ad1a75423329a0c0c866b7278ed0b30bb42941b5eeecab67e8454904",
+    "targetArchitecture": "x64",
+    "container": "NSIS 3 Unicode"
+  },
+  "archiveChecks": {
+    "contains": [
+      "profile/VMenuSettings.exe",
+      "profile/rime_ice.schema.yaml",
+      "weaselx64.dll",
+      "WeaselSetup.exe",
+      "WeaselServer.exe",
+      "rime.dll"
+    ],
+    "doesNotContain": [
+      "llama-server.exe",
+      "Qwen3-ASR-0.6B-Q8_0.gguf",
+      "mmproj-Qwen3-ASR-0.6B-Q8_0.gguf"
+    ]
+  },
+  "firstpartyTools": {
+    "note": "Expected SHA-256 of the freshly compiled first-party tools. build-package.ps1 refuses to package a stale build. Update when intentionally rebuilding from reviewed source.",
+    "VMenuSettings.exe": "b46a1290418521d0b78933b6fe8051da05c78a4ed8fa01f2c011870184f4c06d",
+    "wenshu-tray.exe": "708055d70d55f212abc2b0cd1c819031c131dba573b86503c44fb15b46ac4f1a"
+  },
+  "sayIt": {
+    "asset": "SayIt_2.2.7_x64-setup.exe",
+    "sizeBytes": 38908859,
+    "sha256": "550c0f907eb300b7a3290a6382a60640a0cec5ecb5ac4afde1eac9f661a72ba1",
+    "license": "GPL-3.0-only (upstream henjicc/say-it LICENSE)",
+    "helpers": {
+      "配置SayIt.ps1": "2669fd8e3d621bc4db8c014e9f93ecfc408400055d4ad7a44da9489ade0fc936",
+      "配置SayIt.bat": "1324dac0e79766fc65a5823d2d2a37512d52225ec8823c3729312a9f643ed0ed"
+    },
+    "note": "官方安装包 payload 只在 stage/zip 中；安装时校验哈希后静默安装，helper 复制到 ProgramFiles/Wenshu/sayit。不修改 SayIt 运行中的状态或令牌。"
+  },
+  "notes": [
+    "Hash and byte count read from GitHub release metadata and verified on a local download.",
+    "Archive inventory inspected with 7-Zip; archive membership is not a clean-machine installation test."
+  ],
+  "localVendor": {
+    "archive": {
+      "path": "download/wenshu-ime-binaries.zip",
+      "sizeBytes": 2433108,
+      "sha256": "22689ab0deeacf5965eb8e487fd6d31743ece7e5cf1df8344840167e581167fb"
+    },
+    "files": [
+      {
+        "path": "tools/branded-bin/wenshu.dll",
+        "sizeBytes": 1057792,
+        "sha256": "7fff63856fc1a794fe3dff364348e808cced59b5b779baab533cc50bdfce1514"
+      },
+      {
+        "path": "tools/branded-bin/WenshuDeployer.exe",
+        "sizeBytes": 681984,
+        "sha256": "438ea80920588771387ac014f48b598901abe323ec9b48991364c9f9a20ab81c"
+      },
+      {
+        "path": "tools/branded-bin/WenshuServer.exe",
+        "sizeBytes": 2774016,
+        "sha256": "e1df70cc8107a97dda793ec5b6cbf528a0762f7737e14751e4ea52efb82e9bf5"
+      },
+      {
+        "path": "tools/branded-bin/WenshuSetup.exe",
+        "sizeBytes": 277504,
+        "sha256": "c0baf515238fd23169ac004b01c65d3a58ab058f5ed243f65769574c3fd7ab18"
+      },
+      {
+        "path": "tools/branded-bin/wenshux64.dll",
+        "sizeBytes": 1197568,
+        "sha256": "450f97a7229d83c454910b8794b8a2b372e90fb87c2a1cc25ca5e59452d232da"
+      },
+      {
+        "path": "download/rime-userfreq.dll",
+        "sizeBytes": 5388288,
+        "sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b"
+      }
+    ],
+    "provenance": "CI40 run 52076533097 commit f79525ce772e012098cccb6ac64aa85db7f98604 for branded Windows binaries; rime-userfreq.dll from nova-rime-build CI run 52094991387 commit 8507d5662f55053a7dc2a923df8c6131bac74e9c (KV reuse + batched user_freq save)."
+  }
+}

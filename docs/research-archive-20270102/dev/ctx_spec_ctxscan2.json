@@ -1,0 +1,31 @@
+{"cases": [
+  {"id": "jieshi_yixiaba", "context": [["jieshiyixiaba", null]], "input": "jieshi"},
+  {"id": "jieshi_nijieshiqingchu", "context": [["nijieshiqingchu", null]], "input": "jieshi"},
+  {"id": "jieshi_yanshi", "context": [["jieshijiushiyanshi", null]], "input": "jieshi"},
+  {"id": "jieshi_nijieshiyixia", "context": [["nijieshiyixia", null]], "input": "jieshi"},
+  {"id": "jieshi_nidejieshiwo", "context": [["nidejieshiwo", null]], "input": "jieshi"},
+  {"id": "jieshi_zhegejieshiwo", "context": [["zhegejieshiwo", null]], "input": "jieshi"},
+  {"id": "jieshi_budui", "context": [["zhegejieshibudui", null]], "input": "jieshi"},
+  {"id": "jieshi_guo", "context": [["meiyoujieshiguo", null]], "input": "jieshi"},
+  {"id": "jieshi_zhege", "context": [["nengjieshizhege", null]], "input": "jieshi"},
+  {"id": "jieshi_zhege2", "context": [["jieshizhege", null]], "input": "jieshi"},
+
+  {"id": "yiyi_buda", "context": [["yiyibuda", null]], "input": "yiyi"},
+  {"id": "yiyi_shishenme", "context": [["yiyishishenme", null]], "input": "yiyi"},
+  {"id": "yiyi_zaiyu", "context": [["yiyizaiyu", null]], "input": "yiyi"},
+  {"id": "yiyi_zhongda", "context": [["yiyizhongda", null]], "input": "yiyi"},
+  {"id": "yiyi_de", "context": [["henyiyide", null]], "input": "yiyi"},
+  {"id": "yiyi_youde", "context": [["youyiyide", null]], "input": "yiyi"},
+
+  {"id": "yiyang_dedongxi", "context": [["yiyangdedongxi", null]], "input": "yiyang"},
+  {"id": "yiyang_de", "context": [["yiyangde", null]], "input": "yiyang"},
+  {"id": "yiyang_a", "context": [["douyiyanga", null]], "input": "yiyang"},
+  {"id": "yiyang_yiyang", "context": [["yiyangyiyang", null]], "input": "yiyang"},
+  {"id": "yiyang_keyi", "context": [["yiyangkeyi", null]], "input": "yiyang"},
+
+  {"id": "shishi_jiushizheyang", "context": [["shishijiushizheyang", null]], "input": "shishi"},
+  {"id": "shishi_jiushiruci", "context": [["shishijiushiruci", null]], "input": "shishi"},
+  {"id": "shishi_zhengming", "context": [["shishizhengming", null]], "input": "shishi"},
+  {"id": "shishi_bingfei", "context": [["shishibingfeiruci", null]], "input": "shishi"},
+  {"id": "shishi_shangjiushi", "context": [["shishishangjiushi", null]], "input": "shishi"}
+]}

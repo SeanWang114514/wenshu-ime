@@ -1,0 +1,24 @@
+{
+  "state": "disabled",
+  "checks": [
+    {
+      "nova_topn_status": "disabled",
+      "nova_lm_ready": "",
+      "nova_topn": "",
+      "nova_topn_input": "",
+      "nova_topn_start": "",
+      "nova_topn_end": "",
+      "prediction/nova_added": "0",
+      "candidates": [
+        "本季输入法",
+        "本级输入法",
+        "本集输入法",
+        "本技术入法",
+        "本机输入法",
+        "本技术",
+        "本季",
+        "本集"
+      ]
+    }
+  ]
+}

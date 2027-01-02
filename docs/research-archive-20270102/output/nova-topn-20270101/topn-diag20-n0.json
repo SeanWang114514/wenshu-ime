@@ -1,0 +1,3408 @@
+{
+  "meta": {
+    "generated_at": "2027-01-01T10:12:01.383979+00:00",
+    "dll": {
+      "path": "D:\\wenshu-native-topn\\src\\librime\\dist\\lib\\rime.dll",
+      "sha256": "f44126234685034ceee34cd6b4c6e13b3f3c79d5290540af5d6c6eb24694462e",
+      "size": 5402624
+    },
+    "profile_source": "C:\\Users\\SeanWang\\AppData\\Roaming\\Wenshu",
+    "warmup_sessions": 0,
+    "lua_source": "repo",
+    "variants": [
+      "full"
+    ],
+    "datasets": {
+      "fusion_diagnostics": {
+        "path": "D:\\VibeCoding\\wenshu-ime\\tests\\data\\prediction_fusion_diagnostics.json",
+        "cases": 12
+      },
+      "fusion_holdout": {
+        "path": "D:\\VibeCoding\\wenshu-ime\\tests\\data\\prediction_fusion_holdout.json",
+        "cases": 8
+      }
+    },
+    "overrides": {
+      "nova_lm/model": "D:/VibeCoding/wenshu-ime/dev/temp/deploy-20261220/pkg-1.1.3/user/nova_lm/gpt2.gguf",
+      "nova_lm/top_candidates": 0
+    },
+    "note": "每个 case 新 session；每个 variant 独立临时 profile/worker；临时 profile 叠加仓库当前 Lua，不修改生产 Lua。"
+  },
+  "variants": {
+    "full": {
+      "config": {
+        "prediction/enabled": true,
+        "prediction/mode": "hybrid",
+        "nova_lm/enabled": true,
+        "nova_bridge/enabled": true,
+        "nova_weight/enabled": true,
+        "nova_context/enabled": true,
+        "nova_lm/model": "D:/VibeCoding/wenshu-ime/dev/temp/deploy-20261220/pkg-1.1.3/user/nova_lm/gpt2.gguf",
+        "nova_lm/top_candidates": 0
+      },
+      "metrics": {
+        "n": 20,
+        "ok": 20,
+        "errors": 0,
+        "top1": 0.95,
+        "mrr": 0.975,
+        "hit_rate": 1.0,
+        "latency_ms": {
+          "mean": 352.2752849998142,
+          "median": 321.67979999940144,
+          "p95": 831.1542999981612,
+          "min": 108.60169999796199,
+          "max": 836.4791000021796
+        },
+        "sources": {
+          "msime": 1,
+          "nova": 4,
+          "rime": 15
+        }
+      },
+      "by_dataset": {
+        "fusion_diagnostics": {
+          "metrics": {
+            "n": 12,
+            "ok": 12,
+            "errors": 0,
+            "top1": 0.9166666666666666,
+            "mrr": 0.9583333333333334,
+            "hit_rate": 1.0,
+            "latency_ms": {
+              "mean": 329.58251666605065,
+              "median": 236.4759000010963,
+              "p95": 831.1542999981612,
+              "min": 108.60169999796199,
+              "max": 831.1542999981612
+            },
+            "sources": {
+              "msime": 1,
+              "nova": 3,
+              "rime": 8
+            }
+          },
+          "cases": [
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "report-whole",
+              "context": "",
+              "input": "zhongzhihefasong",
+              "target": "终止和发送",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 336.7666999984067,
+              "context_committed": "",
+              "context_verified": true,
+              "latency_ms": 826.2584999974933,
+              "keys_ms": 826.0623999922245,
+              "first_key_ms": 60.80560000191326,
+              "context_ms": 0.14689999807160348,
+              "key_times_ms": [
+                60.806,
+                57.528,
+                14.823,
+                19.972,
+                2.986,
+                76.091,
+                84.843,
+                28.275,
+                110.033,
+                26.874,
+                107.229,
+                21.174,
+                105.572,
+                50.863,
+                29.71,
+                29.284
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "种植和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "终止和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "中止和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "中止合发送",
+                  "comment": ""
+                },
+                {
+                  "text": "中指和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "中职和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "种植",
+                  "comment": ""
+                },
+                {
+                  "text": "终止",
+                  "comment": ""
+                }
+              ],
+              "preedit": "zhong zhi he fa song",
+              "rank": 2,
+              "top1": false,
+              "reciprocal_rank": 0.5,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "种植和发送",
+              "prediction_nova_text": "中止合发送",
+              "prediction_pre_native_top": "种植和发送",
+              "prediction_baseline_text": "种植和发送",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "种植和发送",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "-",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "report-committed",
+              "context": "有类似",
+              "input": "wenti",
+              "target": "问题",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 350.9948999999324,
+              "context_committed": "有类似",
+              "context_verified": true,
+              "latency_ms": 136.72980000046664,
+              "keys_ms": 136.63379999343306,
+              "first_key_ms": 25.351999996928498,
+              "context_ms": 0.07790000017848797,
+              "key_times_ms": [
+                25.352,
+                45.222,
+                12.478,
+                43.234,
+                10.348
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "问题",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "问题",
+              "prediction_baseline_text": "问题",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "问题",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "有类似",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "report-selected",
+              "context": "",
+              "input": "wenti",
+              "target": "问题",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 363.0665999990015,
+              "context_committed": "",
+              "context_verified": true,
+              "latency_ms": 142.35389999885228,
+              "keys_ms": 142.26409999537282,
+              "first_key_ms": 44.85750000094413,
+              "context_ms": 0.07389999882434495,
+              "key_times_ms": [
+                44.858,
+                23.898,
+                12.228,
+                41.252,
+                20.028
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "问题",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "问题",
+              "prediction_baseline_text": "问题",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "问题",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "-",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "report-whole-context",
+              "context": "请",
+              "input": "zhongzhihefasong",
+              "target": "终止和发送",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 332.82580000013695,
+              "context_committed": "请",
+              "context_verified": true,
+              "latency_ms": 831.1542999981612,
+              "keys_ms": 831.0422999966249,
+              "first_key_ms": 36.308200000348734,
+              "context_ms": 0.07609999738633633,
+              "key_times_ms": [
+                36.308,
+                67.152,
+                10.481,
+                7.007,
+                2.954,
+                77.047,
+                89.52,
+                19.498,
+                128.403,
+                41.295,
+                108.892,
+                22.953,
+                105.357,
+                63.715,
+                35.209,
+                15.252
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "终止和发送",
+                  "comment": "nova"
+                },
+                {
+                  "text": "种植和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "中止和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "中指和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "中职和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "中置和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "种植",
+                  "comment": ""
+                },
+                {
+                  "text": "终止",
+                  "comment": ""
+                }
+              ],
+              "preedit": "zhong zhi he fa song",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "nova",
+              "prediction_status": "ok",
+              "prediction_top": "终止和发送",
+              "prediction_nova_text": "终止和发送",
+              "prediction_pre_native_top": "种植和发送",
+              "prediction_baseline_text": "种植和发送",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "种植和发送",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "请",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "nova"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "wenti-bare",
+              "context": "",
+              "input": "wenti",
+              "target": "问题",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 353.9511000017228,
+              "context_committed": "",
+              "context_verified": true,
+              "latency_ms": 153.5613000014564,
+              "keys_ms": 153.46009999484522,
+              "first_key_ms": 53.08669999794802,
+              "context_ms": 0.07860000187065452,
+              "key_times_ms": [
+                53.087,
+                26.537,
+                13.09,
+                42.172,
+                18.574
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "问题",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "问题",
+              "prediction_baseline_text": "问题",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "问题",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "-",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "wenti-literature",
+              "context": "这是一种",
+              "input": "wenti",
+              "target": "文体",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 351.4170999987982,
+              "context_committed": "这是一种",
+              "context_verified": true,
+              "latency_ms": 138.2752999998047,
+              "keys_ms": 138.1599999986065,
+              "first_key_ms": 25.14829999927315,
+              "context_ms": 0.09920000229612924,
+              "key_times_ms": [
+                25.148,
+                39.228,
+                15.844,
+                44.883,
+                13.056
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "文体",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "文体",
+              "prediction_baseline_text": "文体",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "文体",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "这是一种",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "zhongzhi-farming",
+              "context": "农民正在",
+              "input": "zhongzhi",
+              "target": "种植",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 333.96089999951073,
+              "context_committed": "农民正在",
+              "context_verified": true,
+              "latency_ms": 319.3905000007362,
+              "keys_ms": 319.28830000106245,
+              "first_key_ms": 42.11779999968712,
+              "context_ms": 0.08270000034826808,
+              "key_times_ms": [
+                42.118,
+                69.156,
+                10.449,
+                6.742,
+                2.823,
+                76.465,
+                89.385,
+                22.15
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "种植",
+                  "comment": "nova"
+                },
+                {
+                  "text": "中止",
+                  "comment": ""
+                },
+                {
+                  "text": "终止",
+                  "comment": ""
+                },
+                {
+                  "text": "中职",
+                  "comment": ""
+                },
+                {
+                  "text": "中直",
+                  "comment": ""
+                },
+                {
+                  "text": "中指",
+                  "comment": ""
+                },
+                {
+                  "text": "中置",
+                  "comment": ""
+                },
+                {
+                  "text": "中智",
+                  "comment": ""
+                }
+              ],
+              "preedit": "zhong zhi",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "nova",
+              "prediction_status": "ok",
+              "prediction_top": "种植",
+              "prediction_nova_text": "种植",
+              "prediction_pre_native_top": "中止",
+              "prediction_baseline_text": "中止",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "中止",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "农民正在",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "nova"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "zhongzhi-stop",
+              "context": "立即",
+              "input": "zhongzhi",
+              "target": "终止",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 332.0018999984313,
+              "context_committed": "立即",
+              "context_verified": true,
+              "latency_ms": 323.96909999806667,
+              "keys_ms": 323.8687999910326,
+              "first_key_ms": 36.21410000050673,
+              "context_ms": 0.08119999984046444,
+              "key_times_ms": [
+                36.214,
+                59.695,
+                22.376,
+                8.45,
+                2.867,
+                76.994,
+                94.072,
+                23.201
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "终止",
+                  "comment": "nova"
+                },
+                {
+                  "text": "中止",
+                  "comment": ""
+                },
+                {
+                  "text": "种植",
+                  "comment": ""
+                },
+                {
+                  "text": "中指",
+                  "comment": ""
+                },
+                {
+                  "text": "中职",
+                  "comment": ""
+                },
+                {
+                  "text": "终至",
+                  "comment": ""
+                },
+                {
+                  "text": "中直",
+                  "comment": ""
+                },
+                {
+                  "text": "终值",
+                  "comment": ""
+                }
+              ],
+              "preedit": "zhong zhi",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "nova",
+              "prediction_status": "ok",
+              "prediction_top": "终止",
+              "prediction_nova_text": "终止",
+              "prediction_pre_native_top": "中止",
+              "prediction_baseline_text": "中止",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "中止",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "立即",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "nova"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "faxian-issue",
+              "context": "发现",
+              "input": "wenti",
+              "target": "问题",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 330.8494000011706,
+              "context_committed": "发现",
+              "context_verified": true,
+              "latency_ms": 137.58759999836911,
+              "keys_ms": 137.4943000082567,
+              "first_key_ms": 24.26710000145249,
+              "context_ms": 0.07529999857069924,
+              "key_times_ms": [
+                24.267,
+                38.585,
+                13.291,
+                42.24,
+                19.111
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "问题",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "问题",
+              "prediction_baseline_text": "问题",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "问题",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "发现",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "discuss-issue",
+              "context": "讨论",
+              "input": "wenti",
+              "target": "问题",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 333.0205999991449,
+              "context_committed": "讨论",
+              "context_verified": true,
+              "latency_ms": 108.60169999796199,
+              "keys_ms": 108.51220000040485,
+              "first_key_ms": 22.74580000084825,
+              "context_ms": 0.07429999823216349,
+              "key_times_ms": [
+                22.746,
+                36.13,
+                7.915,
+                28.579,
+                13.142
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "msime",
+              "prediction_status": "ok",
+              "prediction_top": "问题",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "文体",
+              "prediction_baseline_text": "文体",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "文体",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "讨论",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "msime"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "whole-plain",
+              "context": "",
+              "input": "quxiaohefasong",
+              "target": "取消和发送",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 331.14710000154446,
+              "context_committed": "",
+              "context_verified": true,
+              "latency_ms": 434.0331999992486,
+              "keys_ms": 433.9168000005884,
+              "first_key_ms": 57.12810000113677,
+              "context_ms": 0.07429999823216349,
+              "key_times_ms": [
+                57.128,
+                13.432,
+                44.754,
+                18.379,
+                13.914,
+                8.287,
+                44.021,
+                15.657,
+                64.809,
+                21.541,
+                49.0,
+                39.642,
+                29.07,
+                14.282
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "取消和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "取笑和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "取消",
+                  "comment": ""
+                },
+                {
+                  "text": "取笑",
+                  "comment": ""
+                },
+                {
+                  "text": "取下",
+                  "comment": ""
+                },
+                {
+                  "text": "屈膝",
+                  "comment": ""
+                },
+                {
+                  "text": "去洗",
+                  "comment": ""
+                },
+                {
+                  "text": "区系",
+                  "comment": ""
+                }
+              ],
+              "preedit": "qu xiao he fa song",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "取消和发送",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "取消和发送",
+              "prediction_baseline_text": "取消和发送",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "取消和发送",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "-",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_diagnostics",
+              "id": "whole-alternative",
+              "context": "",
+              "input": "baocunhefasong",
+              "target": "保存和发送",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 331.1355000005278,
+              "context_committed": "",
+              "context_verified": true,
+              "latency_ms": 403.0750000019907,
+              "keys_ms": 402.9646000126377,
+              "first_key_ms": 58.10349999956088,
+              "context_ms": 0.07140000161598437,
+              "key_times_ms": [
+                58.103,
+                21.322,
+                14.192,
+                44.891,
+                11.891,
+                12.412,
+                44.456,
+                14.717,
+                55.874,
+                18.646,
+                45.716,
+                28.873,
+                24.226,
+                7.645
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "保存和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "包村和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "保存",
+                  "comment": ""
+                },
+                {
+                  "text": "包村",
+                  "comment": ""
+                },
+                {
+                  "text": "8",
+                  "comment": ""
+                },
+                {
+                  "text": "保",
+                  "comment": ""
+                },
+                {
+                  "text": "报",
+                  "comment": ""
+                },
+                {
+                  "text": "包",
+                  "comment": ""
+                }
+              ],
+              "preedit": "bao cun he fa song",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "保存和发送",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "保存和发送",
+              "prediction_baseline_text": "保存和发送",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "保存和发送",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "-",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            }
+          ]
+        },
+        "fusion_holdout": {
+          "metrics": {
+            "n": 8,
+            "ok": 8,
+            "errors": 0,
+            "top1": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1.0,
+            "latency_ms": {
+              "mean": 386.31443750045946,
+              "median": 357.3333999993338,
+              "p95": 836.4791000021796,
+              "min": 112.24239999864949,
+              "max": 836.4791000021796
+            },
+            "sources": {
+              "nova": 1,
+              "rime": 7
+            }
+          },
+          "cases": [
+            {
+              "dataset": "fusion_holdout",
+              "id": "holdout-similar",
+              "context": "类似",
+              "input": "wenti",
+              "target": "问题",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 332.03180000055,
+              "context_committed": "类似",
+              "context_verified": true,
+              "latency_ms": 137.95609999942826,
+              "keys_ms": 137.8538999997545,
+              "first_key_ms": 21.865499998966698,
+              "context_ms": 0.08090000119409524,
+              "key_times_ms": [
+                21.865,
+                43.189,
+                12.648,
+                38.74,
+                21.412
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "问题",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "问题",
+              "prediction_baseline_text": "问题",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "问题",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "类似",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_holdout",
+              "id": "holdout-solve",
+              "context": "解决",
+              "input": "wenti",
+              "target": "问题",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 332.47510000001057,
+              "context_committed": "解决",
+              "context_verified": true,
+              "latency_ms": 112.24239999864949,
+              "keys_ms": 112.14450000261422,
+              "first_key_ms": 22.12159999908181,
+              "context_ms": 0.0794000006862916,
+              "key_times_ms": [
+                22.122,
+                25.186,
+                7.48,
+                40.34,
+                17.018
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "问题",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "问题",
+              "prediction_baseline_text": "问题",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "问题",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "解决",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_holdout",
+              "id": "holdout-writing",
+              "context": "散文是一种",
+              "input": "wenti",
+              "target": "文体",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 332.18739999938407,
+              "context_committed": "散文是一种",
+              "context_verified": true,
+              "latency_ms": 147.23980000053416,
+              "keys_ms": 147.1477999984927,
+              "first_key_ms": 30.236899998271838,
+              "context_ms": 0.07569999797851779,
+              "key_times_ms": [
+                30.237,
+                44.577,
+                12.389,
+                44.095,
+                15.849
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "文体",
+                  "comment": ""
+                },
+                {
+                  "text": "问题",
+                  "comment": ""
+                },
+                {
+                  "text": "文替",
+                  "comment": ""
+                },
+                {
+                  "text": "问",
+                  "comment": ""
+                },
+                {
+                  "text": "文",
+                  "comment": ""
+                },
+                {
+                  "text": "温",
+                  "comment": ""
+                },
+                {
+                  "text": "闻",
+                  "comment": ""
+                },
+                {
+                  "text": "稳",
+                  "comment": ""
+                }
+              ],
+              "preedit": "wen ti",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "文体",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "文体",
+              "prediction_baseline_text": "文体",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "文体",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "散文是一种",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_holdout",
+              "id": "holdout-farming",
+              "context": "大棚里",
+              "input": "zhongzhi",
+              "target": "种植",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 330.8216999976139,
+              "context_committed": "大棚里",
+              "context_verified": true,
+              "latency_ms": 331.1969999995199,
+              "keys_ms": 331.0990999962087,
+              "first_key_ms": 38.952200000494486,
+              "context_ms": 0.07589999950141646,
+              "key_times_ms": [
+                38.952,
+                57.289,
+                17.755,
+                13.514,
+                15.288,
+                76.192,
+                90.216,
+                21.893
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "种植",
+                  "comment": "nova"
+                },
+                {
+                  "text": "中止",
+                  "comment": ""
+                },
+                {
+                  "text": "终止",
+                  "comment": ""
+                },
+                {
+                  "text": "中置",
+                  "comment": ""
+                },
+                {
+                  "text": "中直",
+                  "comment": ""
+                },
+                {
+                  "text": "中指",
+                  "comment": ""
+                },
+                {
+                  "text": "终至",
+                  "comment": ""
+                },
+                {
+                  "text": "中职",
+                  "comment": ""
+                }
+              ],
+              "preedit": "zhong zhi",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "nova",
+              "prediction_status": "ok",
+              "prediction_top": "种植",
+              "prediction_nova_text": "种植",
+              "prediction_pre_native_top": "中止",
+              "prediction_baseline_text": "中止",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "中止",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "大棚里",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "nova"
+            },
+            {
+              "dataset": "fusion_holdout",
+              "id": "holdout-send",
+              "context": "",
+              "input": "shanchuhefasong",
+              "target": "删除和发送",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 333.09360000203014,
+              "context_committed": "",
+              "context_verified": true,
+              "latency_ms": 716.0863000026438,
+              "keys_ms": 715.9759000023769,
+              "first_key_ms": 57.25750000055996,
+              "context_ms": 0.07100000220816582,
+              "key_times_ms": [
+                57.258,
+                66.116,
+                14.238,
+                12.949,
+                85.371,
+                83.704,
+                12.756,
+                71.731,
+                23.226,
+                93.678,
+                25.753,
+                94.171,
+                40.54,
+                26.516,
+                7.97
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "删除和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "闪出和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "善处和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "芟除和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "删除",
+                  "comment": ""
+                },
+                {
+                  "text": "闪出",
+                  "comment": ""
+                },
+                {
+                  "text": "善处",
+                  "comment": ""
+                },
+                {
+                  "text": "芟除",
+                  "comment": ""
+                }
+              ],
+              "preedit": "shan chu he fa song",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "删除和发送",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "删除和发送",
+              "prediction_baseline_text": "删除和发送",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "删除和发送",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "-",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_holdout",
+              "id": "holdout-audit",
+              "context": "",
+              "input": "shenhehetijiao",
+              "target": "审核和提交",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 349.9903000010818,
+              "context_committed": "",
+              "context_verified": true,
+              "latency_ms": 836.4791000021796,
+              "keys_ms": 836.343000002671,
+              "first_key_ms": 55.96349999905215,
+              "context_ms": 0.09839999984251335,
+              "key_times_ms": [
+                55.963,
+                64.239,
+                14.942,
+                16.309,
+                84.102,
+                29.716,
+                84.409,
+                58.133,
+                149.414,
+                47.307,
+                100.625,
+                33.317,
+                64.732,
+                33.134
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "审核和提交",
+                  "comment": ""
+                },
+                {
+                  "text": "深壑和提交",
+                  "comment": ""
+                },
+                {
+                  "text": "深河和提交",
+                  "comment": ""
+                },
+                {
+                  "text": "审核",
+                  "comment": ""
+                },
+                {
+                  "text": "深壑",
+                  "comment": ""
+                },
+                {
+                  "text": "深河",
+                  "comment": ""
+                },
+                {
+                  "text": "神",
+                  "comment": ""
+                },
+                {
+                  "text": "深",
+                  "comment": ""
+                }
+              ],
+              "preedit": "shen he he ti jiao",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "审核和提交",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "审核和提交",
+              "prediction_baseline_text": "审核和提交",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "审核和提交",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "-",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_holdout",
+              "id": "holdout-send-context",
+              "context": "请",
+              "input": "baocunhefasong",
+              "target": "保存和发送",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 354.1073999986111,
+              "context_committed": "请",
+              "context_verified": true,
+              "latency_ms": 383.46979999914765,
+              "keys_ms": 383.3660999989661,
+              "first_key_ms": 28.0730999984371,
+              "context_ms": 0.07209999967017211,
+              "key_times_ms": [
+                28.073,
+                13.24,
+                14.177,
+                47.893,
+                13.388,
+                16.793,
+                44.11,
+                14.942,
+                57.924,
+                20.159,
+                43.157,
+                34.806,
+                26.801,
+                7.904
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "保存和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "包村和发送",
+                  "comment": ""
+                },
+                {
+                  "text": "保存",
+                  "comment": ""
+                },
+                {
+                  "text": "包村",
+                  "comment": ""
+                },
+                {
+                  "text": "8",
+                  "comment": ""
+                },
+                {
+                  "text": "保",
+                  "comment": ""
+                },
+                {
+                  "text": "报",
+                  "comment": ""
+                },
+                {
+                  "text": "包",
+                  "comment": ""
+                }
+              ],
+              "preedit": "bao cun he fa song",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "保存和发送",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "保存和发送",
+              "prediction_baseline_text": "保存和发送",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "保存和发送",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "请",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            },
+            {
+              "dataset": "fusion_holdout",
+              "id": "holdout-confirm",
+              "context": "",
+              "input": "querenhetijiao",
+              "target": "确认和提交",
+              "tags": [],
+              "variant": "full",
+              "session_open_ms": 353.7614999986545,
+              "context_committed": "",
+              "context_verified": true,
+              "latency_ms": 425.84500000157277,
+              "keys_ms": 425.7209999959741,
+              "first_key_ms": 61.509000002843095,
+              "context_ms": 0.08489999891025946,
+              "key_times_ms": [
+                61.509,
+                13.34,
+                14.981,
+                26.85,
+                25.038,
+                12.52,
+                43.309,
+                24.305,
+                45.517,
+                21.614,
+                58.27,
+                22.973,
+                31.593,
+                23.902
+              ],
+              "candidate_count": 8,
+              "candidates": [
+                {
+                  "text": "确认和提交",
+                  "comment": ""
+                },
+                {
+                  "text": "缺人和提交",
+                  "comment": ""
+                },
+                {
+                  "text": "确认",
+                  "comment": ""
+                },
+                {
+                  "text": "缺人",
+                  "comment": ""
+                },
+                {
+                  "text": "去恶",
+                  "comment": ""
+                },
+                {
+                  "text": "却",
+                  "comment": ""
+                },
+                {
+                  "text": "确",
+                  "comment": ""
+                },
+                {
+                  "text": "缺",
+                  "comment": ""
+                }
+              ],
+              "preedit": "que ren he ti jiao",
+              "rank": 1,
+              "top1": true,
+              "reciprocal_rank": 1.0,
+              "prediction_source": "rime",
+              "prediction_status": "ok",
+              "prediction_top": "确认和提交",
+              "prediction_nova_text": "",
+              "prediction_pre_native_top": "确认和提交",
+              "prediction_baseline_text": "确认和提交",
+              "prediction_guard_reverted": "",
+              "prediction_model": "",
+              "nova_lm_ready": "1",
+              "nova_bridge_status": "",
+              "nova_bridge_top": "确认和提交",
+              "nova_weight_rewritten": "",
+              "nova_weight_text": "",
+              "nova_context_text": "-",
+              "nova_weight_guard_reverted": "",
+              "source_effective": "rime"
+            }
+          ]
+        }
+      },
+      "cases": [
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "report-whole",
+          "context": "",
+          "input": "zhongzhihefasong",
+          "target": "终止和发送",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 336.7666999984067,
+          "context_committed": "",
+          "context_verified": true,
+          "latency_ms": 826.2584999974933,
+          "keys_ms": 826.0623999922245,
+          "first_key_ms": 60.80560000191326,
+          "context_ms": 0.14689999807160348,
+          "key_times_ms": [
+            60.806,
+            57.528,
+            14.823,
+            19.972,
+            2.986,
+            76.091,
+            84.843,
+            28.275,
+            110.033,
+            26.874,
+            107.229,
+            21.174,
+            105.572,
+            50.863,
+            29.71,
+            29.284
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "种植和发送",
+              "comment": ""
+            },
+            {
+              "text": "终止和发送",
+              "comment": ""
+            },
+            {
+              "text": "中止和发送",
+              "comment": ""
+            },
+            {
+              "text": "中止合发送",
+              "comment": ""
+            },
+            {
+              "text": "中指和发送",
+              "comment": ""
+            },
+            {
+              "text": "中职和发送",
+              "comment": ""
+            },
+            {
+              "text": "种植",
+              "comment": ""
+            },
+            {
+              "text": "终止",
+              "comment": ""
+            }
+          ],
+          "preedit": "zhong zhi he fa song",
+          "rank": 2,
+          "top1": false,
+          "reciprocal_rank": 0.5,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "种植和发送",
+          "prediction_nova_text": "中止合发送",
+          "prediction_pre_native_top": "种植和发送",
+          "prediction_baseline_text": "种植和发送",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "种植和发送",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "-",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "report-committed",
+          "context": "有类似",
+          "input": "wenti",
+          "target": "问题",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 350.9948999999324,
+          "context_committed": "有类似",
+          "context_verified": true,
+          "latency_ms": 136.72980000046664,
+          "keys_ms": 136.63379999343306,
+          "first_key_ms": 25.351999996928498,
+          "context_ms": 0.07790000017848797,
+          "key_times_ms": [
+            25.352,
+            45.222,
+            12.478,
+            43.234,
+            10.348
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "问题",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "问题",
+          "prediction_baseline_text": "问题",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "问题",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "有类似",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "report-selected",
+          "context": "",
+          "input": "wenti",
+          "target": "问题",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 363.0665999990015,
+          "context_committed": "",
+          "context_verified": true,
+          "latency_ms": 142.35389999885228,
+          "keys_ms": 142.26409999537282,
+          "first_key_ms": 44.85750000094413,
+          "context_ms": 0.07389999882434495,
+          "key_times_ms": [
+            44.858,
+            23.898,
+            12.228,
+            41.252,
+            20.028
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "问题",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "问题",
+          "prediction_baseline_text": "问题",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "问题",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "-",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "report-whole-context",
+          "context": "请",
+          "input": "zhongzhihefasong",
+          "target": "终止和发送",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 332.82580000013695,
+          "context_committed": "请",
+          "context_verified": true,
+          "latency_ms": 831.1542999981612,
+          "keys_ms": 831.0422999966249,
+          "first_key_ms": 36.308200000348734,
+          "context_ms": 0.07609999738633633,
+          "key_times_ms": [
+            36.308,
+            67.152,
+            10.481,
+            7.007,
+            2.954,
+            77.047,
+            89.52,
+            19.498,
+            128.403,
+            41.295,
+            108.892,
+            22.953,
+            105.357,
+            63.715,
+            35.209,
+            15.252
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "终止和发送",
+              "comment": "nova"
+            },
+            {
+              "text": "种植和发送",
+              "comment": ""
+            },
+            {
+              "text": "中止和发送",
+              "comment": ""
+            },
+            {
+              "text": "中指和发送",
+              "comment": ""
+            },
+            {
+              "text": "中职和发送",
+              "comment": ""
+            },
+            {
+              "text": "中置和发送",
+              "comment": ""
+            },
+            {
+              "text": "种植",
+              "comment": ""
+            },
+            {
+              "text": "终止",
+              "comment": ""
+            }
+          ],
+          "preedit": "zhong zhi he fa song",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "nova",
+          "prediction_status": "ok",
+          "prediction_top": "终止和发送",
+          "prediction_nova_text": "终止和发送",
+          "prediction_pre_native_top": "种植和发送",
+          "prediction_baseline_text": "种植和发送",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "种植和发送",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "请",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "nova"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "wenti-bare",
+          "context": "",
+          "input": "wenti",
+          "target": "问题",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 353.9511000017228,
+          "context_committed": "",
+          "context_verified": true,
+          "latency_ms": 153.5613000014564,
+          "keys_ms": 153.46009999484522,
+          "first_key_ms": 53.08669999794802,
+          "context_ms": 0.07860000187065452,
+          "key_times_ms": [
+            53.087,
+            26.537,
+            13.09,
+            42.172,
+            18.574
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "问题",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "问题",
+          "prediction_baseline_text": "问题",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "问题",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "-",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "wenti-literature",
+          "context": "这是一种",
+          "input": "wenti",
+          "target": "文体",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 351.4170999987982,
+          "context_committed": "这是一种",
+          "context_verified": true,
+          "latency_ms": 138.2752999998047,
+          "keys_ms": 138.1599999986065,
+          "first_key_ms": 25.14829999927315,
+          "context_ms": 0.09920000229612924,
+          "key_times_ms": [
+            25.148,
+            39.228,
+            15.844,
+            44.883,
+            13.056
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "文体",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "文体",
+          "prediction_baseline_text": "文体",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "文体",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "这是一种",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "zhongzhi-farming",
+          "context": "农民正在",
+          "input": "zhongzhi",
+          "target": "种植",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 333.96089999951073,
+          "context_committed": "农民正在",
+          "context_verified": true,
+          "latency_ms": 319.3905000007362,
+          "keys_ms": 319.28830000106245,
+          "first_key_ms": 42.11779999968712,
+          "context_ms": 0.08270000034826808,
+          "key_times_ms": [
+            42.118,
+            69.156,
+            10.449,
+            6.742,
+            2.823,
+            76.465,
+            89.385,
+            22.15
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "种植",
+              "comment": "nova"
+            },
+            {
+              "text": "中止",
+              "comment": ""
+            },
+            {
+              "text": "终止",
+              "comment": ""
+            },
+            {
+              "text": "中职",
+              "comment": ""
+            },
+            {
+              "text": "中直",
+              "comment": ""
+            },
+            {
+              "text": "中指",
+              "comment": ""
+            },
+            {
+              "text": "中置",
+              "comment": ""
+            },
+            {
+              "text": "中智",
+              "comment": ""
+            }
+          ],
+          "preedit": "zhong zhi",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "nova",
+          "prediction_status": "ok",
+          "prediction_top": "种植",
+          "prediction_nova_text": "种植",
+          "prediction_pre_native_top": "中止",
+          "prediction_baseline_text": "中止",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "中止",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "农民正在",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "nova"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "zhongzhi-stop",
+          "context": "立即",
+          "input": "zhongzhi",
+          "target": "终止",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 332.0018999984313,
+          "context_committed": "立即",
+          "context_verified": true,
+          "latency_ms": 323.96909999806667,
+          "keys_ms": 323.8687999910326,
+          "first_key_ms": 36.21410000050673,
+          "context_ms": 0.08119999984046444,
+          "key_times_ms": [
+            36.214,
+            59.695,
+            22.376,
+            8.45,
+            2.867,
+            76.994,
+            94.072,
+            23.201
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "终止",
+              "comment": "nova"
+            },
+            {
+              "text": "中止",
+              "comment": ""
+            },
+            {
+              "text": "种植",
+              "comment": ""
+            },
+            {
+              "text": "中指",
+              "comment": ""
+            },
+            {
+              "text": "中职",
+              "comment": ""
+            },
+            {
+              "text": "终至",
+              "comment": ""
+            },
+            {
+              "text": "中直",
+              "comment": ""
+            },
+            {
+              "text": "终值",
+              "comment": ""
+            }
+          ],
+          "preedit": "zhong zhi",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "nova",
+          "prediction_status": "ok",
+          "prediction_top": "终止",
+          "prediction_nova_text": "终止",
+          "prediction_pre_native_top": "中止",
+          "prediction_baseline_text": "中止",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "中止",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "立即",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "nova"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "faxian-issue",
+          "context": "发现",
+          "input": "wenti",
+          "target": "问题",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 330.8494000011706,
+          "context_committed": "发现",
+          "context_verified": true,
+          "latency_ms": 137.58759999836911,
+          "keys_ms": 137.4943000082567,
+          "first_key_ms": 24.26710000145249,
+          "context_ms": 0.07529999857069924,
+          "key_times_ms": [
+            24.267,
+            38.585,
+            13.291,
+            42.24,
+            19.111
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "问题",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "问题",
+          "prediction_baseline_text": "问题",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "问题",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "发现",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "discuss-issue",
+          "context": "讨论",
+          "input": "wenti",
+          "target": "问题",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 333.0205999991449,
+          "context_committed": "讨论",
+          "context_verified": true,
+          "latency_ms": 108.60169999796199,
+          "keys_ms": 108.51220000040485,
+          "first_key_ms": 22.74580000084825,
+          "context_ms": 0.07429999823216349,
+          "key_times_ms": [
+            22.746,
+            36.13,
+            7.915,
+            28.579,
+            13.142
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "msime",
+          "prediction_status": "ok",
+          "prediction_top": "问题",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "文体",
+          "prediction_baseline_text": "文体",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "文体",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "讨论",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "msime"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "whole-plain",
+          "context": "",
+          "input": "quxiaohefasong",
+          "target": "取消和发送",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 331.14710000154446,
+          "context_committed": "",
+          "context_verified": true,
+          "latency_ms": 434.0331999992486,
+          "keys_ms": 433.9168000005884,
+          "first_key_ms": 57.12810000113677,
+          "context_ms": 0.07429999823216349,
+          "key_times_ms": [
+            57.128,
+            13.432,
+            44.754,
+            18.379,
+            13.914,
+            8.287,
+            44.021,
+            15.657,
+            64.809,
+            21.541,
+            49.0,
+            39.642,
+            29.07,
+            14.282
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "取消和发送",
+              "comment": ""
+            },
+            {
+              "text": "取笑和发送",
+              "comment": ""
+            },
+            {
+              "text": "取消",
+              "comment": ""
+            },
+            {
+              "text": "取笑",
+              "comment": ""
+            },
+            {
+              "text": "取下",
+              "comment": ""
+            },
+            {
+              "text": "屈膝",
+              "comment": ""
+            },
+            {
+              "text": "去洗",
+              "comment": ""
+            },
+            {
+              "text": "区系",
+              "comment": ""
+            }
+          ],
+          "preedit": "qu xiao he fa song",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "取消和发送",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "取消和发送",
+          "prediction_baseline_text": "取消和发送",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "取消和发送",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "-",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_diagnostics",
+          "id": "whole-alternative",
+          "context": "",
+          "input": "baocunhefasong",
+          "target": "保存和发送",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 331.1355000005278,
+          "context_committed": "",
+          "context_verified": true,
+          "latency_ms": 403.0750000019907,
+          "keys_ms": 402.9646000126377,
+          "first_key_ms": 58.10349999956088,
+          "context_ms": 0.07140000161598437,
+          "key_times_ms": [
+            58.103,
+            21.322,
+            14.192,
+            44.891,
+            11.891,
+            12.412,
+            44.456,
+            14.717,
+            55.874,
+            18.646,
+            45.716,
+            28.873,
+            24.226,
+            7.645
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "保存和发送",
+              "comment": ""
+            },
+            {
+              "text": "包村和发送",
+              "comment": ""
+            },
+            {
+              "text": "保存",
+              "comment": ""
+            },
+            {
+              "text": "包村",
+              "comment": ""
+            },
+            {
+              "text": "8",
+              "comment": ""
+            },
+            {
+              "text": "保",
+              "comment": ""
+            },
+            {
+              "text": "报",
+              "comment": ""
+            },
+            {
+              "text": "包",
+              "comment": ""
+            }
+          ],
+          "preedit": "bao cun he fa song",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "保存和发送",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "保存和发送",
+          "prediction_baseline_text": "保存和发送",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "保存和发送",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "-",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_holdout",
+          "id": "holdout-similar",
+          "context": "类似",
+          "input": "wenti",
+          "target": "问题",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 332.03180000055,
+          "context_committed": "类似",
+          "context_verified": true,
+          "latency_ms": 137.95609999942826,
+          "keys_ms": 137.8538999997545,
+          "first_key_ms": 21.865499998966698,
+          "context_ms": 0.08090000119409524,
+          "key_times_ms": [
+            21.865,
+            43.189,
+            12.648,
+            38.74,
+            21.412
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "问题",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "问题",
+          "prediction_baseline_text": "问题",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "问题",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "类似",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_holdout",
+          "id": "holdout-solve",
+          "context": "解决",
+          "input": "wenti",
+          "target": "问题",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 332.47510000001057,
+          "context_committed": "解决",
+          "context_verified": true,
+          "latency_ms": 112.24239999864949,
+          "keys_ms": 112.14450000261422,
+          "first_key_ms": 22.12159999908181,
+          "context_ms": 0.0794000006862916,
+          "key_times_ms": [
+            22.122,
+            25.186,
+            7.48,
+            40.34,
+            17.018
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "问题",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "问题",
+          "prediction_baseline_text": "问题",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "问题",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "解决",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_holdout",
+          "id": "holdout-writing",
+          "context": "散文是一种",
+          "input": "wenti",
+          "target": "文体",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 332.18739999938407,
+          "context_committed": "散文是一种",
+          "context_verified": true,
+          "latency_ms": 147.23980000053416,
+          "keys_ms": 147.1477999984927,
+          "first_key_ms": 30.236899998271838,
+          "context_ms": 0.07569999797851779,
+          "key_times_ms": [
+            30.237,
+            44.577,
+            12.389,
+            44.095,
+            15.849
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "文体",
+              "comment": ""
+            },
+            {
+              "text": "问题",
+              "comment": ""
+            },
+            {
+              "text": "文替",
+              "comment": ""
+            },
+            {
+              "text": "问",
+              "comment": ""
+            },
+            {
+              "text": "文",
+              "comment": ""
+            },
+            {
+              "text": "温",
+              "comment": ""
+            },
+            {
+              "text": "闻",
+              "comment": ""
+            },
+            {
+              "text": "稳",
+              "comment": ""
+            }
+          ],
+          "preedit": "wen ti",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "文体",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "文体",
+          "prediction_baseline_text": "文体",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "文体",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "散文是一种",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_holdout",
+          "id": "holdout-farming",
+          "context": "大棚里",
+          "input": "zhongzhi",
+          "target": "种植",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 330.8216999976139,
+          "context_committed": "大棚里",
+          "context_verified": true,
+          "latency_ms": 331.1969999995199,
+          "keys_ms": 331.0990999962087,
+          "first_key_ms": 38.952200000494486,
+          "context_ms": 0.07589999950141646,
+          "key_times_ms": [
+            38.952,
+            57.289,
+            17.755,
+            13.514,
+            15.288,
+            76.192,
+            90.216,
+            21.893
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "种植",
+              "comment": "nova"
+            },
+            {
+              "text": "中止",
+              "comment": ""
+            },
+            {
+              "text": "终止",
+              "comment": ""
+            },
+            {
+              "text": "中置",
+              "comment": ""
+            },
+            {
+              "text": "中直",
+              "comment": ""
+            },
+            {
+              "text": "中指",
+              "comment": ""
+            },
+            {
+              "text": "终至",
+              "comment": ""
+            },
+            {
+              "text": "中职",
+              "comment": ""
+            }
+          ],
+          "preedit": "zhong zhi",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "nova",
+          "prediction_status": "ok",
+          "prediction_top": "种植",
+          "prediction_nova_text": "种植",
+          "prediction_pre_native_top": "中止",
+          "prediction_baseline_text": "中止",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "中止",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "大棚里",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "nova"
+        },
+        {
+          "dataset": "fusion_holdout",
+          "id": "holdout-send",
+          "context": "",
+          "input": "shanchuhefasong",
+          "target": "删除和发送",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 333.09360000203014,
+          "context_committed": "",
+          "context_verified": true,
+          "latency_ms": 716.0863000026438,
+          "keys_ms": 715.9759000023769,
+          "first_key_ms": 57.25750000055996,
+          "context_ms": 0.07100000220816582,
+          "key_times_ms": [
+            57.258,
+            66.116,
+            14.238,
+            12.949,
+            85.371,
+            83.704,
+            12.756,
+            71.731,
+            23.226,
+            93.678,
+            25.753,
+            94.171,
+            40.54,
+            26.516,
+            7.97
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "删除和发送",
+              "comment": ""
+            },
+            {
+              "text": "闪出和发送",
+              "comment": ""
+            },
+            {
+              "text": "善处和发送",
+              "comment": ""
+            },
+            {
+              "text": "芟除和发送",
+              "comment": ""
+            },
+            {
+              "text": "删除",
+              "comment": ""
+            },
+            {
+              "text": "闪出",
+              "comment": ""
+            },
+            {
+              "text": "善处",
+              "comment": ""
+            },
+            {
+              "text": "芟除",
+              "comment": ""
+            }
+          ],
+          "preedit": "shan chu he fa song",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "删除和发送",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "删除和发送",
+          "prediction_baseline_text": "删除和发送",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "删除和发送",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "-",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_holdout",
+          "id": "holdout-audit",
+          "context": "",
+          "input": "shenhehetijiao",
+          "target": "审核和提交",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 349.9903000010818,
+          "context_committed": "",
+          "context_verified": true,
+          "latency_ms": 836.4791000021796,
+          "keys_ms": 836.343000002671,
+          "first_key_ms": 55.96349999905215,
+          "context_ms": 0.09839999984251335,
+          "key_times_ms": [
+            55.963,
+            64.239,
+            14.942,
+            16.309,
+            84.102,
+            29.716,
+            84.409,
+            58.133,
+            149.414,
+            47.307,
+            100.625,
+            33.317,
+            64.732,
+            33.134
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "审核和提交",
+              "comment": ""
+            },
+            {
+              "text": "深壑和提交",
+              "comment": ""
+            },
+            {
+              "text": "深河和提交",
+              "comment": ""
+            },
+            {
+              "text": "审核",
+              "comment": ""
+            },
+            {
+              "text": "深壑",
+              "comment": ""
+            },
+            {
+              "text": "深河",
+              "comment": ""
+            },
+            {
+              "text": "神",
+              "comment": ""
+            },
+            {
+              "text": "深",
+              "comment": ""
+            }
+          ],
+          "preedit": "shen he he ti jiao",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "审核和提交",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "审核和提交",
+          "prediction_baseline_text": "审核和提交",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "审核和提交",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "-",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_holdout",
+          "id": "holdout-send-context",
+          "context": "请",
+          "input": "baocunhefasong",
+          "target": "保存和发送",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 354.1073999986111,
+          "context_committed": "请",
+          "context_verified": true,
+          "latency_ms": 383.46979999914765,
+          "keys_ms": 383.3660999989661,
+          "first_key_ms": 28.0730999984371,
+          "context_ms": 0.07209999967017211,
+          "key_times_ms": [
+            28.073,
+            13.24,
+            14.177,
+            47.893,
+            13.388,
+            16.793,
+            44.11,
+            14.942,
+            57.924,
+            20.159,
+            43.157,
+            34.806,
+            26.801,
+            7.904
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "保存和发送",
+              "comment": ""
+            },
+            {
+              "text": "包村和发送",
+              "comment": ""
+            },
+            {
+              "text": "保存",
+              "comment": ""
+            },
+            {
+              "text": "包村",
+              "comment": ""
+            },
+            {
+              "text": "8",
+              "comment": ""
+            },
+            {
+              "text": "保",
+              "comment": ""
+            },
+            {
+              "text": "报",
+              "comment": ""
+            },
+            {
+              "text": "包",
+              "comment": ""
+            }
+          ],
+          "preedit": "bao cun he fa song",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "保存和发送",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "保存和发送",
+          "prediction_baseline_text": "保存和发送",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "保存和发送",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "请",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        },
+        {
+          "dataset": "fusion_holdout",
+          "id": "holdout-confirm",
+          "context": "",
+          "input": "querenhetijiao",
+          "target": "确认和提交",
+          "tags": [],
+          "variant": "full",
+          "session_open_ms": 353.7614999986545,
+          "context_committed": "",
+          "context_verified": true,
+          "latency_ms": 425.84500000157277,
+          "keys_ms": 425.7209999959741,
+          "first_key_ms": 61.509000002843095,
+          "context_ms": 0.08489999891025946,
+          "key_times_ms": [
+            61.509,
+            13.34,
+            14.981,
+            26.85,
+            25.038,
+            12.52,
+            43.309,
+            24.305,
+            45.517,
+            21.614,
+            58.27,
+            22.973,
+            31.593,
+            23.902
+          ],
+          "candidate_count": 8,
+          "candidates": [
+            {
+              "text": "确认和提交",
+              "comment": ""
+            },
+            {
+              "text": "缺人和提交",
+              "comment": ""
+            },
+            {
+              "text": "确认",
+              "comment": ""
+            },
+            {
+              "text": "缺人",
+              "comment": ""
+            },
+            {
+              "text": "去恶",
+              "comment": ""
+            },
+            {
+              "text": "却",
+              "comment": ""
+            },
+            {
+              "text": "确",
+              "comment": ""
+            },
+            {
+              "text": "缺",
+              "comment": ""
+            }
+          ],
+          "preedit": "que ren he ti jiao",
+          "rank": 1,
+          "top1": true,
+          "reciprocal_rank": 1.0,
+          "prediction_source": "rime",
+          "prediction_status": "ok",
+          "prediction_top": "确认和提交",
+          "prediction_nova_text": "",
+          "prediction_pre_native_top": "确认和提交",
+          "prediction_baseline_text": "确认和提交",
+          "prediction_guard_reverted": "",
+          "prediction_model": "",
+          "nova_lm_ready": "1",
+          "nova_bridge_status": "",
+          "nova_bridge_top": "确认和提交",
+          "nova_weight_rewritten": "",
+          "nova_weight_text": "",
+          "nova_context_text": "-",
+          "nova_weight_guard_reverted": "",
+          "source_effective": "rime"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "application": "Microsoft Windows Notepad",
+  "window": {
+    "app": "Microsoft.WindowsNotepad_8wekyb3d8bbwe!App",
+    "id": 68394,
+    "title": "无标题 - Notepad"
+  },
+  "checks": [
+    {
+      "case": "剪贴板说明-同输入框点击空白",
+      "result": "pass",
+      "observed": "候选窗和说明消失；记事本恢复无标题，状态栏显示0个字符"
+    },
+    {
+      "case": "功能菜单-点击空白",
+      "result": "pass",
+      "observed": "说明与候选消失；0个字符"
+    },
+    {
+      "case": "常用语说明-点击空白",
+      "result": "pass",
+      "observed": "说明消失，未提交常用语条目；0个字符"
+    },
+    {
+      "case": "剪贴板条目-鼠标选择",
+      "result": "pass",
+      "observed": "选中首条后文档仅有rr，状态栏2个字符，候选关闭"
+    },
+    {
+      "case": "已提交内容-点击空白",
+      "result": "pass",
+      "observed": "rr仍保留，状态栏仍为2个字符"
+    },
+    {
+      "case": "剪贴板条目-Enter选择",
+      "result": "pass",
+      "observed": "仅追加真实条目rr，文档为rrrr，4个字符"
+    },
+    {
+      "case": "剪贴板说明-切换查找框焦点",
+      "result": "pass",
+      "observed": "候选关闭，正文仍为rrrr（4个字符），未留下剪贴板说明"
+    },
+    {
+      "case": "普通拼音候选-空格提交",
+      "result": "pass",
+      "observed": "逐键输入ni，空格后正文为你，状态栏1个字符，候选关闭"
+    },
+    {
+      "case": "已提交中文-点击空白",
+      "result": "pass",
+      "observed": "你仍保留，状态栏仍为1个字符"
+    },
+    {
+      "case": "实际候选窗边框",
+      "result": "pass-visual",
+      "observed": "记事本剪贴板两列三行候选可见，黑色高亮未越出白色圆角外框；截图已保留"
+    }
+  ],
+  "scope": "真实键盘与鼠标操作；截图及字符数目视判定，非UIA自动断言；未强制关闭已有应用"
+}

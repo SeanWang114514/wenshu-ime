@@ -1,0 +1,38 @@
+[
+  {
+    "name": "SHA256SUMS.txt",
+    "size": 479,
+    "digest": "sha256:1bc73703e988963c93fff93236702424bc00354c3db1ab8bb3c815c3da8636dd",
+    "match": true
+  },
+  {
+    "name": "Wenshu-native-runtime-1.1.11.zip",
+    "size": 4708249,
+    "digest": "sha256:992931ee744f09fb65a7003cd59710bedcb5c9e7fb19ffc376397495456f1caa",
+    "match": true
+  },
+  {
+    "name": "Wenshu-native-source-1.1.11.zip",
+    "size": 37494,
+    "digest": "sha256:01ee786bf80b81926a3ca2af2bb752504990c2d8ceb2042a5932f45337f2b218",
+    "match": true
+  },
+  {
+    "name": "Wenshu-voice-source-1.1.11.zip",
+    "size": 48597228,
+    "digest": "sha256:e851c791c5d5c8fbe20791a2b99858f1c88e1af68580af2a92a0b16f9c7c6938",
+    "match": true
+  },
+  {
+    "name": "WenshuIME-1.1.11.zip",
+    "size": 239131639,
+    "digest": "sha256:2e1edc266be7d6f96af0cb869f1b7d853a344550a5b2df9392ed10d73221b183",
+    "match": true
+  },
+  {
+    "name": "WenshuIME-Setup-1.1.11.exe",
+    "size": 203054350,
+    "digest": "sha256:8046689b6d97892ec32e6066ac054ec186b3f6beba93ab60c15b4a68c225d7ec",
+    "match": true
+  }
+]

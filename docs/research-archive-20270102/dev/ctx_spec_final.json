@@ -1,0 +1,27 @@
+{"cases":[
+ {"id":"none_jieshi","context":[],"input":"jieshi"},
+ {"id":"none_shishi","context":[],"input":"shishi"},
+ {"id":"none_yiyi","context":[],"input":"yiyi"},
+ {"id":"none_yiyang","context":[],"input":"yiyang"},
+ {"id":"none_ji","context":[],"input":"ji"},
+ {"id":"none_hui","context":[],"input":"hui"},
+ {"id":"none_ge","context":[],"input":"ge"},
+ {"id":"none_de","context":[],"input":"de"},
+
+ {"id":"ctx_jieshi_tingwo","context":[["tingwojieshi","听我解释"]],"input":"jieshi"},
+ {"id":"ctx_jieshi_qingchu","context":[["jieshiqingchu","解释清楚"]],"input":"jieshi"},
+ {"id":"ctx_shishi_ruci","context":[["shishiruci","事实如此"]],"input":"shishi"},
+ {"id":"ctx_yiyi_zhongda","context":[["yiyizhongda","意义重大"]],"input":"yiyi"},
+ {"id":"ctx_yiyi_haowu","context":[["haowuyiyi","毫无意义"]],"input":"yiyi"},
+ {"id":"ctx_yiyang_de","context":[["yiyangde","一样的"]],"input":"yiyang"},
+ {"id":"ctx_yiyang_dongxi","context":[["yiyangdedongxi","一样的东西"]],"input":"yiyang"},
+ {"id":"ctx_ji_banji","context":[["banji","班级"]],"input":"ji"},
+ {"id":"ctx_ji_gaoji","context":[["gaoji","高级"]],"input":"ji"},
+ {"id":"ctx_ji_shengji","context":[["shengji","升级"]],"input":"ji"},
+ {"id":"ctx_hui_kaihui","context":[["kaihui","开会"]],"input":"hui"},
+ {"id":"ctx_hui_buhui","context":[["buhui","不会"]],"input":"hui"},
+ {"id":"ctx_ge_zhege","context":[["zhege","这个"]],"input":"ge"},
+ {"id":"ctx_de_mude","context":[["mude","目的"]],"input":"de"},
+
+ {"id":"ctx_yiyang_qianxi","context":[["yiyangqianxi","易烊千玺"]],"input":"yiyang"}
+]}

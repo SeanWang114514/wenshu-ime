@@ -1,0 +1,23 @@
+{
+  "recorded": "2027-01-01T14:58:56.038458+00:00",
+  "production_dll_sha256": "7a8f596b33ffee676c47ad4dfdced202813cac3967bfcdb396096e6ab94d6c82",
+  "candidate_dll_sha256": "d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165",
+  "files": {
+    "before/rime.dll": "7a8f596b33ffee676c47ad4dfdced202813cac3967bfcdb396096e6ab94d6c82",
+    "before/nova_lm.cc": "da794b569b578945b836bdcbc8b1c233eb6bbf568eb9d189383e91c777400b19",
+    "before/tree_lm.h": "3aa771b9877c571b5c717723d71e4e7f5a051a60832932d693b57eb569a4c25e",
+    "after/rime.dll": "d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165",
+    "after/nova_lm.cc": "f0eb53d24b219ceebfa2962ee1af0e68d5441b549d3649b12ab7f3f6179fc667",
+    "after/tree_lm.h": "8eba52bc073c6209f3723d95348efad7efef5f4da21dd2d469d71992dfb420c8",
+    "profile.manifest.json": "8e40c8e7c0b16c43e1c3199dec7b1bca837910943575ca9d106e7ced8af1afae",
+    "legacy147.json": "132465d69ad004bd69b7d5fcd3c95f49ab9c1f474f839ca6a0aafc7fad75c863",
+    "legacy147-comparison.json": "c2f6264b6d6c9364c25accbf7084de7c412afdf542ed7d492b25a424095ca0f7",
+    "active-comparison-verified.json": "8af0745520ba23061f36e0278a13225763da3ca587ee1a98a483513aa52d6192",
+    "selected19-after.json": "8059333a020a9caf55b78803b214fc61b4bc4b16a458f089701e648f3860639b",
+    "idle-valid-new.jsonl": "398d512c9e41e6726d5298e5459be0ee1b83128ff05766581a064f639c244685",
+    "idle-default300-new.jsonl": "e6a8f1b80c3229346856861c6baef65deef0892eb1fce1717371d334c5ced4b0",
+    "kv-old.jsonl": "3ac8e191dfa0cd902893bde6dc8415ece18a4ab06f7186dee6e5679588990af0",
+    "kv-new-faults.jsonl": "f19d7a06225add7642c5b17e67963590a159431a0267a726f732e180f570e310"
+  },
+  "frozen_profile_intact": true
+}

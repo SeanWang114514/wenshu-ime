@@ -1,0 +1,1049 @@
+{
+  "variant": "full",
+  "lua_source": "deployed",
+  "dll_sha256": "980605d9e5676ba7e3dc199d0b50e6aabc8093e0f061026804224f0bdea9828b",
+  "memory": {
+    "used_pct": 90.72,
+    "total_mb": 16102.0,
+    "avail_mb": 1494.2
+  },
+  "lua_hashes": {
+    "autocap_filter.lua": "8b1cb8d836d0e544cc63278f31ab0c6e32a877083972535aa88049b4a6b37663",
+    "calc_translator.lua": "590aab2de4527e9c0832f872d676b8951871104b29b95f258392269cc9e1e4ee",
+    "cn_en_spacer.lua": "5e90e53872c749c7ab212dce8a741a09db4c9fe3c96e7746e7c847723e79cf62",
+    "composition_context.lua": "a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb",
+    "convert_ar_num_to_zh.lua": "858f0fad1b9d2fbe1f065f1015e32699ec32e174bb14d80ba88c45614ad616f0",
+    "corrector.lua": "e9d7a25a1f71473d5e0b7195a1b190ff96d0ad12f4f7bcddcf1df41fa835e051",
+    "date_translator.lua": "025de762f549b2b1a922f695a0f6b196824092455090a6e143c3d4c15ba56712",
+    "debuger.lua": "833af467f40a6c84332788ae0e8ab18b761da5d81972b6f35492f5ec6ce15a65",
+    "en_gate.lua": "190ce22252a0cd8c5f8607fac63da92490e6bd7b062827d9ff6964da1dbc19e1",
+    "en_spacer.lua": "8bcda9df7bff13a69d429fc4119db3532a7aeb2360dbc0a401937f2c3c6231d4",
+    "force_gc.lua": "bdffdf8342eb2167343de3a3cc5529ccfdde13afc0ea0dac3f917419eba0f382",
+    "fuzzy_filter.lua": "790f684d08bd0786a008469da43202973a9ce5700cf9891ebee7e6da7dc04c26",
+    "grid_guard.lua": "590c12e19b1f9f7be9550af0d409cd072bd3704e6d84b49b0e40c09f4b39af54",
+    "is_in_user_dict.lua": "78c0c16daa3fdfba6de0d358487e4377277d2245f536807c363610d8a954c7f7",
+    "long_word_filter.lua": "f024cec6fe1a0e3396eac7450dc41f8e6df13c6735ba64615778e3416dcfcd81",
+    "lua_menu.lua": "605582433fc6f5b4ced3ef2b00df21d2c6e30d0d727a0fd9013775034f0b3a75",
+    "lunar.lua": "27e7c5bfa1e872e4e03a7218a3f7e8c02aab41eafe043e96a6f376b6cddc134c",
+    "menu_filter.lua": "f7b020319e7dbe30fee6e0a1548cadfb6685230d9ee9375f95e390bb1fd6fa87",
+    "menu_processor.lua": "6e2c4fe40e05d512413ffe6b09fae23dd75d7a2530f0764e135b8f736a28465b",
+    "nova_badge.lua": "85ffd126cef45290b377be4c9a51c328ac9d198faadb47b8702f68dc498e634a",
+    "nova_bridge.lua": "76347efb47bae00d046a5e60c9d742f0909c3bda112110147dfa542d47f9b011",
+    "nova_bridge_keys.lua": "05f775f78109a31edebe54debd344be9223776dfe2977460dbe1ace47d9e4a05",
+    "nova_bridge_table.lua": "77ac565bbd21c0609f2a4118bd701d13150c046b38b0731ba7a8cbb4bc9433c4",
+    "nova_common_chars.lua": "40a393c668194a5081a25a98ca81a58f88b5f6353fa2fd5c3519515cca46e513",
+    "nova_context.lua": "8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804",
+    "nova_probe.lua": "0f5a57083ae9e76acde0097325589aeab811f39ca237237acd48c8c8f46eb6f0",
+    "nova_tree_dump.lua": "65157ba4855424062312510e3e016f3b6e2d211b64c56dcce0a336934a401efb",
+    "nova_weight.lua": "3af38d2f16915489b2077df764a14fb863cf0edf9cf0881d05ab1eebddcb3ce8",
+    "number_translator.lua": "2855c8fe23631d5951ece17759dbf24563d21a3156cbd2a579395daa354eb207",
+    "num_live_data.lua": "54ab0ff69f63c252d2cee6eb6de150ca039b878e6651ebd8f448e69f00371a37",
+    "num_live_proc.lua": "64d0bfd96c1c636d2a7ac39bed477815f1785a9ea274d7a573eeab594ad7cd95",
+    "num_live_trans.lua": "2355505cba84409f9ec232a6f0847ded5fc7a6639787591f7e0781e4ae1a7975",
+    "personal_rank.lua": "2dddb4769bacb4628c284c3967fa699613d5f0ce259f1cc408bd0b8f0aeb95d4",
+    "phrase_first.lua": "6fbe7b9aeb08c22c0e6d28cc8582a785a85b8653ee03c0fd6b11913d442db008",
+    "pin_cand_filter.lua": "dd0ec19f59555aec51738f36625137ab1ee906ad2002f5051123f17cc8901953",
+    "prediction_capture.lua": "894fa88cbd693411fa75d658031acd959a81b2d9e6e45061cd34eea3d8d638b3",
+    "prediction_filter.lua": "b2e9079ab8f1bb9eff26fa2f63fe65fee2523761a4120340907936e880d7da20",
+    "predict_filter.lua": "34253ed41e3f5fd2be459f00bd564239c0479276f0d0d5225695d7869af5fafb",
+    "reduce_english_filter.lua": "4563bf36bb0df9ab940d2f95ea4cab538664d9674b2827e4785233f52391a75f",
+    "search.lua": "30d4619ab5c636185d5ea28d8ed5f3a7b56292112905096bcd76e717b757bf82",
+    "select_character.lua": "51e9975cf23ef42845c763957532b0ca1c8241713204457bb0497db98dbc610e",
+    "smart_pinyin.lua": "22c49a256b7c7bf70b847bbc41335e34db600a9508b9b8ee8f44aead4c3a6fd2",
+    "smart_punct.lua": "ded3a1c306df06044e396f333b4a644818a20f7f8be0bf8ef37f448424e856ef",
+    "smart_punct_filter.lua": "db1839bdb3ecc27cc96f1268bd613cdd87930dab58f4d739bbc1a1e39c8e1b7e",
+    "symbol_gate.lua": "c6c740882f58eeba3ea45e4fb7ab62e021bdb4cbe8069a77dc5c54fc89fa0736",
+    "t9_preedit.lua": "9b69b73950ce23fb2e225263bcf19792cf2faa28a42162fcb6c2c11416123a53",
+    "unicode.lua": "ce41d6f27703c78f3fcb814a08af6307a2b9b0c97e63e9fc3cafb1c65befaa7d",
+    "uuid.lua": "85a950bc871096f4f70bc1f935540f01944536a7e818d30c5eb3d0a71a7900e2",
+    "u_fallback.lua": "07f80e052e227dbc7872536a4d0094585634428f397dd46b9f7b24fb1df2bfdc",
+    "vmenu_core.lua": "ca9797d6a2eb912325ba2b48d317f491b6c7e53f13aa2f6f11de17dad0c9b330",
+    "vmenu_symbols.lua": "4fd3767cbeb9f9230a269d89a809a5d992422c340335592b582d51724af52e3b",
+    "v_filter.lua": "3d1f9a1cda532e0c0eab9b774d727ab37c2a9e468e1219407c5c8fadb964b2e5",
+    "wenshu_pin.lua": "67bf821498b671ebbfdb9af429443a5d1e5d4cab7aac4502b7e803ceee968fe0",
+    "wenshu_presentation.lua": "4f7bb08f2ca8c70a2434b06b36bc34eece578f32350251a851cfad73bae218c9",
+    "zz_tail.lua": "7c77db03a362b212483c6813a62857c2786e2e466a38ead365f8f2713ebf0059"
+  },
+  "dataset_sha256": "c895d62ff49068d57d54564660de4727f989d991bbafb11b0e5c24a42b6f9367",
+  "cases": [
+    {
+      "id": "report-whole",
+      "input": "zhongzhihefasong",
+      "target": "终止和发送",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        53.40209999849321,
+        56.055799999739975,
+        14.149100003123749,
+        19.557200001145247,
+        2.42190000062692,
+        73.19680000000517,
+        81.19019999867305,
+        27.622500001598382,
+        106.88170000139507,
+        20.713899997645058,
+        96.72590000263881,
+        21.088600002258318,
+        95.65659999861964,
+        48.33660000076634,
+        29.46220000012545,
+        24.97179999772925
+      ],
+      "actual_input": "zhongzhihefasong",
+      "preedit": "zhong zhi he fa song",
+      "candidates": [
+        {
+          "text": "种植和发送",
+          "comment": ""
+        },
+        {
+          "text": "中止合发送",
+          "comment": ""
+        },
+        {
+          "text": "种植",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        },
+        {
+          "text": "中止",
+          "comment": ""
+        },
+        {
+          "text": "中指",
+          "comment": ""
+        },
+        {
+          "text": "中职",
+          "comment": ""
+        },
+        {
+          "text": "中置",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "14.056700ms pull=0.009300 中止合^=31/中之和 发送=50/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=5/5 nodes=98 sentences=13 ents=0/0 ent_ms=0.0035+1.3207",
+        "nova_tree": "0a0\t0\t10\tvsvihe\t中止合\u001f\n0a0\t10\t16\tfass\t发送\u001f0",
+        "nova_tree_input": "zhongzhihefasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "种植和发送",
+        "prediction/nova_text": "中止合发送",
+        "prediction/pre_native_top": "种植和发送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "16"
+      },
+      "trace": "\n种植和发送\t-28.620814800262\n中止合发送\t-34.049777030945",
+      "baseline": "种植和发送",
+      "pre_native_tree": "0a0\t0\t10\tvsvihe\t中之和\u001f0\t种植\u001f16\t中\u001f17\n0a0\t10\t16\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "中制衡发送\n中志恒发送\n种制衡发送\n种志恒发送\n重制衡发送\n重志恒发送\n终制衡发送\n终志恒发送",
+      "rank": null,
+      "top1": false,
+      "final_commit": "种植和发送"
+    },
+    {
+      "id": "report-committed",
+      "context_parts": [
+        [
+          "you",
+          "有"
+        ],
+        [
+          "leisi",
+          "类似"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "variant": "full",
+      "context_committed": "有类似",
+      "key_times_ms": [
+        21.674800002074335,
+        43.14000000158558,
+        12.15540000339388,
+        41.432899997744244,
+        10.959999999613501
+      ],
+      "actual_input": "wenti",
+      "preedit": "wen ti",
+      "candidates": [
+        {
+          "text": "问题",
+          "comment": ""
+        },
+        {
+          "text": "文体",
+          "comment": ""
+        },
+        {
+          "text": "文替",
+          "comment": ""
+        },
+        {
+          "text": "问",
+          "comment": ""
+        },
+        {
+          "text": "文",
+          "comment": ""
+        },
+        {
+          "text": "温",
+          "comment": ""
+        },
+        {
+          "text": "闻",
+          "comment": ""
+        },
+        {
+          "text": "稳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "有类似",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.984500ms pull=0.009100 问题=99/文体 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=32 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t5\twfti\t问题\u001f0",
+        "nova_tree_input": "wenti",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "问题",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "问题",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "有类似\n问题\t-5.8643249571323\n文体\t-12.210770606995\n文替\t-18.268196582794",
+      "baseline": "问题",
+      "pre_native_tree": "0a0\t0\t5\twfti\t问题\u001f0\t文体\u001f33\t文替\u001f33\t问\u001f16",
+      "decode_paths": "翁提\n嗡提\n瓮提\n蓊提\n蕹提\n鹟提\n翁题\n嗡题",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "问题"
+    },
+    {
+      "id": "report-selected",
+      "selected_prefix": [
+        "youleisi",
+        "有类似"
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        58.57399999877089,
+        8.991500002593966,
+        11.965800000325544,
+        53.06460000065272,
+        20.8877000004577,
+        15.033400002721464,
+        55.72029999893857,
+        18.41499999864027,
+        43.59240000121645,
+        70.02049999937299,
+        28.89589999904274,
+        63.972500000090804,
+        23.059099999954924
+      ],
+      "actual_input": "youleisiwenti",
+      "preedit": "有类似wen ti",
+      "candidates": [
+        {
+          "text": "问题",
+          "comment": ""
+        },
+        {
+          "text": "文体",
+          "comment": ""
+        },
+        {
+          "text": "文替",
+          "comment": ""
+        },
+        {
+          "text": "问",
+          "comment": ""
+        },
+        {
+          "text": "文",
+          "comment": ""
+        },
+        {
+          "text": "温",
+          "comment": ""
+        },
+        {
+          "text": "闻",
+          "comment": ""
+        },
+        {
+          "text": "稳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "有类似",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "23.357600ms pull=8.340200 问题=99/文体 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/2 nodes=17 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t8\t13\twfti\t问题\u001f0",
+        "nova_tree_input": "youleisiwenti",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "问题",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "问题",
+        "prediction/baseline_start": "8",
+        "prediction/baseline_end": "13"
+      },
+      "trace": "有类似\n问题\t-5.8643249571323\n文体\t-12.210770606995\n文替\t-18.268196582794",
+      "baseline": "问题",
+      "pre_native_tree": "0a0\t8\t13\twfti\t问题\u001f0\t文体\u001f33\t文替\u001f33\t问\u001f16",
+      "decode_paths": "翁提\n嗡提\n瓮提\n蓊提\n蕹提\n鹟提\n翁题\n嗡题",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "有类似问题"
+    },
+    {
+      "id": "report-whole-context",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "zhongzhihefasong",
+      "target": "终止和发送",
+      "variant": "full",
+      "context_committed": "请",
+      "key_times_ms": [
+        34.15599999789265,
+        63.735499999893364,
+        9.718199999042554,
+        8.55539999975008,
+        2.8291000016906764,
+        74.82240000172169,
+        87.67860000079963,
+        20.486500001425156,
+        119.45980000018608,
+        34.856099999160506,
+        105.66880000260426,
+        22.500499999296153,
+        99.36520000337623,
+        46.9505000000936,
+        27.174999999260763,
+        11.792299999797251
+      ],
+      "actual_input": "zhongzhihefasong",
+      "preedit": "zhong zhi he fa song",
+      "candidates": [
+        {
+          "text": "终止和发送",
+          "comment": "nova"
+        },
+        {
+          "text": "种植和发送",
+          "comment": ""
+        },
+        {
+          "text": "种植",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        },
+        {
+          "text": "中止",
+          "comment": ""
+        },
+        {
+          "text": "中指",
+          "comment": ""
+        },
+        {
+          "text": "中职",
+          "comment": ""
+        },
+        {
+          "text": "中置",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.400400ms pull=0.009000 终止和^=54/中之和 发送=96/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=5/5 nodes=109 sentences=13 ents=0/0 ent_ms=0.0007+0.0268",
+        "nova_tree": "0a0\t0\t10\tvsvihe\t终止和\u001f\n0a0\t10\t16\tfass\t发送\u001f0",
+        "nova_tree_input": "zhongzhihefasong",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "终止和发送",
+        "prediction/nova_text": "终止和发送",
+        "prediction/pre_native_top": "种植和发送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "16"
+      },
+      "trace": "请\n种植和发送\t-28.8725669384\n终止和发送\t-25.792166352272",
+      "baseline": "种植和发送",
+      "pre_native_tree": "0a0\t0\t10\tvsvihe\t中之和\u001f0\t种植\u001f16\t中\u001f17\n0a0\t10\t16\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "中制衡发送\n中志恒发送\n种制衡发送\n种志恒发送\n重制衡发送\n重志恒发送\n终制衡发送\n终志恒发送",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "终止和发送"
+    },
+    {
+      "id": "wenti-bare",
+      "input": "wenti",
+      "target": "问题",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        53.72429999988526,
+        25.476200000412064,
+        12.864899999840418,
+        40.19940000216593,
+        16.80080000005546
+      ],
+      "actual_input": "wenti",
+      "preedit": "wen ti",
+      "candidates": [
+        {
+          "text": "问题",
+          "comment": ""
+        },
+        {
+          "text": "文体",
+          "comment": ""
+        },
+        {
+          "text": "文替",
+          "comment": ""
+        },
+        {
+          "text": "问",
+          "comment": ""
+        },
+        {
+          "text": "文",
+          "comment": ""
+        },
+        {
+          "text": "温",
+          "comment": ""
+        },
+        {
+          "text": "闻",
+          "comment": ""
+        },
+        {
+          "text": "稳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "11.413100ms pull=0.010600 问题=98/文体 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=27 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t5\twfti\t问题\u001f0",
+        "nova_tree_input": "wenti",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "问题",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "问题",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "\n问题\t-7.4299636483192\n文体\t-11.982852458954\n文替\t-17.486072063446",
+      "baseline": "问题",
+      "pre_native_tree": "0a1\t0\t5\twfti\t问题\u001f0\t文体\u001f33\t文替\u001f33\t问\u001f16",
+      "decode_paths": "翁提\n嗡提\n瓮提\n蓊提\n蕹提\n鹟提\n翁题\n嗡题",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "问题"
+    },
+    {
+      "id": "wenti-literature",
+      "context_parts": [
+        [
+          "zheshi",
+          "这是"
+        ],
+        [
+          "yizhong",
+          "一种"
+        ]
+      ],
+      "input": "wenti",
+      "target": "文体",
+      "variant": "full",
+      "context_committed": "这是一种",
+      "key_times_ms": [
+        22.296099999948638,
+        40.994599999976344,
+        14.927599997463403,
+        40.452500001265435,
+        12.02460000058636
+      ],
+      "actual_input": "wenti",
+      "preedit": "wen ti",
+      "candidates": [
+        {
+          "text": "文体",
+          "comment": ""
+        },
+        {
+          "text": "问题",
+          "comment": ""
+        },
+        {
+          "text": "文替",
+          "comment": ""
+        },
+        {
+          "text": "问",
+          "comment": ""
+        },
+        {
+          "text": "文",
+          "comment": ""
+        },
+        {
+          "text": "温",
+          "comment": ""
+        },
+        {
+          "text": "闻",
+          "comment": ""
+        },
+        {
+          "text": "稳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "这是一种",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "4.813400ms pull=0.008700 问题=77/文体 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=32 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t5\twfti\t问题\u001f0",
+        "nova_tree_input": "wenti",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "文体",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "文体",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "这是一种\n文体\t-12.709132194519\n文替\t-18.884605407715\n问题\t-7.8969602584839",
+      "baseline": "文体",
+      "pre_native_tree": "0a0\t0\t5\twfti\t问题\u001f0\t文体\u001f33\t文替\u001f33\t问\u001f16",
+      "decode_paths": "翁提\n嗡提\n瓮提\n蓊提\n蕹提\n鹟提\n翁题\n嗡题",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "文体"
+    },
+    {
+      "id": "zhongzhi-farming",
+      "context_parts": [
+        [
+          "nongmin",
+          "农民"
+        ],
+        [
+          "zhengzai",
+          "正在"
+        ]
+      ],
+      "input": "zhongzhi",
+      "target": "种植",
+      "variant": "full",
+      "context_committed": "农民正在",
+      "key_times_ms": [
+        39.33079999842448,
+        69.56999999965774,
+        11.300599999231054,
+        7.581599998957245,
+        3.455100002611289,
+        79.23749999827123,
+        91.65159999975003,
+        23.24140000200714
+      ],
+      "actual_input": "zhongzhi",
+      "preedit": "zhong zhi",
+      "candidates": [
+        {
+          "text": "种植",
+          "comment": "nova"
+        },
+        {
+          "text": "中止",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        },
+        {
+          "text": "中职",
+          "comment": ""
+        },
+        {
+          "text": "中直",
+          "comment": ""
+        },
+        {
+          "text": "中指",
+          "comment": ""
+        },
+        {
+          "text": "中置",
+          "comment": ""
+        },
+        {
+          "text": "中智",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "农民正在",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "8.586100ms pull=0.009200 种植^=99/中只 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/2 nodes=30 sentences=14 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t8\tvsvi\t种植\u001f",
+        "nova_tree_input": "zhongzhi",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "种植",
+        "prediction/nova_text": "种植",
+        "prediction/pre_native_top": "中止",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "8"
+      },
+      "trace": "农民正在\n中止\t-12.039192676544\n种植\t-6.0673037171364\n中指\t-14.956491947174\n中直\t-14.207623958588\n终止\t-10.533168315887\n中职\t-11.984164714813\n中置\t-15.818591594696\n终值\t-18.963144302368\n终至\t-16.240042686462\n中值\t-18.614607334137\n中智\t-15.089444637299",
+      "baseline": "中止",
+      "pre_native_tree": "0a0\t0\t8\tvsvi\t中只\u001f0\t种植\u001f16\t终止\u001f16\t中止\u001f16\t中指\u001f16\t中\u001f17\t中职\u001f16",
+      "decode_paths": "中只\n中知\n中直\n中至\n中之\n中指\n种只\n种知",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "种植"
+    },
+    {
+      "id": "zhongzhi-stop",
+      "context_parts": [
+        [
+          "liji",
+          "立即"
+        ]
+      ],
+      "input": "zhongzhi",
+      "target": "终止",
+      "variant": "full",
+      "context_committed": "立即",
+      "key_times_ms": [
+        36.228100001608254,
+        58.992900001612725,
+        28.71899999809102,
+        8.082399999693735,
+        2.9844000018783845,
+        77.3066999972798,
+        96.59400000236928,
+        25.918100000126287
+      ],
+      "actual_input": "zhongzhi",
+      "preedit": "zhong zhi",
+      "candidates": [
+        {
+          "text": "终止",
+          "comment": "nova"
+        },
+        {
+          "text": "中止",
+          "comment": ""
+        },
+        {
+          "text": "种植",
+          "comment": ""
+        },
+        {
+          "text": "中指",
+          "comment": ""
+        },
+        {
+          "text": "中职",
+          "comment": ""
+        },
+        {
+          "text": "终至",
+          "comment": ""
+        },
+        {
+          "text": "中直",
+          "comment": ""
+        },
+        {
+          "text": "终值",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "立即",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "6.507900ms pull=0.009400 终止^=52/中只 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/2 nodes=29 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t8\tvsvi\t终止\u001f",
+        "nova_tree_input": "zhongzhi",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "终止",
+        "prediction/nova_text": "终止",
+        "prediction/pre_native_top": "中止",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "8"
+      },
+      "trace": "立即\n中止\t-12.549152374268\n终止\t-7.263077147305\n中指\t-14.756687164307\n中直\t-16.265968322754\n种植\t-10.825031280518\n中职\t-14.518003940582\n中置\t-17.690029144287\n终值\t-17.340880870819\n终至\t-13.014212608337\n中值\t-20.328028678894\n中智\t-16.798968315125",
+      "baseline": "中止",
+      "pre_native_tree": "0a0\t0\t8\tvsvi\t中只\u001f0\t种植\u001f16\t终止\u001f16\t中止\u001f16\t中指\u001f16\t中\u001f17\t中职\u001f16",
+      "decode_paths": "中只\n中知\n中直\n中至\n中之\n中指\n种只\n种知",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "终止"
+    },
+    {
+      "id": "faxian-issue",
+      "context_parts": [
+        [
+          "faxian",
+          "发现"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "variant": "full",
+      "context_committed": "发现",
+      "key_times_ms": [
+        24.21859999958542,
+        38.88869999718736,
+        13.894300001993543,
+        44.710800000757445,
+        18.198100002337014
+      ],
+      "actual_input": "wenti",
+      "preedit": "wen ti",
+      "candidates": [
+        {
+          "text": "问题",
+          "comment": ""
+        },
+        {
+          "text": "文体",
+          "comment": ""
+        },
+        {
+          "text": "文替",
+          "comment": ""
+        },
+        {
+          "text": "问",
+          "comment": ""
+        },
+        {
+          "text": "文",
+          "comment": ""
+        },
+        {
+          "text": "温",
+          "comment": ""
+        },
+        {
+          "text": "闻",
+          "comment": ""
+        },
+        {
+          "text": "稳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "发现",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "12.185700ms pull=0.008900 问题=99/文体 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=40 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a1\t0\t5\twfti\t问题\u001f0",
+        "nova_tree_input": "wenti",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "问题",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "问题",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "发现\n问题\t-5.4463481679559\n文体\t-13.10085773468\n文替\t-18.53197145462",
+      "baseline": "问题",
+      "pre_native_tree": "0a1\t0\t5\twfti\t问题\u001f0\t文体\u001f33\t文替\u001f33\t问\u001f16",
+      "decode_paths": "翁提\n嗡提\n瓮提\n蓊提\n蕹提\n鹟提\n翁题\n嗡题",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "问题"
+    },
+    {
+      "id": "discuss-issue",
+      "context_parts": [
+        [
+          "taolun",
+          "讨论"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "variant": "full",
+      "context_committed": "讨论",
+      "key_times_ms": [
+        23.942699997860473,
+        38.68689999944763,
+        7.541700000729179,
+        28.53010000035283,
+        12.340799999947194
+      ],
+      "actual_input": "wenti",
+      "preedit": "wen ti",
+      "candidates": [
+        {
+          "text": "文体",
+          "comment": ""
+        },
+        {
+          "text": "问题",
+          "comment": ""
+        },
+        {
+          "text": "文替",
+          "comment": ""
+        },
+        {
+          "text": "问",
+          "comment": ""
+        },
+        {
+          "text": "文",
+          "comment": ""
+        },
+        {
+          "text": "温",
+          "comment": ""
+        },
+        {
+          "text": "闻",
+          "comment": ""
+        },
+        {
+          "text": "稳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "讨论",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.189900ms pull=0.008700 问题=99/文体 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=18 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t5\twfti\t问题\u001f0",
+        "nova_tree_input": "wenti",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "文体",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "文体",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "讨论\n文体\t-10.843134880066\n文替\t-16.546495914459\n问题\t-5.8820807933807",
+      "baseline": "文体",
+      "pre_native_tree": "0a0\t0\t5\twfti\t问题\u001f0\t文体\u001f33\t文替\u001f33\t问\u001f16",
+      "decode_paths": "翁提\n嗡提\n瓮提\n蓊提\n蕹提\n鹟提\n翁题\n嗡题",
+      "rank": 2,
+      "top1": false,
+      "final_commit": "文体"
+    },
+    {
+      "id": "whole-plain",
+      "input": "quxiaohefasong",
+      "target": "取消和发送",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        91.15830000155256,
+        20.343400003184797,
+        58.76239999997779,
+        17.929599998751655,
+        13.915399998950306,
+        8.428199998888886,
+        45.41799999788054,
+        17.87970000077621,
+        53.88240000320366,
+        23.275099996681092,
+        49.43070000081207,
+        42.82949999833363,
+        41.75149999718997,
+        14.021399998455308
+      ],
+      "actual_input": "quxiaohefasong",
+      "preedit": "qu xiao he fa song",
+      "candidates": [
+        {
+          "text": "取消和发送",
+          "comment": ""
+        },
+        {
+          "text": "取消",
+          "comment": ""
+        },
+        {
+          "text": "取笑",
+          "comment": ""
+        },
+        {
+          "text": "取下",
+          "comment": ""
+        },
+        {
+          "text": "屈膝",
+          "comment": ""
+        },
+        {
+          "text": "去洗",
+          "comment": ""
+        },
+        {
+          "text": "区系",
+          "comment": ""
+        },
+        {
+          "text": "曲膝",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.407400ms pull=0.009800 取消和^=91/去小河 发送=91/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=5/5 nodes=68 sentences=13 ents=0/0 ent_ms=0.0014+0.0276",
+        "nova_tree": "0a0\t0\t8\tquxche\t取消和\u001f\n0a0\t8\t14\tfass\t发送\u001f0",
+        "nova_tree_input": "quxiaohefasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "取消和发送",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "取消和发送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "14"
+      },
+      "trace": "\n取消和发送\t-24.387943983078",
+      "baseline": "取消和发送",
+      "pre_native_tree": "0a0\t0\t8\tquxche\t去小河\u001f0\t取消\u001f50\t去\u001f17\n0a0\t8\t14\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "群小和发送\n群小河发送\n群小盒发送\n群小鹤发送\n群萧何发送\n群小核发送\n群洨河发送\n裙小河发送",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "取消和发送"
+    },
+    {
+      "id": "whole-alternative",
+      "input": "baocunhefasong",
+      "target": "保存和发送",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        51.80379999728757,
+        29.838499998732004,
+        18.493100000341656,
+        48.368800002208445,
+        12.730599999486003,
+        12.923100002808496,
+        54.151599997567246,
+        18.383899998298148,
+        59.37339999945834,
+        20.21239999885438,
+        48.879400001169415,
+        38.01329999987502,
+        33.45140000237734,
+        8.559499998227693
+      ],
+      "actual_input": "baocunhefasong",
+      "preedit": "bao cun he fa song",
+      "candidates": [
+        {
+          "text": "保存和发送",
+          "comment": ""
+        },
+        {
+          "text": "保存",
+          "comment": ""
+        },
+        {
+          "text": "包村",
+          "comment": ""
+        },
+        {
+          "text": "8",
+          "comment": ""
+        },
+        {
+          "text": "保",
+          "comment": ""
+        },
+        {
+          "text": "报",
+          "comment": ""
+        },
+        {
+          "text": "包",
+          "comment": ""
+        },
+        {
+          "text": "宝",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.152900ms pull=0.010100 保存=100 和发送=99/盒发送 flags=0a1,0a1 swaps=0 recut=0 tau=50e-3 from=5/5 nodes=78 sentences=12 ents=0/0 ent_ms=0.0009+0.0288",
+        "nova_tree": "0a1\t0\t6\tbkcp\t保存\u001f0\n0a1\t6\t14\thefass\t和发送\u001f0",
+        "nova_tree_input": "baocunhefasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "保存和发送",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "保存和发送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "14"
+      },
+      "trace": "\n保存和发送\t-23.370226621628",
+      "baseline": "保存和发送",
+      "pre_native_tree": "0a1\t0\t6\tbkcp\t保存\u001f0\t包村\u001f49\t保\u001f16\n0a1\t6\t14\thefass\t和发送\u001f0\t合法\u001f25\t和\u001f17",
+      "decode_paths": "保存哼发送\n保存横发送\n保存衡发送\n保存恒发送\n保存亨发送\n保存蘅发送\n包村哼发送\n包村横发送",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "保存和发送"
+    }
+  ],
+  "top1": 10,
+  "errors": 0,
+  "total": 12
+}

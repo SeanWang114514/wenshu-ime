@@ -1,0 +1,1 @@
+PASS nova_weight: scoring base/margin, single-syllable guard, user-word and freq overrides, freq_cap, idempotent re-entry, de-context 的/得/地 (single+multi), de_window, empty/none edge cases

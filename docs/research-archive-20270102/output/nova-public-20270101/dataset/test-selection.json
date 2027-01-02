@@ -1,0 +1,6014 @@
+[
+  {
+    "sentence_id": "test-s1",
+    "token_id": "10",
+    "translit": "wèntí",
+    "upos": "NOUN",
+    "target": "问题",
+    "input": "wenti",
+    "context_parts": [
+      [
+        "zheyang",
+        "这样"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "chuli",
+        "处理"
+      ],
+      [
+        "ye",
+        "也"
+      ],
+      [
+        "yansheng",
+        "衍生"
+      ],
+      [
+        "le",
+        "了"
+      ],
+      [
+        "yixie",
+        "一些"
+      ]
+    ],
+    "typo_input": "wetni",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s2",
+    "token_id": "18",
+    "translit": "juānkuǎn",
+    "upos": "NOUN",
+    "target": "捐款",
+    "input": "juankuan",
+    "context_parts": [
+      [
+        "qiye",
+        "企业"
+      ],
+      [
+        "jie",
+        "界"
+      ],
+      [
+        "luxu",
+        "陆续"
+      ],
+      [
+        "you",
+        "有"
+      ],
+      [
+        "ren",
+        "人"
+      ],
+      [
+        "tigong",
+        "提供"
+      ]
+    ],
+    "typo_input": "juaknuan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s3",
+    "token_id": "22",
+    "translit": "yiránzìde",
+    "upos": "VERB",
+    "target": "宜然自得",
+    "input": "yiranzide",
+    "context_parts": [
+      [
+        "de",
+        "的"
+      ],
+      [
+        "dongbei",
+        "东北"
+      ],
+      [
+        "jifeng",
+        "季风"
+      ],
+      [
+        "que",
+        "却"
+      ],
+      [
+        "shide",
+        "使得"
+      ],
+      [
+        "dujuanhua",
+        "杜鹃花"
+      ],
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "taida",
+        "台大"
+      ]
+    ],
+    "typo_input": "yiraznide",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s4",
+    "token_id": "20",
+    "translit": "rén'ài",
+    "upos": "PROPN",
+    "target": "仁爱",
+    "input": "renai",
+    "context_parts": [
+      [
+        "yan",
+        "沿"
+      ],
+      [
+        "zhongshan",
+        "中山"
+      ],
+      [
+        "nan",
+        "南"
+      ],
+      [
+        "lu",
+        "路"
+      ],
+      [
+        "yu",
+        "与"
+      ]
+    ],
+    "typo_input": "reani",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s5",
+    "token_id": "10",
+    "translit": "shǐyòng",
+    "upos": "VERB",
+    "target": "使用",
+    "input": "shiyong",
+    "context_parts": [
+      [
+        "xian",
+        "现"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "tianwen",
+        "天文"
+      ],
+      [
+        "she",
+        "社"
+      ]
+    ],
+    "typo_input": "shioyng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s6",
+    "token_id": "38",
+    "translit": "dàibiǎo",
+    "upos": "NOUN",
+    "target": "代表",
+    "input": "daibiao",
+    "context_parts": [
+      [
+        "yingguo",
+        "英国"
+      ],
+      [
+        "he",
+        "和"
+      ],
+      [
+        "meiguo",
+        "美国"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "daiibao",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s7",
+    "token_id": "25",
+    "translit": "xuéxiào",
+    "upos": "NOUN",
+    "target": "学校",
+    "input": "xuexiao",
+    "context_parts": [
+      [
+        "qie",
+        "且"
+      ],
+      [
+        "bixu",
+        "必须"
+      ],
+      [
+        "jiudu",
+        "就读"
+      ],
+      [
+        "yu",
+        "于"
+      ],
+      [
+        "zhong",
+        "中"
+      ]
+    ],
+    "typo_input": "xueixao",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s8",
+    "token_id": "20",
+    "translit": "yíshì",
+    "upos": "NOUN",
+    "target": "仪式",
+    "input": "yishi",
+    "context_parts": [
+      [
+        "qinwang",
+        "亲王"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "guoji",
+        "国际"
+      ],
+      [
+        "sheji",
+        "射击"
+      ],
+      [
+        "zhongxin",
+        "中心"
+      ],
+      [
+        "zhuchi",
+        "主持"
+      ],
+      [
+        "tongxiang",
+        "铜像"
+      ],
+      [
+        "jiemu",
+        "揭幕"
+      ]
+    ],
+    "typo_input": "yihsi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s9",
+    "token_id": "25",
+    "translit": "diànhuà",
+    "upos": "NOUN",
+    "target": "电话",
+    "input": "dianhua",
+    "context_parts": [],
+    "typo_input": "diahnua",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s10",
+    "token_id": "43",
+    "translit": "gǎimíng",
+    "upos": "VERB",
+    "target": "改名",
+    "input": "gaiming",
+    "context_parts": [
+      [
+        "chuban",
+        "出版"
+      ]
+    ],
+    "typo_input": "gaiimng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s11",
+    "token_id": "9",
+    "translit": "yáchǐ",
+    "upos": "NOUN",
+    "target": "牙齿",
+    "input": "yachi",
+    "context_parts": [
+      [
+        "qiuzhuang",
+        "球状"
+      ]
+    ],
+    "typo_input": "yahci",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s12",
+    "token_id": "25",
+    "translit": "gōngyīng",
+    "upos": "VERB",
+    "target": "供应",
+    "input": "gongying",
+    "context_parts": [
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "shehui",
+        "社会"
+      ],
+      [
+        "zhuyi",
+        "主义"
+      ],
+      [
+        "guojia",
+        "国家"
+      ],
+      [
+        "minhang",
+        "民航"
+      ],
+      [
+        "feiji",
+        "飞机"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "zhuyao",
+        "主要"
+      ]
+    ],
+    "typo_input": "gonyging",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s13",
+    "token_id": "27",
+    "translit": "suōshuǐ",
+    "upos": "VERB",
+    "target": "缩水",
+    "input": "suoshui",
+    "context_parts": [],
+    "typo_input": "suohsui",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s14",
+    "token_id": "22",
+    "translit": "yóulún",
+    "upos": "NOUN",
+    "target": "邮轮",
+    "input": "youlun",
+    "context_parts": [
+      [
+        "jiudian",
+        "酒店"
+      ],
+      [
+        "ji",
+        "及"
+      ]
+    ],
+    "typo_input": "yoluun",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s15",
+    "token_id": "35",
+    "translit": "fēnbiàn",
+    "upos": "VERB",
+    "target": "分辨",
+    "input": "fenbian",
+    "context_parts": [
+      [
+        "yin",
+        "因"
+      ],
+      [
+        "ci",
+        "此"
+      ],
+      [
+        "touguo",
+        "透过"
+      ],
+      [
+        "qiege",
+        "切割"
+      ],
+      [
+        "junrou",
+        "菌肉"
+      ],
+      [
+        "bian",
+        "便"
+      ],
+      [
+        "neng",
+        "能"
+      ]
+    ],
+    "typo_input": "feniban",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s16",
+    "token_id": "10",
+    "translit": "rùyěsōngyuán",
+    "upos": "PROPN",
+    "target": "入野松原",
+    "input": "ruyesongyuan",
+    "context_parts": [
+      [
+        "langman",
+        "浪漫"
+      ],
+      [
+        "he",
+        "和"
+      ],
+      [
+        "chuanqi",
+        "传奇"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "ruyesnogyuan",
+    "swap_position": 5
+  },
+  {
+    "sentence_id": "test-s17",
+    "token_id": "15",
+    "translit": "xíngchéng",
+    "upos": "VERB",
+    "target": "形成",
+    "input": "xingcheng",
+    "context_parts": [
+      [
+        "duiji",
+        "堆积"
+      ],
+      [
+        "er",
+        "而"
+      ]
+    ],
+    "typo_input": "xinghceng",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s18",
+    "token_id": "71",
+    "translit": "cuòwù",
+    "upos": "ADJ",
+    "target": "错误",
+    "input": "cuowu",
+    "context_parts": [
+      [
+        "renqiziliu",
+        "任其自流"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "guandian",
+        "观点"
+      ],
+      [
+        "shi",
+        "是"
+      ]
+    ],
+    "typo_input": "cuwou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s19",
+    "token_id": "22",
+    "translit": "wěndìng",
+    "upos": "VERB",
+    "target": "稳定",
+    "input": "wending",
+    "context_parts": [
+      [
+        "deng",
+        "等"
+      ],
+      [
+        "renwei",
+        "人为"
+      ],
+      [
+        "yinsu",
+        "因素"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "yingxiang",
+        "影响"
+      ],
+      [
+        "er",
+        "而"
+      ],
+      [
+        "ji",
+        "极"
+      ],
+      [
+        "bu",
+        "不"
+      ]
+    ],
+    "typo_input": "wenidng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s20",
+    "token_id": "22",
+    "translit": "biāozhì",
+    "upos": "NOUN",
+    "target": "标志",
+    "input": "biaozhi",
+    "context_parts": [
+      [
+        "shengchan",
+        "生产"
+      ],
+      [
+        "nengli",
+        "能力"
+      ],
+      [
+        "shi",
+        "是"
+      ],
+      [
+        "hengliang",
+        "衡量"
+      ],
+      [
+        "turang",
+        "土壤"
+      ],
+      [
+        "ziyuan",
+        "资源"
+      ],
+      [
+        "zhiliang",
+        "质量"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "biazohi",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s21",
+    "token_id": "14",
+    "translit": "tǔxīng",
+    "upos": "PROPN",
+    "target": "土星",
+    "input": "tuxing",
+    "context_parts": [
+      [
+        "zu",
+        "组"
+      ],
+      [
+        "zhong",
+        "中"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "bufen",
+        "部分"
+      ],
+      [
+        "ye",
+        "也"
+      ],
+      [
+        "bei",
+        "被"
+      ],
+      [
+        "yong",
+        "用"
+      ],
+      [
+        "zai",
+        "在"
+      ]
+    ],
+    "typo_input": "tuixng",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s22",
+    "token_id": "10",
+    "translit": "jiànzào",
+    "upos": "VERB",
+    "target": "建造",
+    "input": "jianzao",
+    "context_parts": [
+      [
+        "de",
+        "的"
+      ],
+      [
+        "kongjian",
+        "空间"
+      ],
+      [
+        "xitong",
+        "系统"
+      ],
+      [
+        "zhongxin",
+        "中心"
+      ]
+    ],
+    "typo_input": "jiaznao",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s23",
+    "token_id": "19",
+    "translit": "guòchéng",
+    "upos": "NOUN",
+    "target": "过程",
+    "input": "guocheng",
+    "context_parts": [
+      [
+        "tuijin",
+        "推进"
+      ],
+      [
+        "qi",
+        "器"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "caozuo",
+        "操作"
+      ]
+    ],
+    "typo_input": "guohceng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s24",
+    "token_id": "19",
+    "translit": "bǎocáng",
+    "upos": "NOUN",
+    "target": "宝藏",
+    "input": "baocang",
+    "context_parts": [
+      [
+        "ge",
+        "个"
+      ],
+      [
+        "malaixiya",
+        "马来西亚"
+      ],
+      [
+        "guojia",
+        "国家"
+      ]
+    ],
+    "typo_input": "baoacng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s25",
+    "token_id": "29",
+    "translit": "guǎngchǎng",
+    "upos": "NOUN",
+    "target": "广场",
+    "input": "guangchang",
+    "context_parts": [
+      [
+        "wei",
+        "位"
+      ],
+      [
+        "yu",
+        "于"
+      ],
+      [
+        "tongming",
+        "同名"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "guancghang",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s26",
+    "token_id": "12",
+    "translit": "rénkǒu",
+    "upos": "NOUN",
+    "target": "人口",
+    "input": "renkou",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "shi",
+        "时"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "reknou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s27",
+    "token_id": "12",
+    "translit": "rénkǒu",
+    "upos": "NOUN",
+    "target": "人口",
+    "input": "renkou",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "shi",
+        "时"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "reknou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s28",
+    "token_id": "15",
+    "translit": "píngfānggōnglǐ",
+    "upos": "NOUN",
+    "target": "平方公里",
+    "input": "pingfanggongli",
+    "context_parts": [],
+    "typo_input": "pingfagngongli",
+    "swap_position": 6
+  },
+  {
+    "sentence_id": "test-s29",
+    "token_id": "12",
+    "translit": "rénkǒu",
+    "upos": "NOUN",
+    "target": "人口",
+    "input": "renkou",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "shi",
+        "时"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "reknou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s30",
+    "token_id": "34",
+    "translit": "dàyuē",
+    "upos": "ADV",
+    "target": "大约",
+    "input": "dayue",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "hai",
+        "还"
+      ],
+      [
+        "yao",
+        "要"
+      ],
+      [
+        "shao",
+        "少"
+      ]
+    ],
+    "typo_input": "dauye",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s31",
+    "token_id": "16",
+    "translit": "diàozhěng",
+    "upos": "NOUN",
+    "target": "调整",
+    "input": "diaozheng",
+    "context_parts": [
+      [
+        "gongcheng",
+        "工程"
+      ],
+      [
+        "baokuo",
+        "包括"
+      ],
+      [
+        "neibu",
+        "内部"
+      ],
+      [
+        "jiegou",
+        "结构"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "diaohzeng",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s32",
+    "token_id": "14",
+    "translit": "baluòkè",
+    "upos": "PROPN",
+    "target": "巴洛克",
+    "input": "baluoke",
+    "context_parts": [
+      [
+        "jiaotang",
+        "教堂"
+      ],
+      [
+        "limian",
+        "立面"
+      ],
+      [
+        "gaijian",
+        "改建"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "muqian",
+        "目前"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "bafaliya",
+        "巴伐利亚"
+      ]
+    ],
+    "typo_input": "balouke",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s33",
+    "token_id": "12",
+    "translit": "rénkǒu",
+    "upos": "NOUN",
+    "target": "人口",
+    "input": "renkou",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "shi",
+        "时"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "reknou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s34",
+    "token_id": "10",
+    "translit": "gōnglǐ",
+    "upos": "NOUN",
+    "target": "公里",
+    "input": "gongli",
+    "context_parts": [],
+    "typo_input": "gognli",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s35",
+    "token_id": "16",
+    "translit": "zhōngxīn",
+    "upos": "NOUN",
+    "target": "中心",
+    "input": "zhongxin",
+    "context_parts": [
+      [
+        "feng",
+        "峰"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "mashu",
+        "马术"
+      ]
+    ],
+    "typo_input": "zhognxin",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s36",
+    "token_id": "26",
+    "translit": "lādīng",
+    "upos": "PROPN",
+    "target": "拉丁",
+    "input": "lading",
+    "context_parts": [
+      [
+        "de",
+        "德"
+      ],
+      [
+        "liang",
+        "两"
+      ],
+      [
+        "wen",
+        "文"
+      ],
+      [
+        "jizai",
+        "记载"
+      ],
+      [
+        "he",
+        "和"
+      ],
+      [
+        "jiaohui",
+        "教会"
+      ],
+      [
+        "yong",
+        "用"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "laidng",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s37",
+    "token_id": "14",
+    "translit": "gōngzuò",
+    "upos": "NOUN",
+    "target": "工作",
+    "input": "gongzuo",
+    "context_parts": [
+      [
+        "bing",
+        "并"
+      ],
+      [
+        "jixu",
+        "继续"
+      ],
+      [
+        "ta",
+        "他"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "yanjiu",
+        "研究"
+      ]
+    ],
+    "typo_input": "gonzguo",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s38",
+    "token_id": "9",
+    "translit": "zuòpǐn",
+    "upos": "NOUN",
+    "target": "作品",
+    "input": "zuopin",
+    "context_parts": [
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "zupoin",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s39",
+    "token_id": "12",
+    "translit": "rénkǒu",
+    "upos": "NOUN",
+    "target": "人口",
+    "input": "renkou",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "shi",
+        "时"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "reknou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s40",
+    "token_id": "10",
+    "translit": "yìndù",
+    "upos": "PROPN",
+    "target": "印度",
+    "input": "yindu",
+    "context_parts": [
+      [
+        "jianshao",
+        "减少"
+      ],
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "nanfei",
+        "南非"
+      ],
+      [
+        "dui",
+        "对"
+      ]
+    ],
+    "typo_input": "yidnu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s41",
+    "token_id": "13",
+    "translit": "zhèngfǔ",
+    "upos": "NOUN",
+    "target": "政府",
+    "input": "zhengfu",
+    "context_parts": [
+      [
+        "nihelu",
+        "尼赫鲁"
+      ],
+      [
+        "neng",
+        "能"
+      ],
+      [
+        "jianli",
+        "建立"
+      ],
+      [
+        "baozhang",
+        "保障"
+      ],
+      [
+        "yindu",
+        "印度"
+      ],
+      [
+        "renmin",
+        "人民"
+      ],
+      [
+        "ziyou",
+        "自由"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "zhegnfu",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s42",
+    "token_id": "19",
+    "translit": "yìndù",
+    "upos": "PROPN",
+    "target": "印度",
+    "input": "yindu",
+    "context_parts": [
+      [
+        "nianqing",
+        "年轻"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "yidnu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s43",
+    "token_id": "33",
+    "translit": "róngyù",
+    "upos": "NOUN",
+    "target": "荣誉",
+    "input": "rongyu",
+    "context_parts": [
+      [
+        "paoqi",
+        "抛弃"
+      ],
+      [
+        "yingguo",
+        "英国"
+      ],
+      [
+        "gei",
+        "给"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "chenghao",
+        "称号"
+      ],
+      [
+        "he",
+        "和"
+      ]
+    ],
+    "typo_input": "rognyu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s44",
+    "token_id": "52",
+    "translit": "lìliàng",
+    "upos": "NOUN",
+    "target": "力量",
+    "input": "liliang",
+    "context_parts": [
+      [
+        "yijing",
+        "已经"
+      ],
+      [
+        "cheng",
+        "成"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "yi",
+        "一"
+      ],
+      [
+        "zhi",
+        "支"
+      ],
+      [
+        "keguan",
+        "可观"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "zhengzhi",
+        "政治"
+      ]
+    ],
+    "typo_input": "lilaing",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s45",
+    "token_id": "22",
+    "translit": "kōngjiān",
+    "upos": "NOUN",
+    "target": "空间",
+    "input": "kongjian",
+    "context_parts": [
+      [
+        "yi",
+        "以"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "nanmin",
+        "难民"
+      ],
+      [
+        "tengchu",
+        "腾出"
+      ],
+      [
+        "zhusu",
+        "住宿"
+      ]
+    ],
+    "typo_input": "konjgian",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s46",
+    "token_id": "13",
+    "translit": "zhīzhōng",
+    "upos": "ADP",
+    "target": "之中",
+    "input": "zhizhong",
+    "context_parts": [
+      [
+        "gonghe",
+        "共和"
+      ],
+      [
+        "guo",
+        "国"
+      ],
+      [
+        "zaidu",
+        "再度"
+      ],
+      [
+        "xianru",
+        "陷入"
+      ],
+      [
+        "jinghuang",
+        "惊慌"
+      ]
+    ],
+    "typo_input": "zhihzong",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s47",
+    "token_id": "12",
+    "translit": "shìzhèn",
+    "upos": "NOUN",
+    "target": "市镇",
+    "input": "shizhen",
+    "context_parts": [
+      [
+        "ge",
+        "个"
+      ]
+    ],
+    "typo_input": "shihzen",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s48",
+    "token_id": "12",
+    "translit": "xìngqǐ",
+    "upos": "VERB",
+    "target": "兴起",
+    "input": "xingqi",
+    "context_parts": [
+      [
+        "hangkong",
+        "航空"
+      ],
+      [
+        "cehui",
+        "测绘"
+      ],
+      [
+        "detu",
+        "地图"
+      ]
+    ],
+    "typo_input": "xignqi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s49",
+    "token_id": "13",
+    "translit": "gēqiǎn",
+    "upos": "VERB",
+    "target": "搁浅",
+    "input": "geqian",
+    "context_parts": [
+      [
+        "zhe",
+        "这"
+      ],
+      [
+        "yi",
+        "一"
+      ],
+      [
+        "jihua",
+        "计划"
+      ],
+      [
+        "shoudao",
+        "受到"
+      ]
+    ],
+    "typo_input": "geiqan",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s50",
+    "token_id": "24",
+    "translit": "zīyuán",
+    "upos": "NOUN",
+    "target": "资源",
+    "input": "ziyuan",
+    "context_parts": [
+      [
+        "sheshi",
+        "设施"
+      ],
+      [
+        "he",
+        "和"
+      ],
+      [
+        "kuangchan",
+        "矿产"
+      ],
+      [
+        "tance",
+        "探测"
+      ],
+      [
+        "zhong",
+        "中"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "jichu",
+        "基础"
+      ],
+      [
+        "guojia",
+        "国家"
+      ]
+    ],
+    "typo_input": "ziuyan",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s51",
+    "token_id": "26",
+    "translit": "hǎibá",
+    "upos": "NOUN",
+    "target": "海拔",
+    "input": "haiba",
+    "context_parts": [
+      [
+        "mi",
+        "米"
+      ]
+    ],
+    "typo_input": "habia",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s52",
+    "token_id": "55",
+    "translit": "shāhú",
+    "upos": "NOUN",
+    "target": "沙狐",
+    "input": "shahu",
+    "context_parts": [
+      [
+        "you",
+        "又"
+      ],
+      [
+        "cheng",
+        "称"
+      ]
+    ],
+    "typo_input": "shhau",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s53",
+    "token_id": "24",
+    "translit": "yízhǐ",
+    "upos": "NOUN",
+    "target": "遗址",
+    "input": "yizhi",
+    "context_parts": [
+      [
+        "leixing",
+        "类型"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "gu",
+        "古"
+      ]
+    ],
+    "typo_input": "yihzi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s54",
+    "token_id": "28",
+    "translit": "dábiāo",
+    "upos": "NOUN",
+    "target": "达标",
+    "input": "dabiao",
+    "context_parts": [
+      [
+        "gengwei",
+        "更为"
+      ],
+      [
+        "jiji",
+        "积极"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "jiliang",
+        "剂量"
+      ],
+      [
+        "diaozheng",
+        "调整"
+      ],
+      [
+        "yi",
+        "以"
+      ],
+      [
+        "shixian",
+        "实现"
+      ],
+      [
+        "xuetang",
+        "血糖"
+      ]
+    ],
+    "typo_input": "daibao",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s55",
+    "token_id": "14",
+    "translit": "fēngxiǎn",
+    "upos": "NOUN",
+    "target": "风险",
+    "input": "fengxian",
+    "context_parts": [
+      [
+        "keyi",
+        "可以"
+      ],
+      [
+        "jiangdi",
+        "降低"
+      ],
+      [
+        "tangniao",
+        "糖尿"
+      ],
+      [
+        "bing",
+        "病"
+      ],
+      [
+        "shiwang",
+        "视网"
+      ],
+      [
+        "mo",
+        "膜"
+      ],
+      [
+        "bingbian",
+        "病变"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "fenxgian",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s56",
+    "token_id": "21",
+    "translit": "diànyǐng",
+    "upos": "NOUN",
+    "target": "电影",
+    "input": "dianying",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "shouying",
+        "首映"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "yi",
+        "一"
+      ],
+      [
+        "bu",
+        "部"
+      ],
+      [
+        "meiguo",
+        "美国"
+      ],
+      [
+        "kehuan",
+        "科幻"
+      ],
+      [
+        "xiju",
+        "喜剧"
+      ]
+    ],
+    "typo_input": "diayning",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s57",
+    "token_id": "7",
+    "translit": "zìyóu",
+    "upos": "NOUN",
+    "target": "自由",
+    "input": "ziyou",
+    "context_parts": [],
+    "typo_input": "zioyu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s58",
+    "token_id": "19",
+    "translit": "bǎohù",
+    "upos": "VERB",
+    "target": "保护",
+    "input": "baohu",
+    "context_parts": [
+      [
+        "bing",
+        "并"
+      ],
+      [
+        "you",
+        "由"
+      ],
+      [
+        "dianci",
+        "电磁"
+      ],
+      [
+        "jihua",
+        "极化"
+      ],
+      [
+        "chuanjia",
+        "船甲"
+      ]
+    ],
+    "typo_input": "bahou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s59",
+    "token_id": "29",
+    "translit": "chénggōng",
+    "upos": "ADJ",
+    "target": "成功",
+    "input": "chenggong",
+    "context_parts": [],
+    "typo_input": "chengogng",
+    "swap_position": 5
+  },
+  {
+    "sentence_id": "test-s60",
+    "token_id": "12",
+    "translit": "zhīhòu",
+    "upos": "NOUN",
+    "target": "之后",
+    "input": "zhihou",
+    "context_parts": [],
+    "typo_input": "zhhiou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s61",
+    "token_id": "28",
+    "translit": "kōngjiān",
+    "upos": "NOUN",
+    "target": "空间",
+    "input": "kongjian",
+    "context_parts": [
+      [
+        "lingyu",
+        "领域"
+      ],
+      [
+        "ze",
+        "则"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "demao",
+        "地貌"
+      ],
+      [
+        "xue",
+        "学"
+      ],
+      [
+        "tigong",
+        "提供"
+      ],
+      [
+        "le",
+        "了"
+      ]
+    ],
+    "typo_input": "konjgian",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s62",
+    "token_id": "29",
+    "translit": "demào",
+    "upos": "NOUN",
+    "target": "地貌",
+    "input": "demao",
+    "context_parts": [
+      [
+        "haian",
+        "海岸"
+      ],
+      [
+        "demao",
+        "地貌"
+      ],
+      [
+        "xue",
+        "学"
+      ],
+      [
+        "he",
+        "和"
+      ],
+      [
+        "gouzao",
+        "构造"
+      ]
+    ],
+    "typo_input": "deamo",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s63",
+    "token_id": "43",
+    "translit": "yǐngxiǎng",
+    "upos": "NOUN",
+    "target": "影响",
+    "input": "yingxiang",
+    "context_parts": [
+      [
+        "dui",
+        "对"
+      ],
+      [
+        "ling",
+        "另"
+      ],
+      [
+        "yi",
+        "一"
+      ],
+      [
+        "chu",
+        "处"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "fanying",
+        "反应"
+      ],
+      [
+        "zhongxin",
+        "中心"
+      ],
+      [
+        "fasheng",
+        "发生"
+      ]
+    ],
+    "typo_input": "yingixang",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s64",
+    "token_id": "54",
+    "translit": "zìzài",
+    "upos": "ADJ",
+    "target": "自在",
+    "input": "zizai",
+    "context_parts": [
+      [
+        "ta",
+        "她"
+      ],
+      [
+        "zong",
+        "总"
+      ],
+      [
+        "shi",
+        "是"
+      ],
+      [
+        "xiande",
+        "显得"
+      ],
+      [
+        "bu",
+        "不"
+      ]
+    ],
+    "typo_input": "ziazi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s65",
+    "token_id": "8",
+    "translit": "yángé",
+    "upos": "ADJ",
+    "target": "严格",
+    "input": "yange",
+    "context_parts": [
+      [
+        "zongzhi",
+        "总之"
+      ],
+      [
+        "ta",
+        "她"
+      ],
+      [
+        "dui",
+        "对"
+      ],
+      [
+        "yanse",
+        "颜色"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "yaoqiu",
+        "要求"
+      ],
+      [
+        "feichang",
+        "非常"
+      ]
+    ],
+    "typo_input": "yagne",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s66",
+    "token_id": "13",
+    "translit": "wùjià",
+    "upos": "NOUN",
+    "target": "物价",
+    "input": "wujia",
+    "context_parts": [
+      [
+        "you",
+        "又"
+      ],
+      [
+        "ke",
+        "可"
+      ],
+      [
+        "diaojie",
+        "调节"
+      ]
+    ],
+    "typo_input": "wuija",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s67",
+    "token_id": "18",
+    "translit": "yuánde",
+    "upos": "NOUN",
+    "target": "原地",
+    "input": "yuande",
+    "context_parts": [
+      [
+        "shenghai",
+        "生还"
+      ],
+      [
+        "zhe",
+        "者"
+      ],
+      [
+        "bei",
+        "被"
+      ],
+      [
+        "bi",
+        "逼"
+      ],
+      [
+        "zhan",
+        "站"
+      ],
+      [
+        "zai",
+        "在"
+      ]
+    ],
+    "typo_input": "yunade",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s68",
+    "token_id": "13",
+    "translit": "bāwàn",
+    "upos": "NUM",
+    "target": "八万",
+    "input": "bawan",
+    "context_parts": [
+      [
+        "zhengchang",
+        "整场"
+      ],
+      [
+        "zhanyi",
+        "战役"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "zong",
+        "总"
+      ],
+      [
+        "shangwang",
+        "伤亡"
+      ],
+      [
+        "renshu",
+        "人数"
+      ],
+      [
+        "dayue",
+        "大约"
+      ],
+      [
+        "wei",
+        "为"
+      ]
+    ],
+    "typo_input": "baawn",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s69",
+    "token_id": "33",
+    "translit": "píngfānggōnglǐ",
+    "upos": "NOUN",
+    "target": "平方公里",
+    "input": "pingfanggongli",
+    "context_parts": [],
+    "typo_input": "pingfagngongli",
+    "swap_position": 6
+  },
+  {
+    "sentence_id": "test-s70",
+    "token_id": "22",
+    "translit": "xiāngshì",
+    "upos": "ADJ",
+    "target": "相似",
+    "input": "xiangshi",
+    "context_parts": [
+      [
+        "liang",
+        "两"
+      ],
+      [
+        "zhe",
+        "者"
+      ],
+      [
+        "zhijian",
+        "之间"
+      ],
+      [
+        "you",
+        "有"
+      ],
+      [
+        "henduo",
+        "很多"
+      ]
+    ],
+    "typo_input": "xiagnshi",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s71",
+    "token_id": "14",
+    "translit": "yǒulì",
+    "upos": "ADJ",
+    "target": "有力",
+    "input": "youli",
+    "context_parts": [
+      [
+        "qiangzhuang",
+        "强壮"
+      ]
+    ],
+    "typo_input": "yolui",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s72",
+    "token_id": "31",
+    "translit": "chòumíngyuǎnyáng",
+    "upos": "VERB",
+    "target": "臭名远扬",
+    "input": "choumingyuanyang",
+    "context_parts": [
+      [
+        "yin",
+        "因"
+      ],
+      [
+        "ci",
+        "此"
+      ]
+    ],
+    "typo_input": "chouminyguanyang",
+    "swap_position": 7
+  },
+  {
+    "sentence_id": "test-s73",
+    "token_id": "30",
+    "translit": "nǚwáng",
+    "upos": "NOUN",
+    "target": "女王",
+    "input": "nvwang",
+    "context_parts": [
+      [
+        "cheng",
+        "成"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "tangelian",
+        "坦格利安"
+      ],
+      [
+        "jiaxi",
+        "家系"
+      ],
+      [
+        "zhong",
+        "中"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "diyi",
+        "第一"
+      ],
+      [
+        "wei",
+        "位"
+      ]
+    ],
+    "typo_input": "nvawng",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s74",
+    "token_id": "15",
+    "translit": "bǐsài",
+    "upos": "VERB",
+    "target": "比赛",
+    "input": "bisai",
+    "context_parts": [
+      [
+        "zhuchi",
+        "主持"
+      ],
+      [
+        "ren",
+        "人"
+      ],
+      [
+        "dang",
+        "当"
+      ],
+      [
+        "zhushou",
+        "助手"
+      ],
+      [
+        "hou",
+        "后"
+      ],
+      [
+        "fencheng",
+        "分成"
+      ],
+      [
+        "liang",
+        "两"
+      ],
+      [
+        "dui",
+        "队"
+      ]
+    ],
+    "typo_input": "biasi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s75",
+    "token_id": "18",
+    "translit": "sàishì",
+    "upos": "NOUN",
+    "target": "赛事",
+    "input": "saishi",
+    "context_parts": [
+      [
+        "dan",
+        "但"
+      ],
+      [
+        "bing",
+        "并"
+      ],
+      [
+        "wei",
+        "未"
+      ],
+      [
+        "canyu",
+        "参与"
+      ],
+      [
+        "renhe",
+        "任何"
+      ],
+      [
+        "shijie",
+        "世界"
+      ],
+      [
+        "bei",
+        "杯"
+      ]
+    ],
+    "typo_input": "sasihi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s76",
+    "token_id": "28",
+    "translit": "shànglái",
+    "upos": "VERB",
+    "target": "上来",
+    "input": "shanglai",
+    "context_parts": [
+      [
+        "wei",
+        "未"
+      ],
+      [
+        "bei",
+        "被"
+      ],
+      [
+        "dalao",
+        "打捞"
+      ]
+    ],
+    "typo_input": "shagnlai",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s77",
+    "token_id": "20",
+    "translit": "déguó",
+    "upos": "PROPN",
+    "target": "德国",
+    "input": "deguo",
+    "context_parts": [
+      [
+        "ci",
+        "次"
+      ],
+      [
+        "yu",
+        "于"
+      ],
+      [
+        "xitelei",
+        "希特勒"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "zhiming",
+        "知名"
+      ],
+      [
+        "du",
+        "度"
+      ],
+      [
+        "zuigao",
+        "最高"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "deugo",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s78",
+    "token_id": "11",
+    "translit": "kòngzhì",
+    "upos": "VERB",
+    "target": "控制",
+    "input": "kongzhi",
+    "context_parts": [
+      [
+        "xuyao",
+        "需要"
+      ],
+      [
+        "baohu",
+        "保护"
+      ],
+      [
+        "bugei",
+        "补给"
+      ],
+      [
+        "xian",
+        "线"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "anquan",
+        "安全"
+      ],
+      [
+        "er",
+        "而"
+      ],
+      [
+        "chixu",
+        "持续"
+      ]
+    ],
+    "typo_input": "konzghi",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s79",
+    "token_id": "14",
+    "translit": "gōngshì",
+    "upos": "NOUN",
+    "target": "攻势",
+    "input": "gongshi",
+    "context_parts": [
+      [
+        "longmeier",
+        "隆美尔"
+      ],
+      [
+        "jueding",
+        "决定"
+      ],
+      [
+        "zai",
+        "再"
+      ],
+      [
+        "fadong",
+        "发动"
+      ]
+    ],
+    "typo_input": "gonsghi",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s80",
+    "token_id": "30",
+    "translit": "gōngshì",
+    "upos": "NOUN",
+    "target": "攻势",
+    "input": "gongshi",
+    "context_parts": [
+      [
+        "zhongzhi",
+        "中止"
+      ],
+      [
+        "le",
+        "了"
+      ]
+    ],
+    "typo_input": "gonsghi",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s81",
+    "token_id": "12",
+    "translit": "rénkǒu",
+    "upos": "NOUN",
+    "target": "人口",
+    "input": "renkou",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "shi",
+        "时"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "reknou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s82",
+    "token_id": "25",
+    "translit": "zhuānji",
+    "upos": "NOUN",
+    "target": "专辑",
+    "input": "zhuanji",
+    "context_parts": [
+      [
+        "shi",
+        "是"
+      ],
+      [
+        "meifa",
+        "没法"
+      ],
+      [
+        "zuochu",
+        "做出"
+      ],
+      [
+        "dier",
+        "第二"
+      ],
+      [
+        "zhang",
+        "张"
+      ]
+    ],
+    "typo_input": "zhunaji",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s83",
+    "token_id": "36",
+    "translit": "lièpèilì",
+    "upos": "PROPN",
+    "target": "列佩利",
+    "input": "liepeili",
+    "context_parts": [
+      [
+        "zuizhong",
+        "最终"
+      ],
+      [
+        "zhuru",
+        "注入"
+      ]
+    ],
+    "typo_input": "lieepili",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s84",
+    "token_id": "21",
+    "translit": "huàzuò",
+    "upos": "NOUN",
+    "target": "画作",
+    "input": "huazuo",
+    "context_parts": [
+      [
+        "yibaiduo",
+        "一百多"
+      ],
+      [
+        "zhang",
+        "张"
+      ],
+      [
+        "bei",
+        "被"
+      ],
+      [
+        "renwei",
+        "认为"
+      ],
+      [
+        "shi",
+        "是"
+      ],
+      [
+        "seqing",
+        "色情"
+      ],
+      [
+        "wupin",
+        "物品"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "huzauo",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s85",
+    "token_id": "13",
+    "translit": "shìpín",
+    "upos": "NOUN",
+    "target": "视频",
+    "input": "shipin",
+    "context_parts": [
+      [
+        "ailian",
+        "埃连"
+      ],
+      [
+        "yu",
+        "与"
+      ],
+      [
+        "tongxue",
+        "同学"
+      ],
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "yiqi",
+        "一起"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "shengri",
+        "生日"
+      ],
+      [
+        "paidui",
+        "派对"
+      ]
+    ],
+    "typo_input": "shpiin",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s86",
+    "token_id": "35",
+    "translit": "xuéxí",
+    "upos": "VERB",
+    "target": "学习",
+    "input": "xuexi",
+    "context_parts": [
+      [
+        "ta",
+        "他"
+      ],
+      [
+        "you",
+        "又"
+      ],
+      [
+        "laidao",
+        "来到"
+      ],
+      [
+        "meiguo",
+        "美国"
+      ]
+    ],
+    "typo_input": "xuxei",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s87",
+    "token_id": "42",
+    "translit": "jūnduì",
+    "upos": "NOUN",
+    "target": "军队",
+    "input": "jundui",
+    "context_parts": [
+      [
+        "ren",
+        "人"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "judnui",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s88",
+    "token_id": "20",
+    "translit": "jiéshù",
+    "upos": "VERB",
+    "target": "结束",
+    "input": "jieshu",
+    "context_parts": [
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "nali",
+        "那里"
+      ],
+      [
+        "ta",
+        "他"
+      ],
+      [
+        "yizhi",
+        "一直"
+      ],
+      [
+        "daidao",
+        "待到"
+      ],
+      [
+        "zhanzheng",
+        "战争"
+      ]
+    ],
+    "typo_input": "jisehu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s89",
+    "token_id": "19",
+    "translit": "qùshì",
+    "upos": "VERB",
+    "target": "去世",
+    "input": "qushi",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ]
+    ],
+    "typo_input": "quhsi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s90",
+    "token_id": "21",
+    "translit": "shèjì",
+    "upos": "NOUN",
+    "target": "设计",
+    "input": "sheji",
+    "context_parts": [
+      [
+        "shiji",
+        "世纪"
+      ],
+      [
+        "liuxing",
+        "流行"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "shangchang",
+        "商场"
+      ]
+    ],
+    "typo_input": "shjei",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s91",
+    "token_id": "20",
+    "translit": "píngfāngqiānmǐ",
+    "upos": "NOUN",
+    "target": "平方千米",
+    "input": "pingfangqianmi",
+    "context_parts": [],
+    "typo_input": "pingfagnqianmi",
+    "swap_position": 6
+  },
+  {
+    "sentence_id": "test-s92",
+    "token_id": "13",
+    "translit": "shǒufǎ",
+    "upos": "NOUN",
+    "target": "手法",
+    "input": "shoufa",
+    "context_parts": [
+      [
+        "changjing",
+        "场景"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "daoyan",
+        "导演"
+      ]
+    ],
+    "typo_input": "shuofa",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s93",
+    "token_id": "29",
+    "translit": "quánlì",
+    "upos": "NOUN",
+    "target": "权力",
+    "input": "quanli",
+    "context_parts": [
+      [
+        "tixian",
+        "体现"
+      ],
+      [
+        "ta",
+        "它"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "juzhu",
+        "居住"
+      ],
+      [
+        "zhe",
+        "者"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "weiwang",
+        "威望"
+      ],
+      [
+        "he",
+        "和"
+      ]
+    ],
+    "typo_input": "qunali",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s94",
+    "token_id": "6",
+    "translit": "qīngmíng",
+    "upos": "NOUN",
+    "target": "清明",
+    "input": "qingming",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ]
+    ],
+    "typo_input": "qinmging",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s95",
+    "token_id": "29",
+    "translit": "lùxiàn",
+    "upos": "NOUN",
+    "target": "路线",
+    "input": "luxian",
+    "context_parts": [
+      [
+        "zai",
+        "再"
+      ],
+      [
+        "fanhui",
+        "返回"
+      ],
+      [
+        "shipai",
+        "石排"
+      ],
+      [
+        "wan",
+        "湾"
+      ],
+      [
+        "dao",
+        "道"
+      ],
+      [
+        "yuanyou",
+        "原有"
+      ]
+    ],
+    "typo_input": "luixan",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s96",
+    "token_id": "26",
+    "translit": "jùhuì",
+    "upos": "NOUN",
+    "target": "聚会",
+    "input": "juhui",
+    "context_parts": [
+      [
+        "yu",
+        "与"
+      ],
+      [
+        "yinni",
+        "印尼"
+      ],
+      [
+        "wen",
+        "文"
+      ]
+    ],
+    "typo_input": "juuhi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s97",
+    "token_id": "19",
+    "translit": "yīnkǒng",
+    "upos": "NOUN",
+    "target": "音孔",
+    "input": "yinkong",
+    "context_parts": [
+      [
+        "er",
+        "而"
+      ],
+      [
+        "wu",
+        "无"
+      ]
+    ],
+    "typo_input": "yinokng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s98",
+    "token_id": "11",
+    "translit": "jíhé",
+    "upos": "NOUN",
+    "target": "集合",
+    "input": "jihe",
+    "context_parts": [
+      [
+        "tiji",
+        "提及"
+      ],
+      [
+        "le",
+        "了"
+      ],
+      [
+        "lianxu",
+        "连续"
+      ],
+      [
+        "pianxu",
+        "偏序"
+      ],
+      [
+        "jihe",
+        "集合"
+      ],
+      [
+        "he",
+        "和"
+      ],
+      [
+        "daishu",
+        "代数"
+      ],
+      [
+        "pianxu",
+        "偏序"
+      ]
+    ],
+    "typo_input": "jhie",
+    "swap_position": 1
+  },
+  {
+    "sentence_id": "test-s99",
+    "token_id": "26",
+    "translit": "xiāngfǔxiāngchéng",
+    "upos": "VERB",
+    "target": "相辅相成",
+    "input": "xiangfuxiangcheng",
+    "context_parts": [
+      [
+        "jiyin",
+        "基因"
+      ],
+      [
+        "zhongfu",
+        "重复"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "quexian",
+        "缺陷"
+      ],
+      [
+        "ye",
+        "也"
+      ],
+      [
+        "neng",
+        "能"
+      ]
+    ],
+    "typo_input": "xiangfuxaingcheng",
+    "swap_position": 8
+  },
+  {
+    "sentence_id": "test-s100",
+    "token_id": "14",
+    "translit": "jièxiàn",
+    "upos": "NOUN",
+    "target": "界限",
+    "input": "jiexian",
+    "context_parts": [
+      [
+        "zheyang",
+        "这样"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "fuchou",
+        "复仇"
+      ],
+      [
+        "chaoguo",
+        "超过"
+      ],
+      [
+        "le",
+        "了"
+      ],
+      [
+        "ying",
+        "应"
+      ],
+      [
+        "you",
+        "有"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "jieixan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s101",
+    "token_id": "33",
+    "translit": "diànhòu",
+    "upos": "VERB",
+    "target": "殿后",
+    "input": "dianhou",
+    "context_parts": [
+      [
+        "ren",
+        "人"
+      ]
+    ],
+    "typo_input": "diahnou",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s102",
+    "token_id": "24",
+    "translit": "zhànyì",
+    "upos": "NOUN",
+    "target": "战役",
+    "input": "zhanyi",
+    "context_parts": [
+      [
+        "yinfa",
+        "引发"
+      ],
+      [
+        "halin",
+        "哈林"
+      ],
+      [
+        "gaode",
+        "高地"
+      ]
+    ],
+    "typo_input": "zhnayi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s103",
+    "token_id": "15",
+    "translit": "mìbù",
+    "upos": "VERB",
+    "target": "密布",
+    "input": "mibu",
+    "context_parts": [
+      [
+        "shi",
+        "使"
+      ],
+      [
+        "tantou",
+        "滩头"
+      ],
+      [
+        "nongyan",
+        "浓烟"
+      ]
+    ],
+    "typo_input": "mbiu",
+    "swap_position": 1
+  },
+  {
+    "sentence_id": "test-s104",
+    "token_id": "36",
+    "translit": "zhànguǒ",
+    "upos": "NOUN",
+    "target": "战果",
+    "input": "zhanguo",
+    "context_parts": [
+      [
+        "yi",
+        "以"
+      ],
+      [
+        "zhongyan",
+        "重演"
+      ],
+      [
+        "bangke",
+        "邦克"
+      ],
+      [
+        "shan",
+        "山"
+      ],
+      [
+        "zhanyi",
+        "战役"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "zhagnuo",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s105",
+    "token_id": "20",
+    "translit": "yóuyùbùjué",
+    "upos": "VERB",
+    "target": "犹豫不决",
+    "input": "youyubujue",
+    "context_parts": [
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "cheli",
+        "撤离"
+      ],
+      [
+        "niuyue",
+        "纽约"
+      ],
+      [
+        "shi",
+        "市"
+      ],
+      [
+        "yi",
+        "一"
+      ],
+      [
+        "shi",
+        "事"
+      ],
+      [
+        "shang",
+        "上"
+      ],
+      [
+        "rengran",
+        "仍然"
+      ]
+    ],
+    "typo_input": "youybuujue",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s106",
+    "token_id": "31",
+    "translit": "yǒuguān",
+    "upos": "VERB",
+    "target": "有关",
+    "input": "youguan",
+    "context_parts": [
+      [
+        "ye",
+        "也"
+      ],
+      [
+        "yu",
+        "与"
+      ],
+      [
+        "zhengdang",
+        "正当"
+      ],
+      [
+        "falv",
+        "法律"
+      ],
+      [
+        "chengxu",
+        "程序"
+      ],
+      [
+        "tiaokuan",
+        "条款"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "yaoqiu",
+        "要求"
+      ]
+    ],
+    "typo_input": "youugan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s107",
+    "token_id": "29",
+    "translit": "shuǐmiàn",
+    "upos": "NOUN",
+    "target": "水面",
+    "input": "shuimian",
+    "context_parts": [
+      [
+        "keyi",
+        "可以"
+      ],
+      [
+        "jichen",
+        "击沉"
+      ],
+      [
+        "daxing",
+        "大型"
+      ]
+    ],
+    "typo_input": "shumiian",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s108",
+    "token_id": "11",
+    "translit": "xìngnéng",
+    "upos": "NOUN",
+    "target": "性能",
+    "input": "xingneng",
+    "context_parts": [
+      [
+        "xing",
+        "型"
+      ],
+      [
+        "ting",
+        "艇"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "jingyin",
+        "静音"
+      ]
+    ],
+    "typo_input": "xinngeng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s109",
+    "token_id": "25",
+    "translit": "dediǎn",
+    "upos": "NOUN",
+    "target": "地点",
+    "input": "dedian",
+    "context_parts": [
+      [
+        "he",
+        "和"
+      ],
+      [
+        "zheming",
+        "著名"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "buxing",
+        "步行"
+      ],
+      [
+        "he",
+        "和"
+      ],
+      [
+        "yecan",
+        "野餐"
+      ]
+    ],
+    "typo_input": "deidan",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s110",
+    "token_id": "15",
+    "translit": "kuàigǎn",
+    "upos": "NOUN",
+    "target": "快感",
+    "input": "kuaigan",
+    "context_parts": [
+      [
+        "baofu",
+        "报复"
+      ],
+      [
+        "zhe",
+        "者"
+      ],
+      [
+        "hui",
+        "会"
+      ],
+      [
+        "chansheng",
+        "产生"
+      ],
+      [
+        "yi",
+        "一"
+      ],
+      [
+        "zhong",
+        "种"
+      ],
+      [
+        "zuie",
+        "罪恶"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "kuagian",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s111",
+    "token_id": "7",
+    "translit": "móushā",
+    "upos": "VERB",
+    "target": "谋杀",
+    "input": "mousha",
+    "context_parts": [],
+    "typo_input": "mosuha",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s112",
+    "token_id": "26",
+    "translit": "shèshì",
+    "upos": "PROPN",
+    "target": "摄氏",
+    "input": "sheshi",
+    "context_parts": [
+      [
+        "pingjun",
+        "平均"
+      ],
+      [
+        "wendu",
+        "温度"
+      ]
+    ],
+    "typo_input": "shsehi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s113",
+    "token_id": "19",
+    "translit": "xiāohuǐ",
+    "upos": "VERB",
+    "target": "销毁",
+    "input": "xiaohui",
+    "context_parts": [
+      [
+        "de",
+        "的"
+      ],
+      [
+        "chusheng",
+        "出生"
+      ],
+      [
+        "jilu",
+        "记录"
+      ],
+      [
+        "yi",
+        "已"
+      ],
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "chujue",
+        "处决"
+      ],
+      [
+        "shi",
+        "时"
+      ],
+      [
+        "bei",
+        "被"
+      ]
+    ],
+    "typo_input": "xiahoui",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s114",
+    "token_id": "13",
+    "translit": "shénxué",
+    "upos": "NOUN",
+    "target": "神学",
+    "input": "shenxue",
+    "context_parts": [
+      [
+        "babi",
+        "巴比"
+      ],
+      [
+        "jiao",
+        "教"
+      ],
+      [
+        "you",
+        "有"
+      ],
+      [
+        "yingxiang",
+        "影响"
+      ],
+      [
+        "li",
+        "力"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "shiren",
+        "诗人"
+      ],
+      [
+        "he",
+        "和"
+      ]
+    ],
+    "typo_input": "shexnue",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s115",
+    "token_id": "21",
+    "translit": "'èmíng",
+    "upos": "NOUN",
+    "target": "恶名",
+    "input": "eming",
+    "context_parts": [
+      [
+        "le",
+        "了"
+      ],
+      [
+        "shengwang",
+        "声望"
+      ],
+      [
+        "he",
+        "和"
+      ]
+    ],
+    "typo_input": "emnig",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s116",
+    "token_id": "23",
+    "translit": "guāndiǎn",
+    "upos": "NOUN",
+    "target": "观点",
+    "input": "guandian",
+    "context_parts": [
+      [
+        "zhong",
+        "中"
+      ],
+      [
+        "jujue",
+        "拒绝"
+      ],
+      [
+        "zhe",
+        "这"
+      ],
+      [
+        "yi",
+        "一"
+      ]
+    ],
+    "typo_input": "guadnian",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s117",
+    "token_id": "17",
+    "translit": "xuéyuàn",
+    "upos": "NOUN",
+    "target": "学院",
+    "input": "xueyuan",
+    "context_parts": [
+      [
+        "biye",
+        "毕业"
+      ],
+      [
+        "yu",
+        "于"
+      ],
+      [
+        "jiazhou",
+        "加州"
+      ],
+      [
+        "pasadina",
+        "帕萨迪纳"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "yishu",
+        "艺术"
+      ],
+      [
+        "sheji",
+        "设计"
+      ],
+      [
+        "zhongxin",
+        "中心"
+      ]
+    ],
+    "typo_input": "xueuyan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s118",
+    "token_id": "14",
+    "translit": "jìngōng",
+    "upos": "NOUN",
+    "target": "进攻",
+    "input": "jingong",
+    "context_parts": [
+      [
+        "diyu",
+        "抵御"
+      ],
+      [
+        "le",
+        "了"
+      ],
+      [
+        "aosiman",
+        "奥斯曼"
+      ],
+      [
+        "diguo",
+        "帝国"
+      ],
+      [
+        "sudan",
+        "苏丹"
+      ],
+      [
+        "suliman",
+        "苏里曼"
+      ],
+      [
+        "yishi",
+        "一世"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "jinogng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s119",
+    "token_id": "8",
+    "translit": "tóujiàng",
+    "upos": "VERB",
+    "target": "投降",
+    "input": "toujiang",
+    "context_parts": [
+      [
+        "xiang",
+        "向"
+      ],
+      [
+        "mei",
+        "美"
+      ],
+      [
+        "jun",
+        "军"
+      ]
+    ],
+    "typo_input": "touijang",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s120",
+    "token_id": "23",
+    "translit": "túxíng",
+    "upos": "NOUN",
+    "target": "徒刑",
+    "input": "tuxing",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "youqi",
+        "有期"
+      ]
+    ],
+    "typo_input": "tuixng",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s121",
+    "token_id": "53",
+    "translit": "jiāotōng",
+    "upos": "NOUN",
+    "target": "交通",
+    "input": "jiaotong",
+    "context_parts": [
+      [
+        "zuduan",
+        "阻断"
+      ]
+    ],
+    "typo_input": "jiatoong",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s122",
+    "token_id": "11",
+    "translit": "biāoyǔ",
+    "upos": "NOUN",
+    "target": "标语",
+    "input": "biaoyu",
+    "context_parts": [
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "bioayu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s123",
+    "token_id": "41",
+    "translit": "chǎnshēng",
+    "upos": "VERB",
+    "target": "产生",
+    "input": "chansheng",
+    "context_parts": [
+      [
+        "de",
+        "地"
+      ],
+      [
+        "huo",
+        "或"
+      ],
+      [
+        "zhijie",
+        "直接"
+      ],
+      [
+        "de",
+        "地"
+      ],
+      [
+        "cong",
+        "从"
+      ],
+      [
+        "zhe",
+        "这"
+      ],
+      [
+        "yi",
+        "一"
+      ],
+      [
+        "genyuan",
+        "根源"
+      ]
+    ],
+    "typo_input": "chanhseng",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s124",
+    "token_id": "27",
+    "translit": "shìwu",
+    "upos": "NOUN",
+    "target": "事务",
+    "input": "shiwu",
+    "context_parts": [
+      [
+        "funv",
+        "妇女"
+      ],
+      [
+        "hai",
+        "还"
+      ],
+      [
+        "bude",
+        "不得"
+      ],
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "gonggong",
+        "公共"
+      ],
+      [
+        "changhe",
+        "场合"
+      ],
+      [
+        "canyu",
+        "参与"
+      ],
+      [
+        "zongjiao",
+        "宗教"
+      ]
+    ],
+    "typo_input": "shwiu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s125",
+    "token_id": "11",
+    "translit": "fǎlǜ",
+    "upos": "NOUN",
+    "target": "法律",
+    "input": "falv",
+    "context_parts": [
+      [
+        "funv",
+        "妇女"
+      ],
+      [
+        "fucong",
+        "服从"
+      ],
+      [
+        "naxie",
+        "那些"
+      ],
+      [
+        "ta",
+        "她"
+      ],
+      [
+        "wuquan",
+        "无权"
+      ],
+      [
+        "canyu",
+        "参与"
+      ],
+      [
+        "zhiding",
+        "制定"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "flav",
+    "swap_position": 1
+  },
+  {
+    "sentence_id": "test-s126",
+    "token_id": "11",
+    "translit": "tàidù",
+    "upos": "NOUN",
+    "target": "态度",
+    "input": "taidu",
+    "context_parts": [
+      [
+        "mote",
+        "莫特"
+      ],
+      [
+        "dui",
+        "对"
+      ],
+      [
+        "zhe",
+        "这"
+      ],
+      [
+        "xiang",
+        "项"
+      ],
+      [
+        "quanyi",
+        "权益"
+      ],
+      [
+        "chi",
+        "持"
+      ],
+      [
+        "xiangfan",
+        "相反"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "tadiu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s127",
+    "token_id": "11",
+    "translit": "chēzhàn",
+    "upos": "NOUN",
+    "target": "车站",
+    "input": "chezhan",
+    "context_parts": [
+      [
+        "gaizhan",
+        "该站"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "deshang",
+        "地上"
+      ]
+    ],
+    "typo_input": "chehzan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s128",
+    "token_id": "16",
+    "translit": "shídèng",
+    "upos": "NOUN",
+    "target": "石凳",
+    "input": "shideng",
+    "context_parts": [
+      [
+        "bingqie",
+        "并且"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "shouhai",
+        "受害"
+      ],
+      [
+        "zhe",
+        "者"
+      ],
+      [
+        "fangzhi",
+        "放置"
+      ],
+      [
+        "le",
+        "了"
+      ],
+      [
+        "jinian",
+        "纪念"
+      ]
+    ],
+    "typo_input": "shiedng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s129",
+    "token_id": "14",
+    "translit": "zhòngliàng",
+    "upos": "NOUN",
+    "target": "重量",
+    "input": "zhongliang",
+    "context_parts": [
+      [
+        "jiegou",
+        "结构"
+      ],
+      [
+        "lai",
+        "来"
+      ],
+      [
+        "zhicheng",
+        "支撑"
+      ],
+      [
+        "qiaoshen",
+        "桥身"
+      ],
+      [
+        "shicai",
+        "石材"
+      ],
+      [
+        "yu",
+        "与"
+      ],
+      [
+        "shuiliu",
+        "水流"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "zhonlgiang",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s130",
+    "token_id": "35",
+    "translit": "cúnzài",
+    "upos": "VERB",
+    "target": "存在",
+    "input": "cunzai",
+    "context_parts": [
+      [
+        "jiang",
+        "将"
+      ],
+      [
+        "bufu",
+        "不复"
+      ]
+    ],
+    "typo_input": "cuznai",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s131",
+    "token_id": "12",
+    "translit": "rénkǒu",
+    "upos": "NOUN",
+    "target": "人口",
+    "input": "renkou",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "shi",
+        "时"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "reknou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s132",
+    "token_id": "13",
+    "translit": "gǎixuǎn",
+    "upos": "VERB",
+    "target": "改选",
+    "input": "gaixuan",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ]
+    ],
+    "typo_input": "gaiuxan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s133",
+    "token_id": "23",
+    "translit": "jiǎzǔ",
+    "upos": "NOUN",
+    "target": "甲组",
+    "input": "jiazu",
+    "context_parts": [
+      [
+        "niandai",
+        "年代"
+      ],
+      [
+        "mo",
+        "末"
+      ],
+      [
+        "cai",
+        "才"
+      ],
+      [
+        "shengshang",
+        "升上"
+      ]
+    ],
+    "typo_input": "jizau",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s134",
+    "token_id": "21",
+    "translit": "guānzhù",
+    "upos": "NOUN",
+    "target": "关注",
+    "input": "guanzhu",
+    "context_parts": [
+      [
+        "yinqi",
+        "引起"
+      ],
+      [
+        "le",
+        "了"
+      ],
+      [
+        "dui",
+        "对"
+      ],
+      [
+        "gaichu",
+        "该处"
+      ],
+      [
+        "shengtai",
+        "生态"
+      ],
+      [
+        "yingxiang",
+        "影响"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "guaznhu",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s135",
+    "token_id": "32",
+    "translit": "yǐngxiǎng",
+    "upos": "VERB",
+    "target": "影响",
+    "input": "yingxiang",
+    "context_parts": [
+      [
+        "quanqiu",
+        "全球"
+      ],
+      [
+        "gai",
+        "该"
+      ],
+      [
+        "lingyu",
+        "领域"
+      ],
+      [
+        "fanwei",
+        "范围"
+      ],
+      [
+        "dou",
+        "都"
+      ],
+      [
+        "jubei",
+        "具备"
+      ],
+      [
+        "yiding",
+        "一定"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "yingixang",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s136",
+    "token_id": "15",
+    "translit": "xiàoqìng",
+    "upos": "NOUN",
+    "target": "校庆",
+    "input": "xiaoqing",
+    "context_parts": [
+      [
+        "zhounian",
+        "周年"
+      ]
+    ],
+    "typo_input": "xiaqoing",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s137",
+    "token_id": "10",
+    "translit": "xiàngdǎo",
+    "upos": "PROPN",
+    "target": "向岛",
+    "input": "xiangdao",
+    "context_parts": [
+      [
+        "beibu",
+        "北部"
+      ],
+      [
+        "chengli",
+        "成立"
+      ]
+    ],
+    "typo_input": "xiagndao",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s138",
+    "token_id": "26",
+    "translit": "bǎodù",
+    "upos": "ADJ",
+    "target": "饱肚",
+    "input": "baodu",
+    "context_parts": [
+      [
+        "ye",
+        "也"
+      ],
+      [
+        "ling",
+        "令"
+      ],
+      [
+        "ren",
+        "人"
+      ],
+      [
+        "chi",
+        "吃"
+      ],
+      [
+        "de",
+        "得"
+      ],
+      [
+        "hen",
+        "很"
+      ]
+    ],
+    "typo_input": "badou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s139",
+    "token_id": "37",
+    "translit": "huódòng",
+    "upos": "NOUN",
+    "target": "活动",
+    "input": "huodong",
+    "context_parts": [
+      [
+        "ge",
+        "个"
+      ],
+      [
+        "guojia",
+        "国家"
+      ],
+      [
+        "canyu",
+        "参与"
+      ],
+      [
+        "biqiu",
+        "壁球"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "huoodng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s140",
+    "token_id": "13",
+    "translit": "xìngnéng",
+    "upos": "NOUN",
+    "target": "性能",
+    "input": "xingneng",
+    "context_parts": [
+      [
+        "qita",
+        "其它"
+      ],
+      [
+        "wuzhi",
+        "物质"
+      ],
+      [
+        "keyi",
+        "可以"
+      ],
+      [
+        "kongzhi",
+        "控制"
+      ],
+      [
+        "ruye",
+        "乳液"
+      ],
+      [
+        "zhandu",
+        "粘度"
+      ],
+      [
+        "yiji",
+        "以及"
+      ],
+      [
+        "rexue",
+        "热学"
+      ]
+    ],
+    "typo_input": "xinngeng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s141",
+    "token_id": "32",
+    "translit": "zhùjiàn",
+    "upos": "NOUN",
+    "target": "铸件",
+    "input": "zhujian",
+    "context_parts": [
+      [
+        "zhuzao",
+        "铸造"
+      ],
+      [
+        "guocheng",
+        "过程"
+      ],
+      [
+        "zhong",
+        "中"
+      ],
+      [
+        "keneng",
+        "可能"
+      ],
+      [
+        "hui",
+        "会"
+      ],
+      [
+        "chansheng",
+        "产生"
+      ],
+      [
+        "duo",
+        "多"
+      ],
+      [
+        "ge",
+        "个"
+      ]
+    ],
+    "typo_input": "zhuijan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s142",
+    "token_id": "29",
+    "translit": "pǐpèi",
+    "upos": "VERB",
+    "target": "匹配",
+    "input": "pipei",
+    "context_parts": [
+      [
+        "huoshi",
+        "或是"
+      ],
+      [
+        "lengshi",
+        "冷室"
+      ],
+      [
+        "yazhu",
+        "压铸"
+      ],
+      [
+        "zhong",
+        "中"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "zhushe",
+        "注射"
+      ],
+      [
+        "shi",
+        "室"
+      ],
+      [
+        "xiang",
+        "相"
+      ]
+    ],
+    "typo_input": "piepi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s143",
+    "token_id": "19",
+    "translit": "defāng",
+    "upos": "NOUN",
+    "target": "地方",
+    "input": "defang",
+    "context_parts": [
+      [
+        "huihe",
+        "汇合"
+      ],
+      [
+        "zhi",
+        "至"
+      ],
+      [
+        "tianyan",
+        "天盐"
+      ],
+      [
+        "chuan",
+        "川"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "deafng",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s144",
+    "token_id": "17",
+    "translit": "balí",
+    "upos": "PROPN",
+    "target": "巴黎",
+    "input": "bali",
+    "context_parts": [
+      [
+        "lvxing",
+        "旅行"
+      ],
+      [
+        "zhe",
+        "者"
+      ],
+      [
+        "ji",
+        "及"
+      ],
+      [
+        "qi",
+        "其"
+      ],
+      [
+        "suicong",
+        "随从"
+      ],
+      [
+        "jiu",
+        "就"
+      ],
+      [
+        "qianwang",
+        "前往"
+      ]
+    ],
+    "typo_input": "blai",
+    "swap_position": 1
+  },
+  {
+    "sentence_id": "test-s145",
+    "token_id": "18",
+    "translit": "biànhuà",
+    "upos": "NOUN",
+    "target": "变化",
+    "input": "bianhua",
+    "context_parts": [
+      [
+        "queshao",
+        "缺少"
+      ]
+    ],
+    "typo_input": "biahnua",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s146",
+    "token_id": "29",
+    "translit": "chàyì",
+    "upos": "NOUN",
+    "target": "差异",
+    "input": "chayi",
+    "context_parts": [
+      [
+        "ci",
+        "词"
+      ],
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "ge",
+        "各"
+      ],
+      [
+        "paisheng",
+        "派生"
+      ],
+      [
+        "yu",
+        "语"
+      ],
+      [
+        "zhong",
+        "中"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "cixing",
+        "词形"
+      ]
+    ],
+    "typo_input": "chyai",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s147",
+    "token_id": "14",
+    "translit": "gōngshì",
+    "upos": "NOUN",
+    "target": "公式",
+    "input": "gongshi",
+    "context_parts": [
+      [
+        "yinwei",
+        "因为"
+      ],
+      [
+        "pubian",
+        "普遍"
+      ],
+      [
+        "renwei",
+        "认为"
+      ],
+      [
+        "fuleige",
+        "弗雷格"
+      ],
+      [
+        "shouxian",
+        "首先"
+      ]
+    ],
+    "typo_input": "gonsghi",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s148",
+    "token_id": "54",
+    "translit": "tǐxì",
+    "upos": "NOUN",
+    "target": "体系",
+    "input": "tixi",
+    "context_parts": [
+      [
+        "zucheng",
+        "组成"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "zhexue",
+        "哲学"
+      ],
+      [
+        "jiaoxue",
+        "教学"
+      ]
+    ],
+    "typo_input": "txii",
+    "swap_position": 1
+  },
+  {
+    "sentence_id": "test-s149",
+    "token_id": "13",
+    "translit": "zhōngxīn",
+    "upos": "NOUN",
+    "target": "中心",
+    "input": "zhongxin",
+    "context_parts": [
+      [
+        "fudan",
+        "复旦"
+      ],
+      [
+        "daxue",
+        "大学"
+      ],
+      [
+        "kexue",
+        "科学"
+      ],
+      [
+        "jishu",
+        "技术"
+      ],
+      [
+        "yu",
+        "与"
+      ],
+      [
+        "shehui",
+        "社会"
+      ],
+      [
+        "fazhan",
+        "发展"
+      ],
+      [
+        "yanjiu",
+        "研究"
+      ]
+    ],
+    "typo_input": "zhognxin",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s150",
+    "token_id": "20",
+    "translit": "huódòng",
+    "upos": "NOUN",
+    "target": "活动",
+    "input": "huodong",
+    "context_parts": [
+      [
+        "ji",
+        "及"
+      ],
+      [
+        "qi",
+        "其"
+      ],
+      [
+        "zinv",
+        "子女"
+      ],
+      [
+        "chuxi",
+        "出席"
+      ],
+      [
+        "fuhuo",
+        "复活"
+      ],
+      [
+        "jie",
+        "节"
+      ],
+      [
+        "gun",
+        "滚"
+      ],
+      [
+        "caidan",
+        "彩蛋"
+      ]
+    ],
+    "typo_input": "huoodng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s151",
+    "token_id": "40",
+    "translit": "cāoliàn",
+    "upos": "VERB",
+    "target": "操练",
+    "input": "caolian",
+    "context_parts": [
+      [
+        "yue",
+        "月"
+      ],
+      [
+        "fanhui",
+        "返回"
+      ],
+      [
+        "xianggang",
+        "香港"
+      ],
+      [
+        "gensui",
+        "跟随"
+      ],
+      [
+        "jiezhi",
+        "杰志"
+      ],
+      [
+        "canyu",
+        "参与"
+      ]
+    ],
+    "typo_input": "caoilan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s152",
+    "token_id": "19",
+    "translit": "línggǎn",
+    "upos": "NOUN",
+    "target": "灵感",
+    "input": "linggan",
+    "context_parts": [
+      [
+        "le",
+        "了"
+      ]
+    ],
+    "typo_input": "lingagn",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s153",
+    "token_id": "24",
+    "translit": "xijìn",
+    "upos": "VERB",
+    "target": "西进",
+    "input": "xijin",
+    "context_parts": [
+      [
+        "buluo",
+        "部落"
+      ],
+      [
+        "chenji",
+        "趁机"
+      ]
+    ],
+    "typo_input": "xiijn",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s154",
+    "token_id": "16",
+    "translit": "zhídào",
+    "upos": "ADP",
+    "target": "直到",
+    "input": "zhidao",
+    "context_parts": [],
+    "typo_input": "zhdiao",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s155",
+    "token_id": "12",
+    "translit": "bìngshì",
+    "upos": "VERB",
+    "target": "病逝",
+    "input": "bingshi",
+    "context_parts": [
+      [
+        "xia",
+        "夏"
+      ],
+      [
+        "jiquan",
+        "继泉"
+      ],
+      [
+        "zai",
+        "在"
+      ],
+      [
+        "beijing",
+        "北京"
+      ]
+    ],
+    "typo_input": "binsghi",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s156",
+    "token_id": "27",
+    "translit": "jùjué",
+    "upos": "VERB",
+    "target": "拒绝",
+    "input": "jujue",
+    "context_parts": [
+      [
+        "jun",
+        "均"
+      ],
+      [
+        "bei",
+        "被"
+      ],
+      [
+        "xia",
+        "夏"
+      ],
+      [
+        "jiquan",
+        "继泉"
+      ]
+    ],
+    "typo_input": "juuje",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s157",
+    "token_id": "11",
+    "translit": "xiàxiá",
+    "upos": "VERB",
+    "target": "下辖",
+    "input": "xiaxia",
+    "context_parts": [
+      [
+        "shi",
+        "是"
+      ],
+      [
+        "zhongguo",
+        "中国"
+      ],
+      [
+        "fujian",
+        "福建"
+      ],
+      [
+        "sheng",
+        "省"
+      ],
+      [
+        "nanping",
+        "南平"
+      ],
+      [
+        "shi",
+        "市"
+      ],
+      [
+        "yanping",
+        "延平"
+      ],
+      [
+        "qu",
+        "区"
+      ]
+    ],
+    "typo_input": "xixaia",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s158",
+    "token_id": "22",
+    "translit": "zhíwù",
+    "upos": "NOUN",
+    "target": "植物",
+    "input": "zhiwu",
+    "context_parts": [
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "duo",
+        "多"
+      ],
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "sheng",
+        "生"
+      ],
+      [
+        "caoben",
+        "草本"
+      ]
+    ],
+    "typo_input": "zhwiu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s159",
+    "token_id": "14",
+    "translit": "fùzé",
+    "upos": "VERB",
+    "target": "负责",
+    "input": "fuze",
+    "context_parts": [
+      [
+        "waijiao",
+        "外交"
+      ],
+      [
+        "zhengce",
+        "政策"
+      ],
+      [
+        "shi",
+        "是"
+      ],
+      [
+        "you",
+        "由"
+      ],
+      [
+        "zhengfu",
+        "政府"
+      ],
+      [
+        "shounao",
+        "首脑"
+      ],
+      [
+        "ji",
+        "及"
+      ],
+      [
+        "waizhang",
+        "外长"
+      ]
+    ],
+    "typo_input": "fzue",
+    "swap_position": 1
+  },
+  {
+    "sentence_id": "test-s160",
+    "token_id": "40",
+    "translit": "kāiqǐ",
+    "upos": "VERB",
+    "target": "开启",
+    "input": "kaiqi",
+    "context_parts": [
+      [
+        "men",
+        "门"
+      ],
+      [
+        "jiu",
+        "就"
+      ],
+      [
+        "hui",
+        "会"
+      ],
+      [
+        "zidong",
+        "自动"
+      ]
+    ],
+    "typo_input": "kaqii",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s161",
+    "token_id": "39",
+    "translit": "tǔwèi",
+    "upos": "NOUN",
+    "target": "土卫",
+    "input": "tuwei",
+    "context_parts": [
+      [
+        "ru",
+        "如"
+      ],
+      [
+        "tuwei",
+        "土卫"
+      ],
+      [
+        "liu",
+        "六"
+      ],
+      [
+        "he",
+        "和"
+      ]
+    ],
+    "typo_input": "tuewi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s162",
+    "token_id": "15",
+    "translit": "jīchǔ",
+    "upos": "NOUN",
+    "target": "基础",
+    "input": "jichu",
+    "context_parts": [
+      [
+        "xitong",
+        "系统"
+      ],
+      [
+        "zuo",
+        "作"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "mohu",
+        "模糊"
+      ],
+      [
+        "jihe",
+        "集合"
+      ],
+      [
+        "lun",
+        "论"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "lilun",
+        "理论"
+      ]
+    ],
+    "typo_input": "jihcu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s163",
+    "token_id": "40",
+    "translit": "rénkǒu",
+    "upos": "NOUN",
+    "target": "人口",
+    "input": "renkou",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ]
+    ],
+    "typo_input": "reknou",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s164",
+    "token_id": "24",
+    "translit": "jiàodī",
+    "upos": "ADJ",
+    "target": "较低",
+    "input": "jiaodi",
+    "context_parts": [
+      [
+        "mouxie",
+        "某些"
+      ],
+      [
+        "zhongzu",
+        "种族"
+      ],
+      [
+        "qunti",
+        "群体"
+      ],
+      [
+        "fabing",
+        "发病"
+      ],
+      [
+        "fengxian",
+        "风险"
+      ]
+    ],
+    "typo_input": "jioadi",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s165",
+    "token_id": "15",
+    "translit": "shēntǐ",
+    "upos": "NOUN",
+    "target": "身体",
+    "input": "shenti",
+    "context_parts": [
+      [
+        "yi",
+        "以"
+      ],
+      [
+        "shi",
+        "使"
+      ],
+      [
+        "danao",
+        "大脑"
+      ],
+      [
+        "kongzhi",
+        "控制"
+      ]
+    ],
+    "typo_input": "shneti",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s166",
+    "token_id": "39",
+    "translit": "hànjì",
+    "upos": "NOUN",
+    "target": "旱季",
+    "input": "hanji",
+    "context_parts": [
+      [
+        "qita",
+        "其他"
+      ],
+      [
+        "yuefen",
+        "月份"
+      ],
+      [
+        "shu",
+        "属"
+      ],
+      [
+        "xiangdui",
+        "相对"
+      ],
+      [
+        "ganzao",
+        "干燥"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "hajni",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s167",
+    "token_id": "13",
+    "translit": "duìshǒu",
+    "upos": "NOUN",
+    "target": "对手",
+    "input": "duishou",
+    "context_parts": [
+      [
+        "zhongzheng",
+        "中正"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "tanpan",
+        "谈判"
+      ]
+    ],
+    "typo_input": "duihsou",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s168",
+    "token_id": "8",
+    "translit": "huǒjiàn",
+    "upos": "NOUN",
+    "target": "火箭",
+    "input": "huojian",
+    "context_parts": [
+      [
+        "jiehe",
+        "结合"
+      ],
+      [
+        "qilai",
+        "起来"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "huojian",
+        "火箭"
+      ],
+      [
+        "cheng",
+        "称"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "yunzai",
+        "运载"
+      ]
+    ],
+    "typo_input": "huoijan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s169",
+    "token_id": "40",
+    "translit": "kǒngbù",
+    "upos": "ADJ",
+    "target": "恐怖",
+    "input": "kongbu",
+    "context_parts": [
+      [
+        "erqie",
+        "而且"
+      ],
+      [
+        "gengwei",
+        "更为"
+      ],
+      [
+        "zhongguo",
+        "中国"
+      ],
+      [
+        "dianying",
+        "电影"
+      ],
+      [
+        "shi",
+        "史"
+      ],
+      [
+        "shang",
+        "上"
+      ],
+      [
+        "diyi",
+        "第一"
+      ],
+      [
+        "bu",
+        "部"
+      ]
+    ],
+    "typo_input": "kognbu",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s170",
+    "token_id": "26",
+    "translit": "yǎngnǚ",
+    "upos": "NOUN",
+    "target": "养女",
+    "input": "yangnv",
+    "context_parts": [
+      [
+        "fumu",
+        "父母"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "kaoliang",
+        "考量"
+      ],
+      [
+        "xia",
+        "下"
+      ],
+      [
+        "bei",
+        "被"
+      ],
+      [
+        "shouyang",
+        "收养"
+      ],
+      [
+        "wei",
+        "为"
+      ]
+    ],
+    "typo_input": "yagnnv",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s171",
+    "token_id": "17",
+    "translit": "fàngyìng",
+    "upos": "VERB",
+    "target": "放映",
+    "input": "fangying",
+    "context_parts": [
+      [
+        "xi",
+        "系"
+      ],
+      [
+        "dianshi",
+        "电视"
+      ],
+      [
+        "tai",
+        "台"
+      ]
+    ],
+    "typo_input": "fanyging",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s172",
+    "token_id": "36",
+    "translit": "shíjiān",
+    "upos": "NOUN",
+    "target": "时间",
+    "input": "shijian",
+    "context_parts": [
+      [
+        "han",
+        "含"
+      ],
+      [
+        "guanggao",
+        "广告"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "shiijan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s173",
+    "token_id": "25",
+    "translit": "chéngshú",
+    "upos": "ADJ",
+    "target": "成熟",
+    "input": "chengshu",
+    "context_parts": [
+      [
+        "zhe",
+        "这"
+      ],
+      [
+        "zhong",
+        "种"
+      ],
+      [
+        "guanxi",
+        "关系"
+      ],
+      [
+        "xiande",
+        "显得"
+      ],
+      [
+        "bijiao",
+        "比较"
+      ]
+    ],
+    "typo_input": "chegnshu",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s174",
+    "token_id": "10",
+    "translit": "yìnjì",
+    "upos": "NOUN",
+    "target": "印记",
+    "input": "yinji",
+    "context_parts": [
+      [
+        "fashi",
+        "发饰"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "huangguan",
+        "皇冠"
+      ],
+      [
+        "jiushi",
+        "就是"
+      ],
+      [
+        "gongting",
+        "宫廷"
+      ],
+      [
+        "dangao",
+        "蛋糕"
+      ],
+      [
+        "shi",
+        "师"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "yijni",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s175",
+    "token_id": "31",
+    "translit": "xuánwō",
+    "upos": "NOUN",
+    "target": "漩涡",
+    "input": "xuanwo",
+    "context_parts": [
+      [
+        "juanru",
+        "卷入"
+      ],
+      [
+        "shifei",
+        "是非"
+      ]
+    ],
+    "typo_input": "xunawo",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s176",
+    "token_id": "20",
+    "translit": "gòngjì",
+    "upos": "VERB",
+    "target": "共计",
+    "input": "gongji",
+    "context_parts": [],
+    "typo_input": "gognji",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s177",
+    "token_id": "13",
+    "translit": "wénhuà",
+    "upos": "NOUN",
+    "target": "文化",
+    "input": "wenhua",
+    "context_parts": [
+      [
+        "liuxing",
+        "流行"
+      ],
+      [
+        "bosi",
+        "波斯"
+      ]
+    ],
+    "typo_input": "wehnua",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s178",
+    "token_id": "23",
+    "translit": "'ānlēinílán",
+    "upos": "PROPN",
+    "target": "安勒尼兰",
+    "input": "anleinilan",
+    "context_parts": [
+      [
+        "fenbie",
+        "分别"
+      ],
+      [
+        "shi",
+        "是"
+      ],
+      [
+        "yilang",
+        "伊朗"
+      ],
+      [
+        "ji",
+        "及"
+      ]
+    ],
+    "typo_input": "anleniilan",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s179",
+    "token_id": "33",
+    "translit": "xiāngxíng",
+    "upos": "NOUN",
+    "target": "厢型",
+    "input": "xiangxing",
+    "context_parts": [
+      [
+        "yuan",
+        "原"
+      ],
+      [
+        "langbao",
+        "狼堡"
+      ],
+      [
+        "gongchang",
+        "工厂"
+      ],
+      [
+        "tingzhi",
+        "停止"
+      ],
+      [
+        "shengchan",
+        "生产"
+      ],
+      [
+        "fusi",
+        "福斯"
+      ]
+    ],
+    "typo_input": "xianxging",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s180",
+    "token_id": "21",
+    "translit": "nàiyòng",
+    "upos": "ADJ",
+    "target": "耐用",
+    "input": "naiyong",
+    "context_parts": [
+      [
+        "gengjia",
+        "更佳"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "caokong",
+        "操控"
+      ],
+      [
+        "xing",
+        "性"
+      ],
+      [
+        "he",
+        "和"
+      ]
+    ],
+    "typo_input": "naioyng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s181",
+    "token_id": "19",
+    "translit": "chéngyuán",
+    "upos": "NOUN",
+    "target": "成员",
+    "input": "chengyuan",
+    "context_parts": [
+      [
+        "xianren",
+        "现任"
+      ],
+      [
+        "yiyuan",
+        "议员"
+      ],
+      [
+        "wei",
+        "为"
+      ],
+      [
+        "qin",
+        "亲"
+      ],
+      [
+        "jianzhi",
+        "建制"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "minjianlian",
+        "民建联"
+      ]
+    ],
+    "typo_input": "chenyguan",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s182",
+    "token_id": "31",
+    "translit": "píngfāngmǐ",
+    "upos": "NOUN",
+    "target": "平方米",
+    "input": "pingfangmi",
+    "context_parts": [],
+    "typo_input": "pingafngmi",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s183",
+    "token_id": "13",
+    "translit": "jíxiáng",
+    "upos": "ADJ",
+    "target": "吉祥",
+    "input": "jixiang",
+    "context_parts": [
+      [
+        "nian",
+        "年"
+      ],
+      [
+        "tuichu",
+        "推出"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "jixaing",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s184",
+    "token_id": "25",
+    "translit": "gōngjī",
+    "upos": "NOUN",
+    "target": "攻击",
+    "input": "gongji",
+    "context_parts": [
+      [
+        "huanhe",
+        "缓和"
+      ],
+      [
+        "dui",
+        "对"
+      ],
+      [
+        "riben",
+        "日本"
+      ],
+      [
+        "tegong",
+        "特攻"
+      ],
+      [
+        "ji",
+        "机"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "gognji",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s185",
+    "token_id": "34",
+    "translit": "kùnnán",
+    "upos": "ADJ",
+    "target": "困难",
+    "input": "kunnan",
+    "context_parts": [
+      [
+        "jungang",
+        "军港"
+      ],
+      [
+        "xiangdang",
+        "相当"
+      ]
+    ],
+    "typo_input": "kunann",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s186",
+    "token_id": "25",
+    "translit": "yǐngxiǎng",
+    "upos": "NOUN",
+    "target": "影响",
+    "input": "yingxiang",
+    "context_parts": [
+      [
+        "dan",
+        "但"
+      ],
+      [
+        "dui",
+        "对"
+      ],
+      [
+        "houxu",
+        "后续"
+      ],
+      [
+        "zhandou",
+        "战斗"
+      ],
+      [
+        "meiyou",
+        "没有"
+      ]
+    ],
+    "typo_input": "yingixang",
+    "swap_position": 4
+  },
+  {
+    "sentence_id": "test-s187",
+    "token_id": "32",
+    "translit": "zhùshǒu",
+    "upos": "NOUN",
+    "target": "助手",
+    "input": "zhushou",
+    "context_parts": [
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "zhuhsou",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s188",
+    "token_id": "25",
+    "translit": "mùpiàn",
+    "upos": "NOUN",
+    "target": "木片",
+    "input": "mupian",
+    "context_parts": [
+      [
+        "shetou",
+        "舌头"
+      ],
+      [
+        "shi",
+        "是"
+      ],
+      [
+        "qihong",
+        "漆红"
+      ],
+      [
+        "de",
+        "的"
+      ]
+    ],
+    "typo_input": "muipan",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s189",
+    "token_id": "20",
+    "translit": "chēnghào",
+    "upos": "NOUN",
+    "target": "称号",
+    "input": "chenghao",
+    "context_parts": [],
+    "typo_input": "chegnhao",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s190",
+    "token_id": "11",
+    "translit": "dònghuà",
+    "upos": "NOUN",
+    "target": "动画",
+    "input": "donghua",
+    "context_parts": [],
+    "typo_input": "donhgua",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s191",
+    "token_id": "14",
+    "translit": "gulèi",
+    "upos": "NOUN",
+    "target": "菇类",
+    "input": "gulei",
+    "context_parts": [
+      [
+        "fusheng",
+        "腐生"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "zhongxiaoxing",
+        "中小型"
+      ]
+    ],
+    "typo_input": "gueli",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s192",
+    "token_id": "31",
+    "translit": "dexià",
+    "upos": "NOUN",
+    "target": "地下",
+    "input": "dexia",
+    "context_parts": [],
+    "typo_input": "deixa",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s193",
+    "token_id": "21",
+    "translit": "gènghuàn",
+    "upos": "VERB",
+    "target": "更换",
+    "input": "genghuan",
+    "context_parts": [
+      [
+        "zhuyao",
+        "主要"
+      ],
+      [
+        "yanyuan",
+        "演员"
+      ],
+      [
+        "quanbu",
+        "全部"
+      ]
+    ],
+    "typo_input": "genhguan",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s194",
+    "token_id": "20",
+    "translit": "qízhōng",
+    "upos": "NOUN",
+    "target": "其中",
+    "input": "qizhong",
+    "context_parts": [
+      [
+        "jiandiao",
+        "检调"
+      ],
+      [
+        "danwei",
+        "单位"
+      ],
+      [
+        "luxu",
+        "陆续"
+      ],
+      [
+        "yuetan",
+        "约谈"
+      ],
+      [
+        "le",
+        "了"
+      ]
+    ],
+    "typo_input": "qizohng",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s195",
+    "token_id": "24",
+    "translit": "qíguān",
+    "upos": "NOUN",
+    "target": "奇观",
+    "input": "qiguan",
+    "context_parts": [
+      [
+        "wei",
+        "为"
+      ]
+    ],
+    "typo_input": "qiugan",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s196",
+    "token_id": "24",
+    "translit": "jiārè",
+    "upos": "VERB",
+    "target": "加热",
+    "input": "jiare",
+    "context_parts": [
+      [
+        "zhengqi",
+        "蒸气"
+      ],
+      [
+        "he",
+        "和"
+      ],
+      [
+        "pingliu",
+        "平流"
+      ],
+      [
+        "ceng",
+        "层"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "chouyang",
+        "臭氧"
+      ],
+      [
+        "zhouqi",
+        "周期"
+      ],
+      [
+        "xing",
+        "性"
+      ]
+    ],
+    "typo_input": "jirae",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s197",
+    "token_id": "22",
+    "translit": "gǎizào",
+    "upos": "NOUN",
+    "target": "改造",
+    "input": "gaizao",
+    "context_parts": [
+      [
+        "fenju",
+        "分局"
+      ],
+      [
+        "ye",
+        "也"
+      ],
+      [
+        "dui",
+        "对"
+      ],
+      [
+        "tielu",
+        "铁路"
+      ],
+      [
+        "ji",
+        "及"
+      ],
+      [
+        "zhanchang",
+        "站场"
+      ],
+      [
+        "jinxing",
+        "进行"
+      ],
+      [
+        "zhengti",
+        "整体"
+      ]
+    ],
+    "typo_input": "gaziao",
+    "swap_position": 2
+  },
+  {
+    "sentence_id": "test-s198",
+    "token_id": "17",
+    "translit": "qiānyuē",
+    "upos": "VERB",
+    "target": "签约",
+    "input": "qianyue",
+    "context_parts": [
+      [
+        "he",
+        "和"
+      ],
+      [
+        "deguo",
+        "德国"
+      ],
+      [
+        "zuqiu",
+        "足球"
+      ],
+      [
+        "jiaji",
+        "甲级"
+      ],
+      [
+        "liansai",
+        "联赛"
+      ],
+      [
+        "qiudui",
+        "球队"
+      ],
+      [
+        "menxinggeladebahe",
+        "门兴格拉德巴赫"
+      ]
+    ],
+    "typo_input": "qiaynue",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s199",
+    "token_id": "20",
+    "translit": "chuánzhǐ",
+    "upos": "NOUN",
+    "target": "船只",
+    "input": "chuanzhi",
+    "context_parts": [
+      [
+        "yong",
+        "用"
+      ],
+      [
+        "tamen",
+        "它们"
+      ],
+      [
+        "de",
+        "的"
+      ],
+      [
+        "pi",
+        "皮"
+      ],
+      [
+        "lai",
+        "来"
+      ],
+      [
+        "zhizao",
+        "制造"
+      ],
+      [
+        "yu",
+        "与"
+      ],
+      [
+        "xiubu",
+        "修补"
+      ]
+    ],
+    "typo_input": "chunazhi",
+    "swap_position": 3
+  },
+  {
+    "sentence_id": "test-s200",
+    "token_id": "31",
+    "translit": "yuánqū",
+    "upos": "NOUN",
+    "target": "园区",
+    "input": "yuanqu",
+    "context_parts": [
+      [
+        "wenhua",
+        "文化"
+      ]
+    ],
+    "typo_input": "yunaqu",
+    "swap_position": 2
+  }
+]

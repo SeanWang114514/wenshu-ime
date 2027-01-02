@@ -1,0 +1,8123 @@
+{
+  "variant": "full",
+  "lua_source": "deployed",
+  "dll_sha256": "d3f39f2b6fa2c6ad491f238d89121529553eb525ec6160b64531dc581970b165",
+  "memory": {
+    "used_pct": 58.21,
+    "total_mb": 16102.0,
+    "avail_mb": 6729.7
+  },
+  "lua_hashes": {
+    "autocap_filter.lua": "8b1cb8d836d0e544cc63278f31ab0c6e32a877083972535aa88049b4a6b37663",
+    "calc_translator.lua": "590aab2de4527e9c0832f872d676b8951871104b29b95f258392269cc9e1e4ee",
+    "cn_en_spacer.lua": "5e90e53872c749c7ab212dce8a741a09db4c9fe3c96e7746e7c847723e79cf62",
+    "composition_context.lua": "a13cfb36d79797d9a3e2b01a10a9471eae2472c0973492921e2e40923de182cb",
+    "convert_ar_num_to_zh.lua": "858f0fad1b9d2fbe1f065f1015e32699ec32e174bb14d80ba88c45614ad616f0",
+    "corrector.lua": "e9d7a25a1f71473d5e0b7195a1b190ff96d0ad12f4f7bcddcf1df41fa835e051",
+    "date_translator.lua": "025de762f549b2b1a922f695a0f6b196824092455090a6e143c3d4c15ba56712",
+    "debuger.lua": "833af467f40a6c84332788ae0e8ab18b761da5d81972b6f35492f5ec6ce15a65",
+    "en_gate.lua": "190ce22252a0cd8c5f8607fac63da92490e6bd7b062827d9ff6964da1dbc19e1",
+    "en_spacer.lua": "8bcda9df7bff13a69d429fc4119db3532a7aeb2360dbc0a401937f2c3c6231d4",
+    "force_gc.lua": "bdffdf8342eb2167343de3a3cc5529ccfdde13afc0ea0dac3f917419eba0f382",
+    "fuzzy_filter.lua": "790f684d08bd0786a008469da43202973a9ce5700cf9891ebee7e6da7dc04c26",
+    "grid_guard.lua": "590c12e19b1f9f7be9550af0d409cd072bd3704e6d84b49b0e40c09f4b39af54",
+    "is_in_user_dict.lua": "78c0c16daa3fdfba6de0d358487e4377277d2245f536807c363610d8a954c7f7",
+    "long_word_filter.lua": "f024cec6fe1a0e3396eac7450dc41f8e6df13c6735ba64615778e3416dcfcd81",
+    "lua_menu.lua": "605582433fc6f5b4ced3ef2b00df21d2c6e30d0d727a0fd9013775034f0b3a75",
+    "lunar.lua": "27e7c5bfa1e872e4e03a7218a3f7e8c02aab41eafe043e96a6f376b6cddc134c",
+    "menu_filter.lua": "f7b020319e7dbe30fee6e0a1548cadfb6685230d9ee9375f95e390bb1fd6fa87",
+    "menu_processor.lua": "6e2c4fe40e05d512413ffe6b09fae23dd75d7a2530f0764e135b8f736a28465b",
+    "nova_badge.lua": "85ffd126cef45290b377be4c9a51c328ac9d198faadb47b8702f68dc498e634a",
+    "nova_bridge.lua": "76347efb47bae00d046a5e60c9d742f0909c3bda112110147dfa542d47f9b011",
+    "nova_bridge_keys.lua": "05f775f78109a31edebe54debd344be9223776dfe2977460dbe1ace47d9e4a05",
+    "nova_bridge_table.lua": "77ac565bbd21c0609f2a4118bd701d13150c046b38b0731ba7a8cbb4bc9433c4",
+    "nova_common_chars.lua": "40a393c668194a5081a25a98ca81a58f88b5f6353fa2fd5c3519515cca46e513",
+    "nova_context.lua": "8857dab0dc35f658a0ead46c537fea0d6943ac12cdd24956f78c645b29de7804",
+    "nova_probe.lua": "0f5a57083ae9e76acde0097325589aeab811f39ca237237acd48c8c8f46eb6f0",
+    "nova_tree_dump.lua": "65157ba4855424062312510e3e016f3b6e2d211b64c56dcce0a336934a401efb",
+    "nova_weight.lua": "3af38d2f16915489b2077df764a14fb863cf0edf9cf0881d05ab1eebddcb3ce8",
+    "number_translator.lua": "2855c8fe23631d5951ece17759dbf24563d21a3156cbd2a579395daa354eb207",
+    "num_live_data.lua": "54ab0ff69f63c252d2cee6eb6de150ca039b878e6651ebd8f448e69f00371a37",
+    "num_live_proc.lua": "64d0bfd96c1c636d2a7ac39bed477815f1785a9ea274d7a573eeab594ad7cd95",
+    "num_live_trans.lua": "2355505cba84409f9ec232a6f0847ded5fc7a6639787591f7e0781e4ae1a7975",
+    "personal_rank.lua": "2dddb4769bacb4628c284c3967fa699613d5f0ce259f1cc408bd0b8f0aeb95d4",
+    "phrase_first.lua": "6fbe7b9aeb08c22c0e6d28cc8582a785a85b8653ee03c0fd6b11913d442db008",
+    "pin_cand_filter.lua": "dd0ec19f59555aec51738f36625137ab1ee906ad2002f5051123f17cc8901953",
+    "prediction_capture.lua": "894fa88cbd693411fa75d658031acd959a81b2d9e6e45061cd34eea3d8d638b3",
+    "prediction_filter.lua": "aa7dc81d8a06f1e4b026eebb6c20fb764cdfe6a9f2a7a76c06f075e1ab597345",
+    "predict_filter.lua": "34253ed41e3f5fd2be459f00bd564239c0479276f0d0d5225695d7869af5fafb",
+    "reduce_english_filter.lua": "4563bf36bb0df9ab940d2f95ea4cab538664d9674b2827e4785233f52391a75f",
+    "search.lua": "30d4619ab5c636185d5ea28d8ed5f3a7b56292112905096bcd76e717b757bf82",
+    "select_character.lua": "51e9975cf23ef42845c763957532b0ca1c8241713204457bb0497db98dbc610e",
+    "smart_pinyin.lua": "22c49a256b7c7bf70b847bbc41335e34db600a9508b9b8ee8f44aead4c3a6fd2",
+    "smart_punct.lua": "ded3a1c306df06044e396f333b4a644818a20f7f8be0bf8ef37f448424e856ef",
+    "smart_punct_filter.lua": "db1839bdb3ecc27cc96f1268bd613cdd87930dab58f4d739bbc1a1e39c8e1b7e",
+    "symbol_gate.lua": "c6c740882f58eeba3ea45e4fb7ab62e021bdb4cbe8069a77dc5c54fc89fa0736",
+    "t9_preedit.lua": "9b69b73950ce23fb2e225263bcf19792cf2faa28a42162fcb6c2c11416123a53",
+    "unicode.lua": "ce41d6f27703c78f3fcb814a08af6307a2b9b0c97e63e9fc3cafb1c65befaa7d",
+    "uuid.lua": "85a950bc871096f4f70bc1f935540f01944536a7e818d30c5eb3d0a71a7900e2",
+    "u_fallback.lua": "07f80e052e227dbc7872536a4d0094585634428f397dd46b9f7b24fb1df2bfdc",
+    "vmenu_core.lua": "ca9797d6a2eb912325ba2b48d317f491b6c7e53f13aa2f6f11de17dad0c9b330",
+    "vmenu_symbols.lua": "4fd3767cbeb9f9230a269d89a809a5d992422c340335592b582d51724af52e3b",
+    "v_filter.lua": "3d1f9a1cda532e0c0eab9b774d727ab37c2a9e468e1219407c5c8fadb964b2e5",
+    "wenshu_pin.lua": "67bf821498b671ebbfdb9af429443a5d1e5d4cab7aac4502b7e803ceee968fe0",
+    "wenshu_presentation.lua": "4f7bb08f2ca8c70a2434b06b36bc34eece578f32350251a851cfad73bae218c9",
+    "zz_tail.lua": "7c77db03a362b212483c6813a62857c2786e2e466a38ead365f8f2713ebf0059"
+  },
+  "dataset_sha256": "f5a64e1bee3d16a8b04aa1d2a580f061540a0ab744249e16b9f82b2830b995cb",
+  "cases": [
+    {
+      "id": "reported-bare",
+      "input": "zhongzhihefasong",
+      "target": "终止和发送",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        67.88619999997536,
+        57.331700000077035,
+        15.752799999972922,
+        22.259499999790933,
+        3.572700000177065,
+        74.97530000000552,
+        79.43169999998645,
+        28.10389999990548,
+        107.00309999992896,
+        25.05420000011327,
+        102.64110000002802,
+        19.99270000010256,
+        99.91009999998823,
+        48.508899999887944,
+        27.82969999998386,
+        29.467000000067856
+      ],
+      "rendered": [
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "在",
+              ""
+            ],
+            [
+              "这",
+              ""
+            ],
+            [
+              "子",
+              ""
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "自",
+              ""
+            ],
+            [
+              "知",
+              ""
+            ],
+            [
+              "只",
+              ""
+            ],
+            [
+              "真",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tzl\t在\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "这",
+              ""
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "知",
+              ""
+            ],
+            [
+              "只",
+              ""
+            ],
+            [
+              "真",
+              ""
+            ],
+            [
+              "长",
+              ""
+            ],
+            [
+              "正",
+              ""
+            ],
+            [
+              "种",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\tvz\t这\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "中",
+              ""
+            ],
+            [
+              "种",
+              ""
+            ],
+            [
+              "重",
+              ""
+            ],
+            [
+              "周",
+              ""
+            ],
+            [
+              "终",
+              ""
+            ],
+            [
+              "众",
+              ""
+            ],
+            [
+              "州",
+              ""
+            ],
+            [
+              "钟",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t中\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "中",
+              "\u00021:zhong"
+            ],
+            [
+              "种",
+              "\u00021:zhong"
+            ],
+            [
+              "重",
+              "\u00021:zhong"
+            ],
+            [
+              "终",
+              "\u00021:zhong"
+            ],
+            [
+              "众",
+              "\u00021:zhong"
+            ],
+            [
+              "钟",
+              "\u00021:zhong"
+            ],
+            [
+              "忠",
+              "\u00021:zhong"
+            ],
+            [
+              "仲",
+              "\u00021:zhong"
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t中\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "中",
+              ""
+            ],
+            [
+              "种",
+              ""
+            ],
+            [
+              "重",
+              ""
+            ],
+            [
+              "终",
+              ""
+            ],
+            [
+              "众",
+              ""
+            ],
+            [
+              "钟",
+              ""
+            ],
+            [
+              "忠",
+              ""
+            ],
+            [
+              "仲",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t5\tvs\t中\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "种植",
+              ""
+            ],
+            [
+              "种子",
+              ""
+            ],
+            [
+              "种种",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "重在",
+              ""
+            ],
+            [
+              "种族",
+              ""
+            ],
+            [
+              "重重",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tvszi\t种子\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "种植",
+              ""
+            ],
+            [
+              "种种",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "中职",
+              ""
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "重重",
+              ""
+            ],
+            [
+              "中指",
+              ""
+            ],
+            [
+              "中转",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t中职\u001f",
+          "context": "-"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "中职",
+              ""
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "中指",
+              ""
+            ],
+            [
+              "中直",
+              ""
+            ],
+            [
+              "中置",
+              ""
+            ],
+            [
+              "终至",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t中职\u001f",
+          "context": "-"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "中国智慧",
+              ""
+            ],
+            [
+              "终止后",
+              ""
+            ],
+            [
+              "种植好",
+              ""
+            ],
+            [
+              "种植户",
+              ""
+            ],
+            [
+              "种植后",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "中止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsgo\t中国\u001f0\n0a0\t8\t14\tvihv\t智慧\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "种植和",
+              ""
+            ],
+            [
+              "终止合",
+              ""
+            ],
+            [
+              "中止和",
+              ""
+            ],
+            [
+              "终止和",
+              ""
+            ],
+            [
+              "中指和",
+              ""
+            ],
+            [
+              "中职和",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t10\tvsvihe\t终止合\u001f",
+          "context": "-"
+        },
+        {
+          "key": "f",
+          "candidates": [
+            [
+              "终止合法",
+              "nova"
+            ],
+            [
+              "种植合法",
+              ""
+            ],
+            [
+              "中止合法",
+              ""
+            ],
+            [
+              "中指合法",
+              ""
+            ],
+            [
+              "中职合法",
+              ""
+            ],
+            [
+              "中置合法",
+              ""
+            ],
+            [
+              "中国智慧",
+              ""
+            ],
+            [
+              "种植好",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t终止\u001f\n0a0\t8\t12\thefa\t合法\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "终止合法",
+              "nova"
+            ],
+            [
+              "种植合法",
+              ""
+            ],
+            [
+              "中止合法",
+              ""
+            ],
+            [
+              "中指合法",
+              ""
+            ],
+            [
+              "中职合法",
+              ""
+            ],
+            [
+              "中置合法",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t终止\u001f\n0a1\t8\t12\thefa\t合法\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "s",
+          "candidates": [
+            [
+              "种植合法是",
+              ""
+            ],
+            [
+              "终止合法是",
+              ""
+            ],
+            [
+              "中止合法是",
+              ""
+            ],
+            [
+              "中指和法硕",
+              ""
+            ],
+            [
+              "中指合法是",
+              ""
+            ],
+            [
+              "中职合法是",
+              ""
+            ],
+            [
+              "中国智慧",
+              ""
+            ],
+            [
+              "种植好",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t中指\u001f\n0a0\t8\t15\thefaui\t和法硕\u001f",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "种植和发送",
+              ""
+            ],
+            [
+              "终止合法送",
+              ""
+            ],
+            [
+              "终止和发送",
+              ""
+            ],
+            [
+              "中止和发送",
+              ""
+            ],
+            [
+              "中指和发送",
+              ""
+            ],
+            [
+              "中职和发送",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t终止\u001f\n0a0\t8\t16\thefass\t合法送\u001f",
+          "context": "-"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "种植和发送",
+              "\u00025:song"
+            ],
+            [
+              "终止合法送",
+              "\u00025:song"
+            ],
+            [
+              "终止和发送",
+              "\u00025:song"
+            ],
+            [
+              "中止和发送",
+              "\u00025:song"
+            ],
+            [
+              "中指和发送",
+              "\u00025:song"
+            ],
+            [
+              "中职和发送",
+              "\u00025:song"
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t终止\u001f\n0a0\t8\t16\thefass\t合法送\u001f",
+          "context": "-"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "种植和发送",
+              ""
+            ],
+            [
+              "终止和发送",
+              ""
+            ],
+            [
+              "中止和发送",
+              ""
+            ],
+            [
+              "中止合发送",
+              ""
+            ],
+            [
+              "中指和发送",
+              ""
+            ],
+            [
+              "中职和发送",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t10\tvsvihe\t中止合\u001f\n0a0\t10\t16\tfass\t发送\u001f0",
+          "context": "-"
+        }
+      ],
+      "actual_input": "zhongzhihefasong",
+      "preedit": "zhong zhi he fa song",
+      "candidates": [
+        {
+          "text": "种植和发送",
+          "comment": ""
+        },
+        {
+          "text": "终止和发送",
+          "comment": ""
+        },
+        {
+          "text": "中止和发送",
+          "comment": ""
+        },
+        {
+          "text": "中止合发送",
+          "comment": ""
+        },
+        {
+          "text": "中指和发送",
+          "comment": ""
+        },
+        {
+          "text": "中职和发送",
+          "comment": ""
+        },
+        {
+          "text": "种植",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "13.407100ms pull=0.009800 中止合^=31/中之和 发送=50/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=5/5 nodes=98 sentences=13 ents=0/0 ent_ms=0.0028+1.3141",
+        "nova_tree": "0a0\t0\t10\tvsvihe\t中止合\u001f\n0a0\t10\t16\tfass\t发送\u001f0",
+        "nova_tree_input": "zhongzhihefasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "种植和发送",
+        "prediction/nova_text": "中止合发送",
+        "prediction/pre_native_top": "种植和发送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "16"
+      },
+      "trace": "\n种植和发送\t-28.620814800262\n中止合发送\t-34.049777030945\n终止和发送\t-28.028712034225\n中止和发送\t-27.264122009277\n中指和发送\t-30.980565547943\n中职和发送\t-32.907347679138",
+      "trace_empty": "",
+      "baseline": "种植和发送",
+      "pre_native_tree": "0a0\t0\t10\tvsvihe\t中之和\u001f0\t种植\u001f16\t中\u001f17\n0a0\t10\t16\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "中制衡发送\n中志恒发送\n种制衡发送\n种志恒发送\n重制衡发送\n重志恒发送\n终制衡发送\n终志恒发送",
+      "pool": "中止合发送|sentence|0|16|zhong zhi he fa song|\n种植|phrase|0|8|zhong zhi|\n终止|phrase|0|8|zhong zhi|\n中止|phrase|0|8|zhong zhi|\n中指|phrase|0|8|zhong zhi|\n中职|phrase|0|8|zhong zhi|\n中置|phrase|0|8|zhong zhi|\n中直|phrase|0|8|zhong zhi|\n终值|phrase|0|8|zhong zhi|\n终至|phrase|0|8|zhong zhi|\n中值|phrase|0|8|zhong zhi|\n中智|phrase|0|8|zhong zhi|",
+      "rank": 2,
+      "top1": false,
+      "final_commit": "种植和发送",
+      "remaining": ""
+    },
+    {
+      "id": "reported-context",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "zhongzhihefasong",
+      "target": "终止和发送",
+      "variant": "full",
+      "context_committed": "请",
+      "key_times_ms": [
+        35.91439999991053,
+        65.60130000002573,
+        10.210899999947287,
+        6.938300000001618,
+        2.894900000001144,
+        74.37650000019858,
+        85.37449999994351,
+        21.81949999999233,
+        116.52929999991102,
+        38.646400000061476,
+        113.61250000004475,
+        21.458299999949304,
+        101.43269999980475,
+        49.49309999983598,
+        28.1648000000132,
+        13.926600000104372
+      ],
+      "rendered": [
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "重",
+              "nova"
+            ],
+            [
+              "在",
+              ""
+            ],
+            [
+              "自",
+              ""
+            ],
+            [
+              "这",
+              ""
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "做",
+              ""
+            ],
+            [
+              "真",
+              ""
+            ],
+            [
+              "长",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t重\u001f",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "重",
+              "nova"
+            ],
+            [
+              "这",
+              ""
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "正",
+              ""
+            ],
+            [
+              "长",
+              ""
+            ],
+            [
+              "真",
+              ""
+            ],
+            [
+              "知",
+              ""
+            ],
+            [
+              "张",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t重\u001f",
+          "context": "请"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "重",
+              "nova"
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "周",
+              ""
+            ],
+            [
+              "众",
+              ""
+            ],
+            [
+              "终",
+              ""
+            ],
+            [
+              "种",
+              ""
+            ],
+            [
+              "州",
+              ""
+            ],
+            [
+              "洲",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t重\u001f",
+          "context": "请"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "重",
+              "\u00021:zhong · nova"
+            ],
+            [
+              "中",
+              "\u00021:zhong"
+            ],
+            [
+              "众",
+              "\u00021:zhong"
+            ],
+            [
+              "终",
+              "\u00021:zhong"
+            ],
+            [
+              "种",
+              "\u00021:zhong"
+            ],
+            [
+              "衷",
+              "\u00021:zhong"
+            ],
+            [
+              "仲",
+              "\u00021:zhong"
+            ],
+            [
+              "忠",
+              "\u00021:zhong"
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t重\u001f",
+          "context": "请"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "重",
+              "nova"
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "众",
+              ""
+            ],
+            [
+              "终",
+              ""
+            ],
+            [
+              "种",
+              ""
+            ],
+            [
+              "衷",
+              ""
+            ],
+            [
+              "仲",
+              ""
+            ],
+            [
+              "忠",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t重\u001f",
+          "context": "请"
+        },
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "重整",
+              "nova"
+            ],
+            [
+              "种子",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "种种",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "中正",
+              ""
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "重在",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t10\tvsvg\t重整\u001f",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "重整",
+              "nova"
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "种种",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "重重",
+              ""
+            ],
+            [
+              "中正",
+              ""
+            ],
+            [
+              "中指",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t10\tvsvg\t重整\u001f",
+          "context": "请"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "终止",
+              "nova"
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "中职",
+              ""
+            ],
+            [
+              "中指",
+              ""
+            ],
+            [
+              "中直",
+              ""
+            ],
+            [
+              "终至",
+              ""
+            ],
+            [
+              "终值",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t终止\u001f",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "中国指挥",
+              "nova"
+            ],
+            [
+              "中国智慧",
+              ""
+            ],
+            [
+              "终止后",
+              ""
+            ],
+            [
+              "种植户",
+              ""
+            ],
+            [
+              "种植好",
+              ""
+            ],
+            [
+              "种植后",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsgo\t中国\u001f0\n0a0\t8\t14\tvihv\t指挥\u001f",
+          "context": "请"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "终止合",
+              "nova"
+            ],
+            [
+              "种植和",
+              ""
+            ],
+            [
+              "终止和",
+              ""
+            ],
+            [
+              "中止和",
+              ""
+            ],
+            [
+              "中职和",
+              ""
+            ],
+            [
+              "中指和",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t10\tvsvihe\t终止合\u001f",
+          "context": "请"
+        },
+        {
+          "key": "f",
+          "candidates": [
+            [
+              "终止合法",
+              "nova"
+            ],
+            [
+              "种植合法",
+              ""
+            ],
+            [
+              "中止合法",
+              ""
+            ],
+            [
+              "中指合法",
+              ""
+            ],
+            [
+              "中职合法",
+              ""
+            ],
+            [
+              "中置合法",
+              ""
+            ],
+            [
+              "中国智慧",
+              ""
+            ],
+            [
+              "种植好",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t终止\u001f\n0a0\t8\t12\thefa\t合法\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "终止合法",
+              "nova"
+            ],
+            [
+              "种植合法",
+              ""
+            ],
+            [
+              "中止合法",
+              ""
+            ],
+            [
+              "中指合法",
+              ""
+            ],
+            [
+              "中职合法",
+              ""
+            ],
+            [
+              "中置合法",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t终止\u001f\n0a1\t8\t12\thefa\t合法\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "s",
+          "candidates": [
+            [
+              "终止和发誓",
+              "nova"
+            ],
+            [
+              "终止合法是",
+              ""
+            ],
+            [
+              "种植合法是",
+              ""
+            ],
+            [
+              "中止合法是",
+              ""
+            ],
+            [
+              "中指合法是",
+              ""
+            ],
+            [
+              "中职合法是",
+              ""
+            ],
+            [
+              "中国智慧",
+              ""
+            ],
+            [
+              "种植好",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t8\tvsvi\t终止\u001f\n0a0\t8\t15\thefaui\t和发誓\u001f",
+          "context": "请"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "终止和发送",
+              "nova"
+            ],
+            [
+              "种植和发送",
+              ""
+            ],
+            [
+              "中止和发送",
+              ""
+            ],
+            [
+              "中指和发送",
+              ""
+            ],
+            [
+              "中职和发送",
+              ""
+            ],
+            [
+              "中置和发送",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t8\tvsvi\t终止\u001f\n0a0\t8\t16\thefass\t和发送\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "终止和发送",
+              "\u00025:song · nova"
+            ],
+            [
+              "种植和发送",
+              "\u00025:song"
+            ],
+            [
+              "中止和发送",
+              "\u00025:song"
+            ],
+            [
+              "中指和发送",
+              "\u00025:song"
+            ],
+            [
+              "中职和发送",
+              "\u00025:song"
+            ],
+            [
+              "中置和发送",
+              "\u00025:song"
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t8\tvsvi\t终止\u001f\n0a0\t8\t16\thefass\t和发送\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "终止和发送",
+              "nova"
+            ],
+            [
+              "种植和发送",
+              ""
+            ],
+            [
+              "中止和发送",
+              ""
+            ],
+            [
+              "中指和发送",
+              ""
+            ],
+            [
+              "中职和发送",
+              ""
+            ],
+            [
+              "中置和发送",
+              ""
+            ],
+            [
+              "种植",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t10\tvsvihe\t终止和\u001f\n0a0\t10\t16\tfass\t发送\u001f0",
+          "context": "请"
+        }
+      ],
+      "actual_input": "zhongzhihefasong",
+      "preedit": "zhong zhi he fa song",
+      "candidates": [
+        {
+          "text": "终止和发送",
+          "comment": "nova"
+        },
+        {
+          "text": "种植和发送",
+          "comment": ""
+        },
+        {
+          "text": "中止和发送",
+          "comment": ""
+        },
+        {
+          "text": "中指和发送",
+          "comment": ""
+        },
+        {
+          "text": "中职和发送",
+          "comment": ""
+        },
+        {
+          "text": "中置和发送",
+          "comment": ""
+        },
+        {
+          "text": "种植",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.770600ms pull=0.009200 终止和^=54/中之和 发送=96/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=5/5 nodes=109 sentences=13 ents=0/0 ent_ms=0.0007+0.0305",
+        "nova_tree": "0a0\t0\t10\tvsvihe\t终止和\u001f\n0a0\t10\t16\tfass\t发送\u001f0",
+        "nova_tree_input": "zhongzhihefasong",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "终止和发送",
+        "prediction/nova_text": "终止和发送",
+        "prediction/pre_native_top": "种植和发送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "16"
+      },
+      "trace": "请\n种植和发送\t-28.8725669384\n终止和发送\t-25.792166352272\n中止和发送\t-28.506768703461\n中指和发送\t-32.999599933624\n中职和发送\t-34.459916591644\n中置和发送\t-35.693336963654",
+      "trace_empty": "",
+      "baseline": "种植和发送",
+      "pre_native_tree": "0a0\t0\t10\tvsvihe\t中之和\u001f0\t种植\u001f16\t中\u001f17\n0a0\t10\t16\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "中制衡发送\n中志恒发送\n种制衡发送\n种志恒发送\n重制衡发送\n重志恒发送\n终制衡发送\n终志恒发送",
+      "pool": "终止和发送|sentence|0|16|zhong zhi he fa song|\n种植|phrase|0|8|zhong zhi|\n终止|phrase|0|8|zhong zhi|\n中止|phrase|0|8|zhong zhi|\n中指|phrase|0|8|zhong zhi|\n中职|phrase|0|8|zhong zhi|\n中置|phrase|0|8|zhong zhi|\n中直|phrase|0|8|zhong zhi|\n终值|phrase|0|8|zhong zhi|\n终至|phrase|0|8|zhong zhi|\n中值|phrase|0|8|zhong zhi|\n中智|phrase|0|8|zhong zhi|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "终止和发送",
+      "remaining": ""
+    },
+    {
+      "id": "cancel-save",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "quxiaohebaocun",
+      "target": "取消和保存",
+      "variant": "full",
+      "context_committed": "请",
+      "key_times_ms": [
+        27.20820000013191,
+        12.886900000012247,
+        43.767099999968195,
+        16.050500000119428,
+        17.7897999999459,
+        16.286000000036438,
+        46.78269999999429,
+        15.558199999986755,
+        45.98940000005314,
+        31.46110000011504,
+        36.19109999999637,
+        48.61329999994268,
+        32.43049999991854,
+        29.46250000013606
+      ],
+      "rendered": [
+        {
+          "key": "q",
+          "candidates": [
+            [
+              "求",
+              ""
+            ],
+            [
+              "请",
+              ""
+            ],
+            [
+              "前",
+              ""
+            ],
+            [
+              "去",
+              ""
+            ],
+            [
+              "其",
+              ""
+            ],
+            [
+              "全",
+              ""
+            ],
+            [
+              "轻",
+              ""
+            ],
+            [
+              "亲",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tqq\t求\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "u",
+          "candidates": [
+            [
+              "去",
+              ""
+            ],
+            [
+              "取",
+              ""
+            ],
+            [
+              "区",
+              ""
+            ],
+            [
+              "屈",
+              ""
+            ],
+            [
+              "驱",
+              ""
+            ],
+            [
+              "趣",
+              ""
+            ],
+            [
+              "娶",
+              ""
+            ],
+            [
+              "趋",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\tqu\t去\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "x",
+          "candidates": [
+            [
+              "去香",
+              "nova"
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "去学",
+              ""
+            ],
+            [
+              "去向",
+              ""
+            ],
+            [
+              "去信",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "区县",
+              ""
+            ],
+            [
+              "去想",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tquxd\t去香\u001f",
+          "context": "请"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "去西",
+              "nova"
+            ],
+            [
+              "去洗",
+              ""
+            ],
+            [
+              "去吸",
+              ""
+            ],
+            [
+              "屈膝",
+              ""
+            ],
+            [
+              "区系",
+              ""
+            ],
+            [
+              "取息",
+              ""
+            ],
+            [
+              "曲膝",
+              ""
+            ],
+            [
+              "去",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\tquxi\t去西\u001f",
+          "context": "请"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "去下",
+              "nova"
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "屈膝",
+              ""
+            ],
+            [
+              "去洗",
+              ""
+            ],
+            [
+              "区系",
+              ""
+            ],
+            [
+              "曲膝",
+              ""
+            ],
+            [
+              "去吸",
+              ""
+            ],
+            [
+              "取息",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tquxw\t去下\u001f",
+          "context": "请"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "屈膝",
+              ""
+            ],
+            [
+              "去洗",
+              ""
+            ],
+            [
+              "区系",
+              ""
+            ],
+            [
+              "曲膝",
+              ""
+            ],
+            [
+              "去吸",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\tquxc\t取消\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "取消好",
+              "nova"
+            ],
+            [
+              "取消后",
+              ""
+            ],
+            [
+              "去消耗",
+              ""
+            ],
+            [
+              "去消化",
+              ""
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "去西安",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tquxchk\t取消好\u001f",
+          "context": "请"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "取消和",
+              ""
+            ],
+            [
+              "取笑和",
+              ""
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "屈膝",
+              ""
+            ],
+            [
+              "去洗",
+              ""
+            ],
+            [
+              "区系",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tquxche\t取消和\u001f",
+          "context": "请"
+        },
+        {
+          "key": "b",
+          "candidates": [
+            [
+              "取消河北",
+              ""
+            ],
+            [
+              "取笑河北",
+              ""
+            ],
+            [
+              "取消后",
+              ""
+            ],
+            [
+              "去消耗",
+              ""
+            ],
+            [
+              "去消化",
+              ""
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\tquxc\t取消\u001f0\n0a0\t6\t11\thebz\t河北\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "取消和把",
+              "nova"
+            ],
+            [
+              "取消喝吧",
+              ""
+            ],
+            [
+              "取笑喝吧",
+              ""
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "屈膝",
+              ""
+            ],
+            [
+              "去洗",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t6\tquxc\t取消\u001f0\n0a0\t6\t10\theba\t和把\u001f",
+          "context": "请"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "取消和保",
+              "nova"
+            ],
+            [
+              "取消荷包",
+              ""
+            ],
+            [
+              "取笑荷包",
+              ""
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "屈膝",
+              ""
+            ],
+            [
+              "去洗",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t6\tquxc\t取消\u001f\n0a0\t6\t11\thebk\t和保\u001f",
+          "context": "请"
+        },
+        {
+          "key": "c",
+          "candidates": [
+            [
+              "取消和保持",
+              ""
+            ],
+            [
+              "取笑和保持",
+              ""
+            ],
+            [
+              "取消后",
+              ""
+            ],
+            [
+              "去消耗",
+              ""
+            ],
+            [
+              "去消化",
+              ""
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\tquxc\t取消\u001f0\n0a0\t6\t14\thebkii\t和保持\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "u",
+          "candidates": [
+            [
+              "取消和爆粗",
+              ""
+            ],
+            [
+              "取笑和爆粗",
+              ""
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "屈膝",
+              ""
+            ],
+            [
+              "去洗",
+              ""
+            ],
+            [
+              "区系",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tquxche\t取消和\u001f\n0a0\t8\t13\tbkcu\t爆粗\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "取消和保存",
+              ""
+            ],
+            [
+              "取笑和保存",
+              ""
+            ],
+            [
+              "取消",
+              ""
+            ],
+            [
+              "取笑",
+              ""
+            ],
+            [
+              "取下",
+              ""
+            ],
+            [
+              "屈膝",
+              ""
+            ],
+            [
+              "去洗",
+              ""
+            ],
+            [
+              "区系",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tquxche\t取消和\u001f\n0a0\t8\t14\tbkcp\t保存\u001f0",
+          "context": "请"
+        }
+      ],
+      "actual_input": "quxiaohebaocun",
+      "preedit": "qu xiao he bao cun",
+      "candidates": [
+        {
+          "text": "取消和保存",
+          "comment": ""
+        },
+        {
+          "text": "取笑和保存",
+          "comment": ""
+        },
+        {
+          "text": "取消",
+          "comment": ""
+        },
+        {
+          "text": "取笑",
+          "comment": ""
+        },
+        {
+          "text": "取下",
+          "comment": ""
+        },
+        {
+          "text": "屈膝",
+          "comment": ""
+        },
+        {
+          "text": "去洗",
+          "comment": ""
+        },
+        {
+          "text": "区系",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "13.848500ms pull=0.009000 取消和^=99/去小河 保存=99/报存 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=4/5 nodes=68 sentences=13 ents=0/0 ent_ms=0.0027+0.3478",
+        "nova_tree": "0a0\t0\t8\tquxche\t取消和\u001f\n0a0\t8\t14\tbkcp\t保存\u001f0",
+        "nova_tree_input": "quxiaohebaocun",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "取消和保存",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "取消和保存",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "14"
+      },
+      "trace": "请\n取消和保存\t-22.076026201248\n取笑和保存\t-29.541268825531",
+      "trace_empty": "",
+      "baseline": "取消和保存",
+      "pre_native_tree": "0a0\t0\t8\tquxche\t去小河\u001f0\t取消\u001f50\t去\u001f17\n0a0\t8\t14\tbkcp\t保存\u001f0\t包村\u001f49\t保\u001f16",
+      "decode_paths": "群小和保存\n群小和包村\n群小河保存\n群小盒保存\n群小鹤保存\n群萧何保存\n群小核保存\n群洨河保存",
+      "pool": "取消和保存|sentence|0|14|qu xiao he bao cun|\n取消|phrase|0|6|qu xiao|\n取笑|phrase|0|6|qu xiao|\n取下|phrase|0|5|qu xia|\n屈膝|phrase|0|4|qu xi|\n去洗|phrase|0|4|qu xi|\n区系|phrase|0|4|qu xi|\n曲膝|phrase|0|4|qu xi|\n去吸|phrase|0|4|qu xi|\n取息|phrase|0|4|qu xi|\n去|phrase|0|2|qu|\n取|phrase|0|2|qu|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "取消和保存",
+      "remaining": ""
+    },
+    {
+      "id": "delete-send",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "shanchuhefasong",
+      "target": "删除和发送",
+      "variant": "full",
+      "context_committed": "请",
+      "key_times_ms": [
+        31.028500000047643,
+        55.96340000010969,
+        15.190999999958876,
+        15.518999999812877,
+        84.88829999987502,
+        95.7888999998886,
+        31.67129999997087,
+        85.48079999991387,
+        25.816399999939676,
+        92.48109999998633,
+        23.362799999858908,
+        91.13909999996395,
+        37.58080000011432,
+        27.669899999864356,
+        7.767100000137361
+      ],
+      "rendered": [
+        {
+          "key": "s",
+          "candidates": [
+            [
+              "上",
+              ""
+            ],
+            [
+              "说",
+              ""
+            ],
+            [
+              "是",
+              ""
+            ],
+            [
+              "时",
+              ""
+            ],
+            [
+              "生",
+              ""
+            ],
+            [
+              "手",
+              ""
+            ],
+            [
+              "事",
+              ""
+            ],
+            [
+              "世",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tuh\t上\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "上",
+              ""
+            ],
+            [
+              "说",
+              ""
+            ],
+            [
+              "书",
+              ""
+            ],
+            [
+              "是",
+              ""
+            ],
+            [
+              "时",
+              ""
+            ],
+            [
+              "生",
+              ""
+            ],
+            [
+              "输",
+              ""
+            ],
+            [
+              "手",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tuu\t输\u001f",
+          "context": "请"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "杀",
+              "nova"
+            ],
+            [
+              "啥",
+              ""
+            ],
+            [
+              "刹",
+              ""
+            ],
+            [
+              "沙",
+              ""
+            ],
+            [
+              "傻",
+              ""
+            ],
+            [
+              "厦",
+              ""
+            ],
+            [
+              "煞",
+              ""
+            ],
+            [
+              "莎",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tua\t杀\u001f",
+          "context": "请"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "善",
+              "nova"
+            ],
+            [
+              "删",
+              ""
+            ],
+            [
+              "山",
+              ""
+            ],
+            [
+              "闪",
+              ""
+            ],
+            [
+              "擅",
+              ""
+            ],
+            [
+              "扇",
+              ""
+            ],
+            [
+              "珊",
+              ""
+            ],
+            [
+              "姗",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\tuj\t善\u001f",
+          "context": "请"
+        },
+        {
+          "key": "c",
+          "candidates": [
+            [
+              "上传",
+              ""
+            ],
+            [
+              "删除",
+              ""
+            ],
+            [
+              "上次",
+              ""
+            ],
+            [
+              "上层",
+              ""
+            ],
+            [
+              "上车",
+              ""
+            ],
+            [
+              "上床",
+              ""
+            ],
+            [
+              "擅长",
+              ""
+            ],
+            [
+              "商城",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tuhcg\t上层\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "上传",
+              ""
+            ],
+            [
+              "删除",
+              ""
+            ],
+            [
+              "上车后",
+              ""
+            ],
+            [
+              "上车",
+              ""
+            ],
+            [
+              "上场",
+              ""
+            ],
+            [
+              "擅长",
+              ""
+            ],
+            [
+              "上床",
+              ""
+            ],
+            [
+              "商城",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t11\tuhiehb\t上车后\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "u",
+          "candidates": [
+            [
+              "删除",
+              ""
+            ],
+            [
+              "善处",
+              ""
+            ],
+            [
+              "闪出",
+              ""
+            ],
+            [
+              "芟除",
+              ""
+            ],
+            [
+              "山",
+              ""
+            ],
+            [
+              "删",
+              ""
+            ],
+            [
+              "闪",
+              ""
+            ],
+            [
+              "善",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tujiu\t删除\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "删除杭",
+              "nova"
+            ],
+            [
+              "删除行",
+              ""
+            ],
+            [
+              "删除后",
+              ""
+            ],
+            [
+              "山川湖海",
+              ""
+            ],
+            [
+              "删除",
+              ""
+            ],
+            [
+              "闪出",
+              ""
+            ],
+            [
+              "善处",
+              ""
+            ],
+            [
+              "芟除",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t11\tujiuhh\t删除杭\u001f",
+          "context": "请"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "删除和",
+              ""
+            ],
+            [
+              "善处和",
+              ""
+            ],
+            [
+              "闪出和",
+              ""
+            ],
+            [
+              "芟除和",
+              ""
+            ],
+            [
+              "删除",
+              ""
+            ],
+            [
+              "闪出",
+              ""
+            ],
+            [
+              "善处",
+              ""
+            ],
+            [
+              "芟除",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tujiuhe\t删除和\u001f",
+          "context": "请"
+        },
+        {
+          "key": "f",
+          "candidates": [
+            [
+              "删除合法",
+              ""
+            ],
+            [
+              "善处合法",
+              ""
+            ],
+            [
+              "闪出合法",
+              ""
+            ],
+            [
+              "芟除合法",
+              ""
+            ],
+            [
+              "删除行",
+              ""
+            ],
+            [
+              "山川湖海",
+              ""
+            ],
+            [
+              "删除后",
+              ""
+            ],
+            [
+              "删除",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tujiu\t删除\u001f0\n0a0\t7\t11\thefa\t合法\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "删除合法",
+              ""
+            ],
+            [
+              "善处合法",
+              ""
+            ],
+            [
+              "闪出合法",
+              ""
+            ],
+            [
+              "芟除合法",
+              ""
+            ],
+            [
+              "删除",
+              ""
+            ],
+            [
+              "闪出",
+              ""
+            ],
+            [
+              "善处",
+              ""
+            ],
+            [
+              "芟除",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t7\tujiu\t删除\u001f0\n0a1\t7\t11\thefa\t合法\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "s",
+          "candidates": [
+            [
+              "删除合法使",
+              "nova"
+            ],
+            [
+              "删除合法是",
+              ""
+            ],
+            [
+              "善处合法是",
+              ""
+            ],
+            [
+              "闪出合法是",
+              ""
+            ],
+            [
+              "芟除合法是",
+              ""
+            ],
+            [
+              "删除行",
+              ""
+            ],
+            [
+              "山川湖海",
+              ""
+            ],
+            [
+              "删除后",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tujiu\t删除\u001f0\n0a0\t7\t14\thefaui\t合法使\u001f",
+          "context": "请"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "删除和发送",
+              ""
+            ],
+            [
+              "闪出和发送",
+              ""
+            ],
+            [
+              "善处和发送",
+              ""
+            ],
+            [
+              "芟除和发送",
+              ""
+            ],
+            [
+              "删除",
+              ""
+            ],
+            [
+              "闪出",
+              ""
+            ],
+            [
+              "善处",
+              ""
+            ],
+            [
+              "芟除",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tujiu\t删除\u001f0\n0a0\t7\t15\thefass\t和发送\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "删除和发送",
+              "\u00025:song"
+            ],
+            [
+              "闪出和发送",
+              "\u00025:song"
+            ],
+            [
+              "善处和发送",
+              "\u00025:song"
+            ],
+            [
+              "芟除和发送",
+              "\u00025:song"
+            ],
+            [
+              "删除",
+              ""
+            ],
+            [
+              "闪出",
+              ""
+            ],
+            [
+              "善处",
+              ""
+            ],
+            [
+              "芟除",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tujiu\t删除\u001f0\n0a0\t7\t15\thefass\t和发送\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "删除和发送",
+              ""
+            ],
+            [
+              "闪出和发送",
+              ""
+            ],
+            [
+              "善处和发送",
+              ""
+            ],
+            [
+              "芟除和发送",
+              ""
+            ],
+            [
+              "删除",
+              ""
+            ],
+            [
+              "闪出",
+              ""
+            ],
+            [
+              "善处",
+              ""
+            ],
+            [
+              "芟除",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t7\tujiu\t删除\u001f0\n0a1\t7\t15\thefass\t和发送\u001f0",
+          "context": "请"
+        }
+      ],
+      "actual_input": "shanchuhefasong",
+      "preedit": "shan chu he fa song",
+      "candidates": [
+        {
+          "text": "删除和发送",
+          "comment": ""
+        },
+        {
+          "text": "闪出和发送",
+          "comment": ""
+        },
+        {
+          "text": "善处和发送",
+          "comment": ""
+        },
+        {
+          "text": "芟除和发送",
+          "comment": ""
+        },
+        {
+          "text": "删除",
+          "comment": ""
+        },
+        {
+          "text": "闪出",
+          "comment": ""
+        },
+        {
+          "text": "善处",
+          "comment": ""
+        },
+        {
+          "text": "芟除",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.122500ms pull=0.008700 删除=100 和发送=98/合法送 flags=0a1,0a1 swaps=0 recut=0 tau=50e-3 from=5/5 nodes=95 sentences=12 ents=0/0 ent_ms=0.0007+0.0266",
+        "nova_tree": "0a1\t0\t7\tujiu\t删除\u001f0\n0a1\t7\t15\thefass\t和发送\u001f0",
+        "nova_tree_input": "shanchuhefasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "删除和发送",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "删除和发送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "15"
+      },
+      "trace": "请\n删除和发送\t-21.471016407013\n闪出和发送\t-32.96369600296\n善处和发送\t-33.702621459961\n芟除和发送\t-44.534973144531",
+      "trace_empty": "",
+      "baseline": "删除和发送",
+      "pre_native_tree": "0a1\t0\t7\tujiu\t删除\u001f0\t闪出\u001f24\t善处\u001f24\t芟除\u001f24\t山\u001f16\n0a1\t7\t15\thefass\t和发送\u001f0\t合法\u001f25\t和\u001f17",
+      "decode_paths": "删除很发送\n闪出很发送\n善处很发送\n芟除很发送\n删除狠发送\n删除恨发送\n删除痕发送\n闪出狠发送",
+      "pool": "删除和发送|sentence|0|15|shan chu he fa song|\n删除|phrase|0|7|shan chu|\n闪出|phrase|0|7|shan chu|\n善处|phrase|0|7|shan chu|\n芟除|phrase|0|7|shan chu|\n山|phrase|0|4|shan|\n删|phrase|0|4|shan|\n闪|phrase|0|4|shan|\n善|phrase|0|4|shan|\n扇|phrase|0|4|shan|\n衫|phrase|0|4|shan|\n珊|phrase|0|4|shan|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "删除和发送",
+      "remaining": ""
+    },
+    {
+      "id": "review-submit",
+      "context_parts": [
+        [
+          "qing",
+          "请"
+        ]
+      ],
+      "input": "shenhehetijiao",
+      "target": "审核和提交",
+      "variant": "full",
+      "context_committed": "请",
+      "key_times_ms": [
+        35.123800000064875,
+        56.41960000002655,
+        15.267499999936263,
+        15.814299999874493,
+        88.1461000001309,
+        23.22180000010121,
+        63.688100000035774,
+        19.782500000019354,
+        83.29239999989113,
+        30.881199999839737,
+        107.05680000000939,
+        22.150799999963056,
+        42.5743999999213,
+        31.378800000084084
+      ],
+      "rendered": [
+        {
+          "key": "s",
+          "candidates": [
+            [
+              "上",
+              ""
+            ],
+            [
+              "说",
+              ""
+            ],
+            [
+              "是",
+              ""
+            ],
+            [
+              "时",
+              ""
+            ],
+            [
+              "生",
+              ""
+            ],
+            [
+              "手",
+              ""
+            ],
+            [
+              "事",
+              ""
+            ],
+            [
+              "世",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tuh\t上\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "上",
+              ""
+            ],
+            [
+              "说",
+              ""
+            ],
+            [
+              "书",
+              ""
+            ],
+            [
+              "是",
+              ""
+            ],
+            [
+              "时",
+              ""
+            ],
+            [
+              "生",
+              ""
+            ],
+            [
+              "输",
+              ""
+            ],
+            [
+              "手",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tuu\t输\u001f",
+          "context": "请"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "设",
+              ""
+            ],
+            [
+              "摄",
+              ""
+            ],
+            [
+              "舍",
+              ""
+            ],
+            [
+              "社",
+              ""
+            ],
+            [
+              "涉",
+              ""
+            ],
+            [
+              "蛇",
+              ""
+            ],
+            [
+              "射",
+              ""
+            ],
+            [
+              "舌",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tue\t设\u001f",
+          "context": "请"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "参",
+              ""
+            ],
+            [
+              "深",
+              ""
+            ],
+            [
+              "身",
+              ""
+            ],
+            [
+              "审",
+              ""
+            ],
+            [
+              "慎",
+              ""
+            ],
+            [
+              "什",
+              ""
+            ],
+            [
+              "甚",
+              ""
+            ],
+            [
+              "申",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\tuf\t深\u001f",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "审核",
+              ""
+            ],
+            [
+              "生活",
+              ""
+            ],
+            [
+              "省会",
+              ""
+            ],
+            [
+              "身后",
+              ""
+            ],
+            [
+              "深厚",
+              ""
+            ],
+            [
+              "深化",
+              ""
+            ],
+            [
+              "升华",
+              ""
+            ],
+            [
+              "盛会",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\tufhe\t审核\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "审核",
+              ""
+            ],
+            [
+              "深河",
+              ""
+            ],
+            [
+              "深壑",
+              ""
+            ],
+            [
+              "神",
+              ""
+            ],
+            [
+              "深",
+              ""
+            ],
+            [
+              "身",
+              ""
+            ],
+            [
+              "甚",
+              ""
+            ],
+            [
+              "什",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t6\tufhe\t审核\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "审核后",
+              ""
+            ],
+            [
+              "审核会",
+              ""
+            ],
+            [
+              "审核",
+              ""
+            ],
+            [
+              "深壑",
+              ""
+            ],
+            [
+              "生孩儿",
+              ""
+            ],
+            [
+              "深河",
+              ""
+            ],
+            [
+              "生活",
+              ""
+            ],
+            [
+              "身后",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tufhehb\t审核后\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "审核合",
+              "nova"
+            ],
+            [
+              "审核和",
+              ""
+            ],
+            [
+              "深河和",
+              ""
+            ],
+            [
+              "深壑和",
+              ""
+            ],
+            [
+              "审核",
+              ""
+            ],
+            [
+              "深壑",
+              ""
+            ],
+            [
+              "深河",
+              ""
+            ],
+            [
+              "神",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tufhehe\t审核合\u001f",
+          "context": "请"
+        },
+        {
+          "key": "t",
+          "candidates": [
+            [
+              "审核合同",
+              ""
+            ],
+            [
+              "审核后",
+              ""
+            ],
+            [
+              "审核会",
+              ""
+            ],
+            [
+              "审核",
+              ""
+            ],
+            [
+              "深壑",
+              ""
+            ],
+            [
+              "生孩儿",
+              ""
+            ],
+            [
+              "深河",
+              ""
+            ],
+            [
+              "生活",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\tufhe\t审核\u001f0\n0a0\t6\t12\thets\t合同\u001f0",
+          "context": "请"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "审核和提",
+              "nova"
+            ],
+            [
+              "审核合体",
+              ""
+            ],
+            [
+              "深河合体",
+              ""
+            ],
+            [
+              "深壑合体",
+              ""
+            ],
+            [
+              "审核",
+              ""
+            ],
+            [
+              "深壑",
+              ""
+            ],
+            [
+              "深河",
+              ""
+            ],
+            [
+              "神",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t6\tufhe\t审核\u001f0\n0a0\t6\t10\theti\t和提\u001f",
+          "context": "请"
+        },
+        {
+          "key": "j",
+          "candidates": [
+            [
+              "审核合体期",
+              "nova"
+            ],
+            [
+              "审核合体技",
+              ""
+            ],
+            [
+              "深河合体技",
+              ""
+            ],
+            [
+              "深壑合体技",
+              ""
+            ],
+            [
+              "审核合同",
+              ""
+            ],
+            [
+              "审核后",
+              ""
+            ],
+            [
+              "审核会",
+              ""
+            ],
+            [
+              "审核",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\tufhe\t审核\u001f0\n0a0\t6\t12\thetiji\t合体期\u001f",
+          "context": "请"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "审核合体期",
+              "nova"
+            ],
+            [
+              "审核合体技",
+              ""
+            ],
+            [
+              "深河合体技",
+              ""
+            ],
+            [
+              "深壑合体技",
+              ""
+            ],
+            [
+              "审核",
+              ""
+            ],
+            [
+              "深壑",
+              ""
+            ],
+            [
+              "深河",
+              ""
+            ],
+            [
+              "神",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t6\tufhe\t审核\u001f0\n0a0\t6\t12\thetiji\t合体期\u001f",
+          "context": "请"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "审核合体加",
+              "nova"
+            ],
+            [
+              "审核和提价",
+              ""
+            ],
+            [
+              "深河和提价",
+              ""
+            ],
+            [
+              "深壑和提价",
+              ""
+            ],
+            [
+              "审核",
+              ""
+            ],
+            [
+              "深壑",
+              ""
+            ],
+            [
+              "深河",
+              ""
+            ],
+            [
+              "神",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tufhehe\t审核合\u001f\n0a0\t8\t13\ttijw\t体加\u001f",
+          "context": "请"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "审核和提交",
+              ""
+            ],
+            [
+              "深河和提交",
+              ""
+            ],
+            [
+              "深壑和提交",
+              ""
+            ],
+            [
+              "审核",
+              ""
+            ],
+            [
+              "深壑",
+              ""
+            ],
+            [
+              "深河",
+              ""
+            ],
+            [
+              "神",
+              ""
+            ],
+            [
+              "深",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tufhehe\t审核和\u001f\n0a0\t8\t14\ttijc\t提交\u001f0",
+          "context": "请"
+        }
+      ],
+      "actual_input": "shenhehetijiao",
+      "preedit": "shen he he ti jiao",
+      "candidates": [
+        {
+          "text": "审核和提交",
+          "comment": ""
+        },
+        {
+          "text": "深河和提交",
+          "comment": ""
+        },
+        {
+          "text": "深壑和提交",
+          "comment": ""
+        },
+        {
+          "text": "审核",
+          "comment": ""
+        },
+        {
+          "text": "深壑",
+          "comment": ""
+        },
+        {
+          "text": "深河",
+          "comment": ""
+        },
+        {
+          "text": "神",
+          "comment": ""
+        },
+        {
+          "text": "深",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "10.304300ms pull=0.009400 审核和^=98/神呵呵 提交=99/踢脚 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=4/5 nodes=74 sentences=13 ents=0/0 ent_ms=0.0028+0.4316",
+        "nova_tree": "0a0\t0\t8\tufhehe\t审核和\u001f\n0a0\t8\t14\ttijc\t提交\u001f0",
+        "nova_tree_input": "shenhehetijiao",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "审核和提交",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "审核和提交",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "14"
+      },
+      "trace": "请\n审核和提交\t-20.373734772205\n深壑和提交\t-44.687772274017\n深河和提交\t-39.901381492615",
+      "trace_empty": "",
+      "baseline": "审核和提交",
+      "pre_native_tree": "0a0\t0\t8\tufhehe\t神呵呵\u001f0\t审核\u001f33\t神\u001f17\n0a0\t8\t14\ttijc\t提交\u001f0\t踢脚\u001f33\t啼叫\u001f33\t提\u001f16",
+      "decode_paths": "神呵呵汀角\n神呵呵亭脚\n深呵呵汀角\n深呵呵亭脚\n神和合汀角\n神和合亭脚\n神赫赫汀角\n神赫赫亭脚",
+      "pool": "审核和提交|sentence|0|14|shen he he ti jiao|\n审核|phrase|0|6|shen he|\n深壑|phrase|0|6|shen he|\n深河|phrase|0|6|shen he|\n神|phrase|0|4|shen|\n深|phrase|0|4|shen|\n身|phrase|0|4|shen|\n甚|phrase|0|4|shen|\n什|phrase|0|4|shen|\n伸|phrase|0|4|shen|\n沈|phrase|0|4|shen|\n审|phrase|0|4|shen|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "审核和提交",
+      "remaining": ""
+    },
+    {
+      "id": "agree-reject",
+      "input": "tongyihejujue",
+      "target": "同意和拒绝",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        58.18950000002587,
+        13.18859999992128,
+        15.684299999975337,
+        16.95239999980913,
+        35.8353999999963,
+        13.899300000048243,
+        48.732100000052014,
+        19.651800000019648,
+        58.350300000029165,
+        38.632300000017494,
+        69.4404000000759,
+        49.86299999995936,
+        26.86390000008032
+      ],
+      "rendered": [
+        {
+          "key": "t",
+          "candidates": [
+            [
+              "他",
+              ""
+            ],
+            [
+              "天",
+              ""
+            ],
+            [
+              "她",
+              ""
+            ],
+            [
+              "同",
+              ""
+            ],
+            [
+              "头",
+              ""
+            ],
+            [
+              "太",
+              ""
+            ],
+            [
+              "听",
+              ""
+            ],
+            [
+              "特",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\tta\t他\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "同",
+              ""
+            ],
+            [
+              "头",
+              ""
+            ],
+            [
+              "通",
+              ""
+            ],
+            [
+              "统",
+              ""
+            ],
+            [
+              "痛",
+              ""
+            ],
+            [
+              "投",
+              ""
+            ],
+            [
+              "偷",
+              ""
+            ],
+            [
+              "童",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\ttb\t头\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "同",
+              "\u00021:tong"
+            ],
+            [
+              "通",
+              "\u00021:tong"
+            ],
+            [
+              "统",
+              "\u00021:tong"
+            ],
+            [
+              "痛",
+              "\u00021:tong"
+            ],
+            [
+              "童",
+              "\u00021:tong"
+            ],
+            [
+              "铜",
+              "\u00021:tong"
+            ],
+            [
+              "筒",
+              "\u00021:tong"
+            ],
+            [
+              "桶",
+              "\u00021:tong"
+            ]
+          ],
+          "tree": "0a0\t0\t4\tts\t同\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "同",
+              ""
+            ],
+            [
+              "通",
+              ""
+            ],
+            [
+              "统",
+              ""
+            ],
+            [
+              "痛",
+              ""
+            ],
+            [
+              "童",
+              ""
+            ],
+            [
+              "铜",
+              ""
+            ],
+            [
+              "筒",
+              ""
+            ],
+            [
+              "桶",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t4\tts\t同\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "y",
+          "candidates": [
+            [
+              "同样",
+              ""
+            ],
+            [
+              "同意",
+              ""
+            ],
+            [
+              "通用",
+              ""
+            ],
+            [
+              "同业",
+              ""
+            ],
+            [
+              "同于",
+              ""
+            ],
+            [
+              "同月",
+              ""
+            ],
+            [
+              "同音",
+              ""
+            ],
+            [
+              "同源",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\ttsyh\t同样\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "同意",
+              ""
+            ],
+            [
+              "统一",
+              ""
+            ],
+            [
+              "同一",
+              ""
+            ],
+            [
+              "同义",
+              ""
+            ],
+            [
+              "通译",
+              ""
+            ],
+            [
+              "同",
+              ""
+            ],
+            [
+              "通",
+              ""
+            ],
+            [
+              "痛",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\ttsyi\t同一\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "同意后",
+              ""
+            ],
+            [
+              "统一化",
+              ""
+            ],
+            [
+              "同一行",
+              ""
+            ],
+            [
+              "统一后",
+              ""
+            ],
+            [
+              "同意函",
+              ""
+            ],
+            [
+              "同意",
+              ""
+            ],
+            [
+              "统一",
+              ""
+            ],
+            [
+              "同一",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\ttsyihb\t同意后\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "同意和",
+              ""
+            ],
+            [
+              "统一和",
+              ""
+            ],
+            [
+              "同一和",
+              ""
+            ],
+            [
+              "同义和",
+              ""
+            ],
+            [
+              "通译和",
+              ""
+            ],
+            [
+              "同意",
+              ""
+            ],
+            [
+              "统一",
+              ""
+            ],
+            [
+              "同一",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\ttsyihe\t同意和\u001f",
+          "context": "-"
+        },
+        {
+          "key": "j",
+          "candidates": [
+            [
+              "同意喝酒",
+              ""
+            ],
+            [
+              "统一喝酒",
+              ""
+            ],
+            [
+              "同一喝酒",
+              ""
+            ],
+            [
+              "同义喝酒",
+              ""
+            ],
+            [
+              "通译喝酒",
+              ""
+            ],
+            [
+              "同意后",
+              ""
+            ],
+            [
+              "统一化",
+              ""
+            ],
+            [
+              "同一行",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\ttsyi\t同意\u001f0\n0a0\t6\t11\thejq\t喝酒\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "u",
+          "candidates": [
+            [
+              "同意和局",
+              ""
+            ],
+            [
+              "同意和巨",
+              ""
+            ],
+            [
+              "统一和局",
+              ""
+            ],
+            [
+              "同一和局",
+              ""
+            ],
+            [
+              "同义和局",
+              ""
+            ],
+            [
+              "通译和局",
+              ""
+            ],
+            [
+              "同意",
+              ""
+            ],
+            [
+              "统一",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t6\ttsyi\t同意\u001f0\n0a0\t6\t10\theju\t和巨\u001f",
+          "context": "-"
+        },
+        {
+          "key": "j",
+          "candidates": [
+            [
+              "同意和拒绝",
+              ""
+            ],
+            [
+              "统一和拒绝",
+              ""
+            ],
+            [
+              "同一和拒绝",
+              ""
+            ],
+            [
+              "同义和拒绝",
+              ""
+            ],
+            [
+              "通译和拒绝",
+              ""
+            ],
+            [
+              "同意后",
+              ""
+            ],
+            [
+              "统一化",
+              ""
+            ],
+            [
+              "同一行",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\ttsyi\t同意\u001f0\n0a0\t6\t13\thejujt\t和拒绝\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "u",
+          "candidates": [
+            [
+              "同意和聚居",
+              ""
+            ],
+            [
+              "同意和居居",
+              ""
+            ],
+            [
+              "统一和聚居",
+              ""
+            ],
+            [
+              "同一和聚居",
+              ""
+            ],
+            [
+              "同义和聚居",
+              ""
+            ],
+            [
+              "通译和聚居",
+              ""
+            ],
+            [
+              "同意",
+              ""
+            ],
+            [
+              "统一",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t6\ttsyi\t同意\u001f0\n0a0\t6\t12\thejuju\t和居居\u001f",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "同意和拒绝",
+              ""
+            ],
+            [
+              "统一和拒绝",
+              ""
+            ],
+            [
+              "同一和拒绝",
+              ""
+            ],
+            [
+              "同义和拒绝",
+              ""
+            ],
+            [
+              "通译和拒绝",
+              ""
+            ],
+            [
+              "同意",
+              ""
+            ],
+            [
+              "统一",
+              ""
+            ],
+            [
+              "同一",
+              ""
+            ]
+          ],
+          "tree": "0a2\t0\t6\ttsyi\t同意\u001f0\n0a0\t6\t13\thejujt\t和拒绝\u001f0",
+          "context": "-"
+        }
+      ],
+      "actual_input": "tongyihejujue",
+      "preedit": "tong yi he ju jue",
+      "candidates": [
+        {
+          "text": "同意和拒绝",
+          "comment": ""
+        },
+        {
+          "text": "统一和拒绝",
+          "comment": ""
+        },
+        {
+          "text": "同一和拒绝",
+          "comment": ""
+        },
+        {
+          "text": "同义和拒绝",
+          "comment": ""
+        },
+        {
+          "text": "通译和拒绝",
+          "comment": ""
+        },
+        {
+          "text": "同意",
+          "comment": ""
+        },
+        {
+          "text": "统一",
+          "comment": ""
+        },
+        {
+          "text": "同一",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.344800ms pull=0.009800 同意=100 和拒绝=99/和剧绝 flags=0a2,0a0 swaps=0 recut=0 tau=50e-3 from=4/5 nodes=60 sentences=13 ents=0/0 ent_ms=0.0008+0.0294",
+        "nova_tree": "0a2\t0\t6\ttsyi\t同意\u001f0\n0a0\t6\t13\thejujt\t和拒绝\u001f0",
+        "nova_tree_input": "tongyihejujue",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "同意和拒绝",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "同意和拒绝",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "13"
+      },
+      "trace": "\n同意和拒绝\t-21.885606244206\n统一和拒绝\t-24.889955580235\n同一和拒绝\t-28.381374776363\n同义和拒绝\t-28.11801455915\n通译和拒绝\t-34.087112605572",
+      "trace_empty": "",
+      "baseline": "同意和拒绝",
+      "pre_native_tree": "0a2\t0\t6\ttsyi\t同意\u001f0\t统一\u001f19\t同一\u001f19\t同义\u001f19\t通译\u001f19\t同\u001f16\n0a0\t6\t13\thejujt\t和拒绝\u001f0\t和局\u001f25\t和\u001f17",
+      "decode_paths": "同一黑拒绝\n同已黑拒绝\n同一黑咀嚼\n同已黑咀嚼\n通一黑拒绝\n通已黑拒绝\n通一黑咀嚼\n通已黑咀嚼",
+      "pool": "同意和拒绝|sentence|0|13|tong yi he ju jue|\n同意|phrase|0|6|tong yi|\n统一|phrase|0|6|tong yi|\n同一|phrase|0|6|tong yi|\n同义|phrase|0|6|tong yi|\n通译|phrase|0|6|tong yi|\n同|phrase|0|4|tong|\n通|phrase|0|4|tong|\n痛|phrase|0|4|tong|\n统|phrase|0|4|tong|\n童|phrase|0|4|tong|\n铜|phrase|0|4|tong|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "同意和拒绝",
+      "remaining": ""
+    },
+    {
+      "id": "legal-word",
+      "input": "hefa",
+      "target": "合法",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        74.38460000003033,
+        13.244400000075984,
+        45.713499999919804,
+        20.520799999985684
+      ],
+      "rendered": [
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "好",
+              ""
+            ],
+            [
+              "会",
+              ""
+            ],
+            [
+              "或",
+              ""
+            ],
+            [
+              "还",
+              ""
+            ],
+            [
+              "火",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "后",
+              ""
+            ],
+            [
+              "很",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tho\t火\u001f",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ],
+            [
+              "河",
+              ""
+            ],
+            [
+              "喝",
+              ""
+            ],
+            [
+              "呵",
+              ""
+            ],
+            [
+              "核",
+              ""
+            ],
+            [
+              "赫",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\the\t河\u001f",
+          "context": "-"
+        },
+        {
+          "key": "f",
+          "candidates": [
+            [
+              "合法",
+              ""
+            ],
+            [
+              "合肥",
+              ""
+            ],
+            [
+              "和风",
+              ""
+            ],
+            [
+              "和服",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "盒饭",
+              ""
+            ],
+            [
+              "何方",
+              ""
+            ],
+            [
+              "何妨",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\thefa\t合法\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ],
+            [
+              "喝",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t4\thefa\t合法\u001f0",
+          "context": "-"
+        }
+      ],
+      "actual_input": "hefa",
+      "preedit": "he fa",
+      "candidates": [
+        {
+          "text": "合法",
+          "comment": ""
+        },
+        {
+          "text": "核发",
+          "comment": ""
+        },
+        {
+          "text": "和法",
+          "comment": ""
+        },
+        {
+          "text": "鹤发",
+          "comment": ""
+        },
+        {
+          "text": "和",
+          "comment": ""
+        },
+        {
+          "text": "何",
+          "comment": ""
+        },
+        {
+          "text": "合",
+          "comment": ""
+        },
+        {
+          "text": "喝",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "12.886300ms pull=0.016700 合法=67/和发 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=26 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a1\t0\t4\thefa\t合法\u001f0",
+        "nova_tree_input": "hefa",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "合法",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "合法",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "4"
+      },
+      "trace": "\n合法\t-10.659756660461\n核发\t-13.681303501129\n和法\t-12.714807033539\n鹤发\t-18.064408779144",
+      "trace_empty": "",
+      "baseline": "合法",
+      "pre_native_tree": "0a1\t0\t4\thefa\t合法\u001f0\t核发\u001f24\t和法\u001f24\t鹤发\u001f24\t和\u001f17",
+      "decode_paths": "恒发\n哼发\n横发\n衡发\n亨发\n蘅发\n哼法\n横法",
+      "pool": "合法|phrase|0|4|he fa|\n核发|phrase|0|4|he fa|\n和法|phrase|0|4|he fa|\n鹤发|phrase|0|4|he fa|\n和|phrase|0|2|he|\n何|phrase|0|2|he|\n合|phrase|0|2|he|\n喝|phrase|0|2|he|\n呵|phrase|0|2|he|\n河|phrase|0|2|he|\n赫|phrase|0|2|he|\n核|phrase|0|2|he|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "合法",
+      "remaining": ""
+    },
+    {
+      "id": "cooperation-word",
+      "input": "hezuo",
+      "target": "合作",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        59.92889999993167,
+        15.781399999923451,
+        46.46819999993568,
+        14.360800000076779,
+        6.566900000052556
+      ],
+      "rendered": [
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "好",
+              ""
+            ],
+            [
+              "会",
+              ""
+            ],
+            [
+              "或",
+              ""
+            ],
+            [
+              "还",
+              ""
+            ],
+            [
+              "火",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "后",
+              ""
+            ],
+            [
+              "很",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tho\t火\u001f",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ],
+            [
+              "河",
+              ""
+            ],
+            [
+              "喝",
+              ""
+            ],
+            [
+              "呵",
+              ""
+            ],
+            [
+              "核",
+              ""
+            ],
+            [
+              "赫",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\the\t河\u001f",
+          "context": "-"
+        },
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "合作",
+              ""
+            ],
+            [
+              "合租",
+              ""
+            ],
+            [
+              "盒子",
+              ""
+            ],
+            [
+              "何种",
+              ""
+            ],
+            [
+              "核准",
+              ""
+            ],
+            [
+              "何在",
+              ""
+            ],
+            [
+              "盒装",
+              ""
+            ],
+            [
+              "喝着",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\thezo\t合作\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "u",
+          "candidates": [
+            [
+              "合租",
+              ""
+            ],
+            [
+              "何足",
+              ""
+            ],
+            [
+              "喝足",
+              ""
+            ],
+            [
+              "合组",
+              ""
+            ],
+            [
+              "吓阻",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\thezu\t合租\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "合作",
+              ""
+            ],
+            [
+              "合做",
+              ""
+            ],
+            [
+              "合租",
+              ""
+            ],
+            [
+              "何足",
+              ""
+            ],
+            [
+              "喝足",
+              ""
+            ],
+            [
+              "吓阻",
+              ""
+            ],
+            [
+              "合组",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\thezo\t合作\u001f0",
+          "context": "-"
+        }
+      ],
+      "actual_input": "hezuo",
+      "preedit": "he zuo",
+      "candidates": [
+        {
+          "text": "合作",
+          "comment": ""
+        },
+        {
+          "text": "合做",
+          "comment": ""
+        },
+        {
+          "text": "合租",
+          "comment": ""
+        },
+        {
+          "text": "何足",
+          "comment": ""
+        },
+        {
+          "text": "喝足",
+          "comment": ""
+        },
+        {
+          "text": "吓阻",
+          "comment": ""
+        },
+        {
+          "text": "合组",
+          "comment": ""
+        },
+        {
+          "text": "和",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.191900ms pull=0.009000 合作=93/和昨 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=16 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t5\thezo\t合作\u001f0",
+        "nova_tree_input": "hezuo",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "合作",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "合作",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "\n合作\t-8.4797753095627\n合做\t-13.691477298737",
+      "trace_empty": "",
+      "baseline": "合作",
+      "pre_native_tree": "0a0\t0\t5\thezo\t合作\u001f0\t合做\u001f49\t和\u001f17",
+      "decode_paths": "哼做\n横做\n衡做\n恒做\n亨做\n蘅做\n哼作\n横作",
+      "pool": "合作|phrase|0|5|he zuo|\n合做|phrase|0|5|he zuo|\n合租|phrase|0|4|he zu|\n何足|phrase|0|4|he zu|\n喝足|phrase|0|4|he zu|\n吓阻|phrase|0|4|he zu|\n合组|phrase|0|4|he zu|\n和|phrase|0|2|he|\n何|phrase|0|2|he|\n合|phrase|0|2|he|\n喝|phrase|0|2|he|\n呵|phrase|0|2|he|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "合作",
+      "remaining": ""
+    },
+    {
+      "id": "how-submit",
+      "input": "ruhetijiao",
+      "target": "如何提交",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        51.623699999936434,
+        14.772199999924851,
+        33.25489999997444,
+        19.174400000110836,
+        25.86980000000949,
+        19.93169999991551,
+        39.668699999992896,
+        25.25270000001001,
+        20.801699999992707,
+        11.754899999914414
+      ],
+      "rendered": [
+        {
+          "key": "r",
+          "candidates": [
+            [
+              "人",
+              ""
+            ],
+            [
+              "然",
+              ""
+            ],
+            [
+              "如",
+              ""
+            ],
+            [
+              "日",
+              ""
+            ],
+            [
+              "让",
+              ""
+            ],
+            [
+              "入",
+              ""
+            ],
+            [
+              "任",
+              ""
+            ],
+            [
+              "认",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\trf\t人\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "u",
+          "candidates": [
+            [
+              "如",
+              ""
+            ],
+            [
+              "入",
+              ""
+            ],
+            [
+              "辱",
+              ""
+            ],
+            [
+              "乳",
+              ""
+            ],
+            [
+              "儒",
+              ""
+            ],
+            [
+              "汝",
+              ""
+            ],
+            [
+              "茹",
+              ""
+            ],
+            [
+              "蠕",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\tru\t如\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "如何",
+              ""
+            ],
+            [
+              "入户",
+              ""
+            ],
+            [
+              "入会",
+              ""
+            ],
+            [
+              "如虎",
+              ""
+            ],
+            [
+              "入海",
+              ""
+            ],
+            [
+              "入行",
+              ""
+            ],
+            [
+              "如海",
+              ""
+            ],
+            [
+              "入伙",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\truhe\t如何\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "如何",
+              ""
+            ],
+            [
+              "洳河",
+              ""
+            ],
+            [
+              "汝河",
+              ""
+            ],
+            [
+              "如",
+              ""
+            ],
+            [
+              "入",
+              ""
+            ],
+            [
+              "辱",
+              ""
+            ],
+            [
+              "乳",
+              ""
+            ],
+            [
+              "儒",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t4\truhe\t如何\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "t",
+          "candidates": [
+            [
+              "如何谈",
+              ""
+            ],
+            [
+              "如何挑",
+              ""
+            ],
+            [
+              "如核桃",
+              ""
+            ],
+            [
+              "如何跳",
+              ""
+            ],
+            [
+              "如何听",
+              ""
+            ],
+            [
+              "如何投",
+              ""
+            ],
+            [
+              "如何贴",
+              ""
+            ],
+            [
+              "如何推",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\truhetj\t如何谈\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "如何提",
+              ""
+            ],
+            [
+              "洳河提",
+              ""
+            ],
+            [
+              "汝河提",
+              ""
+            ],
+            [
+              "如何",
+              ""
+            ],
+            [
+              "洳河",
+              ""
+            ],
+            [
+              "汝河",
+              ""
+            ],
+            [
+              "如",
+              ""
+            ],
+            [
+              "入",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\truheti\t如何提\u001f",
+          "context": "-"
+        },
+        {
+          "key": "j",
+          "candidates": [
+            [
+              "如何提交",
+              ""
+            ],
+            [
+              "如何谈",
+              ""
+            ],
+            [
+              "如核桃",
+              ""
+            ],
+            [
+              "如何挑",
+              ""
+            ],
+            [
+              "如何跳",
+              ""
+            ],
+            [
+              "如何贴",
+              ""
+            ],
+            [
+              "如何听",
+              ""
+            ],
+            [
+              "如合同",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\truhe\t如何\u001f0\n0a0\t4\t10\ttijc\t提交\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "如何体积",
+              ""
+            ],
+            [
+              "如何体系",
+              ""
+            ],
+            [
+              "洳河体积",
+              ""
+            ],
+            [
+              "汝河体积",
+              ""
+            ],
+            [
+              "如何",
+              ""
+            ],
+            [
+              "洳河",
+              ""
+            ],
+            [
+              "汝河",
+              ""
+            ],
+            [
+              "如",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t4\truhe\t如何\u001f0\n0a0\t4\t8\ttiji\t体系\u001f",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "如何提价",
+              ""
+            ],
+            [
+              "洳河提价",
+              ""
+            ],
+            [
+              "汝河提价",
+              ""
+            ],
+            [
+              "如何",
+              ""
+            ],
+            [
+              "洳河",
+              ""
+            ],
+            [
+              "汝河",
+              ""
+            ],
+            [
+              "如",
+              ""
+            ],
+            [
+              "入",
+              ""
+            ]
+          ],
+          "tree": "0a2\t0\t4\truhe\t如何\u001f0\n0a0\t4\t9\ttijw\t提价\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "如何提交",
+              ""
+            ],
+            [
+              "如何",
+              ""
+            ],
+            [
+              "洳河",
+              ""
+            ],
+            [
+              "汝河",
+              ""
+            ],
+            [
+              "如",
+              ""
+            ],
+            [
+              "入",
+              ""
+            ],
+            [
+              "辱",
+              ""
+            ],
+            [
+              "乳",
+              ""
+            ]
+          ],
+          "tree": "0sa3\t0\t4\truhe\t如何\u001f0\n0a0\t4\t10\ttijc\t提交\u001f0",
+          "context": "-"
+        }
+      ],
+      "actual_input": "ruhetijiao",
+      "preedit": "ru he ti jiao",
+      "candidates": [
+        {
+          "text": "如何提交",
+          "comment": ""
+        },
+        {
+          "text": "如何",
+          "comment": ""
+        },
+        {
+          "text": "洳河",
+          "comment": ""
+        },
+        {
+          "text": "汝河",
+          "comment": ""
+        },
+        {
+          "text": "如",
+          "comment": ""
+        },
+        {
+          "text": "入",
+          "comment": ""
+        },
+        {
+          "text": "辱",
+          "comment": ""
+        },
+        {
+          "text": "乳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.452700ms pull=0.009000 如何=100 提交=93/踢脚 flags=0sa3,0a0 swaps=0 recut=0 tau=50e-3 from=3/4 nodes=45 sentences=12 ents=0/0 ent_ms=0.0006+0.0236",
+        "nova_tree": "0sa3\t0\t4\truhe\t如何\u001f0\n0a0\t4\t10\ttijc\t提交\u001f0",
+        "nova_tree_input": "ruhetijiao",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "如何提交",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "如何提交",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "trace": "\n如何提交\t-19.304974675179",
+      "trace_empty": "",
+      "baseline": "如何提交",
+      "pre_native_tree": "0sa3\t0\t4\truhe\t如何\u001f0\t洳河\u001f33\t汝河\u001f33\t如\u001f17\n0a0\t4\t10\ttijc\t提交\u001f0\t踢脚\u001f33\t啼叫\u001f33\t提\u001f16",
+      "decode_paths": "提交\n踢脚\n啼叫\n提叫\n题叫\n体叫\n提教\n题教",
+      "pool": "如何提交|phrase|0|10|ru he ti jiao|\n如何|phrase|0|4|ru he|\n洳河|phrase|0|4|ru he|\n汝河|phrase|0|4|ru he|\n如|phrase|0|2|ru|\n入|phrase|0|2|ru|\n辱|phrase|0|2|ru|\n乳|phrase|0|2|ru|\n儒|phrase|0|2|ru|\n茹|phrase|0|2|ru|\n汝|phrase|0|2|ru|\n蠕|phrase|0|2|ru|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "如何提交",
+      "remaining": ""
+    },
+    {
+      "id": "legal-expression",
+      "input": "hefabiaoda",
+      "target": "合法表达",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        73.98179999995591,
+        14.82039999996232,
+        47.160900000108086,
+        21.09569999993255,
+        35.28259999984584,
+        18.79519999988588,
+        41.29079999984242,
+        18.10980000004747,
+        48.774099999945975,
+        23.009100000081162
+      ],
+      "rendered": [
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "好",
+              ""
+            ],
+            [
+              "会",
+              ""
+            ],
+            [
+              "或",
+              ""
+            ],
+            [
+              "还",
+              ""
+            ],
+            [
+              "火",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "后",
+              ""
+            ],
+            [
+              "很",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tho\t火\u001f",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ],
+            [
+              "河",
+              ""
+            ],
+            [
+              "喝",
+              ""
+            ],
+            [
+              "呵",
+              ""
+            ],
+            [
+              "核",
+              ""
+            ],
+            [
+              "赫",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\the\t河\u001f",
+          "context": "-"
+        },
+        {
+          "key": "f",
+          "candidates": [
+            [
+              "合法",
+              ""
+            ],
+            [
+              "合肥",
+              ""
+            ],
+            [
+              "和风",
+              ""
+            ],
+            [
+              "和服",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "盒饭",
+              ""
+            ],
+            [
+              "何方",
+              ""
+            ],
+            [
+              "何妨",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\thefa\t合法\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ],
+            [
+              "喝",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t4\thefa\t合法\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "b",
+          "candidates": [
+            [
+              "和发布",
+              ""
+            ],
+            [
+              "合法不",
+              ""
+            ],
+            [
+              "合法布",
+              ""
+            ],
+            [
+              "核发布",
+              ""
+            ],
+            [
+              "和法布",
+              ""
+            ],
+            [
+              "鹤发布",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\thefabu\t合法不\u001f",
+          "context": "-"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "合法避",
+              "nova"
+            ],
+            [
+              "合法比",
+              ""
+            ],
+            [
+              "和法比",
+              ""
+            ],
+            [
+              "核发比",
+              ""
+            ],
+            [
+              "鹤发比",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\thefabi\t合法避\u001f",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "合法比啊",
+              ""
+            ],
+            [
+              "合法比阿",
+              ""
+            ],
+            [
+              "和法比啊",
+              ""
+            ],
+            [
+              "核发比啊",
+              ""
+            ],
+            [
+              "鹤发比啊",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\thefa\t合法\u001f0\n0a0\t4\t7\tbiaa\t比阿\u001f",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "和发表",
+              ""
+            ],
+            [
+              "合法表",
+              ""
+            ],
+            [
+              "核发表",
+              ""
+            ],
+            [
+              "和法表",
+              ""
+            ],
+            [
+              "鹤发表",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\thefabc\t和发表\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "d",
+          "candidates": [
+            [
+              "合法表达",
+              ""
+            ],
+            [
+              "核发表达",
+              ""
+            ],
+            [
+              "和法表达",
+              ""
+            ],
+            [
+              "鹤发表达",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\thefa\t合法\u001f0\n0a0\t4\t10\tbcda\t表达\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "合法表达",
+              ""
+            ],
+            [
+              "核发表达",
+              ""
+            ],
+            [
+              "和法表达",
+              ""
+            ],
+            [
+              "鹤发表达",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t4\thefa\t合法\u001f0\n0a1\t4\t10\tbcda\t表达\u001f0",
+          "context": "-"
+        }
+      ],
+      "actual_input": "hefabiaoda",
+      "preedit": "he fa biao da",
+      "candidates": [
+        {
+          "text": "合法表达",
+          "comment": ""
+        },
+        {
+          "text": "核发表达",
+          "comment": ""
+        },
+        {
+          "text": "和法表达",
+          "comment": ""
+        },
+        {
+          "text": "鹤发表达",
+          "comment": ""
+        },
+        {
+          "text": "合法",
+          "comment": ""
+        },
+        {
+          "text": "核发",
+          "comment": ""
+        },
+        {
+          "text": "和法",
+          "comment": ""
+        },
+        {
+          "text": "鹤发",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "13.952000ms pull=0.009600 合法=94/何法 表达=97/表大 flags=0a1,0a1 swaps=0 recut=0 tau=50e-3 from=4/4 nodes=66 sentences=12 ents=0/0 ent_ms=0.0016+0.0277",
+        "nova_tree": "0a1\t0\t4\thefa\t合法\u001f0\n0a1\t4\t10\tbcda\t表达\u001f0",
+        "nova_tree_input": "hefabiaoda",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "合法表达",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "合法表达",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "trace": "\n合法表达\t-21.570781946182\n核发表达\t-26.62963104248\n和法表达\t-23.431644439697\n鹤发表达\t-30.612595796585",
+      "trace_empty": "",
+      "baseline": "合法表达",
+      "pre_native_tree": "0a1\t0\t4\thefa\t合法\u001f0\t核发\u001f24\t和法\u001f24\t鹤发\u001f24\t和\u001f17\n0a1\t4\t10\tbcda\t表达\u001f0\t表\u001f16",
+      "decode_paths": "恒发表达\n哼发表大\n横发表大\n衡发表大\n恒发表大\n亨发表大\n蘅发表大\n哼发飙大",
+      "pool": "合法表达|sentence|0|10|he fa biao da|\n合法|phrase|0|4|he fa|\n核发|phrase|0|4|he fa|\n和法|phrase|0|4|he fa|\n鹤发|phrase|0|4|he fa|\n和|phrase|0|2|he|\n何|phrase|0|2|he|\n合|phrase|0|2|he|\n喝|phrase|0|2|he|\n呵|phrase|0|2|he|\n河|phrase|0|2|he|\n赫|phrase|0|2|he|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "合法表达",
+      "remaining": ""
+    },
+    {
+      "id": "legal-right",
+      "input": "hefaquanyi",
+      "target": "合法权益",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        65.11559999989913,
+        12.387400000079651,
+        43.522699999812176,
+        19.745399999919755,
+        30.24809999988065,
+        18.989499999861437,
+        32.80580000000555,
+        8.31119999998009,
+        48.938199999838616,
+        23.679300000139847
+      ],
+      "rendered": [
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "好",
+              ""
+            ],
+            [
+              "会",
+              ""
+            ],
+            [
+              "或",
+              ""
+            ],
+            [
+              "还",
+              ""
+            ],
+            [
+              "火",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "后",
+              ""
+            ],
+            [
+              "很",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tho\t火\u001f",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ],
+            [
+              "河",
+              ""
+            ],
+            [
+              "喝",
+              ""
+            ],
+            [
+              "呵",
+              ""
+            ],
+            [
+              "核",
+              ""
+            ],
+            [
+              "赫",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\the\t河\u001f",
+          "context": "-"
+        },
+        {
+          "key": "f",
+          "candidates": [
+            [
+              "合法",
+              ""
+            ],
+            [
+              "合肥",
+              ""
+            ],
+            [
+              "和风",
+              ""
+            ],
+            [
+              "和服",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "盒饭",
+              ""
+            ],
+            [
+              "何方",
+              ""
+            ],
+            [
+              "何妨",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\thefa\t合法\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ],
+            [
+              "喝",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t4\thefa\t合法\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "q",
+          "candidates": [
+            [
+              "合法权",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ],
+            [
+              "河尔法",
+              ""
+            ],
+            [
+              "合肥",
+              ""
+            ],
+            [
+              "和风",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\thefaqr\t合法权\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "u",
+          "candidates": [
+            [
+              "合法去",
+              ""
+            ],
+            [
+              "合法取",
+              ""
+            ],
+            [
+              "核发去",
+              ""
+            ],
+            [
+              "和法去",
+              ""
+            ],
+            [
+              "鹤发去",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\thefaqu\t合法取\u001f",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "合法去啊",
+              ""
+            ],
+            [
+              "核发去啊",
+              ""
+            ],
+            [
+              "和法去啊",
+              ""
+            ],
+            [
+              "鹤发去啊",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\thefa\t合法\u001f0\n0a0\t4\t7\tquaa\t去啊\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "合法权",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ],
+            [
+              "合",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\thefaqr\t合法权\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "y",
+          "candidates": [
+            [
+              "合法权益",
+              ""
+            ],
+            [
+              "合法权",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ],
+            [
+              "河尔法",
+              ""
+            ],
+            [
+              "合肥",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\thefa\t合法\u001f0\n0a0\t4\t10\tqryi\t权益\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "合法权益",
+              ""
+            ],
+            [
+              "合法权",
+              ""
+            ],
+            [
+              "合法",
+              ""
+            ],
+            [
+              "核发",
+              ""
+            ],
+            [
+              "和法",
+              ""
+            ],
+            [
+              "鹤发",
+              ""
+            ],
+            [
+              "和",
+              ""
+            ],
+            [
+              "何",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t4\thefa\t合法\u001f0\n0a0\t4\t10\tqryi\t权益\u001f",
+          "context": "-"
+        }
+      ],
+      "actual_input": "hefaquanyi",
+      "preedit": "he fa quan yi",
+      "candidates": [
+        {
+          "text": "合法权益",
+          "comment": ""
+        },
+        {
+          "text": "合法权",
+          "comment": ""
+        },
+        {
+          "text": "合法",
+          "comment": ""
+        },
+        {
+          "text": "核发",
+          "comment": ""
+        },
+        {
+          "text": "和法",
+          "comment": ""
+        },
+        {
+          "text": "鹤发",
+          "comment": ""
+        },
+        {
+          "text": "和",
+          "comment": ""
+        },
+        {
+          "text": "何",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "16.952700ms pull=0.009100 合法=99/和发 权益^=99/权一 flags=0a1,0a0 swaps=1 recut=0 tau=50e-3 from=4/4 nodes=64 sentences=12 ents=0/0 ent_ms=0.0011+0.0232",
+        "nova_tree": "0a1\t0\t4\thefa\t合法\u001f0\n0a0\t4\t10\tqryi\t权益\u001f",
+        "nova_tree_input": "hefaquanyi",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "合法权益",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "合法权益",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "10"
+      },
+      "trace": "\n合法权益\t-13.700826823711",
+      "trace_empty": "",
+      "baseline": "合法权益",
+      "pre_native_tree": "0a1\t0\t4\thefa\t合法\u001f0\t核发\u001f24\t和法\u001f24\t鹤发\u001f24\t和\u001f17\t合法权\u001f100\n0a0\t4\t10\tqryi\t权一\u001f0\t权益\u001f33\t权宜\u001f33\t圈椅\u001f33\t全\u001f16",
+      "decode_paths": "黑发权益\n黑发权宜\n黑发圈椅\n黑发全一\n黑发权一\n黑发拳一\n黑发圈一\n黑发劝一",
+      "pool": "合法权益|phrase|0|10|he fa quan yi|\n合法权|phrase|0|8|he fa quan|\n合法|phrase|0|4|he fa|\n核发|phrase|0|4|he fa|\n和法|phrase|0|4|he fa|\n鹤发|phrase|0|4|he fa|\n和|phrase|0|2|he|\n何|phrase|0|2|he|\n合|phrase|0|2|he|\n喝|phrase|0|2|he|\n呵|phrase|0|2|he|\n河|phrase|0|2|he|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "合法权益",
+      "remaining": ""
+    },
+    {
+      "id": "agriculture",
+      "context_parts": [
+        [
+          "nongmin",
+          "农民"
+        ],
+        [
+          "zhengzai",
+          "正在"
+        ]
+      ],
+      "input": "zhongzhi",
+      "target": "种植",
+      "variant": "full",
+      "context_committed": "农民正在",
+      "key_times_ms": [
+        39.87019999999575,
+        65.10639999987688,
+        10.300200000074256,
+        7.20099999989543,
+        3.0968000000939355,
+        94.81340000002092,
+        87.65029999995022,
+        26.0932999999568
+      ],
+      "rendered": [
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "种",
+              "nova"
+            ],
+            [
+              "这",
+              ""
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "在",
+              ""
+            ],
+            [
+              "做",
+              ""
+            ],
+            [
+              "自",
+              ""
+            ],
+            [
+              "主",
+              ""
+            ],
+            [
+              "长",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t种\u001f",
+          "context": "农民正在"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "种",
+              "nova"
+            ],
+            [
+              "这",
+              ""
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "主",
+              ""
+            ],
+            [
+              "正",
+              ""
+            ],
+            [
+              "长",
+              ""
+            ],
+            [
+              "住",
+              ""
+            ],
+            [
+              "真",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t种\u001f",
+          "context": "农民正在"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "种",
+              "nova"
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "重",
+              ""
+            ],
+            [
+              "周",
+              ""
+            ],
+            [
+              "终",
+              ""
+            ],
+            [
+              "众",
+              ""
+            ],
+            [
+              "州",
+              ""
+            ],
+            [
+              "洲",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t种\u001f",
+          "context": "农民正在"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "种",
+              "\u00021:zhong · nova"
+            ],
+            [
+              "中",
+              "\u00021:zhong"
+            ],
+            [
+              "重",
+              "\u00021:zhong"
+            ],
+            [
+              "终",
+              "\u00021:zhong"
+            ],
+            [
+              "众",
+              "\u00021:zhong"
+            ],
+            [
+              "忠",
+              "\u00021:zhong"
+            ],
+            [
+              "钟",
+              "\u00021:zhong"
+            ],
+            [
+              "仲",
+              "\u00021:zhong"
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t种\u001f",
+          "context": "农民正在"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "种",
+              "nova"
+            ],
+            [
+              "中",
+              ""
+            ],
+            [
+              "重",
+              ""
+            ],
+            [
+              "终",
+              ""
+            ],
+            [
+              "众",
+              ""
+            ],
+            [
+              "忠",
+              ""
+            ],
+            [
+              "钟",
+              ""
+            ],
+            [
+              "仲",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tvs\t种\u001f",
+          "context": "农民正在"
+        },
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "种植",
+              ""
+            ],
+            [
+              "种子",
+              ""
+            ],
+            [
+              "种种",
+              ""
+            ],
+            [
+              "种族",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "重整",
+              ""
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "重重",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t10\tvsvg\t重整\u001f",
+          "context": "农民正在"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "种植",
+              ""
+            ],
+            [
+              "种种",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "重整",
+              ""
+            ],
+            [
+              "重重",
+              ""
+            ],
+            [
+              "中转",
+              ""
+            ],
+            [
+              "中正",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t10\tvsvg\t重整\u001f",
+          "context": "农民正在"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "种植",
+              "nova"
+            ],
+            [
+              "中止",
+              ""
+            ],
+            [
+              "终止",
+              ""
+            ],
+            [
+              "中职",
+              ""
+            ],
+            [
+              "中直",
+              ""
+            ],
+            [
+              "中指",
+              ""
+            ],
+            [
+              "中置",
+              ""
+            ],
+            [
+              "中智",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t8\tvsvi\t种植\u001f",
+          "context": "农民正在"
+        }
+      ],
+      "actual_input": "zhongzhi",
+      "preedit": "zhong zhi",
+      "candidates": [
+        {
+          "text": "种植",
+          "comment": "nova"
+        },
+        {
+          "text": "中止",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        },
+        {
+          "text": "中职",
+          "comment": ""
+        },
+        {
+          "text": "中直",
+          "comment": ""
+        },
+        {
+          "text": "中指",
+          "comment": ""
+        },
+        {
+          "text": "中置",
+          "comment": ""
+        },
+        {
+          "text": "中智",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "农民正在",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "10.773200ms pull=0.009400 种植^=99/中只 flags=0a0 swaps=1 recut=0 tau=50e-3 from=1/2 nodes=30 sentences=14 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t8\tvsvi\t种植\u001f",
+        "nova_tree_input": "zhongzhi",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "种植",
+        "prediction/nova_text": "种植",
+        "prediction/pre_native_top": "中止",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "8"
+      },
+      "trace": "农民正在\n中止\t-12.039192676544\n种植\t-6.0673037171364\n中指\t-14.956491947174\n中直\t-14.207623958588\n终止\t-10.533168315887\n中职\t-11.984164714813\n中置\t-15.818591594696\n终值\t-18.963144302368\n终至\t-16.240042686462\n中值\t-18.614607334137\n中智\t-15.089444637299",
+      "trace_empty": "",
+      "baseline": "中止",
+      "pre_native_tree": "0a0\t0\t8\tvsvi\t中只\u001f0\t种植\u001f16\t终止\u001f16\t中止\u001f16\t中指\u001f16\t中\u001f17\t中职\u001f16",
+      "decode_paths": "中只\n中知\n中直\n中至\n中之\n中指\n种只\n种知",
+      "pool": "种植|phrase|0|8|zhong zhi|\n中指|phrase|0|8|zhong zhi|\n中直|phrase|0|8|zhong zhi|\n种植|phrase|0|8|zhong zhi|\n终止|phrase|0|8|zhong zhi|\n中职|phrase|0|8|zhong zhi|\n中置|phrase|0|8|zhong zhi|\n终值|phrase|0|8|zhong zhi|\n终至|phrase|0|8|zhong zhi|\n中值|phrase|0|8|zhong zhi|\n中智|phrase|0|8|zhong zhi|\n众志|phrase|0|8|zhong zhi|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "种植",
+      "remaining": ""
+    },
+    {
+      "id": "selected-boundary",
+      "selected_prefix": [
+        "qing",
+        "请"
+      ],
+      "input": "zhongzhihefasong",
+      "target": "终止和发送",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        55.51489999993464,
+        15.367700000069817,
+        13.481499999898006,
+        8.220499999879394,
+        79.43890000001375,
+        68.88869999988856,
+        23.336299999982657,
+        24.854000000004817,
+        12.107499999956417,
+        36.8114999998852,
+        44.01020000000244,
+        24.290399999927104,
+        67.48059999995348,
+        35.14260000019931,
+        75.67479999988791,
+        22.05239999989317,
+        83.43990000003032,
+        68.26200000000426,
+        35.831900000175665,
+        10.234000000082233
+      ],
+      "rendered": [
+        {
+          "key": "q",
+          "candidates": [
+            [
+              "去",
+              ""
+            ],
+            [
+              "起",
+              ""
+            ],
+            [
+              "前",
+              ""
+            ],
+            [
+              "请",
+              ""
+            ],
+            [
+              "气",
+              ""
+            ],
+            [
+              "其",
+              ""
+            ],
+            [
+              "全",
+              ""
+            ],
+            [
+              "却",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\tqy\t请\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "起",
+              ""
+            ],
+            [
+              "其",
+              ""
+            ],
+            [
+              "气",
+              ""
+            ],
+            [
+              "期",
+              ""
+            ],
+            [
+              "奇",
+              ""
+            ],
+            [
+              "器",
+              ""
+            ],
+            [
+              "七",
+              ""
+            ],
+            [
+              "骑",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\tqi\t其\u001f",
+          "context": "-"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "亲",
+              ""
+            ],
+            [
+              "秦",
+              ""
+            ],
+            [
+              "勤",
+              ""
+            ],
+            [
+              "侵",
+              ""
+            ],
+            [
+              "琴",
+              ""
+            ],
+            [
+              "寝",
+              ""
+            ],
+            [
+              "擒",
+              ""
+            ],
+            [
+              "钦",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\tqn\t亲\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "请",
+              ""
+            ],
+            [
+              "清",
+              ""
+            ],
+            [
+              "轻",
+              ""
+            ],
+            [
+              "情",
+              ""
+            ],
+            [
+              "青",
+              ""
+            ],
+            [
+              "庆",
+              ""
+            ],
+            [
+              "晴",
+              ""
+            ],
+            [
+              "倾",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\tqy\t请\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "亲自",
+              ""
+            ],
+            [
+              "亲子",
+              ""
+            ],
+            [
+              "庆祝",
+              ""
+            ],
+            [
+              "请在",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "侵占",
+              ""
+            ],
+            [
+              "请告知",
+              ""
+            ],
+            [
+              "清真",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\tqnzi\t亲子\u001f",
+          "context": "-"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "请注",
+              "nova"
+            ],
+            [
+              "庆祝",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "侵占",
+              ""
+            ],
+            [
+              "请告知",
+              ""
+            ],
+            [
+              "清真",
+              ""
+            ],
+            [
+              "倾注",
+              ""
+            ],
+            [
+              "轻质",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tqyvu\t请注\u001f",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "钦州",
+              ""
+            ],
+            [
+              "请重",
+              ""
+            ],
+            [
+              "轻舟",
+              ""
+            ],
+            [
+              "秦中",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ],
+            [
+              "青州",
+              ""
+            ],
+            [
+              "情重",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t请重\u001f",
+          "context": "-"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "轻重",
+              "\u00022:zhong"
+            ],
+            [
+              "请重",
+              "\u00022:zhong"
+            ],
+            [
+              "秦中",
+              "\u00021:qin;2:zhong"
+            ],
+            [
+              "情种",
+              "\u00022:zhong"
+            ],
+            [
+              "情重",
+              "\u00022:zhong"
+            ],
+            [
+              "青肿",
+              "\u00022:zhong"
+            ],
+            [
+              "勤中",
+              "\u00021:qin;2:zhong"
+            ],
+            [
+              "青冢",
+              "\u00022:zhong"
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t请重\u001f",
+          "context": "-"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "请重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ],
+            [
+              "情重",
+              ""
+            ],
+            [
+              "秦中",
+              "\u00021:qin"
+            ],
+            [
+              "青肿",
+              ""
+            ],
+            [
+              "青冢",
+              ""
+            ],
+            [
+              "勤中",
+              "\u00021:qin"
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t请重\u001f",
+          "context": "-"
+        },
+        {
+          "key": "z",
+          "candidates": [
+            [
+              "轻中症",
+              ""
+            ],
+            [
+              "请重整",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ],
+            [
+              "情重",
+              ""
+            ],
+            [
+              "青肿",
+              ""
+            ],
+            [
+              "青冢",
+              ""
+            ],
+            [
+              "请中国",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t14\tqyvsvg\t请重整\u001f",
+          "context": "-"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "轻中症",
+              ""
+            ],
+            [
+              "请重整",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ],
+            [
+              "情重",
+              ""
+            ],
+            [
+              "青肿",
+              ""
+            ],
+            [
+              "青冢",
+              ""
+            ],
+            [
+              "请中国",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t14\tqyvsvg\t请重整\u001f",
+          "context": "-"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "请种植",
+              ""
+            ],
+            [
+              "请重制",
+              ""
+            ],
+            [
+              "情种植",
+              ""
+            ],
+            [
+              "轻重植",
+              ""
+            ],
+            [
+              "情重植",
+              ""
+            ],
+            [
+              "青肿植",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t12\tqyvsvi\t请重制\u001f",
+          "context": "-"
+        },
+        {
+          "key": "h",
+          "candidates": [
+            [
+              "轻重只会",
+              ""
+            ],
+            [
+              "情种智慧",
+              ""
+            ],
+            [
+              "情种只会",
+              ""
+            ],
+            [
+              "情重只会",
+              ""
+            ],
+            [
+              "青肿只会",
+              ""
+            ],
+            [
+              "青冢只会",
+              ""
+            ],
+            [
+              "轻中症",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t情种\u001f\n0a0\t9\t15\tvihv\t智慧\u001f",
+          "context": "-"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "轻重之和",
+              ""
+            ],
+            [
+              "请中指和",
+              ""
+            ],
+            [
+              "情种之和",
+              ""
+            ],
+            [
+              "情重之和",
+              ""
+            ],
+            [
+              "青肿之和",
+              ""
+            ],
+            [
+              "青冢之和",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t请中\u001f\n0a0\t9\t14\tvihe\t指和\u001f",
+          "context": "-"
+        },
+        {
+          "key": "f",
+          "candidates": [
+            [
+              "请种植合法",
+              ""
+            ],
+            [
+              "请重制和发",
+              ""
+            ],
+            [
+              "情种植合法",
+              ""
+            ],
+            [
+              "轻重植合法",
+              ""
+            ],
+            [
+              "情重植合法",
+              ""
+            ],
+            [
+              "青肿植合法",
+              ""
+            ],
+            [
+              "轻中症",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t12\tqyvsvi\t请重制\u001f\n0a0\t12\t16\thefa\t和发\u001f",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "请种植合法",
+              ""
+            ],
+            [
+              "请重制和发",
+              ""
+            ],
+            [
+              "情种植合法",
+              ""
+            ],
+            [
+              "轻重植合法",
+              ""
+            ],
+            [
+              "情重植合法",
+              ""
+            ],
+            [
+              "青肿植合法",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t12\tqyvsvi\t请重制\u001f\n0a0\t12\t16\thefa\t和发\u001f",
+          "context": "-"
+        },
+        {
+          "key": "s",
+          "candidates": [
+            [
+              "轻重之和发生",
+              ""
+            ],
+            [
+              "请重制和发生",
+              ""
+            ],
+            [
+              "情种之和发生",
+              ""
+            ],
+            [
+              "情重之和发生",
+              ""
+            ],
+            [
+              "青肿之和发生",
+              ""
+            ],
+            [
+              "青冢之和发生",
+              ""
+            ],
+            [
+              "轻中症",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t请重\u001f\n0a0\t9\t14\tvihe\t制和\u001f\n0a0\t14\t21\tfaug\t发生\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "轻重之和发送",
+              ""
+            ],
+            [
+              "请重置和发送",
+              ""
+            ],
+            [
+              "情种之和发送",
+              ""
+            ],
+            [
+              "情重之和发送",
+              ""
+            ],
+            [
+              "青肿之和发送",
+              ""
+            ],
+            [
+              "青冢之和发送",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t请重\u001f\n0a0\t9\t14\tvihe\t置和\u001f\n0a0\t14\t20\tfass\t发送\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "轻重之和发送",
+              "\u00026:song"
+            ],
+            [
+              "请重置和发送",
+              "\u00026:song"
+            ],
+            [
+              "情种之和发送",
+              "\u00026:song"
+            ],
+            [
+              "情重之和发送",
+              "\u00026:song"
+            ],
+            [
+              "青肿之和发送",
+              "\u00026:song"
+            ],
+            [
+              "青冢之和发送",
+              "\u00026:song"
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t请重\u001f\n0a0\t9\t14\tvihe\t置和\u001f\n0a0\t14\t20\tfass\t发送\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "轻重之和发送",
+              ""
+            ],
+            [
+              "请重置和发送",
+              ""
+            ],
+            [
+              "情种之和发送",
+              ""
+            ],
+            [
+              "情重之和发送",
+              ""
+            ],
+            [
+              "青肿之和发送",
+              ""
+            ],
+            [
+              "青冢之和发送",
+              ""
+            ],
+            [
+              "轻重",
+              ""
+            ],
+            [
+              "情种",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t9\tqyvs\t请重\u001f\n0a0\t9\t14\tvihe\t置和\u001f\n0a1\t14\t20\tfass\t发送\u001f0",
+          "context": "-"
+        }
+      ],
+      "actual_input": "qingzhongzhihefasong",
+      "preedit": "请zhong zhi he fa song",
+      "candidates": [
+        {
+          "text": "终止和发送",
+          "comment": "nova"
+        },
+        {
+          "text": "种植和发送",
+          "comment": ""
+        },
+        {
+          "text": "中止和发送",
+          "comment": ""
+        },
+        {
+          "text": "中指和发送",
+          "comment": ""
+        },
+        {
+          "text": "中职和发送",
+          "comment": ""
+        },
+        {
+          "text": "中置和发送",
+          "comment": ""
+        },
+        {
+          "text": "种植",
+          "comment": ""
+        },
+        {
+          "text": "终止",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "请",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "88.314400ms pull=7.113800 终止和^=54/中之和 发送=96/法送 flags=0a0,0a0 swaps=1 recut=0 tau=50e-3 from=0/5 nodes=55 sentences=13 ents=0/0 ent_ms=0.0072+1.5078",
+        "nova_tree": "0a0\t4\t14\tvsvihe\t终止和\u001f\n0a0\t14\t20\tfass\t发送\u001f0",
+        "nova_tree_input": "qingzhongzhihefasong",
+        "prediction/source": "nova",
+        "prediction/status": "ok",
+        "prediction/top": "终止和发送",
+        "prediction/nova_text": "终止和发送",
+        "prediction/pre_native_top": "种植和发送",
+        "prediction/baseline_start": "4",
+        "prediction/baseline_end": "20"
+      },
+      "trace": "请\n种植和发送\t-28.8725669384\n终止和发送\t-25.792166352272\n中止和发送\t-28.506768703461\n中指和发送\t-32.999599933624\n中职和发送\t-34.459916591644\n中置和发送\t-35.693336963654",
+      "trace_empty": "",
+      "baseline": "种植和发送",
+      "pre_native_tree": "0a0\t4\t14\tvsvihe\t中之和\u001f0\t种植\u001f16\t中\u001f17\n0a0\t14\t20\tfass\t发送\u001f0\t发\u001f17",
+      "decode_paths": "中制衡发送\n中志恒发送\n种制衡发送\n种志恒发送\n重制衡发送\n重志恒发送\n终制衡发送\n终志恒发送",
+      "pool": "终止和发送|sentence|4|20|zhong zhi he fa song|\n种植|phrase|4|12|zhong zhi|\n终止|phrase|4|12|zhong zhi|\n中止|phrase|4|12|zhong zhi|\n中指|phrase|4|12|zhong zhi|\n中职|phrase|4|12|zhong zhi|\n中置|phrase|4|12|zhong zhi|\n中直|phrase|4|12|zhong zhi|\n终值|phrase|4|12|zhong zhi|\n终至|phrase|4|12|zhong zhi|\n中值|phrase|4|12|zhong zhi|\n中智|phrase|4|12|zhong zhi|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "请终止和发送",
+      "remaining": ""
+    },
+    {
+      "id": "literature",
+      "context_parts": [
+        [
+          "zheshi",
+          "这是"
+        ],
+        [
+          "yizhong",
+          "一种"
+        ]
+      ],
+      "input": "wenti",
+      "target": "文体",
+      "variant": "full",
+      "context_committed": "这是一种",
+      "key_times_ms": [
+        31.21170000008533,
+        43.43160000007629,
+        13.591899999937596,
+        50.68820000019514,
+        15.014700000165249
+      ],
+      "rendered": [
+        {
+          "key": "w",
+          "candidates": [
+            [
+              "无",
+              ""
+            ],
+            [
+              "为",
+              ""
+            ],
+            [
+              "文",
+              ""
+            ],
+            [
+              "问",
+              ""
+            ],
+            [
+              "我",
+              ""
+            ],
+            [
+              "完",
+              ""
+            ],
+            [
+              "外",
+              ""
+            ],
+            [
+              "物",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\twu\t无\u001f0",
+          "context": "这是一种"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "无二",
+              ""
+            ],
+            [
+              "乌尔",
+              ""
+            ],
+            [
+              "为恶",
+              ""
+            ],
+            [
+              "味儿",
+              ""
+            ],
+            [
+              "we",
+              ""
+            ],
+            [
+              "为二",
+              ""
+            ],
+            [
+              "巍峨",
+              ""
+            ],
+            [
+              "万恶",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\twuer\t乌尔\u001f",
+          "context": "这是一种"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "文",
+              ""
+            ],
+            [
+              "温",
+              ""
+            ],
+            [
+              "问",
+              ""
+            ],
+            [
+              "稳",
+              ""
+            ],
+            [
+              "纹",
+              ""
+            ],
+            [
+              "闻",
+              ""
+            ],
+            [
+              "吻",
+              ""
+            ],
+            [
+              "芠",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\twf\t文\u001f",
+          "context": "这是一种"
+        },
+        {
+          "key": "t",
+          "candidates": [
+            [
+              "问题",
+              ""
+            ],
+            [
+              "稳态",
+              ""
+            ],
+            [
+              "文体",
+              ""
+            ],
+            [
+              "稳妥",
+              ""
+            ],
+            [
+              "went",
+              ""
+            ],
+            [
+              "文台",
+              ""
+            ],
+            [
+              "文坛",
+              ""
+            ],
+            [
+              "问他",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\twftl\t稳态\u001f",
+          "context": "这是一种"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "文体",
+              ""
+            ],
+            [
+              "问题",
+              ""
+            ],
+            [
+              "文替",
+              ""
+            ],
+            [
+              "问",
+              ""
+            ],
+            [
+              "文",
+              ""
+            ],
+            [
+              "温",
+              ""
+            ],
+            [
+              "闻",
+              ""
+            ],
+            [
+              "稳",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\twfti\t问题\u001f0",
+          "context": "这是一种"
+        }
+      ],
+      "actual_input": "wenti",
+      "preedit": "wen ti",
+      "candidates": [
+        {
+          "text": "文体",
+          "comment": ""
+        },
+        {
+          "text": "问题",
+          "comment": ""
+        },
+        {
+          "text": "文替",
+          "comment": ""
+        },
+        {
+          "text": "问",
+          "comment": ""
+        },
+        {
+          "text": "文",
+          "comment": ""
+        },
+        {
+          "text": "温",
+          "comment": ""
+        },
+        {
+          "text": "闻",
+          "comment": ""
+        },
+        {
+          "text": "稳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "这是一种",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.974900ms pull=0.009800 问题=77/文体 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=32 sentences=12 ents=0/0 ent_ms=0+0.0001",
+        "nova_tree": "0a0\t0\t5\twfti\t问题\u001f0",
+        "nova_tree_input": "wenti",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "文体",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "文体",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "这是一种\n文体\t-12.709132194519\n文替\t-18.884605407715\n问题\t-7.8969602584839",
+      "trace_empty": "",
+      "baseline": "文体",
+      "pre_native_tree": "0a0\t0\t5\twfti\t问题\u001f0\t文体\u001f33\t文替\u001f33\t问\u001f16",
+      "decode_paths": "翁提\n嗡提\n瓮提\n蓊提\n蕹提\n鹟提\n翁题\n嗡题",
+      "pool": "文体|phrase|0|5|wen ti|\n文替|phrase|0|5|wen ti|\n问题|phrase|0|5|wen ti|\n问|phrase|0|3|wen|\n文|phrase|0|3|wen|\n温|phrase|0|3|wen|\n闻|phrase|0|3|wen|\n稳|phrase|0|3|wen|\n吻|phrase|0|3|wen|\n纹|phrase|0|3|wen|\n雯|phrase|0|3|wen|\n蚊|phrase|0|3|wen|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "文体",
+      "remaining": ""
+    },
+    {
+      "id": "similar-issue",
+      "context_parts": [
+        [
+          "you",
+          "有"
+        ],
+        [
+          "leisi",
+          "类似"
+        ]
+      ],
+      "input": "wenti",
+      "target": "问题",
+      "variant": "full",
+      "context_committed": "有类似",
+      "key_times_ms": [
+        25.688700000046083,
+        51.23039999989487,
+        18.282400000089183,
+        44.65620000019044,
+        13.45949999995355
+      ],
+      "rendered": [
+        {
+          "key": "w",
+          "candidates": [
+            [
+              "无",
+              "nova"
+            ],
+            [
+              "物",
+              ""
+            ],
+            [
+              "问",
+              ""
+            ],
+            [
+              "文",
+              ""
+            ],
+            [
+              "外",
+              ""
+            ],
+            [
+              "为",
+              ""
+            ],
+            [
+              "我",
+              ""
+            ],
+            [
+              "王",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\twu\t无\u001f",
+          "context": "有类似"
+        },
+        {
+          "key": "e",
+          "candidates": [
+            [
+              "味儿",
+              "nova"
+            ],
+            [
+              "玩儿",
+              ""
+            ],
+            [
+              "巍峨",
+              ""
+            ],
+            [
+              "万恶",
+              ""
+            ],
+            [
+              "we",
+              ""
+            ],
+            [
+              "为二",
+              ""
+            ],
+            [
+              "瓦尔",
+              ""
+            ],
+            [
+              "外耳",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\twzer\t味儿\u001f",
+          "context": "有类似"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "问",
+              ""
+            ],
+            [
+              "文",
+              ""
+            ],
+            [
+              "温",
+              ""
+            ],
+            [
+              "纹",
+              ""
+            ],
+            [
+              "闻",
+              ""
+            ],
+            [
+              "芠",
+              ""
+            ],
+            [
+              "蚊",
+              ""
+            ],
+            [
+              "吻",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t3\twf\t问\u001f0",
+          "context": "有类似"
+        },
+        {
+          "key": "t",
+          "candidates": [
+            [
+              "问题",
+              ""
+            ],
+            [
+              "文体",
+              ""
+            ],
+            [
+              "went",
+              ""
+            ],
+            [
+              "稳妥",
+              ""
+            ],
+            [
+              "问他",
+              ""
+            ],
+            [
+              "文坛",
+              ""
+            ],
+            [
+              "文太",
+              ""
+            ],
+            [
+              "问天",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\twftl\t文太\u001f",
+          "context": "有类似"
+        },
+        {
+          "key": "i",
+          "candidates": [
+            [
+              "问题",
+              ""
+            ],
+            [
+              "文体",
+              ""
+            ],
+            [
+              "文替",
+              ""
+            ],
+            [
+              "问",
+              ""
+            ],
+            [
+              "文",
+              ""
+            ],
+            [
+              "温",
+              ""
+            ],
+            [
+              "闻",
+              ""
+            ],
+            [
+              "稳",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t5\twfti\t问题\u001f0",
+          "context": "有类似"
+        }
+      ],
+      "actual_input": "wenti",
+      "preedit": "wen ti",
+      "candidates": [
+        {
+          "text": "问题",
+          "comment": ""
+        },
+        {
+          "text": "文体",
+          "comment": ""
+        },
+        {
+          "text": "文替",
+          "comment": ""
+        },
+        {
+          "text": "问",
+          "comment": ""
+        },
+        {
+          "text": "文",
+          "comment": ""
+        },
+        {
+          "text": "温",
+          "comment": ""
+        },
+        {
+          "text": "闻",
+          "comment": ""
+        },
+        {
+          "text": "稳",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "有类似",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "5.750300ms pull=0.009600 问题=99/文体 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=32 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a0\t0\t5\twfti\t问题\u001f0",
+        "nova_tree_input": "wenti",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "问题",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "问题",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "5"
+      },
+      "trace": "有类似\n问题\t-5.8643249571323\n文体\t-12.210770606995\n文替\t-18.268196582794",
+      "trace_empty": "",
+      "baseline": "问题",
+      "pre_native_tree": "0a0\t0\t5\twfti\t问题\u001f0\t文体\u001f33\t文替\u001f33\t问\u001f16",
+      "decode_paths": "翁提\n嗡提\n瓮提\n蓊提\n蕹提\n鹟提\n翁题\n嗡题",
+      "pool": "问题|phrase|0|5|wen ti|\n文体|phrase|0|5|wen ti|\n文替|phrase|0|5|wen ti|\n问|phrase|0|3|wen|\n文|phrase|0|3|wen|\n温|phrase|0|3|wen|\n闻|phrase|0|3|wen|\n稳|phrase|0|3|wen|\n吻|phrase|0|3|wen|\n纹|phrase|0|3|wen|\n雯|phrase|0|3|wen|\n蚊|phrase|0|3|wen|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "问题",
+      "remaining": ""
+    },
+    {
+      "id": "bare-send",
+      "input": "fasong",
+      "target": "发送",
+      "variant": "full",
+      "context_committed": "",
+      "key_times_ms": [
+        46.32070000002386,
+        12.960499999962849,
+        38.41280000006009,
+        20.06130000017947,
+        19.323400000075708,
+        3.3455999998750485
+      ],
+      "rendered": [
+        {
+          "key": "f",
+          "candidates": [
+            [
+              "发",
+              ""
+            ],
+            [
+              "放",
+              ""
+            ],
+            [
+              "法",
+              ""
+            ],
+            [
+              "分",
+              ""
+            ],
+            [
+              "风",
+              ""
+            ],
+            [
+              "飞",
+              ""
+            ],
+            [
+              "服",
+              ""
+            ],
+            [
+              "反",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t4\tfh\t放\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "a",
+          "candidates": [
+            [
+              "发",
+              ""
+            ],
+            [
+              "法",
+              ""
+            ],
+            [
+              "罚",
+              ""
+            ],
+            [
+              "乏",
+              ""
+            ],
+            [
+              "伐",
+              ""
+            ],
+            [
+              "阀",
+              ""
+            ],
+            [
+              "筏",
+              ""
+            ],
+            [
+              "𠲎",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t2\tfa\t发\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "s",
+          "candidates": [
+            [
+              "发生",
+              ""
+            ],
+            [
+              "发送",
+              ""
+            ],
+            [
+              "法师",
+              ""
+            ],
+            [
+              "发射",
+              ""
+            ],
+            [
+              "发烧",
+              ""
+            ],
+            [
+              "发售",
+              ""
+            ],
+            [
+              "法术",
+              ""
+            ],
+            [
+              "发声",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t7\tfaug\t发生\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "o",
+          "candidates": [
+            [
+              "发送",
+              ""
+            ],
+            [
+              "发馊",
+              ""
+            ],
+            [
+              "发",
+              ""
+            ],
+            [
+              "法",
+              ""
+            ],
+            [
+              "罚",
+              ""
+            ],
+            [
+              "乏",
+              ""
+            ],
+            [
+              "伐",
+              ""
+            ],
+            [
+              "阀",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\tfass\t发送\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "n",
+          "candidates": [
+            [
+              "发送",
+              "\u00022:song"
+            ],
+            [
+              "发",
+              ""
+            ],
+            [
+              "法",
+              ""
+            ],
+            [
+              "罚",
+              ""
+            ],
+            [
+              "乏",
+              ""
+            ],
+            [
+              "伐",
+              ""
+            ],
+            [
+              "阀",
+              ""
+            ],
+            [
+              "筏",
+              ""
+            ]
+          ],
+          "tree": "0a0\t0\t6\tfass\t发送\u001f0",
+          "context": "-"
+        },
+        {
+          "key": "g",
+          "candidates": [
+            [
+              "发送",
+              ""
+            ],
+            [
+              "发",
+              ""
+            ],
+            [
+              "法",
+              ""
+            ],
+            [
+              "罚",
+              ""
+            ],
+            [
+              "乏",
+              ""
+            ],
+            [
+              "伐",
+              ""
+            ],
+            [
+              "阀",
+              ""
+            ],
+            [
+              "筏",
+              ""
+            ]
+          ],
+          "tree": "0a1\t0\t6\tfass\t发送\u001f0",
+          "context": "-"
+        }
+      ],
+      "actual_input": "fasong",
+      "preedit": "fa song",
+      "candidates": [
+        {
+          "text": "发送",
+          "comment": ""
+        },
+        {
+          "text": "发",
+          "comment": ""
+        },
+        {
+          "text": "法",
+          "comment": ""
+        },
+        {
+          "text": "罚",
+          "comment": ""
+        },
+        {
+          "text": "乏",
+          "comment": ""
+        },
+        {
+          "text": "伐",
+          "comment": ""
+        },
+        {
+          "text": "阀",
+          "comment": ""
+        },
+        {
+          "text": "筏",
+          "comment": ""
+        }
+      ],
+      "properties": {
+        "nova_context/text": "-",
+        "nova_lm_history": "",
+        "nova_lm_ready": "1",
+        "nova_lm": "0.099400ms pull=0.009700 发送=96/法颂 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=24 sentences=12 ents=0/0 ent_ms=0+0",
+        "nova_tree": "0a1\t0\t6\tfass\t发送\u001f0",
+        "nova_tree_input": "fasong",
+        "prediction/source": "rime",
+        "prediction/status": "ok",
+        "prediction/top": "发送",
+        "prediction/nova_text": "",
+        "prediction/pre_native_top": "发送",
+        "prediction/baseline_start": "0",
+        "prediction/baseline_end": "6"
+      },
+      "trace": "\n发送\t-11.511839866638",
+      "trace_empty": "",
+      "baseline": "发送",
+      "pre_native_tree": "0a1\t0\t6\tfass\t发送\u001f0\t发\u001f16",
+      "decode_paths": "返送\n翻送\n反送\n翻松\n反松\n翻宋\n反宋\n翻耸",
+      "pool": "发送|phrase|0|6|fa song|\n发|phrase|0|2|fa|\n法|phrase|0|2|fa|\n罚|phrase|0|2|fa|\n乏|phrase|0|2|fa|\n伐|phrase|0|2|fa|\n阀|phrase|0|2|fa|\n筏|phrase|0|2|fa|\n砝|phrase|0|2|fa|\n珐|phrase|0|2|fa|\n垡|phrase|0|2|fa|\n𠲎|phrase|0|2|fa|",
+      "rank": 1,
+      "top1": true,
+      "final_commit": "发送",
+      "remaining": ""
+    }
+  ],
+  "top1": 15,
+  "errors": 0,
+  "total": 16
+}

@@ -1,0 +1,1082 @@
+[
+  {
+    "prefix": "有",
+    "input": "dian",
+    "mode": "committed",
+    "steps": [
+      {
+        "label": "target",
+        "preedit": "dian",
+        "candidates": [
+          [
+            "点",
+            ""
+          ],
+          [
+            "·",
+            ""
+          ],
+          [
+            "电",
+            ""
+          ],
+          [
+            "店",
+            ""
+          ],
+          [
+            "颠",
+            ""
+          ],
+          [
+            "典",
+            ""
+          ],
+          [
+            "垫",
+            ""
+          ],
+          [
+            "殿",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "有",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "4.680500ms pull=0.008800 点=96/电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=0/1 nodes=6 sentences=12 ents=0/0 ent_ms=0+0.0002",
+          "nova_tree": "0a0\t0\t4\tdm\t点\u001f0",
+          "nova_tree_input": "dian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "点",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "4",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "dian",
+          "probe/segment": "0:4:kVoid",
+          "probe/commit_text": "dian"
+        }
+      }
+    ],
+    "context_commit": "有",
+    "final_commit": "点"
+  },
+  {
+    "prefix": "有",
+    "input": "dian",
+    "mode": "selected",
+    "steps": [
+      {
+        "label": "whole-input",
+        "preedit": "you dian",
+        "candidates": [
+          [
+            "有点",
+            ""
+          ],
+          [
+            "优点",
+            ""
+          ],
+          [
+            "邮电",
+            ""
+          ],
+          [
+            "有电",
+            ""
+          ],
+          [
+            "尤迪安",
+            ""
+          ],
+          [
+            "邮递",
+            ""
+          ],
+          [
+            "有底",
+            ""
+          ],
+          [
+            "油滴",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "4.560400ms pull=0.008700 有点=94/有电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=19 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t7\tybdm\t有点\u001f0",
+          "nova_tree_input": "youdian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "有点",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "7",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "youdian",
+          "probe/segment": "0:7:kVoid",
+          "probe/commit_text": "youdian"
+        }
+      },
+      {
+        "label": "caret-after-prefix",
+        "preedit": "youdian",
+        "candidates": [
+          [
+            "you",
+            ""
+          ],
+          [
+            "有",
+            ""
+          ],
+          [
+            "又",
+            ""
+          ],
+          [
+            "由",
+            ""
+          ],
+          [
+            "友",
+            ""
+          ],
+          [
+            "游",
+            ""
+          ],
+          [
+            "右",
+            ""
+          ],
+          [
+            "优",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "11.273000ms pull=0.009000 有点=94/有电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=30 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t7\tybdm\t有点\u001f0",
+          "nova_tree_input": "youdian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/pre_native_top": "you",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "3",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "youdian",
+          "probe/segment": "0:3:kVoid",
+          "probe/commit_text": "you"
+        }
+      },
+      {
+        "label": "target",
+        "preedit": "有di an",
+        "candidates": [
+          [
+            "堤岸",
+            ""
+          ],
+          [
+            "蒂安",
+            ""
+          ],
+          [
+            "迪安",
+            ""
+          ],
+          [
+            "点",
+            ""
+          ],
+          [
+            "·",
+            ""
+          ],
+          [
+            "丶",
+            ""
+          ],
+          [
+            "电",
+            ""
+          ],
+          [
+            "店",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "4.217700ms pull=0.008800 有点=94/有电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=31 sentences=13 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t7\tybdm\t有点\u001f0",
+          "nova_tree_input": "youdian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/pre_native_top": "堤岸",
+          "prediction/baseline_start": "3",
+          "prediction/baseline_end": "7",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "有dian",
+          "probe/segment": "3:7:kVoid",
+          "probe/commit_text": "有dian"
+        }
+      }
+    ],
+    "context_commit": "",
+    "final_commit": "有堤岸"
+  },
+  {
+    "prefix": "停",
+    "input": "dian",
+    "mode": "committed",
+    "steps": [
+      {
+        "label": "target",
+        "preedit": "dian",
+        "candidates": [
+          [
+            "电",
+            ""
+          ],
+          [
+            "点",
+            ""
+          ],
+          [
+            "·",
+            ""
+          ],
+          [
+            "店",
+            ""
+          ],
+          [
+            "垫",
+            ""
+          ],
+          [
+            "殿",
+            ""
+          ],
+          [
+            "颠",
+            ""
+          ],
+          [
+            "奠",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "停",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "4.544600ms pull=0.009100 电^=99/点 flags=0a0 swaps=1 recut=0 tau=50e-3 from=0/1 nodes=6 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t4\tdm\t电\u001f",
+          "nova_tree_input": "dian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "电",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "4",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "dian",
+          "probe/segment": "0:4:kVoid",
+          "probe/commit_text": "dian"
+        }
+      }
+    ],
+    "context_commit": "停",
+    "final_commit": "电"
+  },
+  {
+    "prefix": "停",
+    "input": "dian",
+    "mode": "selected",
+    "steps": [
+      {
+        "label": "whole-input",
+        "preedit": "ting dian",
+        "candidates": [
+          [
+            "停电",
+            ""
+          ],
+          [
+            "挺癫",
+            ""
+          ],
+          [
+            "挺低",
+            ""
+          ],
+          [
+            "听",
+            ""
+          ],
+          [
+            "停",
+            ""
+          ],
+          [
+            "厅",
+            ""
+          ],
+          [
+            "挺",
+            ""
+          ],
+          [
+            "庭",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "4.662400ms pull=0.016100 停电=92/听电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=19 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t8\ttydm\t停电\u001f0",
+          "nova_tree_input": "tingdian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "停电",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "8",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "tingdian",
+          "probe/segment": "0:8:kVoid",
+          "probe/commit_text": "tingdian"
+        }
+      },
+      {
+        "label": "caret-after-prefix",
+        "preedit": "tingdian",
+        "candidates": [
+          [
+            "听",
+            ""
+          ],
+          [
+            "停",
+            ""
+          ],
+          [
+            "厅",
+            ""
+          ],
+          [
+            "挺",
+            ""
+          ],
+          [
+            "庭",
+            ""
+          ],
+          [
+            "廷",
+            ""
+          ],
+          [
+            "婷",
+            ""
+          ],
+          [
+            "亭",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "11.329800ms pull=0.008800 停电=92/听电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=30 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a0\t0\t8\ttydm\t停电\u001f0",
+          "nova_tree_input": "tingdian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/pre_native_top": "听",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "4",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "tingdian",
+          "probe/segment": "0:4:kVoid",
+          "probe/commit_text": "ting"
+        }
+      },
+      {
+        "label": "target",
+        "preedit": "停dian",
+        "candidates": [
+          [
+            "电",
+            ""
+          ],
+          [
+            "堤岸",
+            ""
+          ],
+          [
+            "蒂安",
+            ""
+          ],
+          [
+            "迪安",
+            ""
+          ],
+          [
+            "点",
+            ""
+          ],
+          [
+            "·",
+            ""
+          ],
+          [
+            "丶",
+            ""
+          ],
+          [
+            "店",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "0.074200ms pull=0.008400 停电=92/听电 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=30 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a0\t0\t8\ttydm\t停电\u001f0",
+          "nova_tree_input": "tingdian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/pre_native_top": "电",
+          "prediction/baseline_start": "4",
+          "prediction/baseline_end": "8",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "停dian",
+          "probe/segment": "4:8:kVoid",
+          "probe/commit_text": "停dian"
+        }
+      }
+    ],
+    "context_commit": "",
+    "final_commit": "停电"
+  },
+  {
+    "prefix": "唱",
+    "input": "ge",
+    "mode": "committed",
+    "steps": [
+      {
+        "label": "target",
+        "preedit": "ge",
+        "candidates": [
+          [
+            "歌",
+            ""
+          ],
+          [
+            "个",
+            ""
+          ],
+          [
+            "哥",
+            ""
+          ],
+          [
+            "各",
+            ""
+          ],
+          [
+            "革",
+            ""
+          ],
+          [
+            "隔",
+            ""
+          ],
+          [
+            "格",
+            ""
+          ],
+          [
+            "戈",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "唱",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "4.548400ms pull=0.008800 歌^=96/个 flags=0a0 swaps=1 recut=0 tau=50e-3 from=0/1 nodes=4 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a0\t0\t2\tge\t歌\u001f",
+          "nova_tree_input": "ge",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "歌",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "2",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "ge",
+          "probe/segment": "0:2:kVoid",
+          "probe/commit_text": "ge"
+        }
+      }
+    ],
+    "context_commit": "唱",
+    "final_commit": "歌"
+  },
+  {
+    "prefix": "唱",
+    "input": "ge",
+    "mode": "selected",
+    "steps": [
+      {
+        "label": "whole-input",
+        "preedit": "chang ge",
+        "candidates": [
+          [
+            "唱歌",
+            ""
+          ],
+          [
+            "唱个",
+            ""
+          ],
+          [
+            "长歌",
+            ""
+          ],
+          [
+            "尝个",
+            ""
+          ],
+          [
+            "长葛",
+            ""
+          ],
+          [
+            "长",
+            ""
+          ],
+          [
+            "常",
+            ""
+          ],
+          [
+            "场",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "5.138600ms pull=0.008800 唱歌=81/长个 flags=0a0 swaps=0 recut=0 tau=50e-3 from=1/2 nodes=29 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a0\t0\t7\tihge\t唱歌\u001f0",
+          "nova_tree_input": "changge",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "唱歌",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "7",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "changge",
+          "probe/segment": "0:7:kVoid",
+          "probe/commit_text": "changge"
+        }
+      },
+      {
+        "label": "caret-after-prefix",
+        "preedit": "changge",
+        "candidates": [
+          [
+            "chang",
+            ""
+          ],
+          [
+            "长",
+            ""
+          ],
+          [
+            "常",
+            ""
+          ],
+          [
+            "场",
+            ""
+          ],
+          [
+            "唱",
+            ""
+          ],
+          [
+            "厂",
+            ""
+          ],
+          [
+            "尝",
+            ""
+          ],
+          [
+            "昌",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "11.786500ms pull=0.008700 唱歌=81/长个 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=40 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a0\t0\t7\tihge\t唱歌\u001f0",
+          "nova_tree_input": "changge",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/pre_native_top": "chang",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "5",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "changge",
+          "probe/segment": "0:5:kVoid",
+          "probe/commit_text": "chang"
+        }
+      },
+      {
+        "label": "target",
+        "preedit": "唱ge",
+        "candidates": [
+          [
+            "歌",
+            ""
+          ],
+          [
+            "个",
+            ""
+          ],
+          [
+            "哥",
+            ""
+          ],
+          [
+            "各",
+            ""
+          ],
+          [
+            "格",
+            ""
+          ],
+          [
+            "革",
+            ""
+          ],
+          [
+            "隔",
+            ""
+          ],
+          [
+            "阁",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "0.073200ms pull=0.008700 唱歌=81/长个 flags=0a0 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=40 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t7\tihge\t唱歌\u001f0",
+          "nova_tree_input": "changge",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/pre_native_top": "歌",
+          "prediction/baseline_start": "5",
+          "prediction/baseline_end": "7",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "唱ge",
+          "probe/segment": "5:7:kVoid",
+          "probe/commit_text": "唱ge"
+        }
+      }
+    ],
+    "context_commit": "",
+    "final_commit": "唱歌"
+  },
+  {
+    "prefix": "一",
+    "input": "ge",
+    "mode": "committed",
+    "steps": [
+      {
+        "label": "target",
+        "preedit": "ge",
+        "candidates": [
+          [
+            "个",
+            ""
+          ],
+          [
+            "哥",
+            ""
+          ],
+          [
+            "格",
+            ""
+          ],
+          [
+            "各",
+            ""
+          ],
+          [
+            "歌",
+            ""
+          ],
+          [
+            "阁",
+            ""
+          ],
+          [
+            "革",
+            ""
+          ],
+          [
+            "隔",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "一",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "11.382400ms pull=0.009100 个=99/哥 flags=0a1 swaps=0 recut=0 tau=50e-3 from=1/1 nodes=14 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a1\t0\t2\tge\t个\u001f0",
+          "nova_tree_input": "ge",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "个",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "2",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "ge",
+          "probe/segment": "0:2:kVoid",
+          "probe/commit_text": "ge"
+        }
+      }
+    ],
+    "context_commit": "一",
+    "final_commit": "个"
+  },
+  {
+    "prefix": "一",
+    "input": "ge",
+    "mode": "selected",
+    "steps": [
+      {
+        "label": "whole-input",
+        "preedit": "yi ge",
+        "candidates": [
+          [
+            "一个",
+            ""
+          ],
+          [
+            "一格",
+            ""
+          ],
+          [
+            "一哥",
+            ""
+          ],
+          [
+            "伊格",
+            ""
+          ],
+          [
+            "刈割",
+            ""
+          ],
+          [
+            "一隔",
+            ""
+          ],
+          [
+            "一",
+            ""
+          ],
+          [
+            "以",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "11.634400ms pull=0.008900 一个=99/一哥 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=25 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a1\t0\t4\tyige\t一个\u001f0",
+          "nova_tree_input": "yige",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "一个",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "4",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "yige",
+          "probe/segment": "0:4:kVoid",
+          "probe/commit_text": "yige"
+        }
+      },
+      {
+        "label": "caret-after-prefix",
+        "preedit": "yige",
+        "candidates": [
+          [
+            "一",
+            ""
+          ],
+          [
+            "以",
+            ""
+          ],
+          [
+            "已",
+            ""
+          ],
+          [
+            "意",
+            ""
+          ],
+          [
+            "衣",
+            ""
+          ],
+          [
+            "亿",
+            ""
+          ],
+          [
+            "易",
+            ""
+          ],
+          [
+            "依",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "0.078000ms pull=0.008800 一个=99/一哥 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=25 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a1\t0\t4\tyige\t一个\u001f0",
+          "nova_tree_input": "yige",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/pre_native_top": "一",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "2",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "yige",
+          "probe/segment": "0:2:kVoid",
+          "probe/commit_text": "yi"
+        }
+      },
+      {
+        "label": "target",
+        "preedit": "一ge",
+        "candidates": [
+          [
+            "个",
+            ""
+          ],
+          [
+            "哥",
+            ""
+          ],
+          [
+            "各",
+            ""
+          ],
+          [
+            "格",
+            ""
+          ],
+          [
+            "歌",
+            ""
+          ],
+          [
+            "革",
+            ""
+          ],
+          [
+            "隔",
+            ""
+          ],
+          [
+            "阁",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "0.063500ms pull=0.008300 一个=99/一哥 flags=0a1 swaps=0 recut=0 tau=50e-3 from=2/2 nodes=25 sentences=12 ents=0/0 ent_ms=0+0.0001",
+          "nova_tree": "0a1\t0\t4\tyige\t一个\u001f0",
+          "nova_tree_input": "yige",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "no_candidates",
+          "prediction/pre_native_top": "个",
+          "prediction/baseline_start": "2",
+          "prediction/baseline_end": "4",
+          "prediction/nova_text": "",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "一ge",
+          "probe/segment": "2:4:kVoid",
+          "probe/commit_text": "一ge"
+        }
+      }
+    ],
+    "context_commit": "",
+    "final_commit": "一个"
+  },
+  {
+    "mode": "fresh-session",
+    "steps": [
+      {
+        "label": "target",
+        "preedit": "dian",
+        "candidates": [
+          [
+            "点",
+            ""
+          ],
+          [
+            "电",
+            ""
+          ],
+          [
+            "·",
+            ""
+          ],
+          [
+            "店",
+            ""
+          ],
+          [
+            "典",
+            ""
+          ],
+          [
+            "殿",
+            ""
+          ],
+          [
+            "丶",
+            ""
+          ],
+          [
+            "垫",
+            ""
+          ]
+        ],
+        "properties": {
+          "nova_context/text": "-",
+          "nova_lm_history": "",
+          "nova_lm_ready": "1",
+          "nova_lm": "4.310600ms pull=0.009300 电^=57/点 flags=0a0 swaps=1 recut=0 tau=50e-3 from=0/1 nodes=5 sentences=12 ents=0/0 ent_ms=0+0",
+          "nova_tree": "0a0\t0\t4\tdm\t电\u001f",
+          "nova_tree_input": "dian",
+          "nova_pins": "",
+          "nova_sel": "",
+          "prediction/source": "rime",
+          "prediction/status": "ok",
+          "prediction/pre_native_top": "点",
+          "prediction/baseline_start": "0",
+          "prediction/baseline_end": "4",
+          "prediction/nova_text": "电",
+          "predict_context": "",
+          "predict_winner": "",
+          "probe/preedit": "dian",
+          "probe/segment": "0:4:kVoid",
+          "probe/commit_text": "dian"
+        }
+      }
+    ]
+  }
+]

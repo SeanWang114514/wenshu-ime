@@ -1,0 +1,20 @@
+{
+  "version": "1.1.6",
+  "versionSource": "param",
+  "builtAt": "2026-12-27 18:46:28 +08:00",
+  "profileSource": "repository source",
+  "dataSource": "explicit curated input",
+  "neuralSource": "D:\\VibeCoding\\wenshu-ime\\packaging\\assets\\neural",
+  "programSource": "SeanWang114514/wenshu-ime@v0.17.4.53-wenshu/wenshu-ime-0.17.4.53-installer.exe sha256:80b5a181ad1a75423329a0c0c866b7278ed0b30bb42941b5eeecab67e8454904",
+  "sayItSource": "D:\\VibeCoding\\wenshu-package\\assets\\sayit",
+  "gitCommit": "51c4ca5",
+  "gitDirtyFiles": 0,
+  "sourceFileCount": 254,
+  "sourceTotalBytes": 285557022,
+  "generatedFiles": [
+    "SHA256SUMS.txt",
+    "build-info.json"
+  ],
+  "missing": [],
+  "unwiredFilters": []
+}

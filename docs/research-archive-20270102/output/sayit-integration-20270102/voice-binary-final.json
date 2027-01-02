@@ -1,0 +1,11 @@
+{
+  "builtAt": "2027-01-02T13:29:22.7985859+08:00",
+  "sha256": "6b888d546adce5030075d1be4538d13d1f867eddf85097ac06f2cdb146d4eba8",
+  "size": 62261248,
+  "sourceCommit": "03f32522269a09ae41a44cf71e8b489e08b85f35",
+  "runtimeCommit": "d3eafb74880df1518ad59d5e0c60925536d3fa1f",
+  "buildLog": "tauri-reviewed-build.log",
+  "cliStatus": 0,
+  "cliImeReject": 2,
+  "cliQuitNoInstance": 0
+}

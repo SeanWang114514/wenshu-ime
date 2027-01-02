@@ -1,0 +1,27 @@
+性能实测（真实 rime.dll, 临时 profile 副本, 每键 keydown+keyup 各一次）
+测试序列：dazi / jintiantianqihenhao / womenyiqiqugongyuanwanba
+指标：总耗时 ms / 单键中位 ms / 单键最大 ms；open_ms 为首次打开会话
+
+live-before (部署前 live, debug=false, context=30, beam=40):
+  open_ms=397.5
+  dazi: total=178.4 median=37.7 max=88.4
+  jintiantianqihenhao: total=988.7 median=31.4 max=114.1
+  womenyiqiqugongyuanwanba: total=1134.8 median=35.2 max=111.4
+
+live-after (部署后 live, debug=true, context=96, beam=12):
+  open_ms=401.1
+  dazi: total=169.0 median=36.2 max=83.0
+  jintiantianqihenhao: total=762.9 median=33.6 max=80.1
+  womenyiqiqugongyuanwanba: total=777.6 median=28.4 max=67.0
+
+对照（同一回放脚本，仓库新 Lua + 临时配置）:
+  new-ctx96-beam40: dazi=185.5, jintian=1001.5, women=1183.8
+  new-ctx96-beam20: dazi=185.7, jintian=832.5, women=909.5
+  new-ctx96-beam12: dazi=180.5, jintian=735.4, women=775.5
+  new-ctx64-beam12: dazi=163.6, jintian=756.9, women=843.0
+
+留出集回放延迟（119 例 mean_ms / p95_ms）:
+  beam40: 200.9 / 356.6
+  beam20: 180.5 / 316.8
+  beam12: 167.9 / 304.7
+  deployed_final (beam12): 172.1 / 318.3
