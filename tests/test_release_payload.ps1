@@ -4,7 +4,7 @@
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-if (-not $Stage) { $Stage = Join-Path $repo 'stage\WenshuIME-1.1.9' }
+if (-not $Stage) { $Stage = Join-Path $repo 'stage\WenshuIME-1.1.11' }
 $Stage = (Resolve-Path -LiteralPath $Stage).Path
 . (Join-Path $repo 'packaging\scripts\install.ps1') -LibraryOnly
 
@@ -28,6 +28,16 @@ try {
 
   $programDir = Join-Path $temp 'ProgramFiles\Wenshu'
   $userDir = Join-Path $temp 'AppData\Wenshu'
+  $voiceBlocked = $false
+  try {
+    Assert-WenshuVoiceIdle $programDir @([pscustomobject]@{Name='WenshuVoice.exe';ExecutablePath=(Join-Path $programDir 'voice\WenshuVoice.exe')})
+  } catch { $voiceBlocked = $_.Exception.Message -match '未强制终止语音' }
+  Check 'running_voice_blocks_upgrade_and_uninstall' $voiceBlocked 'active bundled voice is never force-killed'
+  $independentAccepted = $true
+  try {
+    Assert-WenshuVoiceIdle $programDir @([pscustomobject]@{Name='WenshuVoice.exe';ExecutablePath=(Join-Path $temp 'IndependentVoice\WenshuVoice.exe')})
+  } catch { $independentAccepted = $false }
+  Check 'independent_voice_not_touched' $independentAccepted 'other product locations remain independent'
   New-Item -ItemType Directory -Force -Path $programDir,$userDir | Out-Null
   $null = Install-WenshuFiles $Stage $programDir $userDir
 
@@ -39,6 +49,14 @@ try {
   Check 'fresh_neural_in_shared_data' ((Hash (Join-Path $dataDir 'neural\sentence-model.safetensors')) -eq '6582643f0aa6f28d07717d752b20adf09f92ae240c6813bc48e35c016df64dfe') $dataDir
   Check 'fresh_user_has_no_duplicate_model' (-not (Test-Path -LiteralPath (Join-Path $userDir 'nova_lm\gpt2.gguf'))) $userDir
   Check 'fresh_composition_context' (Test-Path -LiteralPath (Join-Path $userDir 'lua\composition_context.lua')) $userDir
+  $voiceDir = Join-Path $programDir 'voice'
+  Check 'fresh_voice_exe' (Test-Path -LiteralPath (Join-Path $voiceDir 'WenshuVoice.exe')) $voiceDir
+  Check 'fresh_voice_sidecars' ((Test-Path -LiteralPath (Join-Path $voiceDir 'context-probe.exe')) -and (Test-Path -LiteralPath (Join-Path $voiceDir 'sayit-llm.exe'))) $voiceDir
+  Check 'fresh_voice_ocr' (Test-Path -LiteralPath (Join-Path $voiceDir 'resources\ocr\PP-OCRv6_tiny_det.mnn')) $voiceDir
+  Check 'fresh_voice_license' ((Test-Path -LiteralPath (Join-Path $voiceDir 'LICENSE')) -and (Test-Path -LiteralPath (Join-Path $voiceDir 'resources\licenses\GPL-3.0.txt'))) $voiceDir
+  Check 'fresh_no_legacy_sayit' (-not (Test-Path -LiteralPath (Join-Path $programDir 'sayit'))) $programDir
+  Check 'stage_no_sayit_installer' (@(Get-ChildItem -LiteralPath $Stage -Recurse -File -Filter 'SayIt_*_x64-setup.exe' -ErrorAction SilentlyContinue).Count -eq 0) $Stage
+  Check 'stage_no_legacy_sayit_dir' (-not (Test-Path -LiteralPath (Join-Path $Stage 'sayit'))) $Stage
   $hardcodedToolHits = @()
   foreach ($toolFile in Get-ChildItem -LiteralPath $programDir -File | Where-Object { $_.Extension -in @('.ps1','.bat') }) {
     $toolText = Get-Content -LiteralPath $toolFile.FullName -Raw -Encoding UTF8
@@ -79,6 +97,14 @@ try {
   $tamperLuaError = $null
   try { Assert-WenshuPackage $tamper } catch { $tamperLuaError = $_.Exception.Message }
   Check 'tamper_lua_rejected' ([bool](($tamperLuaError -match 'SHA-256') -and ($tamperLuaError -match 'composition_context\.lua'))) "$tamperLuaError"
+  # 先还原被篡改的 Lua，再单独验证 voice\ 内可执行文件被篡改时必须拒绝。
+  Copy-Item -LiteralPath (Join-Path $Stage 'user\lua\composition_context.lua') -Destination $tamperLuaPath -Force
+  $tamperVoice = Join-Path $tamper 'voice\WenshuVoice.exe'
+  $voiceStream = [IO.File]::Open($tamperVoice, [IO.FileMode]::Append)
+  try { $voiceStream.WriteByte(0) } finally { $voiceStream.Dispose() }
+  $tamperVoiceError = $null
+  try { Assert-WenshuPackage $tamper } catch { $tamperVoiceError = $_.Exception.Message }
+  Check 'tamper_voice_rejected' ([bool]($tamperVoiceError -match 'WenshuVoice\.exe')) "$tamperVoiceError"
 } finally {
   if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force -ErrorAction SilentlyContinue }
 }

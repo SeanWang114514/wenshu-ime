@@ -19,5 +19,5 @@ function Remove-Legacy([string]$p) {
   catch { ("failed " + $p + ' : ' + $_.Exception.Message) | Add-Content -LiteralPath $log -Encoding utf8 }
 }
 foreach ($n in $names) { Remove-Legacy (Join-Path $ProgramDir $n) }
-foreach ($d in 'llama.cpp','voice') { $p = Join-Path $ProgramDir $d; if (Test-Path -LiteralPath $p) { try { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction Stop; ("removed " + $p) | Add-Content -LiteralPath $log -Encoding utf8 } catch { ("failed " + $p + ' : ' + $_.Exception.Message) | Add-Content -LiteralPath $log -Encoding utf8 } } }
+foreach ($d in 'llama.cpp','sayit') { $p = Join-Path $ProgramDir $d; if (Test-Path -LiteralPath $p) { try { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction Stop; ("removed " + $p) | Add-Content -LiteralPath $log -Encoding utf8 } catch { ("failed " + $p + ' : ' + $_.Exception.Message) | Add-Content -LiteralPath $log -Encoding utf8 } } }
 'done' | Add-Content -LiteralPath $log -Encoding utf8

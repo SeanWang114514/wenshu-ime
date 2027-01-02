@@ -52,7 +52,19 @@ function Test-WenshuProcess($proc, $dest) {
   if ($proc.Name -in @('powershell.exe','pwsh.exe')) {
     return (Get-WenshuWatcherPath $proc.CommandLine) -eq (Join-Path $dest 'vmenu-watcher-wenshu.ps1')
   }
+  # 内置语音组件只匹配安装目录 voice\ 下的进程，独立安装的 SayIt.exe 不受影响。
+  if ($proc.Name -in @('WenshuVoice.exe','sayit-llm.exe','context-probe.exe')) {
+    return $proc.ExecutablePath -and $proc.ExecutablePath.StartsWith((Join-Path $dest 'voice') + '\', [StringComparison]::OrdinalIgnoreCase)
+  }
   return ($proc.Name -in @('WenshuServer.exe','WenshuDeployer.exe','VMenuSettings.exe','VMenuSettings-Wenshu.exe','wenshu-tray.exe')) -and ($proc.ExecutablePath -eq (Join-Path $dest $proc.Name))
+}
+
+function Assert-WenshuVoiceIdle($dest, $processes) {
+  foreach ($proc in $processes) {
+    if ($proc.Name -in @('WenshuVoice.exe','sayit-llm.exe','context-probe.exe') -and (Test-WenshuProcess $proc $dest)) {
+      throw '文枢语音仍在运行。请先保存会议/转写，停止录音并从文枢设置退出语音后台，再重试安装或卸载；未强制终止语音。'
+    }
+  }
 }
 
 function Assert-WenshuStandalone($dest, $runValues, $processes, [switch]$AllowUpgrade) {
@@ -91,7 +103,8 @@ function Get-WenshuContext([switch]$AllowUpgrade) {
   $ime = if (Test-Path -LiteralPath $imeKey) { Get-ItemProperty -LiteralPath $imeKey }
   if ($ime.RimeUserDir -and $ime.RimeUserDir.TrimEnd('\') -ne $userDir) { throw ('检测到自定义或旧版用户目录，请先备份并手动确认迁移，未自动更改：' + $ime.RimeUserDir) }
   $runValues = if (Test-Path -LiteralPath $runKey) { Get-ItemProperty -LiteralPath $runKey }
-  $processes = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='pwsh.exe' OR Name='WenshuServer.exe' OR Name='WenshuDeployer.exe' OR Name='VMenuSettings.exe' OR Name='VMenuSettings-Wenshu.exe' OR Name='wenshu-tray.exe'")
+  $processes = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe' OR Name='pwsh.exe' OR Name='WenshuServer.exe' OR Name='WenshuDeployer.exe' OR Name='VMenuSettings.exe' OR Name='VMenuSettings-Wenshu.exe' OR Name='wenshu-tray.exe' OR Name='WenshuVoice.exe' OR Name='sayit-llm.exe' OR Name='context-probe.exe'")
+  Assert-WenshuVoiceIdle $dest $processes
   Assert-WenshuStandalone $dest $runValues $processes -AllowUpgrade:$AllowUpgrade
   if (-not $AllowUpgrade -and (Get-ScheduledTask | Where-Object { $_.TaskName -eq 'WenshuStackWatchdog' })) { throw '检测到 WenshuStackWatchdog 计划任务。请手动确认旧版部署，未自动更改。' }
   foreach ($dir in $dest,$userDir) { Assert-WenshuPath $dir }
@@ -103,8 +116,11 @@ function Assert-WenshuPath($path) {
 }
 
 function Stop-WenshuProcesses($context) {
+  $voiceProcesses = @(Get-CimInstance Win32_Process -Filter "Name='WenshuVoice.exe' OR Name='sayit-llm.exe' OR Name='context-probe.exe'")
+  Assert-WenshuVoiceIdle $context.Dest $voiceProcesses
   # Stop the watcher first so it cannot immediately restart settings during the upgrade.
   foreach ($proc in ($context.Processes | Sort-Object { $_.Name -notin @('powershell.exe','pwsh.exe') })) {
+    if ($proc.Name -in @('WenshuVoice.exe','sayit-llm.exe','context-probe.exe')) { continue }
     if (-not (Test-WenshuProcess $proc $context.Dest)) { continue }
     $current = Get-Process -Id $proc.ProcessId -ErrorAction SilentlyContinue
     if ($current -and $current.Path -eq $proc.ExecutablePath -and [math]::Abs(($current.StartTime - $proc.CreationDate).Ticks) -lt 10) {

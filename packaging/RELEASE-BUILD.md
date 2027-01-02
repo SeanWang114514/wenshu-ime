@@ -1,5 +1,37 @@
 # Windows Release packaging and asset verification
 
+## 1.1.11 built-in voice input (2027-01-02)
+
+Voice is built from the `feat/wenshu-voice` branch of
+`SeanWang114514/say-it`, using the exact commit in `voice/source.json`.
+See that checkout's `README-WENSHU.md` for the dual frontend/Rust build flags
+and runtime files. This is a source integration, not a bundled official installer.
+The complete corresponding voice source snapshot is also a Release attachment.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging/build-release.ps1 -Version 1.1.11 -KeepStage -NativeRuntime <pinned-native-runtime> -VoicePayload <built-voice-payload> -TrayExe <compiled-tray.exe> -DataRoot <curated-profile-data> -PackageRoot <suite-packager>
+```
+
+The voice payload includes `WenshuVoice.exe`, `context-probe.exe`, `sayit-llm.exe`,
+the native runtime DLLs, OCR resources, license notices, LICENSE and `source.json`.
+The builder validates first-party tool hashes independently even though the legacy
+suite packager still carries an older first-party UI pin. The six native binaries
+retain the 1.1.10 lock; keyboard inference and local GPT-2 weights are unchanged.
+
+The legacy suite packager is still an external build input and temporarily stages
+its pinned old SayIt assets. The final builder removes that tree, overlays the new
+voice tree and rejects old installers before ZIP/EXE generation. This transitional
+build dependency is not an installed runtime dependency.
+
+Verify the final stage using `tests/test_release_payload.ps1` and
+`verify-install.ps1 -SourceRehearsal -SkipRegistry -SkipProcess`.
+These are isolated file tests, not a Windows system installation or microphone test.
+The new voice UI needs Microsoft Edge WebView2 Runtime; Windows 11 normally provides
+it. A system without WebView2 must install that runtime before using voice.
+
+The `out/` installer is not automatically deployed by this build command. No GUI,
+microphone, paid provider or production configuration is touched by the build.
+
 ## 1.1.10 native runtime input (2027-01-02)
 
 Supply `-NativeRuntime <directory>` to `build-release.ps1`. The directory must contain

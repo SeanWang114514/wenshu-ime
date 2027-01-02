@@ -1,4 +1,4 @@
-文枢输入法（Wenshu IME）独立版
+﻿文枢输入法（Wenshu IME）独立版
 ================================
 
 文枢是一款自包含的 Windows 10/11 x64 TSF 中文输入法，内置 Rime 输入引擎、GPT-2 整句重排模型与神经预测模型。
@@ -18,6 +18,7 @@
 - 程序: %ProgramFiles%\Wenshu
 - 用户数据与词典: %APPDATA%\Wenshu
 - GPT-2 模型: %ProgramFiles%\Wenshu\data\nova_lm\gpt2.gguf
+- 内置文枢语音: %ProgramFiles%\Wenshu\voice\WenshuVoice.exe（数据目录 %LOCALAPPDATA%\com.wenshu.voice，与独立 SayIt 隔离）
 - 神经预测模型: %ProgramFiles%\Wenshu\data\neural\*.safetensors
 - 注册表: HKCU\Software\Wenshu\IME（独立于 HKCU\Software\Rime\Weasel）
 
@@ -29,5 +30,5 @@
 已知限制
 ----
 - 仅提供 TSF 输入法，不安装旧版 IME 键盘。
-- 语音输入由 SayIt（说吧!）提供：随包内置官方安装程序并静默安装，悬浮球默认启用；可在设置中心打开 SayIt 配置。
+- 语音输入为内置「文枢语音」（从 SayIt 2.2.12 源码集成，独立进程 voice\WenshuVoice.exe）：无需安装外部 SayIt，不注册另一套键盘输入法，不默认录音或加载模型；首次打开后在文枢语音内配置识别模型或在线服务，可在其中启用悬浮球、全屏手势门控与白名单。文枢设置中心提供状态摘要、打开与退出入口。
 - 首次部署会编译 Rime 配置并加载约 111 MB 的 GPT-2 模型，可能需要 1-2 分钟。

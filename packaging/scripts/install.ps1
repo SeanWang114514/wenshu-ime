@@ -99,8 +99,9 @@ function Assert-WenshuPackage($root) {
     'user\lua\composition_context.lua','user\lua\nova_bridge.lua','user\lua\nova_context.lua',
     'user\lua\prediction_filter.lua','user\lua\wenshu_neural.dll',
     'tools\VMenuSettings.exe','tools\wenshu-tray.exe','tools\brand.ico','tools\zh.ico','tools\en.ico','tools\caps.ico',
-    'sayit\配置SayIt.ps1','sayit\配置SayIt.bat',
-    'sayit\SayIt_2.2.7_x64-setup.exe','verify-install.ps1','verify-install.bat','uninstall.ps1')
+    'voice\WenshuVoice.exe','voice\context-probe.exe','voice\sayit-llm.exe',
+    'voice\resources\ocr\PP-OCRv6_tiny_det.mnn','voice\resources\licenses\GPL-3.0.txt',
+    'verify-install.ps1','verify-install.bat','uninstall.ps1')
   foreach ($name in $required) {
     $path = Join-Path $root $name
     if (-not [IO.File]::Exists($path) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw ('安装包缺少有效文件：' + $name) }
@@ -124,6 +125,25 @@ function Assert-WenshuPackage($root) {
   if ((Get-WenshuFileHash $rimePath).ToLowerInvariant() -ne $rimeHash) { throw '安装包 rime.dll SHA-256 校验失败。' }
   foreach ($tool in Get-WenshuToolHashes (Join-Path $root 'tools')) {
     if (-not $tool.Ok) { throw ('文枢工具 SHA-256 校验失败：' + $tool.Name) }
+  }
+  # 内置文枢语音整树按随包 SHA256SUMS.txt 逐项校验，缺项/改包都在安装前拒绝。
+  $voiceRoot = Join-Path $root 'voice'
+  $voiceManifest = Join-Path $voiceRoot 'SHA256SUMS.txt'
+  if (-not [IO.File]::Exists($voiceManifest)) { throw '内置文枢语音缺少 SHA256SUMS.txt，拒绝安装。' }
+  $voiceEntries = 0
+  foreach ($line in Get-Content -LiteralPath $voiceManifest -Encoding UTF8) {
+    if (-not $line.Trim()) { continue }
+    if ($line -notmatch '^([0-9a-fA-F]{64})  (.+)$') { throw '内置文枢语音 SHA256SUMS.txt 格式错误。' }
+    $expected = $Matches[1].ToLowerInvariant(); $relative = $Matches[2]
+    if ($relative -match '(^|\\)\.\.(\\|$)' -or $relative -match '^[\\/]|[:]') { throw ('内置文枢语音清单路径非法：' + $relative) }
+    $path = Join-Path $voiceRoot $relative
+    if (-not [IO.File]::Exists($path)) { throw ('内置文枢语音文件缺失：' + $relative) }
+    if ((Get-WenshuFileHash $path).ToLowerInvariant() -ne $expected) { throw ('内置文枢语音 SHA-256 校验失败：' + $relative) }
+    $voiceEntries++
+  }
+  if ($voiceEntries -lt 30) { throw ('内置文枢语音清单条目异常：' + $voiceEntries) }
+  foreach ($staleName in @('SayIt_2.2.7_x64-setup.exe','SayIt_2.3.0_x64-setup.exe')) {
+    if (@(Get-ChildItem -LiteralPath $root -Recurse -File -Filter $staleName -ErrorAction SilentlyContinue).Count -gt 0) { throw ('安装包仍包含外部 SayIt 安装器：' + $staleName) }
   }
 }
 
@@ -150,13 +170,7 @@ function Install-WenshuFiles($root, $programDir, $profileDir) {
     Copy-WenshuTree (Join-Path $root 'bin') $programDir
     Copy-WenshuTree (Join-Path $root 'shared') (Join-Path $programDir 'data')
     Copy-WenshuTree (Join-Path $root 'tools') $programDir
-    foreach ($name in '配置SayIt.ps1','配置SayIt.bat') {
-      $target = Join-Path (Join-Path $programDir 'sayit') $name
-      Assert-WenshuPath $target
-      [void][IO.Directory]::CreateDirectory((Split-Path $target))
-      [IO.File]::Copy((Join-Path (Join-Path $root 'sayit') $name), $target, $true)
-      $target
-    }
+    Copy-WenshuTree (Join-Path $root 'voice') (Join-Path $programDir 'voice')
     foreach ($name in 'verify-install.ps1','verify-install.bat','uninstall.ps1','install.ps1') {
       $target = Join-Path $programDir $name
       Assert-WenshuPath $target
@@ -221,7 +235,9 @@ if ($Upgrade) {
     Remove-Item -LiteralPath (Join-Path $dest $old) -Force -ErrorAction SilentlyContinue
   }
   Get-ChildItem -LiteralPath $dest -File -Filter 'voice-*.py' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
-  foreach ($oldDir in 'llama.cpp','voice') { $p = Join-Path $dest $oldDir; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue } }
+  # 旧外部 SayIt 桥接目录与旧版语音目录在升级时整体替换；只动程序目录，不触碰用户独立安装的 SayIt。
+  Assert-WenshuVoiceIdle $dest @(Get-CimInstance Win32_Process -Filter "Name='WenshuVoice.exe' OR Name='sayit-llm.exe' OR Name='context-probe.exe'")
+  foreach ($oldDir in 'llama.cpp','voice','sayit') { $p = Join-Path $dest $oldDir; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue } }
   Start-Sleep -Milliseconds 800
 }
 Stop-WenshuProcesses $ctx
@@ -261,26 +277,14 @@ try {
 }
 if (Test-Path -LiteralPath $failMarker) { Remove-Item -LiteralPath $failMarker -Force }
 
-# SayIt 语音：官方安装包只从安装包 payload 静默安装，helper 已由 Install-WenshuFiles 复制到
-# ProgramFiles\Wenshu\sayit；安装包本体不进程序目录。-SkipSayIt 供 Inno 等调用方自行安装时跳过执行，
-# 但仍写入开关并尝试配置悬浮球（此时状态文件可能尚未生成，首次启动后由 helper 的 Open 生效）。
-$sayItStage = Join-Path $PSScriptRoot 'sayit'
-if ($SkipSayIt) {
-  Write-Host '已跳过 SayIt 安装包执行（-SkipSayIt；由调用方负责安装 SayIt）。'
-} else {
-  $sayItInstaller = Join-Path $sayItStage 'SayIt_2.2.7_x64-setup.exe'
-  $sayItSums = Join-Path $sayItStage 'SHA256SUMS.txt'
-  $sayItSumLine = @(Get-Content -LiteralPath $sayItSums -Encoding UTF8 | Where-Object { $_ -match '^[0-9a-fA-F]{64}  SayIt_2\.2\.7_x64-setup\.exe$' })
-  if ($sayItSumLine.Count -ne 1 -or (Get-WenshuFileHash $sayItInstaller).ToLowerInvariant() -ne $sayItSumLine[0].Substring(0,64).ToLowerInvariant()) {
-    throw 'SayIt 安装包 SHA-256 校验失败，已中止安装。'
-  }
-  Write-Host '安装 SayIt 语音输入（官方安装包 /S）…'
-  $sayItCode = Invoke-Native $sayItInstaller '/S'
-  if ($sayItCode -ne 0) { throw "SayIt 安装失败，退出码 $sayItCode" }
-}
+# 文枢语音已内置为 voice\WenshuVoice.exe（SayIt 源码集成构建）；不再执行任何外部 SayIt 安装器。
+# -SkipSayIt / -SkipOrb 仅保留为旧调用方兼容参数，内置语音不再需要单独安装或写注册表开关。
+$voiceExe = Join-Path $dest 'voice\WenshuVoice.exe'
+if (-not (Test-Path -LiteralPath $voiceExe)) { throw '内置文枢语音可执行文件缺失，安装中止。' }
+Write-Host '文枢语音已随包内置（无需安装外部 SayIt）。'
 if (-not $SkipOrb) {
-  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $dest 'sayit\配置SayIt.ps1') -Action EnableOrb -NoOpen | Out-Host
-  if ($LASTEXITCODE -ne 0) { throw 'SayIt 悬浮球配置失败，请结束 SayIt 录音并重试。' }
+  # 首次配置由内置语音在用户主动打开时完成，安装阶段不启动、不录音、不加载模型。
+  Write-Host '首次打开「文枢语音」后可在其中启用悬浮球与全屏手势白名单。'
 }
 $startup = Get-WenshuStartup $dest $userDir
 if (-not (Test-Path -LiteralPath $ctx.RunKey)) { New-Item -Path $ctx.RunKey -Force | Out-Null }

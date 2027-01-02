@@ -78,14 +78,32 @@ try {
   }
 } catch { Mark 'TOOL_MANIFEST' $false $_.Exception.Message }
 Mark 'SETTINGS_BACKEND_PRESENT' ([IO.File]::Exists((Join-Path $toolDir 'VMenuSettings.exe'))) $toolDir
-$sayitDir = Join-Path $progDir 'sayit'
-Mark 'SAYIT_HELPERS' ((Test-Path -LiteralPath (Join-Path $sayitDir '配置SayIt.ps1')) -and (Test-Path -LiteralPath (Join-Path $sayitDir '配置SayIt.bat'))) $sayitDir
-if ($SourceRehearsal) {
-  Mark 'SAYIT_INSTALLER_IN_PACKAGE' (Test-Path -LiteralPath (Join-Path $sayitDir 'SayIt_2.2.7_x64-setup.exe')) $sayitDir
+# 内置文枢语音：检查随包可执行文件、运行库、OCR 与许可证；旧 SayIt 安装器/桥接不得存在。
+$voiceDir = Join-Path $progDir 'voice'
+$voiceRequired = @('WenshuVoice.exe','context-probe.exe','sayit-llm.exe','ggml.dll','ggml-vulkan.dll','ggml-base.dll',
+  'onnxruntime.dll','onnxruntime_providers_shared.dll','sherpa-onnx-c-api.dll','sherpa-onnx-cxx-api.dll','transcribe.dll',
+  'resources\ocr\PP-OCRv6_tiny_det.mnn','resources\ocr\PP-OCRv6_tiny_rec.mnn','resources\ocr\ppocr_keys_v6_tiny.txt',
+  'resources\licenses\GPL-3.0.txt','LICENSE')
+$voiceMissing = @($voiceRequired | Where-Object { -not [IO.File]::Exists((Join-Path $voiceDir $_)) -or (Get-Item -LiteralPath (Join-Path $voiceDir $_)).Length -eq 0 })
+Mark 'VOICE_BUILTIN_FILES' ($voiceMissing.Count -eq 0) ("dir=" + $voiceDir + " missing=" + ($voiceMissing -join ','))
+$voiceHashPath = Join-Path $voiceDir 'SHA256SUMS.txt'
+$voiceHashBad = @()
+if ([IO.File]::Exists($voiceHashPath)) {
+  foreach ($line in Get-Content -LiteralPath $voiceHashPath -Encoding UTF8) {
+    if (-not $line.Trim()) { continue }
+    if ($line -notmatch '^([0-9a-fA-F]{64})  (.+)$') { $voiceHashBad += ('bad-line'); continue }
+    $expected = $Matches[1].ToLowerInvariant(); $rel = $Matches[2]
+    $p = Join-Path $voiceDir $rel
+    $actual = if ([IO.File]::Exists($p)) { (Get-WenshuFileHash $p).ToLowerInvariant() } else { '(missing)' }
+    if ($actual -ne $expected) { $voiceHashBad += $rel }
+  }
+  Mark 'VOICE_HASH_MANIFEST' ($voiceHashBad.Count -eq 0) ("entries-bad=" + ($voiceHashBad -join ','))
 } else {
-  Mark 'SAYIT_INSTALLER_NOT_IN_PROGRAM' ((-not (Test-Path -LiteralPath (Join-Path $progDir 'SayIt_2.2.7_x64-setup.exe'))) -and (-not (Test-Path -LiteralPath (Join-Path $sayitDir 'SayIt_2.2.7_x64-setup.exe')))) ($progDir + ' / sayit')
+  Mark 'VOICE_HASH_MANIFEST' $false ("missing " + $voiceHashPath)
 }
-
+$legacySayItDir = Join-Path $progDir 'sayit'
+$legacyInstaller = @(Get-ChildItem -LiteralPath $progDir -Recurse -File -Filter 'SayIt_*_x64-setup.exe' -ErrorAction SilentlyContinue)
+Mark 'SAYIT_LEGACY_ABSENT' ((-not (Test-Path -LiteralPath $legacySayItDir)) -and ($legacyInstaller.Count -eq 0)) ("sayitDir=" + (Test-Path -LiteralPath $legacySayItDir) + " installers=" + $legacyInstaller.Count)
 $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 if ($SkipRegistry) {
   Mark 'AUTOSTART_SKIPPED' $true 'SkipRegistry set; registry checks intentionally not evaluated'

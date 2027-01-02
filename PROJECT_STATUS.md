@@ -1,5 +1,7 @@
 Project: 文枢输入法 (wenshu-ime)
 
+2027-01-02 内置语音 1.1.11 发布准备：SayIt v2.2.12/489b7a4 的文枢定制源码已推送至 SeanWang114514/say-it 的 feat/wenshu-voice，精确提交 d3eafb74880df1518ad59d5e0c60925536d3fa1f。内置 WenshuVoice 独立进程与数据标识，设置页直接打开/退出，不再携带官方安装器/桥接脚本；禁用另一套 IME、独立整应用更新、自启和重复托盘。审查指出的旧 identifier 跨产品回退/删除、默认 CapsLock 抢键、升级强杀录音已分别改为空旧路径表、默认无听写绑定、语音运行时拒绝安装/卸载。隔离文件测试23项通过；37项自检为此前stage结果，最终审查后源码正在重新构建，不把此前包当最终成果。本机未部署，未操作GUI/麦克风/收费服务，GPT-2复用本地。构建/发布最终状态见 docs/RELEASE-1.1.11.md 与调研目录 output/sayit-integration-20270102/。
+
 2027-01-02 11:06 已发布 GitHub v1.1.10（https://github.com/SeanWang114514/wenshu-ime/releases/tag/v1.1.10），tag063b320、实现ea87471；main和修复分支均已推送。五个发布资产的远端大小/digest与本地全部一致，公开重新下载ZIP SHA-256为91ED7DA8…3D50，再验221项清单全部通过。首次上传网络EOF失败后改为草稿分步上传/校验/公开发布，最终非草稿。本机仍旧版PID2592/D3F39F2B，不含本轮部署；需管理员安装及真实登录/Win键验收。证据为调研目录output/general-fix-20270102/github-release.json、redownload-validation.json；报告docs/RELEASE-1.1.10.md。
 
 2027-01-02 1.1.10 独立引导包已生成：干净构建 ea87471，宿主906f27a/CI53235764915，native66CF04DD。安装/升级/篡改13/13、静态自检36/36、ZIP221项摘要、全新ASCII/中文用户目录共享模型/完整上屏通过。详见 docs/RELEASE-1.1.10.md；本机Program Files写权限阻断，PID2592/rimeD3F39F2B仍旧版，未冒充已部署。GitHub发布需以实际release状态为准。
